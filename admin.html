@@ -278,20 +278,21 @@
         </div>
 
         <div id="auth-forms-container">
-            <div id="form-login" class="space-y-4 transition-all">
+            <div id="auth-error-msg" class="hidden mb-4 text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5"></div>
+            <form id="form-login" class="space-y-4 transition-all" novalidate>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1.5">Usuario</label>
-                    <input type="text" id="log-user" class="ui-input" placeholder="Ingresa tu usuario">
+                    <input type="text" id="log-user" autocomplete="username" class="ui-input" placeholder="Ingresa tu usuario">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1.5">Contraseña</label>
-                    <input type="password" id="log-pass" class="ui-input font-mono tracking-widest" placeholder="••••••••" onkeypress="if(event.key === 'Enter') login()">
+                    <input type="password" id="log-pass" autocomplete="current-password" class="ui-input font-mono tracking-widest" placeholder="••••••••">
                 </div>
-                <button onclick="login()" class="w-full bg-slate-900 text-white font-semibold py-3 rounded-xl hover:bg-slate-800 transition-colors shadow-sm mt-2 text-sm">Iniciar sesión</button>
+                <button type="submit" id="btn-login-submit" class="w-full bg-slate-900 text-white font-semibold py-3 rounded-xl hover:bg-slate-800 active:scale-[0.99] transition-all shadow-sm mt-2 text-sm cursor-pointer">Iniciar sesión</button>
                 <div class="text-center pt-2">
-                    <button onclick="toggleAuth('register')" class="text-xs font-medium text-slate-500 hover:text-blue-600 transition-colors">¿No tienes cuenta? Solicitar acceso</button>
+                    <button type="button" id="btn-go-register" onclick="toggleAuth('register')" class="text-xs font-medium text-slate-500 hover:text-blue-600 transition-colors">¿No tienes cuenta? Solicitar acceso</button>
                 </div>
-            </div>
+            </form>
 
             <div id="form-register" class="space-y-3.5 hidden transition-all">
                 <div class="grid grid-cols-2 gap-3">
@@ -300,9 +301,9 @@
                 </div>
                 <div><label class="block text-xs font-semibold text-slate-600 mb-1.5">Correo electrónico</label><input type="email" id="reg-email" class="ui-input"></div>
                 <div><label class="block text-xs font-semibold text-slate-600 mb-1.5">Contraseña</label><input type="password" id="reg-pass" class="ui-input"></div>
-                <button onclick="registrarAdmin()" class="w-full bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition-colors shadow-sm mt-2 text-sm">Crear cuenta de operador</button>
+                <button type="button" onclick="registrarAdmin()" class="w-full bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition-colors shadow-sm mt-2 text-sm">Crear cuenta de operador</button>
                 <div class="text-center pt-2">
-                    <button onclick="toggleAuth('login')" class="text-xs font-medium text-slate-500 hover:text-slate-800 transition-colors">Volver a iniciar sesión</button>
+                    <button type="button" onclick="toggleAuth('login')" class="text-xs font-medium text-slate-500 hover:text-slate-800 transition-colors">Volver a iniciar sesión</button>
                 </div>
             </div>
         </div>
@@ -1895,7 +1896,20 @@
         // =====================================================
         // AUTENTICACIÓN Y NAVEGACIÓN
         // =====================================================
+        function mostrarErrorAuth(msg) {
+            const box = document.getElementById('auth-error-msg');
+            if (!box) return;
+            if (msg) {
+                box.innerText = msg;
+                box.classList.remove('hidden');
+            } else {
+                box.innerText = '';
+                box.classList.add('hidden');
+            }
+        }
+
         function toggleAuth(mode) {
+            mostrarErrorAuth('');
             const fLogin = document.getElementById('form-login');
             const fReg = document.getElementById('form-register');
             if (mode === 'register') {
@@ -1907,29 +1921,66 @@
             }
         }
 
-        function login() {
-            const usuario = (document.getElementById('log-user').value || '').trim();
-            const pass = (document.getElementById('log-pass').value || '').trim();
-            if (!usuario || !pass) return toast("Ingresa tu usuario y contraseña", true);
+        async function login(event) {
+            if (event && typeof event.preventDefault === 'function') event.preventDefault();
+            mostrarErrorAuth('');
 
+            const usuario = (document.getElementById('log-user')?.value || '').trim();
+            const pass = (document.getElementById('log-pass')?.value || '').trim();
+            if (!usuario || !pass) {
+                mostrarErrorAuth("Ingresa tu usuario y contraseña.");
+                return toast("Ingresa tu usuario y contraseña", true);
+            }
+
+            const btn = document.getElementById('btn-login-submit');
+            if (btn) btn.disabled = true;
             toggleLoader(true, "Validando credenciales...");
-            fetch(URL_BACKEND, {
-                method: 'POST',
-                body: JSON.stringify({ accion: 'loginAdmin', payload: { usuario, pass } })
-            }).then(r => r.json()).then(res => {
-                if (res.success) {
+
+            try {
+                const response = await fetch(URL_BACKEND, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ accion: 'loginAdmin', payload: { usuario, pass } })
+                });
+
+                const rawText = await response.text();
+                let res;
+                try {
+                    res = JSON.parse(rawText);
+                } catch (parseErr) {
+                    toggleLoader(false);
+                    if (btn) btn.disabled = false;
+                    const errTxt = "El servidor respondió con un formato no válido. Verifica en Apps Script que la implementación esté publicada para 'Cualquier persona' y sin marcas ``` en Code.gs.";
+                    mostrarErrorAuth(errTxt);
+                    return toast("Respuesta inválida del servidor", true);
+                }
+
+                if (res && res.success) {
                     currentSession = { token: res.token, user: res.user };
-                    localStorage.setItem('mas_admin_session', JSON.stringify(currentSession));
+                    try {
+                        localStorage.setItem('mas_admin_session', JSON.stringify(currentSession));
+                    } catch (storageErr) {
+                        console.warn('localStorage no disponible:', storageErr);
+                    }
+                    if (btn) btn.disabled = false;
                     showDashboard();
                 } else {
                     toggleLoader(false);
-                    toast(res.message || "Credenciales incorrectas", true);
+                    if (btn) btn.disabled = false;
+                    const errMsg = (res && res.message) ? res.message : "Credenciales incorrectas";
+                    mostrarErrorAuth(errMsg);
+                    toast(errMsg, true);
                 }
-            }).catch(() => {
+            } catch (err) {
                 toggleLoader(false);
-                toast("Error de conexión con el servidor", true);
-            });
+                if (btn) btn.disabled = false;
+                const netMsg = "Error de conexión con el servidor. Verifica tu internet o la URL del Apps Script.";
+                mostrarErrorAuth(netMsg);
+                toast(netMsg, true);
+            }
         }
+        window.login = login;
 
         function registrarAdmin() {
             const nombres = (document.getElementById('reg-nom').value || '').trim();
@@ -3876,6 +3927,11 @@
 
         // Inicialización segura al cargar la página
         window.addEventListener('DOMContentLoaded', () => {
+            const formLogin = document.getElementById('form-login');
+            if (formLogin) {
+                formLogin.addEventListener('submit', login);
+            }
+
             const btnCancel = document.getElementById('btn-confirm-cancel');
             const btnOk = document.getElementById('btn-confirm-ok');
             if (btnCancel) btnCancel.onclick = () => cerrarModal('confirm-modal');
@@ -3895,5 +3951,9 @@
                     }
                 }
             } catch (e) {
-                localStorage.removeItem('mas_admin_session');
-            }FJFK
+                try { localStorage.removeItem('mas_admin_session'); } catch (_) {}
+            }
+        });
+    </script>
+</body>
+</html>
