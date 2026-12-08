@@ -219,7 +219,7 @@
 
     <script>
         // URL DEL BACKEND DE GOOGLE APPS SCRIPT
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycby8rPmSN-sB_0sKIBkScTkgYYEbd-I6EIDa92kfToz-NyJRx84bWNpMowcBAIsNO1c9aw/exec";
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbzFjycAhz48TMgfu4aQNvRjKwyf7S_RwqpZVkbk6ylsDZtzYdLqVLi7H_MXuMMxGjitEA/exec";
     </script>
 
     <!-- LOADER GLOBAL -->
@@ -338,10 +338,13 @@
             </div>
 
             <nav class="flex-1 overflow-y-auto py-5 px-3 space-y-0.5">
-                <p class="text-[10px] font-semibold uppercase tracking-widest mb-2 px-3 mt-1 text-slate-500">Operaciones</p>
-                <button onclick="switchView('crm')" id="nav-crm" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] bg-slate-800/90 text-white flex items-center gap-3 transition-colors"><svg class="w-[18px] h-[18px] shrink-0 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg> Directorio CRM</button>
-                <button onclick="switchView('leads')" id="nav-leads" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg> Bandeja Leads</button>
-                <button onclick="switchView('suscripciones')" id="nav-suscripciones" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg> Suscripciones SaaS</button>
+                <p class="text-[10px] font-semibold uppercase tracking-widest mb-2 px-3 mt-1 text-slate-500">Resumen</p>
+                <button onclick="switchView('inicio')" id="nav-inicio" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] bg-slate-800/90 text-white flex items-center gap-3 transition-colors"><svg class="w-[18px] h-[18px] shrink-0 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg> Inicio / Resumen</button>
+
+                <p class="text-[10px] font-semibold uppercase tracking-widest mb-2 px-3 mt-5 text-slate-500">Operaciones</p>
+                <button onclick="switchView('crm')" id="nav-crm" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg> Directorio CRM</button>
+                <button onclick="switchView('leads')" id="nav-leads" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg> Bandeja Leads</button>
+                <button onclick="switchView('suscripciones')" id="nav-suscripciones" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg> Suscripciones SaaS</button>
                 <button onclick="switchView('contenido')" id="nav-contenido" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> Proyectos Contenido</button>
                 <button onclick="switchView('cronograma')" id="nav-cronograma" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> Cronograma Contenido</button>
                 <button onclick="switchView('reuniones')" id="nav-reuniones" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg> Reuniones Meet</button>
@@ -378,7 +381,7 @@
                     <button class="md:hidden text-slate-600 hover:text-slate-900 p-2 bg-slate-100 rounded-lg" onclick="toggleSidebar()">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                     </button>
-                    <h2 id="header-title" class="text-lg md:text-xl font-bold text-slate-900 tracking-tight">Directorio CRM</h2>
+                    <h2 id="header-title" class="text-lg md:text-xl font-bold text-slate-900 tracking-tight">Inicio / Resumen</h2>
                 </div>
                 <div class="hidden sm:flex text-[11px] font-medium text-slate-500 border border-slate-200 px-3 py-1.5 rounded-lg bg-slate-50 items-center gap-2">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
@@ -388,60 +391,118 @@
 
             <div class="flex-1 overflow-y-auto p-4 md:p-8 relative z-0 w-full" id="main-content">
 
-                <!-- VISTA 0: CRM -->
-                <div id="view-crm" class="max-w-7xl mx-auto">
-                    <div class="flex flex-col md:flex-row justify-between md:items-center mb-6 gap-4">
-                        <div class="w-full md:w-auto">
-                            <p class="text-slate-500 text-xs md:text-sm mb-3">Base de datos centralizada de clientes corporativos y contactos.</p>
-                            <div class="relative w-full md:w-96">
-                                <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></span>
-                                <input type="text" id="crm-search" onkeyup="buscarCRM()" placeholder="Buscar por empresa, responsable o celular..." class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition-all">
+                <!-- VISTA INICIO: DASHBOARD OPERATIVO -->
+                <div id="view-inicio" class="max-w-7xl mx-auto">
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-6 gap-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Resumen Operativo del Mes</h3>
+                            <p class="text-slate-500 text-xs md:text-sm">Indicadores clave de recurrencia, cobranza, proyectos y seguimiento comercial.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button onclick="abrirModalProrrateo()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl font-semibold text-xs md:text-sm transition-colors shadow-xs flex items-center gap-2">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                                Calculadora Prorrateo
+                            </button>
+                            <button onclick="cargarDataGlobal()" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-4 py-2.5 rounded-xl font-semibold text-xs md:text-sm transition-colors shadow-xs flex items-center gap-2">
+                                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                                Actualizar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- KPIs Principales -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.03)] relative overflow-hidden">
+                            <div class="h-1 w-full bg-blue-600 absolute top-0 left-0"></div>
+                            <p class="text-xs font-semibold text-slate-500">MRR Esperado (Mensual)</p>
+                            <p class="text-2xl font-extrabold text-slate-900 mt-1.5 tracking-tight" id="kpi-mrr">S/ 0.00</p>
+                            <p class="text-[11px] text-slate-400 mt-1" id="kpi-mrr-sub">0 licencias activas</p>
+                        </div>
+                        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.03)] relative overflow-hidden">
+                            <div class="h-1 w-full bg-amber-500 absolute top-0 left-0"></div>
+                            <p class="text-xs font-semibold text-slate-500">Por Vencer (≤ 5 días)</p>
+                            <p class="text-2xl font-extrabold text-amber-600 mt-1.5 tracking-tight" id="kpi-vencer">0</p>
+                            <button onclick="switchView('suscripciones')" class="text-[11px] font-semibold text-blue-600 hover:underline mt-1">Ver suscripciones →</button>
+                        </div>
+                        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.03)] relative overflow-hidden">
+                            <div class="h-1 w-full bg-purple-600 absolute top-0 left-0"></div>
+                            <p class="text-xs font-semibold text-slate-500">Leads Sin Contactar</p>
+                            <p class="text-2xl font-extrabold text-purple-700 mt-1.5 tracking-tight" id="kpi-leads">0</p>
+                            <button onclick="switchView('leads')" class="text-[11px] font-semibold text-blue-600 hover:underline mt-1">Abrir bandeja leads →</button>
+                        </div>
+                        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.03)] relative overflow-hidden">
+                            <div class="h-1 w-full bg-pink-600 absolute top-0 left-0"></div>
+                            <p class="text-xs font-semibold text-slate-500">Saldo por Cobrar (Studio)</p>
+                            <p class="text-2xl font-extrabold text-pink-600 mt-1.5 tracking-tight" id="kpi-saldo-studio">S/ 0.00</p>
+                            <p class="text-[11px] text-slate-400 mt-1" id="kpi-saldo-studio-sub">0 proyectos con saldo</p>
+                        </div>
+                    </div>
+
+                    <!-- Listas Rápidas de Acción -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                                <h4 class="font-bold text-sm text-slate-900">Suscripciones por Vencer (Próximos 5 días)</h4>
+                                <button onclick="switchView('suscripciones')" class="text-xs font-semibold text-blue-600 hover:underline">Ver todas</button>
                             </div>
+                            <div id="dash-list-vencer" class="space-y-2.5"></div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                                <h4 class="font-bold text-sm text-slate-900">Leads Nuevos sin Contactar</h4>
+                                <button onclick="switchView('leads')" class="text-xs font-semibold text-blue-600 hover:underline">Ir a Leads</button>
+                            </div>
+                            <div id="dash-list-leads" class="space-y-2.5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VISTA 0: CRM -->
+                <div id="view-crm" class="hidden max-w-7xl mx-auto">
+                    <div class="flex flex-col md:flex-row justify-between md:items-center mb-6 gap-4">
+                        <div class="relative flex-1 max-w-md">
+                            <input type="text" id="crm-search" oninput="buscarCRM()" class="ui-input pl-10" placeholder="Buscar empresa, responsable, celular o email...">
+                            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                         </div>
                         <button onclick="abrirModalCRM()" class="w-full md:w-auto bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-sm flex items-center justify-center gap-2 shrink-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path d="M12 4v16m8-8H4"></path></svg> Nuevo Cliente</button>
                     </div>
-
                     <div class="modern-table-container">
                         <table class="modern-table">
                             <thead>
                                 <tr>
                                     <th class="w-[34%]">Empresa & Dirección</th>
-                                    <th class="w-[24%]">Representante</th>
-                                    <th class="w-[27%]">Teléfono & Correo</th>
-                                    <th class="text-center w-[15%]">Acciones</th>
+                                    <th class="w-[24%]">Responsable</th>
+                                    <th class="w-[27%]">Contacto</th>
+                                    <th class="w-[15%] text-center">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody id="crm-table-body"></tbody>
                         </table>
                         <div class="px-5 py-3.5 bg-slate-50/70 border-t border-slate-200 flex items-center justify-between">
-                            <span class="text-xs font-medium text-slate-500" id="crm-pagination-info">Mostrando 0 - 0 de 0</span>
-                            <div class="flex items-center gap-1.5">
-                                <button onclick="changeCrmPage(-1)" class="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-40 transition-colors" id="crm-btn-prev"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></button>
-                                <button onclick="changeCrmPage(1)" class="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-40 transition-colors" id="crm-btn-next"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>
+                            <span id="crm-pagination-info" class="text-xs font-medium text-slate-500">Mostrando 0 de 0</span>
+                            <div class="flex gap-2">
+                                <button id="crm-btn-prev" onclick="changeCrmPage(-1)" class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40">Anterior</button>
+                                <button id="crm-btn-next" onclick="changeCrmPage(1)" class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40">Siguiente</button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- VISTA 1: LEADS -->
+                <!-- VISTA 1: BANDEJA LEADS -->
                 <div id="view-leads" class="hidden max-w-7xl mx-auto">
-                    <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-6 gap-4">
-                        <div>
-                            <p class="text-slate-500 text-sm">Prospectos recibidos en tiempo real desde la web y el chatbot.</p>
-                        </div>
-                        <button onclick="cargarDataGlobal()" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-4 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-xs flex items-center justify-center gap-2 shrink-0">
-                            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-                            Actualizar
-                        </button>
+                    <div class="mb-6">
+                        <p class="text-slate-500 text-xs md:text-sm">Prospectos captados desde la página web y formularios comerciales.</p>
                     </div>
                     <div class="modern-table-container">
                         <table class="modern-table">
                             <thead>
                                 <tr>
                                     <th class="w-[16%]">Fecha</th>
-                                    <th class="w-[26%]">Prospecto / Contacto</th>
-                                    <th class="w-[40%]">Servicios Solicitados</th>
-                                    <th class="w-[18%] text-center">Estado</th>
+                                    <th class="w-[22%]">Prospecto</th>
+                                    <th class="w-[22%]">Contacto</th>
+                                    <th class="w-[24%]">Requerimiento</th>
+                                    <th class="w-[16%] text-center">Estado</th>
                                 </tr>
                             </thead>
                             <tbody id="leads-body"></tbody>
@@ -449,21 +510,25 @@
                     </div>
                 </div>
 
-                <!-- VISTA 2: SUSCRIPCIONES (SAAS) -->
+                <!-- VISTA 2: SUSCRIPCIONES SAAS -->
                 <div id="view-suscripciones" class="hidden max-w-7xl mx-auto">
                     <div class="flex flex-col md:flex-row justify-between md:items-center mb-6 gap-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                            <p class="text-slate-500 text-xs md:text-sm">Control de mensualidades y licencias activas.</p>
-                            <!-- Filtro Vendedores Suscripciones -->
-                            <div id="filtro-sus-vendedor-container" class="hidden flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg border border-slate-200 w-full sm:w-max">
-                                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <div id="filtro-sus-vendedor-container" class="hidden flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 w-full md:w-max">
+                                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
                                 <select id="dash-filtro-sus-vendedor" onchange="renderSuscripcionesList()" class="text-xs font-semibold bg-transparent outline-none cursor-pointer text-slate-700 w-full">
                                     <option value="ALL">Todas las Licencias</option>
                                 </select>
                                 <span class="bg-slate-100 text-slate-700 text-[11px] font-bold px-2 py-0.5 rounded ml-1 shrink-0" id="badge-total-licencias">0</span>
                             </div>
                         </div>
-                        <button onclick="abrirModalSuscripcion()" class="w-full md:w-auto bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-sm flex items-center justify-center gap-2 shrink-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path d="M12 4v16m8-8H4"></path></svg> Nueva Suscripción</button>
+                        <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
+                            <button onclick="abrirModalProrrateo()" class="flex-1 md:flex-none bg-white hover:bg-slate-50 text-blue-700 border border-blue-200 px-4 py-2.5 rounded-xl font-semibold text-xs md:text-sm transition-colors flex items-center justify-center gap-2 shrink-0">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                                Prorrateo Día 1
+                            </button>
+                            <button onclick="abrirModalSuscripcion()" class="flex-1 md:flex-none bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-sm flex items-center justify-center gap-2 shrink-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path d="M12 4v16m8-8H4"></path></svg> Nueva Suscripción</button>
+                        </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="suscripciones-grid"></div>
                 </div>
@@ -1369,6 +1434,11 @@
                     <label class="block text-xs font-semibold text-purple-700 mb-1.5">Próximo Cobro (Recurrente)</label>
                     <input type="date" id="mcon-prox" class="w-full bg-purple-50/60 border border-purple-200 rounded-lg px-3.5 py-2.5 text-sm outline-none font-semibold text-purple-700">
                 </div>
+                <div id="con-adelanto-inicial-box" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5">
+                    <label class="block text-xs font-semibold text-emerald-800 mb-1.5">Adelanto Inicial Recibido (Opcional, S/)</label>
+                    <input type="number" id="mcon-adelanto" class="ui-input font-bold text-emerald-800" placeholder="Ej. 150.00 (se registrará directo en Caja)">
+                    <p class="text-[11px] text-emerald-700/80 mt-1">Si el cliente ya dejó un adelanto, se guardará automáticamente como Ingreso en Flujo de Caja.</p>
+                </div>
                 <div id="con-status-container" class="hidden pt-3 border-t border-slate-100">
                      <label class="block text-xs font-semibold text-slate-600 mb-1.5">Estado del Proyecto</label>
                      <select id="mcon-estado" class="ui-input font-semibold cursor-pointer">
@@ -1382,6 +1452,81 @@
             <div class="flex justify-end gap-2.5 pt-3 border-t border-slate-100">
                 <button onclick="cerrarModal('modal-contenido')" class="px-4 py-2.5 bg-white hover:bg-slate-50 border border-slate-200 transition-colors text-slate-700 font-semibold rounded-xl text-sm">Cancelar</button>
                 <button id="btn-save-con" onclick="guardarContenido()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 transition-colors text-white font-semibold rounded-xl text-sm shadow-xs">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL REGISTRAR ABONO / ADELANTO CONTENT STUDIO -->
+    <div id="modal-abono-contenido" class="fixed inset-0 bg-slate-900/55 backdrop-blur-[2px] z-[350] hidden items-center justify-center p-4">
+        <div class="bg-white p-6 rounded-2xl w-full max-w-md shadow-2xl modal-enter border border-slate-200">
+            <h3 class="font-bold text-lg text-slate-900">Registrar Abono / Pago Parcial</h3>
+            <p class="text-xs text-slate-500 mt-0.5 mb-4 pb-3 border-b border-slate-100" id="mabono-subtitulo">Proyecto de Contenido</p>
+            <input type="hidden" id="mabono-id">
+            <div class="grid grid-cols-3 gap-2 mb-4 bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+                <div><span class="block text-[10px] font-semibold text-slate-400 uppercase">Total</span><strong class="text-xs text-slate-900" id="mabono-total">S/ 0.00</strong></div>
+                <div><span class="block text-[10px] font-semibold text-slate-400 uppercase">Pagado</span><strong class="text-xs text-emerald-600" id="mabono-pagado">S/ 0.00</strong></div>
+                <div><span class="block text-[10px] font-semibold text-slate-400 uppercase">Saldo</span><strong class="text-xs text-rose-600" id="mabono-saldo">S/ 0.00</strong></div>
+            </div>
+            <div class="space-y-3.5 mb-5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Monto del Abono (S/)</label>
+                    <input type="number" id="mabono-monto" class="ui-input text-base font-bold text-emerald-700" placeholder="0.00">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Detalle / Medio de Pago</label>
+                    <input type="text" id="mabono-detalle" class="ui-input" placeholder="Ej. Adelanto 50% por Yape">
+                </div>
+            </div>
+            <div class="flex justify-end gap-2.5 pt-3 border-t border-slate-100">
+                <button onclick="cerrarModal('modal-abono-contenido')" class="px-4 py-2.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold rounded-xl text-sm">Cancelar</button>
+                <button onclick="guardarAbonoContenido()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl text-sm shadow-xs">Registrar en Caja</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CALCULADORA DE PRORRATEO (DÍA 1) -->
+    <div id="modal-prorrateo" class="fixed inset-0 bg-slate-900/55 backdrop-blur-[2px] z-[350] hidden items-center justify-center p-4">
+        <div class="bg-white p-6 md:p-7 rounded-2xl w-full max-w-lg shadow-2xl modal-enter border border-slate-200 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-100">
+                <div>
+                    <h3 class="font-bold text-lg text-slate-900">Calculadora de Prorrateo (Día 1)</h3>
+                    <p class="text-xs text-slate-500">Calcula el monto exacto por días restantes del mes + implementación (Setup).</p>
+                </div>
+                <button onclick="cerrarModal('modal-prorrateo')" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg bg-slate-50 border border-slate-200">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Plan Mensual (S/)</label>
+                    <input type="number" id="pro-mensual" value="100" oninput="calcularProrrateoUI()" class="ui-input font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Setup / Instalación (S/)</label>
+                    <input type="number" id="pro-setup" value="0" oninput="calcularProrrateoUI()" class="ui-input font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Fecha de Ingreso</label>
+                    <input type="date" id="pro-fecha" onchange="calcularProrrateoUI()" class="ui-input text-xs font-semibold">
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5 mb-5 text-sm">
+                <div class="flex justify-between text-xs"><span class="text-slate-500">Días restantes del mes (incluye hoy):</span><strong class="text-slate-900" id="pro-res-dias">0 de 30 días</strong></div>
+                <div class="flex justify-between text-xs"><span class="text-slate-500">Valor diario del plan:</span><strong class="text-slate-900" id="pro-res-diario">S/ 0.00 / día</strong></div>
+                <div class="flex justify-between text-xs"><span class="text-slate-500">Monto prorrateado del mes actual:</span><strong class="text-blue-700" id="pro-res-prorrateo">S/ 0.00</strong></div>
+                <div class="flex justify-between text-xs"><span class="text-slate-500">Costo único de Setup:</span><strong class="text-slate-900" id="pro-res-setup">S/ 0.00</strong></div>
+                <div class="flex justify-between items-center pt-2.5 border-t border-slate-200">
+                    <span class="font-bold text-slate-800">Total a cobrar hoy:</span>
+                    <span class="text-xl font-black text-emerald-600" id="pro-res-total">S/ 0.00</span>
+                </div>
+                <p class="text-[11px] text-slate-500 pt-1">Próxima cuota regular completa: <strong class="text-slate-800" id="pro-res-prox">01/01/2027</strong></p>
+            </div>
+
+            <div class="flex flex-wrap justify-end gap-2">
+                <button onclick="copiarDesgloseProrrateo()" class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl text-xs transition-colors">Copiar Desglose</button>
+                <button onclick="enviarProrrateoWhatsApp()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl text-xs transition-colors">Enviar por WhatsApp</button>
             </div>
         </div>
     </div>
@@ -1826,16 +1971,46 @@
         function buildWhatsAppUrl(phone, text) {
             const clean = formatWspPhone(phone);
             if (!clean) return '#';
-            return `https://wa.me/${clean}?text=${encodeURIComponent(text)}`;
+            return `https://api.whatsapp.com/send?phone=${clean}&text=${encodeURIComponent(text)}`;
+        }
+
+        function copiarTextoSeguro(texto, msgOk = "Copiado al portapapeles") {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = texto;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+                toast(msgOk);
+            } catch (e) {
+                toast("No se pudo copiar automáticamente", true);
+            }
+        }
+
+        function mostrarErrorAuth(msg) {
+            const box = document.getElementById('auth-error-msg');
+            if (!box) return;
+            if (msg) {
+                box.innerText = msg;
+                box.classList.remove('hidden');
+            } else {
+                box.innerText = '';
+                box.classList.add('hidden');
+            }
         }
 
         function formatearFechaBonita(fechaStr) {
-            if (!fechaStr) return '-';
+            if (!fechaStr) return 'Sin fecha';
             const clean = String(fechaStr).split('T')[0];
-            const parts = clean.split('-');
-            if (parts.length !== 3) return clean;
-            const meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-            return `${parseInt(parts[2], 10)} ${meses[parseInt(parts[1], 10) - 1] || ''} ${parts[0]}`;
+            const p = clean.split('-');
+            if (p.length !== 3) return clean;
+            const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+            const mIdx = parseInt(p[1], 10) - 1;
+            return `${parseInt(p[2], 10)} ${meses[mIdx] || p[1]} ${p[0]}`;
         }
 
         function inicializarLogoPNGParaPDF() {
@@ -1844,7 +2019,6 @@
                 canvas.width = 280;
                 canvas.height = 150;
                 const ctx = canvas.getContext('2d');
-                ctx.clearRect(0, 0, 280, 150);
                 ctx.lineCap = 'round';
                 ctx.lineJoin = 'round';
 
@@ -1878,34 +2052,19 @@
                 ctx.strokeStyle = g3;
                 ctx.lineWidth = 24;
                 ctx.beginPath();
-                ctx.moveTo(229, 13.2);
-                ctx.lineTo(229, 53.2);
-                ctx.moveTo(209, 33.2);
-                ctx.lineTo(249, 33.2);
+                ctx.moveTo(229, 13);
+                ctx.lineTo(229, 53);
+                ctx.moveTo(209, 33);
+                ctx.lineTo(249, 33);
                 ctx.stroke();
 
                 const dataUrl = canvas.toDataURL('image/png');
                 logoBase64Global = dataUrl;
-                const imgEl = document.getElementById('pdf-logo-img');
-                if (imgEl) imgEl.src = dataUrl;
-                const imgCronoEl = document.getElementById('pdf-crono-logo-img');
-                if (imgCronoEl) imgCronoEl.src = dataUrl;
-            } catch (e) { console.error(e); }
-        }
-
-        // =====================================================
-        // AUTENTICACIÓN Y NAVEGACIÓN
-        // =====================================================
-        function mostrarErrorAuth(msg) {
-            const box = document.getElementById('auth-error-msg');
-            if (!box) return;
-            if (msg) {
-                box.innerText = msg;
-                box.classList.remove('hidden');
-            } else {
-                box.innerText = '';
-                box.classList.add('hidden');
-            }
+                const imgCot = document.getElementById('pdf-logo-img');
+                if (imgCot) imgCot.src = dataUrl;
+                const imgCro = document.getElementById('pdf-crono-logo-img');
+                if (imgCro) imgCro.src = dataUrl;
+            } catch (e) {}
         }
 
         function toggleAuth(mode) {
@@ -2039,6 +2198,7 @@
 
             inicializarLogoPNGParaPDF();
             setTxTipo('Ingreso');
+            switchView('inicio');
             cargarDataGlobal();
         }
 
@@ -2057,8 +2217,9 @@
         }
 
         function switchView(viewName) {
-            const vistas = ['crm', 'leads', 'suscripciones', 'contenido', 'cronograma', 'reuniones', 'cotizador', 'politicas', 'finanzas', 'productos', 'servicios', 'promo'];
+            const vistas = ['inicio', 'crm', 'leads', 'suscripciones', 'contenido', 'cronograma', 'reuniones', 'cotizador', 'politicas', 'finanzas', 'productos', 'servicios', 'promo'];
             const titulos = {
+                inicio: 'Inicio / Resumen',
                 crm: 'Directorio CRM',
                 leads: 'Bandeja Leads',
                 suscripciones: 'Suscripciones SaaS',
@@ -2137,6 +2298,7 @@
                 renderSuscripcionesList();
                 renderContenido();
                 renderFinanzasList();
+                renderDashboardInicio();
                 llenarSelectsFinanzas();
                 llenarSelectsCotizadorYPoliticas();
                 renderProductos();
@@ -2148,6 +2310,183 @@
                 toggleLoader(false);
                 toast("Error al sincronizar datos", true);
             });
+        }
+
+        // =====================================================
+        // MÓDULO INICIO / DASHBOARD OPERATIVO & PRORRATEO
+        // =====================================================
+        function calcularDiasRestantesFecha(fechaStr) {
+            if (!fechaStr) return null;
+            const clean = String(fechaStr).split('T')[0];
+            const p = clean.split('-');
+            if (p.length !== 3) return null;
+            const dObj = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+            const hoy = new Date();
+            const dHoy = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+            return Math.round((dObj.getTime() - dHoy.getTime()) / (1000 * 60 * 60 * 24));
+        }
+
+        function obtenerPagadoProyecto(idProyecto) {
+            return (globalFinanzas || [])
+                .filter(f => f.tipo === 'Ingreso' && String(f.idSuscripcion) === String(idProyecto))
+                .reduce((acc, f) => acc + (Number(f.monto) || 0), 0);
+        }
+
+        function renderDashboardInicio() {
+            // 1. MRR Esperado (normalizado a mensual)
+            let mrr = 0;
+            let activas = 0;
+            const porVencer = [];
+
+            (globalSuscripciones || []).forEach(s => {
+                if (s.estado !== 'SUSPENDIDO') {
+                    activas++;
+                    const ciclo = Math.max(1, parseInt(s.ciclo || '1', 10));
+                    mrr += (Number(s.monto) || 0) / ciclo;
+                }
+                const diff = calcularDiasRestantesFecha(s.proximoPago);
+                if (diff !== null && diff <= 5 && s.estado !== 'SUSPENDIDO') {
+                    porVencer.push({ ...s, diff });
+                }
+            });
+
+            // 2. Leads sin contactar
+            const leadsNuevos = (globalLeads || []).filter(l => (l.estado || '').toLowerCase() === 'nuevo');
+
+            // 3. Saldo por cobrar Content Studio
+            let saldoStudio = 0;
+            let proyConSaldo = 0;
+            (globalContenido || []).forEach(c => {
+                if (c.estado === 'CANCELADO') return;
+                const pagado = obtenerPagadoProyecto(c.id);
+                const saldo = Math.max(0, (Number(c.monto) || 0) - pagado);
+                if (saldo > 0) {
+                    saldoStudio += saldo;
+                    proyConSaldo++;
+                }
+            });
+
+            const elMrr = document.getElementById('kpi-mrr');
+            if (elMrr) elMrr.innerText = `S/ ${mrr.toFixed(2)}`;
+            const elMrrSub = document.getElementById('kpi-mrr-sub');
+            if (elMrrSub) elMrrSub.innerText = `${activas} licencia${activas === 1 ? '' : 's'} activa${activas === 1 ? '' : 's'}`;
+            const elVenc = document.getElementById('kpi-vencer');
+            if (elVenc) elVenc.innerText = porVencer.length;
+            const elLeads = document.getElementById('kpi-leads');
+            if (elLeads) elLeads.innerText = leadsNuevos.length;
+            const elSaldo = document.getElementById('kpi-saldo-studio');
+            if (elSaldo) elSaldo.innerText = `S/ ${saldoStudio.toFixed(2)}`;
+            const elSaldoSub = document.getElementById('kpi-saldo-studio-sub');
+            if (elSaldoSub) elSaldoSub.innerText = `${proyConSaldo} proyecto${proyConSaldo === 1 ? '' : 's'} con saldo`;
+
+            // Lista rápida: Suscripciones por vencer
+            const listVenc = document.getElementById('dash-list-vencer');
+            if (listVenc) {
+                if (porVencer.length === 0) {
+                    listVenc.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">Excelente, no tienes licencias próximas a vencer en los próximos 5 días.</p>';
+                } else {
+                    porVencer.sort((a, b) => a.diff - b.diff);
+                    listVenc.innerHTML = porVencer.slice(0, 6).map(s => {
+                        const cli = globalCRM.find(c => String(c.id) === String(s.idCliente));
+                        const nombre = cli ? cli.empresa : 'Cliente';
+                        const badgeTxt = s.diff < 0 ? `Venció hace ${Math.abs(s.diff)}d` : (s.diff === 0 ? 'Vence HOY' : `En ${s.diff} días`);
+                        const badgeCls = s.diff <= 0 ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-amber-50 text-amber-700 border-amber-200';
+                        const wspUrl = cli && cli.celular
+                            ? buildWhatsAppUrl(cli.celular, `¡Hola ${cli.responsable || cli.empresa}! 😊 Te saludamos de *MAS Digital*. Te recordamos amigablemente que tu plan de *${s.sistema}* (S/ ${Number(s.monto || 0).toFixed(2)}) vence el *${formatearFechaBonita(s.proximoPago)}*. ¡Cualquier cosita nos escribes por aquí! 🙌`)
+                            : '';
+                        return `
+                        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-slate-900 truncate">${nombre}</p>
+                                <p class="text-[11px] text-slate-500 truncate">${s.sistema} · S/ ${Number(s.monto || 0).toFixed(2)}</p>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${badgeCls}">${badgeTxt}</span>
+                                ${wspUrl ? `<a href="${wspUrl}" target="_blank" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded-lg">WSP</a>` : ''}
+                                <button onclick="renovarYCobrarSuscripcion('${s.id}')" class="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold rounded-lg">Cobrar</button>
+                            </div>
+                        </div>`;
+                    }).join('');
+                }
+            }
+
+            // Lista rápida: Leads nuevos
+            const listLeads = document.getElementById('dash-list-leads');
+            if (listLeads) {
+                if (leadsNuevos.length === 0) {
+                    listLeads.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">No hay leads nuevos pendientes de contactar.</p>';
+                } else {
+                    listLeads.innerHTML = leadsNuevos.slice(0, 6).map(l => {
+                        const wspUrl = buildWhatsAppUrl(l.celular, `¡Hola ${l.nombre}! 😊 Qué gusto saludarte desde *MAS Digital*. Recibimos tu consulta sobre *${l.requerimiento}*, ¿en qué horario te viene bien conversar? 🚀`);
+                        return `
+                        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-slate-900 truncate">${l.nombre}</p>
+                                <p class="text-[11px] text-slate-500 truncate">${l.requerimiento || 'Consulta general'}</p>
+                            </div>
+                            <a href="${wspUrl}" target="_blank" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold rounded-lg shrink-0">Contactar</a>
+                        </div>`;
+                    }).join('');
+                }
+            }
+        }
+
+        function abrirModalProrrateo() {
+            const fInp = document.getElementById('pro-fecha');
+            if (fInp && !fInp.value) fInp.value = new Date().toISOString().split('T')[0];
+            calcularProrrateoUI();
+            const m = document.getElementById('modal-prorrateo');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function calcularProrrateoDatos() {
+            const mensual = parseFloat(document.getElementById('pro-mensual').value) || 0;
+            const setup = parseFloat(document.getElementById('pro-setup').value) || 0;
+            const fechaStr = document.getElementById('pro-fecha').value || new Date().toISOString().split('T')[0];
+            const p = fechaStr.split('-');
+            const y = parseInt(p[0], 10);
+            const m = parseInt(p[1], 10);
+            const d = parseInt(p[2], 10);
+
+            const diasMes = new Date(y, m, 0).getDate();
+            const diasRestantes = Math.max(1, (diasMes - d) + 1);
+            const valorDiario = mensual / diasMes;
+            const prorrateo = valorDiario * diasRestantes;
+            const totalHoy = prorrateo + setup;
+            const proxFecha = new Date(y, m, 1);
+            const proxStr = `${String(proxFecha.getDate()).padStart(2, '0')}/${String(proxFecha.getMonth() + 1).padStart(2, '0')}/${proxFecha.getFullYear()}`;
+            return { mensual, setup, fechaStr, diasMes, diasRestantes, valorDiario, prorrateo, totalHoy, proxStr };
+        }
+
+        function calcularProrrateoUI() {
+            const r = calcularProrrateoDatos();
+            document.getElementById('pro-res-dias').innerText = `${r.diasRestantes} de ${r.diasMes} días`;
+            document.getElementById('pro-res-diario').innerText = `S/ ${r.valorDiario.toFixed(2)} / día`;
+            document.getElementById('pro-res-prorrateo').innerText = `S/ ${r.prorrateo.toFixed(2)}`;
+            document.getElementById('pro-res-setup').innerText = `S/ ${r.setup.toFixed(2)}`;
+            document.getElementById('pro-res-total').innerText = `S/ ${r.totalHoy.toFixed(2)}`;
+            document.getElementById('pro-res-prox').innerText = `${r.proxStr} (S/ ${r.mensual.toFixed(2)})`;
+        }
+
+        function construirTextoProrrateo() {
+            const r = calcularProrrateoDatos();
+            return `¡Hola! 😊 Te comparto el cálculo justo de inicio (Prorrateo Día 1) de *MAS Digital* 🚀:\n\n` +
+                `📅 *Fecha de inicio:* ${formatearFechaBonita(r.fechaStr)}\n` +
+                `🗓️ *Días del mes actual:* ${r.diasRestantes} de ${r.diasMes} días\n` +
+                `💰 *Prorrateo del mes:* S/ ${r.prorrateo.toFixed(2)}\n` +
+                (r.setup > 0 ? `⚙️ *Implementación (Setup único):* S/ ${r.setup.toFixed(2)}\n` : '') +
+                `✅ *Total a abonar hoy:* S/ ${r.totalHoy.toFixed(2)}\n\n` +
+                `Tu siguiente mensualidad normal (S/ ${r.mensual.toFixed(2)}) será recién el *${r.proxStr}*. ¡Quedamos listos para arrancar! 🙌`;
+        }
+
+        function copiarDesgloseProrrateo() {
+            copiarTextoSeguro(construirTextoProrrateo(), "Desglose de prorrateo copiado");
+        }
+
+        function enviarProrrateoWhatsApp() {
+            const txt = construirTextoProrrateo();
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(txt)}`, '_blank');
         }
 
         // =====================================================
@@ -2267,7 +2606,7 @@
             }).then(r => r.json()).then(res => {
                 if (res.success) {
                     cerrarModal('modal-crm');
-                    toast("Cliente guardado");
+                    toast(res.message || "Cliente guardado");
                     cargarDataGlobal();
                 } else {
                     toggleLoader(false);
@@ -2277,91 +2616,76 @@
         }
 
         function eliminarCRM(id) {
-            showConfirm("¿Eliminar este cliente del CRM?", () => {
+            showConfirm("¿Eliminar este cliente del directorio CRM?", () => {
                 toggleLoader(true);
                 fetch(URL_BACKEND, {
                     method: 'POST',
                     body: JSON.stringify({ accion: 'eliminarClienteCRM', payload: { usuario: currentSession.user.usuario, token: currentSession.token, id } })
                 }).then(r => r.json()).then(res => {
                     if (res.success) cargarDataGlobal();
-                    else { toggleLoader(false); toast(res.message || "Sin permisos", true); }
+                    else { toggleLoader(false); toast(res.message || "No se pudo eliminar", true); }
                 }).catch(() => { toggleLoader(false); toast("Error de red", true); });
             });
         }
 
-        function enviarWspCRM(tipo) {
-            const cel = document.getElementById('mcrm-celular').value;
-            const nom = document.getElementById('mcrm-responsable').value || document.getElementById('mcrm-empresa').value;
-            if (!cel) return toast("El cliente no tiene número de celular", true);
-            const msgs = {
-                bienvenida: `¡Hola ${nom}! Bienvenido a MAS Digital. Es un gusto acompañarte en la transformación digital de tu negocio.`,
-                contacto: `¡Hola ${nom}! Te saludamos del equipo de MAS Digital. ¿Cómo te encuentras hoy?`,
-                cotizacion: `¡Hola ${nom}! Te compartimos la cotización oficial preparada por MAS Digital. Quedamos atentos a cualquier consulta.`,
-                seguimiento: `¡Hola ${nom}! Hacemos seguimiento a tu proyecto con MAS Digital. ¿Hay algo en lo que podamos ayudarte hoy?`
-            };
-            window.open(buildWhatsAppUrl(cel, msgs[tipo] || msgs.contacto), '_blank');
-        }
-
         // =====================================================
-        // MÓDULO LEADS
+        // MÓDULO BANDEJA LEADS
         // =====================================================
         function renderLeads() {
             const tb = document.getElementById('leads-body');
             if (!tb) return;
             tb.innerHTML = '';
             if (globalLeads.length === 0) {
-                tb.innerHTML = '<tr><td colspan="4" class="p-10 text-center text-slate-400 text-sm">Aún no hay leads registrados.</td></tr>';
+                tb.innerHTML = '<tr><td colspan="5" class="p-10 text-center text-slate-400 text-sm">No hay leads registrados todavía.</td></tr>';
                 return;
             }
             globalLeads.forEach(l => {
-                const urlWsp = buildWhatsAppUrl(l.celular, `¡Hola ${l.nombre}! Te saludamos de MAS Digital respecto a tu consulta sobre: ${l.requerimiento}`);
+                const wspUrl = l.celular ? buildWhatsAppUrl(l.celular, `¡Hola ${l.nombre}! 😊 Te saludamos de *MAS Digital*. Recibimos tu solicitud sobre *${l.requerimiento}*. ¿Cómo podemos ayudarte? 🚀`) : '';
                 tb.innerHTML += `
                 <tr>
-                    <td class="text-xs font-medium text-slate-500">${l.fecha || '-'}</td>
+                    <td class="text-xs text-slate-500 font-medium">${l.fecha || '-'}</td>
                     <td>
                         <p class="font-bold text-slate-900 text-sm">${l.nombre}</p>
-                        <div class="flex items-center gap-2 mt-0.5">
-                            <a href="${urlWsp}" target="_blank" class="text-xs font-semibold text-emerald-600 hover:underline">${l.celular || '-'}</a>
-                            <span class="text-xs text-slate-400">${l.email || ''}</span>
-                        </div>
+                        <p class="text-[11px] text-slate-400">${l.origen || 'Web'}</p>
                     </td>
                     <td>
-                        <p class="text-xs font-medium text-slate-700">${l.requerimiento || '-'}</p>
-                        <span class="text-[10px] font-semibold bg-slate-100 text-slate-500 px-2 py-0.5 rounded mt-1 inline-block">${l.origen || 'Web'}</span>
+                        <p class="text-xs font-semibold text-slate-800">${l.celular || '-'}</p>
+                        <p class="text-xs text-slate-500">${l.email || '-'}</p>
+                        ${wspUrl ? `<a href="${wspUrl}" target="_blank" class="inline-block mt-1 text-[11px] font-bold text-emerald-600 hover:underline">Escribir por WhatsApp →</a>` : ''}
                     </td>
+                    <td class="text-xs text-slate-700">${l.requerimiento || '-'}</td>
                     <td class="text-center">
-                        <select onchange="actualizarEstadoLead('${l.id}', this.value)" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white outline-none cursor-pointer">
-                            <option value="Nuevo" ${l.estado==='Nuevo'?'selected':''}>Nuevo</option>
-                            <option value="Contactado" ${l.estado==='Contactado'?'selected':''}>Contactado</option>
-                            <option value="En Negociación" ${l.estado==='En Negociación'?'selected':''}>En Negociación</option>
-                            <option value="Cerrado" ${l.estado==='Cerrado'?'selected':''}>Cerrado</option>
-                            <option value="Descartado" ${l.estado==='Descartado'?'selected':''}>Descartado</option>
+                        <select onchange="cambiarEstadoLead('${l.id}', this.value)" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 outline-none cursor-pointer">
+                            <option value="Nuevo" ${l.estado === 'Nuevo' ? 'selected' : ''}>Nuevo</option>
+                            <option value="Contactado" ${l.estado === 'Contactado' ? 'selected' : ''}>Contactado</option>
+                            <option value="Cotizado" ${l.estado === 'Cotizado' ? 'selected' : ''}>Cotizado</option>
+                            <option value="Cerrado" ${l.estado === 'Cerrado' ? 'selected' : ''}>Cerrado</option>
+                            <option value="Descartado" ${l.estado === 'Descartado' ? 'selected' : ''}>Descartado</option>
                         </select>
                     </td>
                 </tr>`;
             });
         }
 
-        function actualizarEstadoLead(idLead, nuevoEstado) {
+        function cambiarEstadoLead(idLead, nuevoEstado) {
             toggleLoader(true);
             fetch(URL_BACKEND, {
                 method: 'POST',
                 body: JSON.stringify({ accion: 'actualizarLeadEstado', payload: { usuario: currentSession.user.usuario, token: currentSession.token, idLead, nuevoEstado } })
             }).then(r => r.json()).then(res => {
                 if (res.success) cargarDataGlobal();
-                else { toggleLoader(false); toast("Error al actualizar lead", true); }
+                else { toggleLoader(false); toast("Error al actualizar estado", true); }
             }).catch(() => { toggleLoader(false); toast("Error de red", true); });
         }
 
         // =====================================================
-        // MÓDULO SUSCRIPCIONES SAAS
+        // MÓDULO SUSCRIPCIONES SAAS & LICENCIAS
         // =====================================================
         function llenarFiltrosVendedores() {
-            const vendedores = [...new Set([
-                ...globalSuscripciones.map(s => s.vendedor),
-                ...globalFinanzas.map(f => f.registradoPor)
-            ].filter(Boolean))];
-
+            const vendedores = Array.from(new Set([
+                ...globalSuscripciones.map(s => s.vendedor).filter(Boolean),
+                ...globalFinanzas.map(f => f.registradoPor).filter(Boolean)
+            ]));
             const selSus = document.getElementById('dash-filtro-sus-vendedor');
             if (selSus) {
                 const prev = selSus.value || 'ALL';
@@ -2371,10 +2695,10 @@
             }
             const selFin = document.getElementById('dash-filtro-vendedor');
             if (selFin) {
-                const prev = selFin.value || 'ALL';
+                const prevF = selFin.value || 'ALL';
                 selFin.innerHTML = '<option value="ALL">Ventas Unificadas (Consolidado)</option>';
-                vendedores.forEach(v => selFin.innerHTML += `<option value="${v}">Solo ${v}</option>`);
-                selFin.value = prev;
+                vendedores.forEach(v => selFin.innerHTML += `<option value="${v}">${v}</option>`);
+                selFin.value = prevF;
             }
         }
 
@@ -2394,66 +2718,36 @@
 
             lista.forEach(s => {
                 const cli = globalCRM.find(c => String(c.id) === String(s.idCliente));
-                const nombreCli = cli ? cli.empresa : 'Cliente #' + s.idCliente;
-                const estColor = s.estado === 'SUSPENDIDO'
+                const nombreCli = cli ? cli.empresa : 'Cliente';
+                const diff = calcularDiasRestantesFecha(s.proximoPago);
+                const estCls = s.estado === 'SUSPENDIDO'
                     ? 'bg-rose-50 text-rose-700 border-rose-200'
-                    : (s.estado === 'AVISO' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200');
+                    : (s.estado === 'AVISO' || (diff !== null && diff <= 5) ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200');
+                const cicloTxt = s.ciclo === '12' ? 'Anual' : (s.ciclo === '3' ? 'Trimestral' : 'Mensual');
 
                 grid.innerHTML += `
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
                     <div>
-                        <div class="flex justify-between items-start gap-2 mb-3">
-                            <div>
-                                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${s.id}</p>
-                                <h4 class="font-bold text-slate-900 text-base mt-0.5">${nombreCli}</h4>
-                            </div>
-                            <span class="text-[10px] font-bold px-2.5 py-1 rounded-md border ${estColor}">${s.estado}</span>
+                        <div class="flex justify-between items-start gap-2 mb-2">
+                            <h4 class="font-bold text-slate-900 text-base">${nombreCli}</h4>
+                            <span class="text-[10px] font-bold px-2.5 py-1 rounded-md border ${estCls}">${s.estado}</span>
                         </div>
-                        <p class="text-xs font-semibold text-blue-600">${s.sistema} · ${s.plan}</p>
-                        <div class="grid grid-cols-2 gap-2 mt-4 p-3 bg-slate-50 rounded-xl border border-slate-100 text-xs">
-                            <div><span class="text-slate-400 block text-[10px]">Monto</span><strong class="text-slate-900">S/ ${Number(s.monto || 0).toFixed(2)}</strong></div>
-                            <div><span class="text-slate-400 block text-[10px]">Próximo Pago</span><strong class="text-rose-600">${formatearFechaBonita(s.proximoPago)}</strong></div>
+                        <p class="text-xs font-semibold text-blue-600">${s.sistema}</p>
+                        <p class="text-xs text-slate-500 mt-0.5">${s.plan || 'Plan estándar'} · ${cicloTxt}</p>
+                        <div class="mt-3 p-3 bg-slate-50 rounded-xl border border-slate-100 grid grid-cols-2 gap-2 text-xs">
+                            <div><span class="text-slate-400 block text-[10px]">Cuota</span><strong class="text-slate-900">S/ ${Number(s.monto || 0).toFixed(2)}</strong></div>
+                            <div><span class="text-slate-400 block text-[10px]">Próximo Pago</span><strong class="${diff !== null && diff <= 5 ? 'text-rose-600' : 'text-slate-900'}">${formatearFechaBonita(s.proximoPago)}</strong></div>
                         </div>
+                        <p class="text-[10px] font-mono text-slate-400 mt-2">ID: ${s.id}</p>
                     </div>
-                    <div class="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-100">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-100">
+                        <button onclick="renovarYCobrarSuscripcion('${s.id}')" class="w-full text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-lg transition-colors mb-1">Renovar y Cobrar (S/ ${Number(s.monto || 0).toFixed(2)})</button>
                         <button onclick="abrirModalLicenciaAvanzado('${s.id}')" class="flex-1 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-lg transition-colors">Licencia</button>
                         <button onclick="abrirModalSuscripcion('${s.id}')" class="px-3 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors">Editar</button>
                         <button onclick="eliminarSuscripcion('${s.id}')" class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
                     </div>
                 </div>`;
             });
-        }
-
-        function cargarPlanesAlModal() {
-            const sisTit = document.getElementById('msus-sistema').value;
-            const selPlan = document.getElementById('msus-plan');
-            selPlan.innerHTML = '<option value="Personalizado">Personalizado</option>';
-            const prod = globalProductos.find(p => p.titulo === sisTit);
-            if (prod) {
-                try {
-                    const planes = JSON.parse(prod.planes || '[]');
-                    planes.forEach(pl => {
-                        selPlan.innerHTML += `<option value="${pl.nombre}" data-mes="${pl.pMes || 0}">${pl.nombre}</option>`;
-                    });
-                } catch (e) {}
-            }
-        }
-
-        function autoCompletarPrecio() {
-            const sel = document.getElementById('msus-plan');
-            const opt = sel.options[sel.selectedIndex];
-            if (opt && opt.dataset.mes) {
-                document.getElementById('msus-monto').value = opt.dataset.mes;
-            }
-        }
-
-        function calcularProximoPago() {
-            const ini = document.getElementById('msus-inicio').value;
-            const ciclo = parseInt(document.getElementById('msus-ciclo').value || '1', 10);
-            if (!ini) return;
-            const d = new Date(ini + 'T12:00:00');
-            d.setMonth(d.getMonth() + ciclo);
-            document.getElementById('msus-prox').value = d.toISOString().split('T')[0];
         }
 
         function abrirModalSuscripcion(id) {
@@ -2473,23 +2767,64 @@
                 selCli.value = s.idCliente;
                 selSis.value = s.sistema;
                 cargarPlanesAlModal();
-                document.getElementById('msus-plan').value = s.plan;
-                document.getElementById('msus-monto').value = s.monto;
+                document.getElementById('msus-plan').value = s.plan || '';
+                document.getElementById('msus-monto').value = s.monto || 0;
                 document.getElementById('msus-ciclo').value = s.ciclo || '1';
-                document.getElementById('msus-inicio').value = String(s.fechaInicio || '').split('T')[0];
-                document.getElementById('msus-prox').value = String(s.proximoPago || '').split('T')[0];
+                document.getElementById('msus-inicio').value = s.fechaInicio ? String(s.fechaInicio).split('T')[0] : '';
+                document.getElementById('msus-prox').value = s.proximoPago || '';
             } else {
                 document.getElementById('msus-id').value = '';
-                cargarPlanesAlModal();
-                const hoy = new Date().toISOString().split('T')[0];
-                document.getElementById('msus-inicio').value = hoy;
                 document.getElementById('msus-ciclo').value = '1';
-                document.getElementById('msus-monto').value = '';
+                document.getElementById('msus-inicio').value = new Date().toISOString().split('T')[0];
+                cargarPlanesAlModal();
                 calcularProximoPago();
             }
             const m = document.getElementById('modal-suscripcion');
             m.classList.remove('hidden');
             m.classList.add('flex');
+        }
+
+        function cargarPlanesAlModal() {
+            const sisTitulo = document.getElementById('msus-sistema').value;
+            const selPlan = document.getElementById('msus-plan');
+            selPlan.innerHTML = '';
+            const prod = globalProductos.find(p => p.titulo === sisTitulo);
+            let planes = [];
+            if (prod) {
+                try { planes = JSON.parse(prod.planes || '[]'); } catch (e) {}
+            }
+            if (planes.length === 0) {
+                selPlan.innerHTML = '<option value="Plan Estándar">Plan Estándar</option>';
+            } else {
+                planes.forEach(pl => {
+                    selPlan.innerHTML += `<option value="${pl.nombre}" data-mes="${pl.pMes || 0}" data-anual="${pl.pAnual || 0}">${pl.nombre}</option>`;
+                });
+                autoCompletarPrecio();
+            }
+        }
+
+        function autoCompletarPrecio() {
+            const selPlan = document.getElementById('msus-plan');
+            const opt = selPlan.options[selPlan.selectedIndex];
+            if (!opt) return;
+            const ciclo = document.getElementById('msus-ciclo').value;
+            const pMes = parseFloat(opt.getAttribute('data-mes')) || 0;
+            const pAnual = parseFloat(opt.getAttribute('data-anual')) || 0;
+            if (ciclo === '12' && pAnual > 0) document.getElementById('msus-monto').value = pAnual;
+            else if (pMes > 0) document.getElementById('msus-monto').value = pMes;
+        }
+
+        function calcularProximoPago() {
+            const inicio = document.getElementById('msus-inicio').value;
+            const ciclo = parseInt(document.getElementById('msus-ciclo').value || '1', 10);
+            if (!inicio) return;
+            const p = inicio.split('-');
+            if (p.length !== 3) return;
+            const d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1 + ciclo, parseInt(p[2], 10));
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            document.getElementById('msus-prox').value = `${y}-${m}-${day}`;
         }
 
         function guardarSuscripcion() {
@@ -2548,17 +2883,17 @@
         function fillLicenceTemplate(tipo) {
             const est = document.getElementById('mlic-estado');
             const msg = document.getElementById('mlic-mensaje');
-            const map = {
-                '5d': { e: 'AVISO', m: 'Recordatorio: Su suscripción vence en 5 días. Evite interrupciones en el servicio.' },
-                '3d': { e: 'AVISO', m: 'Aviso importante: Su suscripción vence en 3 días. Regularice su pago para continuar.' },
-                '1d': { e: 'AVISO', m: 'Alerta: Su suscripción vence mañana. Envíe su comprobante de pago a soporte.' },
-                'mant': { e: 'AVISO', m: 'El sistema se encuentra en mantenimiento programado de mejoras.' },
-                'susp': { e: 'SUSPENDIDO', m: 'Servicio suspendido por vencimiento de cuota. Comuníquese con soporte de MAS Digital.' }
+            const plantillas = {
+                '5d': { e: 'AVISO', m: 'Recordatorio: Su suscripción vence en 5 días. Evite interrupciones regularizando su pago.' },
+                '3d': { e: 'AVISO', m: 'Recordatorio: Su suscripción vence en 3 días. Envíe su comprobante al soporte de MAS Digital.' },
+                '1d': { e: 'AVISO', m: 'Último aviso: Su suscripción vence mañana. Regularice su pago para mantener el servicio activo.' },
+                'mant': { e: 'AVISO', m: 'Mantenimiento programado: Estamos aplicando mejoras en la plataforma.' },
+                'susp': { e: 'SUSPENDIDO', m: 'Servicio suspendido por falta de pago. Comuníquese con soporte de MAS Digital para reactivar su acceso.' }
             };
-            if (map[tipo]) {
-                est.value = map[tipo].e;
-                msg.value = map[tipo].m;
-            }
+            const p = plantillas[tipo];
+            if (!p) return;
+            est.value = p.e;
+            msg.value = p.m;
         }
 
         function guardarEstadoLicenciaAvanzado() {
@@ -2580,13 +2915,63 @@
                     cargarDataGlobal();
                 } else {
                     toggleLoader(false);
-                    toast("Error al actualizar licencia", true);
+                    toast("No se pudo actualizar", true);
                 }
             }).catch(() => { toggleLoader(false); toast("Error de red", true); });
         }
 
+        function renovarYCobrarSuscripcion(id) {
+            const s = globalSuscripciones.find(x => String(x.id) === String(id));
+            if (!s) return;
+            const cli = globalCRM.find(c => String(c.id) === String(s.idCliente));
+            const nombreCli = cli ? cli.empresa : 'Cliente';
+            const ciclo = Math.max(1, parseInt(s.ciclo || '1', 10));
+            const monto = Number(s.monto) || 0;
+
+            showConfirm(`¿Registrar el cobro de S/ ${monto.toFixed(2)} para ${nombreCli} (${s.sistema}) y renovar su licencia por ${ciclo} mes(es)?`, () => {
+                toggleLoader(true, "Registrando cobro y renovando licencia...");
+                fetch(URL_BACKEND, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        accion: 'registrarTransaccion',
+                        payload: {
+                            usuario: currentSession.user.usuario,
+                            token: currentSession.token,
+                            tipo: 'Ingreso',
+                            categoria: 'Suscripción SaaS',
+                            monto: monto,
+                            detalle: `Renovación ${s.sistema} (${s.plan}) - ${nombreCli}`,
+                            idSuscripcion: s.id,
+                            mesesRenovacion: ciclo
+                        }
+                    })
+                }).then(r => r.json()).then(res => {
+                    if (res.success) {
+                        toast("Cobro registrado y licencia renovada");
+                        cargarDataGlobal();
+                    } else {
+                        toggleLoader(false);
+                        toast(res.message || "Error al renovar", true);
+                    }
+                }).catch(() => { toggleLoader(false); toast("Error de red", true); });
+            });
+        }
+
+        function enviarWspCRM(tipo) {
+            const cel = document.getElementById('mcrm-celular').value;
+            const nom = document.getElementById('mcrm-responsable').value || document.getElementById('mcrm-empresa').value;
+            if (!cel) return toast("El cliente no tiene número de celular", true);
+            const msgs = {
+                bienvenida: `¡Hola ${nom}! Bienvenido a MAS Digital. Es un gusto acompañarte en la transformación digital de tu negocio.`,
+                contacto: `¡Hola ${nom}! Te saludamos del equipo de MAS Digital. ¿Cómo te encuentras hoy?`,
+                cotizacion: `¡Hola ${nom}! Te compartimos la cotización oficial preparada por MAS Digital. Quedamos atentos a cualquier consulta.`,
+                seguimiento: `¡Hola ${nom}! Hacemos seguimiento a tu proyecto con MAS Digital. ¿Hay algo en lo que podamos ayudarte hoy?`
+            };
+            window.open(buildWhatsAppUrl(cel, msgs[tipo] || msgs.contacto), '_blank');
+        }
+
         // =====================================================
-        // MÓDULO PROYECTOS DE CONTENIDO
+        // MÓDULO PROYECTOS DE CONTENIDO (CON ADELANTOS Y SALDOS)
         // =====================================================
         function renderContenido() {
             const grid = document.getElementById('contenido-grid');
@@ -2599,6 +2984,15 @@
             globalContenido.forEach(c => {
                 const cli = globalCRM.find(x => String(x.id) === String(c.idCliente));
                 const nombreCli = cli ? cli.empresa : 'Cliente';
+                const total = Number(c.monto) || 0;
+                const pagado = obtenerPagadoProyecto(c.id);
+                const saldo = Math.max(0, total - pagado);
+                const pct = total > 0 ? Math.min(100, Math.round((pagado / total) * 100)) : 100;
+
+                const wspSaldo = (cli && cli.celular && saldo > 0)
+                    ? buildWhatsAppUrl(cli.celular, `¡Hola ${cli.responsable || cli.empresa}! 😊 Te saludamos de *MAS Digital*. Te compartimos el resumen de tu proyecto *${c.servicio}*:\n💰 Total: S/ ${total.toFixed(2)}\n✅ Adelanto/Pagado: S/ ${pagado.toFixed(2)}\n📌 Saldo pendiente: S/ ${saldo.toFixed(2)}\n\n¡Cualquier consulta estamos a un mensaje! 🙌`)
+                    : '';
+
                 grid.innerHTML += `
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
                     <div>
@@ -2608,17 +3002,86 @@
                         </div>
                         <p class="text-xs font-semibold text-blue-600">${c.servicio}</p>
                         <p class="text-xs text-slate-500 mt-1">${c.detalle || ''}</p>
-                        <div class="grid grid-cols-2 gap-2 mt-4 p-3 bg-slate-50 rounded-xl border border-slate-100 text-xs">
-                            <div><span class="text-slate-400 block text-[10px]">Monto</span><strong class="text-slate-900">S/ ${Number(c.monto || 0).toFixed(2)}</strong></div>
-                            <div><span class="text-slate-400 block text-[10px]">Próx. Cobro</span><strong class="text-purple-700">${formatearFechaBonita(c.proximoPago)}</strong></div>
+
+                        <!-- Control de Adelantos y Saldo -->
+                        <div class="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <div class="grid grid-cols-3 gap-2 text-xs mb-2.5">
+                                <div><span class="text-slate-400 block text-[10px]">Total</span><strong class="text-slate-900">S/ ${total.toFixed(2)}</strong></div>
+                                <div><span class="text-slate-400 block text-[10px]">Pagado</span><strong class="text-emerald-600">S/ ${pagado.toFixed(2)}</strong></div>
+                                <div><span class="text-slate-400 block text-[10px]">Saldo</span><strong class="${saldo > 0 ? 'text-rose-600' : 'text-emerald-600'}">S/ ${saldo.toFixed(2)}</strong></div>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="h-full ${saldo <= 0 ? 'bg-emerald-500' : 'bg-blue-600'} rounded-full transition-all" style="width: ${pct}%;"></div>
+                            </div>
+                            <div class="flex justify-between items-center mt-1.5 text-[10px] font-semibold text-slate-500">
+                                <span>${pct}% pagado</span>
+                                <span>Próx. Cobro: ${formatearFechaBonita(c.proximoPago)}</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-slate-100">
-                        <button onclick="abrirModalContenido('${c.id}')" class="px-3.5 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors">Editar</button>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-100">
+                        <button onclick="abrirModalAbonoContenido('${c.id}')" class="flex-1 px-3 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors">${saldo > 0 ? '+ Registrar Abono' : 'Registrar Pago'}</button>
+                        ${wspSaldo ? `<a href="${wspSaldo}" target="_blank" class="px-2.5 py-2 text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg transition-colors" title="Recordar saldo por WhatsApp">WSP</a>` : ''}
+                        <button onclick="abrirModalContenido('${c.id}')" class="px-3 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors">Editar</button>
                         <button onclick="eliminarContenido('${c.id}')" class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
                     </div>
                 </div>`;
             });
+        }
+
+        function abrirModalAbonoContenido(id) {
+            const c = globalContenido.find(x => String(x.id) === String(id));
+            if (!c) return;
+            const cli = globalCRM.find(x => String(x.id) === String(c.idCliente));
+            const total = Number(c.monto) || 0;
+            const pagado = obtenerPagadoProyecto(c.id);
+            const saldo = Math.max(0, total - pagado);
+
+            document.getElementById('mabono-id').value = c.id;
+            document.getElementById('mabono-subtitulo').innerText = `${cli ? cli.empresa : 'Cliente'} · ${c.servicio}`;
+            document.getElementById('mabono-total').innerText = `S/ ${total.toFixed(2)}`;
+            document.getElementById('mabono-pagado').innerText = `S/ ${pagado.toFixed(2)}`;
+            document.getElementById('mabono-saldo').innerText = `S/ ${saldo.toFixed(2)}`;
+            document.getElementById('mabono-monto').value = saldo > 0 ? saldo.toFixed(2) : '';
+            document.getElementById('mabono-detalle').value = `Abono ${c.servicio} - ${cli ? cli.empresa : 'Cliente'}`;
+
+            const m = document.getElementById('modal-abono-contenido');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function guardarAbonoContenido() {
+            const idCon = document.getElementById('mabono-id').value;
+            const monto = parseFloat(document.getElementById('mabono-monto').value);
+            const detalle = document.getElementById('mabono-detalle').value.trim();
+            if (!monto || monto <= 0) return toast("Ingresa un monto válido", true);
+
+            toggleLoader(true, "Registrando abono en Caja...");
+            fetch(URL_BACKEND, {
+                method: 'POST',
+                body: JSON.stringify({
+                    accion: 'registrarTransaccion',
+                    payload: {
+                        usuario: currentSession.user.usuario,
+                        token: currentSession.token,
+                        tipo: 'Ingreso',
+                        categoria: 'Content Studio',
+                        monto: monto,
+                        detalle: detalle || 'Abono Content Studio',
+                        idSuscripcion: idCon,
+                        esAdelanto: true
+                    }
+                })
+            }).then(r => r.json()).then(res => {
+                if (res.success) {
+                    cerrarModal('modal-abono-contenido');
+                    toast("Abono registrado en Flujo de Caja");
+                    cargarDataGlobal();
+                } else {
+                    toggleLoader(false);
+                    toast(res.message || "Error al registrar abono", true);
+                }
+            }).catch(() => { toggleLoader(false); toast("Error de red", true); });
         }
 
         function abrirModalContenido(id) {
@@ -2632,6 +3095,7 @@
             if (globalServicios.length === 0) selServ.innerHTML = '<option value="Gestión de Redes Sociales">Gestión de Redes Sociales</option>';
 
             const stCont = document.getElementById('con-status-container');
+            const adelantoBox = document.getElementById('con-adelanto-inicial-box');
             if (id) {
                 const c = globalContenido.find(x => String(x.id) === String(id));
                 if (!c) return;
@@ -2644,6 +3108,7 @@
                 document.getElementById('mcon-prox').value = c.proximoPago || '';
                 document.getElementById('mcon-estado').value = c.estado || 'PROCESO';
                 if (stCont) stCont.classList.remove('hidden');
+                if (adelantoBox) adelantoBox.classList.add('hidden');
             } else {
                 document.getElementById('mcon-id').value = '';
                 document.getElementById('mcon-detalle').value = '';
@@ -2651,7 +3116,10 @@
                 document.getElementById('mcon-inicio').value = new Date().toISOString().split('T')[0];
                 document.getElementById('mcon-prox').value = '';
                 document.getElementById('mcon-estado').value = 'PROCESO';
+                const inpAd = document.getElementById('mcon-adelanto');
+                if (inpAd) inpAd.value = '';
                 if (stCont) stCont.classList.add('hidden');
+                if (adelantoBox) adelantoBox.classList.remove('hidden');
             }
             const m = document.getElementById('modal-contenido');
             m.classList.remove('hidden');
@@ -2669,6 +3137,7 @@
                 proximoPago: document.getElementById('mcon-prox').value,
                 estado: document.getElementById('mcon-estado').value
             };
+            const adelantoInicial = !contenido.id ? (parseFloat(document.getElementById('mcon-adelanto')?.value) || 0) : 0;
             if (!contenido.idCliente) return toast("Selecciona un cliente", true);
 
             toggleLoader(true, "Guardando proyecto...");
@@ -2677,6 +3146,29 @@
                 body: JSON.stringify({ accion: 'guardarContenido', payload: { usuario: currentSession.user.usuario, token: currentSession.token, contenido } })
             }).then(r => r.json()).then(res => {
                 if (res.success) {
+                    if (adelantoInicial > 0 && res.id) {
+                        const cli = globalCRM.find(x => String(x.id) === String(contenido.idCliente));
+                        return fetch(URL_BACKEND, {
+                            method: 'POST',
+                            body: JSON.stringify({
+                                accion: 'registrarTransaccion',
+                                payload: {
+                                    usuario: currentSession.user.usuario,
+                                    token: currentSession.token,
+                                    tipo: 'Ingreso',
+                                    categoria: 'Content Studio',
+                                    monto: adelantoInicial,
+                                    detalle: `Adelanto inicial ${contenido.servicio} - ${cli ? cli.empresa : 'Cliente'}`,
+                                    idSuscripcion: res.id,
+                                    esAdelanto: true
+                                }
+                            })
+                        }).then(r2 => r2.json()).then(() => {
+                            cerrarModal('modal-contenido');
+                            toast("Proyecto y adelanto registrados");
+                            cargarDataGlobal();
+                        });
+                    }
                     cerrarModal('modal-contenido');
                     toast("Proyecto guardado");
                     cargarDataGlobal();
@@ -3380,9 +3872,9 @@
             globalReuniones.forEach(r => {
                 const fechaTxt = formatearFechaBonita(r.fechaReunion);
                 const celClean = formatWspPhone(r.clienteCelular);
-                const msgInv = `\u{1F44B} \u{00A1}Hola *${r.clienteNombre}*! Qu\u{00E9} gusto saludarte \u{1F60A}\u{2728}\n\nTe comparto el enlace de nuestra reuni\u{00F3}n por *Google Meet* sobre *${r.titulo}* \u{1F680}:\n\u{1F4C5} *Fecha:* ${fechaTxt}\n\u{23F0} *Hora:* ${r.horaReunion || 'Por confirmar'}\n\u{1F517} *Link:* ${r.linkMeet}\n\n\u{00A1}Nos vemos pronto! Equipo de *MAS Digital* \u{1F64C}`;
-                const msg10 = `\u{23F3} \u{00A1}Hola *${r.clienteNombre}*! En *10 minutos* iniciamos nuestra reuni\u{00F3}n sobre *${r.titulo}* \u{1F680}.\n\u{1F517} Ingresa aqu\u{00ED}: ${r.linkMeet}`;
-                const msg5 = `\u{23F3} \u{00A1}En *5 minutos* empezamos! Procuremos ser puntuales para aprovechar al m\u{00E1}ximo la reuni\u{00F3}n \u{1F680}\u{2728}\n\u{1F517} ${r.linkMeet}`;
+                const msgInv = `¡Hola *${r.clienteNombre}*! 😊 Qué gusto saludarte ✨\n\nYa tenemos todo listo para nuestra reunión por *Google Meet* sobre *${r.titulo}* 🚀:\n📅 *Fecha:* ${fechaTxt}\n⏰ *Hora:* ${r.horaReunion || 'Por confirmar'}\n🔗 *Link de ingreso:* ${r.linkMeet}\n\n¡Nos va a encantar conversar contigo! Un abrazo del equipo de *MAS Digital* 🙌`;
+                const msg10 = `¡Hola *${r.clienteNombre}*! 😊✨ En solo *10 minutitos* arrancamos nuestra reunión sobre *${r.titulo}* 🚀.\n\nTe dejo el enlace a la mano para entrar al toque:\n🔗 ${r.linkMeet}\n\n¡Nos vemos en un ratito! 🙌`;
+                const msg5 = `¡Ya casi empezamos, *${r.clienteNombre}*! ⏳🚀 En *5 minutos* nos conectamos para nuestra reunión de *${r.titulo}* ✨.\n\nProcuremos ser puntuales para aprovechar cada minuto al máximo:\n🔗 ${r.linkMeet}\n\n¡Te esperamos en sala! 😊`;
 
                 list.innerHTML += `
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
@@ -3483,13 +3975,13 @@
 
             const badgesEl = document.getElementById('reu-ok-badges');
             badgesEl.innerHTML = `
-                ${res.meetGeneradoAuto ? '<span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-md">Sala Meet generada automáticamente</span>' : ''}
+                ${res.meetGeneradoAuto ? '<span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-md">Sala Meet creada automáticamente</span>' : '<span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-md">Aviso: Activa "Google Calendar API" en Apps Script para link Meet automático</span>'}
                 ${res.calendarioAgendado ? '<span class="text-[11px] font-bold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-md">Agendada en Google Calendar</span>' : ''}
-                ${res.correoEnviado ? '<span class="text-[11px] font-bold bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-md">Correo con logo enviado</span>' : ''}
+                ${res.correoEnviado ? '<span class="text-[11px] font-bold bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-md">Correo claro + archivo .ics enviado</span>' : ''}
             `;
 
             const celClean = formatWspPhone(r.clienteCelular);
-            const msgInv = `\u{1F44B} \u{00A1}Hola *${r.clienteNombre}*! Qu\u{00E9} gusto saludarte \u{1F60A}\u{2728}\n\nYa qued\u{00F3} programada nuestra reuni\u{00F3}n virtual por *Google Meet* sobre *${r.titulo}* \u{1F680}:\n\n\u{1F4C5} *Fecha:* ${fechaTxt}\n\u{23F0} *Hora:* ${r.horaReunion || 'Por confirmar'} (${durTxt})\n\u{1F517} *Enlace Meet:* ${r.linkMeet}${r.notas ? `\n\u{1F4DD} *Agenda:* ${r.notas}` : ''}\n\nTambi\u{00E9}n te enviamos la invitaci\u{00F3}n a tu *Google Calendar* y a tu correo. \u{00A1}Nos vemos ah\u{00ED}! Un saludo del equipo de *MAS Digital* \u{1F64C}`;
+            const msgInv = `¡Hola *${r.clienteNombre}*! 😊 Qué gusto saludarte ✨\n\nYa quedó agendada nuestra reunión virtual por *Google Meet* sobre *${r.titulo}* 🚀:\n\n📅 *Fecha:* ${fechaTxt}\n⏰ *Hora:* ${r.horaReunion || 'Por confirmar'} (${durTxt})\n🔗 *Enlace Meet:* ${r.linkMeet}${r.notas ? `\n📝 *Agenda:* ${r.notas}` : ''}\n\nTambién te enviamos la invitación a tu correo y calendario para que te avise antes de empezar. ¡Nos vemos pronto! Un saludo del equipo de *MAS Digital* 🙌`;
             const urlInv = buildWhatsAppUrl(r.clienteCelular, msgInv);
 
             const accionesEl = document.getElementById('reu-ok-acciones');
@@ -3505,13 +3997,7 @@
         function copiarLinkReunionReciente() {
             const url = document.getElementById('reu-ok-link')?.innerText || '';
             if (!url) return;
-            const ta = document.createElement('textarea');
-            ta.value = url;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            ta.remove();
-            toast("Enlace de Google Meet copiado");
+            copiarTextoSeguro(url, "Enlace de Google Meet copiado");
         }
 
         function reenviarCorreoReunion(id) {
