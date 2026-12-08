@@ -219,7 +219,7 @@
 
     <script>
         // URL DEL BACKEND DE GOOGLE APPS SCRIPT
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbzFjycAhz48TMgfu4aQNvRjKwyf7S_RwqpZVkbk6ylsDZtzYdLqVLi7H_MXuMMxGjitEA/exec";
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbwu7T9A4lDndYPDyqpYdn3HcPkR3raVufGE3hUuhcM2oFPBgAQkc5mqpDhUzbmYtXqOuA/exec";
     </script>
 
     <!-- LOADER GLOBAL -->
@@ -351,6 +351,7 @@
 
                 <p class="text-[10px] font-semibold uppercase tracking-widest mb-2 px-3 mt-6 text-slate-500">Comercial & Finanzas</p>
                 <button onclick="switchView('cotizador')" id="nav-cotizador" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg> Cotizador PDF</button>
+                <button onclick="switchView('contratos')" id="nav-contratos" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m-7 5h8a2 2 0 002-2V7.414a1 1 0 00-.293-.707l-3.414-3.414A1 1 0 0014.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg> Contratos PDF</button>
                 <button onclick="switchView('politicas')" id="nav-politicas" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg> Políticas Comerciales</button>
                 <button onclick="switchView('finanzas')" id="nav-finanzas" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> Flujo de Caja</button>
 
@@ -462,7 +463,7 @@
                 <div id="view-crm" class="hidden max-w-7xl mx-auto">
                     <div class="flex flex-col md:flex-row justify-between md:items-center mb-6 gap-4">
                         <div class="relative flex-1 max-w-md">
-                            <input type="text" id="crm-search" oninput="buscarCRM()" class="ui-input pl-10" placeholder="Buscar empresa, responsable, celular o email...">
+                            <input type="text" id="crm-search" oninput="buscarCRM()" class="ui-input pl-10" placeholder="Buscar empresa, RUC, responsable, celular o email...">
                             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                         </div>
                         <button onclick="abrirModalCRM()" class="w-full md:w-auto bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-sm flex items-center justify-center gap-2 shrink-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path d="M12 4v16m8-8H4"></path></svg> Nuevo Cliente</button>
@@ -471,7 +472,7 @@
                         <table class="modern-table">
                             <thead>
                                 <tr>
-                                    <th class="w-[34%]">Empresa & Dirección</th>
+                                    <th class="w-[34%]">Empresa, RUC & Dirección</th>
                                     <th class="w-[24%]">Responsable</th>
                                     <th class="w-[27%]">Contacto</th>
                                     <th class="w-[15%] text-center">Acciones</th>
@@ -730,157 +731,157 @@
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-600 mb-1.5">Agenda / Puntos a Tratar (Opcional)</label>
                                     <textarea id="reu-notas" class="ui-input h-20" placeholder="Ej. Revisión de accesos, cronograma mensual y automatización de mensajes."></textarea>
+                <!-- VISTA 3.2: GENERADOR DE CONTRATOS PDF (SOFTWARE SAAS VS DISEÑO / CONTENT STUDIO) -->
+                <div id="view-contratos" class="hidden w-full">
+                    <div class="flex flex-col xl:flex-row gap-6 items-start">
+                        <!-- Panel de Configuración del Contrato -->
+                        <div class="w-full xl:w-[360px] bg-white border border-slate-200 rounded-2xl p-6 shadow-xs shrink-0 xl:sticky xl:top-0 relative overflow-hidden">
+                            <div class="h-1 w-full grad-mas absolute top-0 left-0"></div>
+                            <div class="mt-1">
+                                <h3 class="text-base font-bold tracking-tight text-slate-900">Generador de Contratos PDF</h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Contratos legales diferenciados para Software y Diseño / Content Studio.</p>
+                            </div>
+
+                            <div class="mt-5 space-y-3.5">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Tipo de Contrato</label>
+                                    <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
+                                        <button type="button" id="btn-con-tipo-soft" onclick="setTipoContrato('SOFTWARE')" class="py-2 px-2.5 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-xs transition-all">Software / SaaS</button>
+                                        <button type="button" id="btn-con-tipo-dis" onclick="setTipoContrato('DISENO')" class="py-2 px-2.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all">Diseño / Studio</button>
+                                    </div>
+                                    <input type="hidden" id="con-tipo" value="SOFTWARE">
                                 </div>
 
-                                <!-- Configuración de Google Calendar y Notificaciones -->
-                                <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-200/80 space-y-3">
-                                    <label class="flex items-center gap-2.5 cursor-pointer">
-                                        <input type="checkbox" id="reu-agendar-calendar" checked class="w-4 h-4 rounded text-blue-600">
-                                        <span class="text-xs font-bold text-slate-800">Agendar en mi Google Calendar e invitar al calendario del cliente</span>
-                                    </label>
-                                    <div class="pt-2 border-t border-blue-200/60">
-                                        <p class="text-[11px] font-semibold text-slate-600 mb-2">Notificaciones automáticas en el celular / Calendar:</p>
-                                        <div class="flex flex-wrap gap-2">
-                                            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 bg-white px-2.5 py-1 rounded-md border border-slate-200 cursor-pointer">
-                                                <input type="checkbox" class="reu-noti-chk rounded text-blue-600" value="30"> 30 min antes
-                                            </label>
-                                            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 bg-white px-2.5 py-1 rounded-md border border-slate-200 cursor-pointer">
-                                                <input type="checkbox" class="reu-noti-chk rounded text-blue-600" value="10" checked> 10 min antes
-                                            </label>
-                                            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 bg-white px-2.5 py-1 rounded-md border border-slate-200 cursor-pointer">
-                                                <input type="checkbox" class="reu-noti-chk rounded text-blue-600" value="5" checked> 5 min antes
-                                            </label>
-                                            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 bg-white px-2.5 py-1 rounded-md border border-slate-200 cursor-pointer">
-                                                <input type="checkbox" class="reu-noti-chk rounded text-blue-600" value="0"> Al iniciar
-                                            </label>
+                                <div>
+                                    <label class="block text-xs font-semibold text-blue-700 mb-1">Autocompletar Cliente (CRM)</label>
+                                    <select id="con-crm-select" onchange="seleccionarClienteContrato()" class="w-full bg-blue-50/50 border border-blue-200 rounded-lg px-3 py-2 text-xs font-semibold outline-none text-slate-800">
+                                        <option value="">-- Seleccionar Cliente CRM --</option>
+                                    </select>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Razón Social / Cliente</label>
+                                        <input type="text" id="con-empresa" class="ui-input text-xs font-semibold" placeholder="Empresa S.A.C." oninput="renderizarVistaPreviaContrato()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">RUC / DNI</label>
+                                        <input type="text" id="con-ruc" class="ui-input text-xs font-mono font-semibold" placeholder="20600000001" oninput="renderizarVistaPreviaContrato()">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Representante</label>
+                                        <input type="text" id="con-rep" class="ui-input text-xs" placeholder="Nombre completo" oninput="renderizarVistaPreviaContrato()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Fecha Inicio</label>
+                                        <input type="date" id="con-fecha" class="ui-input text-xs font-semibold" onchange="renderizarVistaPreviaContrato()">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Dirección del Cliente</label>
+                                    <input type="text" id="con-direccion" class="ui-input text-xs" placeholder="Dirección fiscal o comercial" oninput="renderizarVistaPreviaContrato()">
+                                </div>
+
+                                <div class="pt-2.5 border-t border-slate-100 space-y-2.5">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Sistema / Servicio Contratado</label>
+                                        <input type="text" id="con-servicio" class="ui-input text-xs font-semibold" placeholder="Ej. Sistema POS + Inventario / Gestión RRSS" oninput="renderizarVistaPreviaContrato()">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2.5">
+                                        <div>
+                                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Inversión / Cuota (S/)</label>
+                                            <input type="number" id="con-monto" class="ui-input text-xs font-bold" value="300" oninput="renderizarVistaPreviaContrato()">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Modalidad / Ciclo</label>
+                                            <select id="con-modalidad" onchange="renderizarVistaPreviaContrato()" class="ui-input text-xs font-semibold">
+                                                <option value="Mensual">Mensual</option>
+                                                <option value="Trimestral">Trimestral</option>
+                                                <option value="Anual">Anual</option>
+                                                <option value="Pago Único (50% adelanto / 50% entrega)">Pago Único (50/50)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div id="con-setup-wrap">
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Costo de Implementación / Setup (S/)</label>
+                                        <input type="number" id="con-setup" class="ui-input text-xs font-bold" value="0" oninput="renderizarVistaPreviaContrato()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Alcance / Entregables Específicos</label>
+                                        <textarea id="con-alcance" class="ui-input text-xs h-20" placeholder="Detalla módulos, entregables, plazos o acuerdos adicionales..." oninput="renderizarVistaPreviaContrato()"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80 text-[11px] text-slate-600">
+                                    <strong class="text-slate-900">Edición libre:</strong> Puedes hacer clic en cualquier cláusula del contrato en la derecha para ajustarla antes de descargar.
+                                </div>
+
+                                <button onclick="exportarContratoPDF()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 text-sm">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                    Descargar Contrato PDF
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Vista Previa Corporativa del Contrato -->
+                        <div class="flex-1 w-full bg-slate-800 rounded-2xl p-4 md:p-8 overflow-x-auto flex flex-col items-center shadow-inner">
+                            <div id="contrato-pdf-sheet" class="w-[794px] bg-white text-slate-900 shadow-2xl relative overflow-hidden" style="box-sizing: border-box;">
+                                <div class="w-full h-2.5" style="background: linear-gradient(90deg, #2563EB 0%, #7C3AED 45%, #DB2777 80%, #EA580C 100%);"></div>
+                                <div class="p-10 md:p-12">
+                                    <!-- Cabecera -->
+                                    <div class="flex justify-between items-center border-b border-slate-200 pb-5 mb-6">
+                                        <div class="flex items-center gap-3">
+                                            <img id="con-logo-img" src="" width="76" height="40" alt="MAS Digital" style="display:block;width:76px;height:40px;object-fit:contain;">
+                                            <div>
+                                                <div class="flex items-baseline leading-none">
+                                                    <span style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:22px;color:#0F172A;letter-spacing:-0.8px;">MAS</span>
+                                                    <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:22px;color:#0F172A;letter-spacing:-0.8px;margin-left:4px;">Digital</span>
+                                                    <span style="display:inline-block;width:6px;height:6px;background-color:#EA580C;border-radius:50%;margin-left:3px;"></span>
+                                                </div>
+                                                <p class="text-[10px] text-slate-500 font-semibold uppercase tracking-widest mt-0.5">MAS DIGITAL PERU S.A.C. · Huancayo, Perú</p>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <span id="con-badge-tipo" class="bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider inline-block">CONTRATO DE SOFTWARE SAAS</span>
+                                            <p class="text-[11px] font-semibold text-slate-500 mt-1" id="con-doc-fecha">Fecha: --/--/----</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Cuerpo Editable del Contrato -->
+                                    <div id="contrato-doc-body" class="text-[11.5px] leading-relaxed text-slate-700 space-y-4 text-justify editable" contenteditable="true"></div>
+
+                                    <!-- Bloque Doble de Firmas -->
+                                    <div class="grid grid-cols-2 gap-10 mt-12 pt-4">
+                                        <div class="text-center">
+                                            <div class="h-16 flex items-end justify-center pb-1">
+                                                <img id="con-firma-mas-img" src="" alt="Firma MAS Digital" class="hidden max-h-14 max-w-[180px] object-contain mx-auto">
+                                            </div>
+                                            <div class="border-t border-slate-400 pt-2">
+                                                <p class="text-xs font-bold text-slate-900 uppercase" id="con-firma-mas-nom">MICHAEL AMAYA</p>
+                                                <p class="text-[10px] font-semibold text-slate-600">DNI: <span id="con-firma-mas-dni">71473447</span></p>
+                                                <p class="text-[10px] font-bold text-blue-700 uppercase mt-0.5">EL PROVEEDOR — MAS DIGITAL</p>
+                                            </div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="h-16"></div>
+                                            <div class="border-t border-slate-400 pt-2">
+                                                <p class="text-xs font-bold text-slate-900 uppercase" id="con-firma-cli-rep">REPRESENTANTE DEL CLIENTE</p>
+                                                <p class="text-[10px] font-semibold text-slate-600" id="con-firma-cli-ruc">RUC / DNI: —</p>
+                                                <p class="text-[10px] font-bold text-slate-700 uppercase mt-0.5" id="con-firma-cli-emp">EL CLIENTE</p>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-
-                                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
-                                    <input type="checkbox" id="reu-enviar-correo" checked class="w-4 h-4 rounded text-blue-600">
-                                    <span class="text-xs font-semibold text-slate-700">Enviar correo corporativo con el logo oficial de MAS Digital</span>
-                                </label>
-
-                                <button onclick="guardarReunion()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3.5 rounded-xl shadow-sm transition-colors text-sm flex items-center justify-center gap-2">
-                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                                    Crear Reunión, Agendar y Enviar Correo
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Listado de Reuniones Programadas -->
-                        <div class="xl:col-span-7 space-y-4">
-                            <!-- Tarjeta instantánea al crear reunión (Link generado + Botón directo de WhatsApp) -->
-                            <div id="reu-recien-creada" class="hidden bg-emerald-50/90 border border-emerald-200 rounded-2xl p-5 shadow-xs relative">
-                                <button onclick="document.getElementById('reu-recien-creada').classList.add('hidden')" class="absolute top-3.5 right-3.5 text-emerald-700/60 hover:text-emerald-900 p-1 rounded-lg">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                                </button>
-                                <div class="flex items-center gap-2 mb-2">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                                    <h4 class="font-bold text-sm text-emerald-950" id="reu-ok-titulo">Reunión creada con éxito</h4>
-                                </div>
-                                <div id="reu-ok-badges" class="flex flex-wrap gap-1.5 mb-3"></div>
-                                <div class="bg-white border border-emerald-200/80 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
-                                    <div class="min-w-0">
-                                        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Enlace de Google Meet programado</p>
-                                        <a id="reu-ok-link" href="#" target="_blank" class="text-xs font-mono font-bold text-blue-600 hover:underline break-all"></a>
-                                    </div>
-                                    <button onclick="copiarLinkReunionReciente()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg shrink-0 transition-colors">Copiar link</button>
-                                </div>
-                                <div id="reu-ok-acciones" class="flex flex-wrap items-center gap-2"></div>
-                            </div>
-
-                            <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-5 py-3.5">
-                                <div>
-                                    <h3 class="font-bold text-sm text-slate-900">Agenda de Reuniones</h3>
-                                    <p class="text-[11px] text-slate-500">Sincronizadas con Google Calendar, correo corporativo y recordatorios por WhatsApp.</p>
-                                </div>
-                                <span id="reu-total-badge" class="bg-slate-100 text-slate-700 text-xs font-bold px-2.5 py-1 rounded-md">0</span>
-                            </div>
-
-                            <div id="reuniones-list" class="space-y-4"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- VISTA 3: GENERADOR PDF (CON BLOQUE DE FIRMA EDITABLE) -->
-                <div id="view-cotizador" class="hidden max-w-4xl mx-auto w-full">
-                    <div class="bg-white border border-slate-200 p-6 md:p-8 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.04)] mb-8 relative overflow-hidden">
-                        <div class="h-1 w-full grad-mas absolute top-0 left-0"></div>
-                        <div class="flex items-center gap-3 mb-6 pb-5 border-b border-slate-100">
-                            <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 border border-slate-200">
-                                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-lg text-slate-900">Generar Proforma / Cotización Oficial (PDF)</h3>
-                                <p class="text-xs text-slate-500">Selecciona el cliente, el servicio y verifica los datos de firma antes de exportar.</p>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Cliente / Empresa (CRM)</label>
-                                <select id="pdf-cliente" class="ui-input font-medium"></select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Producto o Servicio del Catálogo</label>
-                                <select id="pdf-producto" class="ui-input font-medium"></select>
-                            </div>
-                            <div class="md:col-span-2">
-                                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Notas o Condiciones Comerciales</label>
-                                <input type="text" id="pdf-notas" class="ui-input" placeholder="Ej. Incluye capacitación al personal, soporte técnico y servidores en la nube.">
-                            </div>
-                        </div>
-
-                        <!-- SECCIÓN DE FIRMA PARA LA COTIZACIÓN -->
-                        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-5 mb-6">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200/70">
-                                <div>
-                                    <h4 class="text-sm font-bold text-slate-900">Espacio de Firma en la Cotización</h4>
-                                    <p class="text-xs text-slate-500">Se incluirá el espacio superior para tu firma y tus datos al pie del documento.</p>
-                                </div>
-                                <span class="text-[11px] font-semibold text-blue-700 bg-blue-50 border border-blue-200/80 px-2.5 py-1 rounded-md w-max">Editable</span>
-                            </div>
-
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Nombre del Firmante</label>
-                                    <input type="text" id="pdf-firma-nombre" value="Michael Amaya" class="ui-input font-semibold" placeholder="Ej. Michael Amaya">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">DNI</label>
-                                    <input type="text" id="pdf-firma-dni" value="71473447" class="ui-input font-mono font-semibold" placeholder="Ej. 71473447">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Cargo / Referencia (Opcional)</label>
-                                    <input type="text" id="pdf-firma-cargo" value="MAS DIGITAL PERU S.A.C." class="ui-input" placeholder="Ej. Representante Comercial">
-                                </div>
-                            </div>
-
-                            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-white p-3.5 rounded-lg border border-slate-200">
-                                <div id="pdf-firma-preview-box" class="w-44 h-16 border border-dashed border-slate-300 rounded-lg bg-slate-50 flex items-center justify-center overflow-hidden shrink-0 px-2">
-                                    <img id="pdf-firma-preview-img" src="" alt="Vista previa firma" class="hidden max-h-14 max-w-full object-contain">
-                                    <span id="pdf-firma-empty-hint" class="text-[11px] text-slate-400 text-center leading-tight">Espacio en blanco<br>para firmar</span>
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <p class="text-xs font-semibold text-slate-700 mb-1">Imagen de firma (Opcional)</p>
-                                    <p class="text-[11px] text-slate-500 mb-2.5">Puedes dejar el espacio en blanco para colocar tu firma luego, o subir tu firma escaneada (PNG/JPG).</p>
-                                    <div class="flex flex-wrap items-center gap-2">
-                                        <label for="pdf-firma-img-input" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition-colors">
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
-                                            Subir imagen de firma
-                                        </label>
-                                        <input type="file" id="pdf-firma-img-input" accept="image/*" class="hidden" onchange="cargarImagenFirma(event)">
-                                        <button type="button" id="btn-limpiar-firma" onclick="limpiarImagenFirma()" class="hidden px-3 py-1.5 bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 hover:border-rose-200 text-xs font-semibold rounded-lg transition-colors">Dejar en blanco</button>
-                                    </div>
+                                <div class="bg-[#0F172A] px-10 py-3.5 flex justify-between items-center text-[10px] text-slate-300 font-semibold">
+                                    <span>MAS DIGITAL PERU S.A.C. · www.masdigital.pe</span>
+                                    <span>Soporte y Contacto: +51 929 389 268</span>
                                 </div>
                             </div>
                         </div>
-
-                        <button onclick="generarPDFCotizacion()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-xl shadow-sm transition-colors text-sm flex items-center justify-center gap-2">
-                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg> Descargar Cotización PDF Oficial
-                        </button>
                     </div>
                 </div>
 
@@ -962,6 +963,7 @@
                                         <div>
                                             <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-0.5">Cliente / Titular</p>
                                             <h2 class="sync-cliente text-[15px] font-black text-slate-900 leading-tight uppercase editable" contenteditable="true">Nombre del Cliente</h2>
+                                            <p class="sync-ruc text-[10px] font-semibold text-slate-500 mt-0.5 editable" contenteditable="true"></p>
                                         </div>
                                         <div class="text-right">
                                             <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-0.5">Servicio Contratado</p>
@@ -1300,8 +1302,12 @@
 
             <input type="hidden" id="mcrm-id">
             <div class="space-y-4 mb-6">
-                <div><label class="block text-xs font-semibold text-slate-600 mb-1.5">Nombre de la Empresa</label>
-                <input type="text" id="mcrm-empresa" class="ui-input font-semibold" placeholder="Razón Social o Nombre Comercial" oninput="document.getElementById('crm-modal-avatar').innerText = this.value.charAt(0).toUpperCase() || '?'"></div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                    <div class="md:col-span-2"><label class="block text-xs font-semibold text-slate-600 mb-1.5">Nombre de la Empresa</label>
+                    <input type="text" id="mcrm-empresa" class="ui-input font-semibold" placeholder="Razón Social o Nombre Comercial" oninput="document.getElementById('crm-modal-avatar').innerText = this.value.charAt(0).toUpperCase() || '?'"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1.5">RUC / DNI</label>
+                    <input type="text" id="mcrm-ruc" class="ui-input font-mono font-semibold" placeholder="Ej. 20601234567" maxlength="15"></div>
+                </div>
                 <div><label class="block text-xs font-semibold text-slate-600 mb-1.5">Responsable / Representante</label>
                 <input type="text" id="mcrm-responsable" class="ui-input" placeholder="Nombre completo"></div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -1770,6 +1776,7 @@
                     <div>
                         <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">Preparado exclusivamente para:</p>
                         <h2 class="text-lg font-bold text-slate-900" id="pdf-client-name">Empresa</h2>
+                        <p class="text-[11px] font-mono font-semibold text-slate-700 hidden" id="pdf-client-ruc"></p>
                         <p class="text-xs text-slate-500 font-medium" id="pdf-client-contact"></p>
                     </div>
                     <div class="text-right">
@@ -2064,6 +2071,8 @@
                 if (imgCot) imgCot.src = dataUrl;
                 const imgCro = document.getElementById('pdf-crono-logo-img');
                 if (imgCro) imgCro.src = dataUrl;
+                const imgCon = document.getElementById('con-logo-img');
+                if (imgCon) imgCon.src = dataUrl;
             } catch (e) {}
         }
 
@@ -2217,7 +2226,7 @@
         }
 
         function switchView(viewName) {
-            const vistas = ['inicio', 'crm', 'leads', 'suscripciones', 'contenido', 'cronograma', 'reuniones', 'cotizador', 'politicas', 'finanzas', 'productos', 'servicios', 'promo'];
+            const vistas = ['inicio', 'crm', 'leads', 'suscripciones', 'contenido', 'cronograma', 'reuniones', 'cotizador', 'contratos', 'politicas', 'finanzas', 'productos', 'servicios', 'promo'];
             const titulos = {
                 inicio: 'Inicio / Resumen',
                 crm: 'Directorio CRM',
@@ -2227,6 +2236,7 @@
                 cronograma: 'Cronograma de Contenido',
                 reuniones: 'Reuniones Google Meet',
                 cotizador: 'Cotizador PDF Oficial',
+                contratos: 'Generador de Contratos PDF',
                 politicas: 'Políticas Comerciales',
                 finanzas: 'Flujo de Caja',
                 productos: 'Catálogo Sistemas & SaaS',
@@ -2260,6 +2270,7 @@
             }
 
             if (viewName === 'politicas') renderizarLogosPoliticas();
+            if (viewName === 'contratos') inicializarVistaContratos();
             if (viewName === 'reuniones') inicializarVistaReuniones();
             if (viewName === 'cronograma') inicializarVistaCronograma();
         }
@@ -2304,6 +2315,7 @@
                 renderProductos();
                 renderServicios();
                 renderPromo();
+                inicializarVistaContratos();
                 inicializarVistaReuniones();
                 inicializarVistaCronograma();
             }).catch(() => {
@@ -2496,6 +2508,7 @@
             const q = (document.getElementById('crm-search').value || '').toLowerCase().trim();
             filteredCRM = globalCRM.filter(c =>
                 (c.empresa || '').toLowerCase().includes(q) ||
+                (c.ruc || '').toLowerCase().includes(q) ||
                 (c.responsable || '').toLowerCase().includes(q) ||
                 (c.celular || '').toLowerCase().includes(q) ||
                 (c.email || '').toLowerCase().includes(q)
@@ -2540,7 +2553,10 @@
                         <div class="flex items-center gap-3">
                             <div class="w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">${(c.empresa || '?').charAt(0).toUpperCase()}</div>
                             <div>
-                                <p class="font-bold text-slate-900 text-sm">${c.empresa}</p>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <p class="font-bold text-slate-900 text-sm">${c.empresa}</p>
+                                    ${c.ruc ? `<span class="text-[10px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200 px-1.5 py-0.5 rounded">RUC: ${c.ruc}</span>` : ''}
+                                </div>
                                 <p class="text-xs text-slate-500">${c.direccion || 'Sin dirección'}</p>
                             </div>
                         </div>
@@ -2567,6 +2583,7 @@
                 if (!c) return;
                 document.getElementById('mcrm-id').value = c.id;
                 document.getElementById('mcrm-empresa').value = c.empresa || '';
+                document.getElementById('mcrm-ruc').value = c.ruc || '';
                 document.getElementById('mcrm-responsable').value = c.responsable || '';
                 document.getElementById('mcrm-celular').value = c.celular || '';
                 document.getElementById('mcrm-email').value = c.email || '';
@@ -2576,6 +2593,7 @@
             } else {
                 document.getElementById('mcrm-id').value = '';
                 document.getElementById('mcrm-empresa').value = '';
+                document.getElementById('mcrm-ruc').value = '';
                 document.getElementById('mcrm-responsable').value = '';
                 document.getElementById('mcrm-celular').value = '';
                 document.getElementById('mcrm-email').value = '';
@@ -2592,6 +2610,7 @@
             const cliente = {
                 id: document.getElementById('mcrm-id').value,
                 empresa: document.getElementById('mcrm-empresa').value.trim(),
+                ruc: document.getElementById('mcrm-ruc').value.trim(),
                 responsable: document.getElementById('mcrm-responsable').value.trim(),
                 celular: document.getElementById('mcrm-celular').value.trim(),
                 email: document.getElementById('mcrm-email').value.trim(),
@@ -3375,6 +3394,16 @@
             inicializarLogoPNGParaPDF();
             document.getElementById('pdf-fecha-hoy').innerText = 'Fecha: ' + new Date().toLocaleDateString('es-PE');
             document.getElementById('pdf-client-name').innerText = cli.empresa;
+            const rucEl = document.getElementById('pdf-client-ruc');
+            if (rucEl) {
+                if (cli.ruc) {
+                    rucEl.innerText = 'RUC / DNI: ' + cli.ruc;
+                    rucEl.classList.remove('hidden');
+                } else {
+                    rucEl.innerText = '';
+                    rucEl.classList.add('hidden');
+                }
+            }
             document.getElementById('pdf-client-contact').innerText = [cli.responsable, cli.celular, cli.email].filter(Boolean).join(' · ');
             document.getElementById('pdf-contact-email').innerText = dataPromo.email || 'hola@masdigital.pe';
             document.getElementById('pdf-contact-phone').innerText = '+' + (dataPromo.wsp || '51929389268');
@@ -3481,6 +3510,9 @@
             const c = globalCRM.find(x => String(x.id) === String(id));
             if (c) {
                 document.getElementById('inp-cliente').value = c.empresa;
+                document.querySelectorAll('.sync-ruc').forEach(el => {
+                    el.innerText = c.ruc ? ('RUC / DNI: ' + c.ruc) : '';
+                });
                 updatePoliciesContent();
             }
         }
@@ -3553,26 +3585,215 @@
         }
 
         // =====================================================
-        // CATÁLOGO CMS (PRODUCTOS, SERVICIOS, PROMO)
+        // MÓDULO: GENERADOR DE CONTRATOS PDF (SOFTWARE VS DISEÑO)
         // =====================================================
-        function renderProductos() {
-            const grid = document.getElementById('prod-grid');
-            if (!grid) return;
-            grid.innerHTML = '';
-            globalProductos.forEach(p => {
-                grid.innerHTML += `
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
-                    <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-100 text-slate-600">${p.tag || 'SaaS'}</span>
-                        <h4 class="font-bold text-slate-900 text-base mt-2.5">${p.titulo}</h4>
-                        <p class="text-xs text-slate-500 mt-1 line-clamp-3">${p.descripcion || ''}</p>
-                    </div>
-                    <div class="flex justify-end gap-2 mt-4 pt-3 border-t border-slate-100">
-                        <button onclick="abrirModalProducto('${p.id}')" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">Editar</button>
-                        <button onclick="eliminarProducto('${p.id}')" class="px-3 py-1.5 text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg">Eliminar</button>
-                    </div>
-                </div>`;
+        function inicializarVistaContratos() {
+            const sel = document.getElementById('con-crm-select');
+            if (sel) {
+                const prev = sel.value;
+                sel.innerHTML = '<option value="">-- Seleccionar Cliente CRM --</option>';
+                globalCRM.forEach(c => {
+                    sel.innerHTML += `<option value="${c.id}">${c.empresa}${c.ruc ? ' (RUC: ' + c.ruc + ')' : ''}</option>`;
+                });
+                if (prev) sel.value = prev;
+            }
+            const fInp = document.getElementById('con-fecha');
+            if (fInp && !fInp.value) fInp.value = new Date().toISOString().split('T')[0];
+            inicializarLogoPNGParaPDF();
+            renderizarVistaPreviaContrato();
+        }
+
+        function setTipoContrato(tipo) {
+            document.getElementById('con-tipo').value = tipo;
+            const bSoft = document.getElementById('btn-con-tipo-soft');
+            const bDis = document.getElementById('btn-con-tipo-dis');
+            const setupWrap = document.getElementById('con-setup-wrap');
+            if (tipo === 'SOFTWARE') {
+                bSoft.className = 'py-2 px-2.5 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-xs transition-all';
+                bDis.className = 'py-2 px-2.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+                if (setupWrap) setupWrap.classList.remove('hidden');
+            } else {
+                bDis.className = 'py-2 px-2.5 rounded-lg text-xs font-bold bg-white text-pink-700 shadow-xs transition-all';
+                bSoft.className = 'py-2 px-2.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+                if (setupWrap) setupWrap.classList.add('hidden');
+            }
+            renderizarVistaPreviaContrato();
+        }
+
+        function seleccionarClienteContrato() {
+            const id = document.getElementById('con-crm-select').value;
+            const c = globalCRM.find(x => String(x.id) === String(id));
+            if (!c) return;
+            document.getElementById('con-empresa').value = c.empresa || '';
+            document.getElementById('con-ruc').value = c.ruc || '';
+            document.getElementById('con-rep').value = c.responsable || '';
+            document.getElementById('con-direccion').value = c.direccion || '';
+            renderizarVistaPreviaContrato();
+        }
+
+        function renderizarVistaPreviaContrato() {
+            const tipo = document.getElementById('con-tipo')?.value || 'SOFTWARE';
+            const empresa = (document.getElementById('con-empresa')?.value || '').trim() || '[RAZÓN SOCIAL DEL CLIENTE]';
+            const ruc = (document.getElementById('con-ruc')?.value || '').trim() || '[N° DE RUC / DNI]';
+            const rep = (document.getElementById('con-rep')?.value || '').trim() || '[NOMBRE DEL REPRESENTANTE]';
+            const dir = (document.getElementById('con-direccion')?.value || '').trim() || '[DIRECCIÓN DEL CLIENTE]';
+            const fecha = document.getElementById('con-fecha')?.value || new Date().toISOString().split('T')[0];
+            const servicio = (document.getElementById('con-servicio')?.value || '').trim() || (tipo === 'SOFTWARE' ? 'Licencia de Sistema SaaS en la Nube' : 'Servicios de Diseño Gráfico y Content Studio');
+            const monto = parseFloat(document.getElementById('con-monto')?.value) || 0;
+            const setup = parseFloat(document.getElementById('con-setup')?.value) || 0;
+            const modalidad = document.getElementById('con-modalidad')?.value || 'Mensual';
+            const alcance = (document.getElementById('con-alcance')?.value || '').trim();
+            const fechaBonita = formatearFechaBonita(fecha);
+
+            const firmanteNom = (document.getElementById('pdf-firma-nombre')?.value || 'Michael Amaya').trim();
+            const firmanteDni = (document.getElementById('pdf-firma-dni')?.value || '71473447').trim();
+
+            const badge = document.getElementById('con-badge-tipo');
+            if (badge) {
+                badge.innerText = tipo === 'SOFTWARE' ? 'CONTRATO DE SOFTWARE SAAS' : 'CONTRATO DE DISEÑO Y CONTENT STUDIO';
+                badge.className = tipo === 'SOFTWARE'
+                    ? 'bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider inline-block'
+                    : 'bg-pink-50 text-pink-700 border border-pink-200 px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider inline-block';
+            }
+            const docFecha = document.getElementById('con-doc-fecha');
+            if (docFecha) docFecha.innerText = 'Fecha: ' + fechaBonita;
+
+            const fMasImg = document.getElementById('con-firma-mas-img');
+            if (fMasImg) {
+                if (firmaBase64Cotizacion) {
+                    fMasImg.src = firmaBase64Cotizacion;
+                    fMasImg.classList.remove('hidden');
+                } else {
+                    fMasImg.classList.add('hidden');
+                }
+            }
+            document.getElementById('con-firma-mas-nom').innerText = firmanteNom.toUpperCase();
+            document.getElementById('con-firma-mas-dni').innerText = firmanteDni;
+            document.getElementById('con-firma-cli-rep').innerText = rep.toUpperCase();
+            document.getElementById('con-firma-cli-ruc').innerText = 'RUC / DNI: ' + ruc;
+            document.getElementById('con-firma-cli-emp').innerText = 'EL CLIENTE — ' + empresa.toUpperCase();
+
+            const body = document.getElementById('contrato-doc-body');
+            if (!body) return;
+
+            const bloqueAlcance = alcance
+                ? `<div class="bg-slate-50 border border-slate-200 rounded-lg p-3 my-2"><strong class="text-slate-900">Detalle / Entregables acordados:</strong><br>${alcance.replace(/\n/g, '<br>')}</div>`
+                : '';
+
+            if (tipo === 'SOFTWARE') {
+                body.innerHTML = `
+                <h1 class="text-center font-black text-slate-900 text-[15px] uppercase tracking-wide mb-3">CONTRATO DE LICENCIA DE USO DE SOFTWARE (SaaS) Y SOPORTE TÉCNICO</h1>
+                <p>Conste por el presente documento el Contrato de Prestación de Servicios Tecnológicos que celebran, de una parte <strong>MAS DIGITAL PERU S.A.C.</strong>, representado por <strong>${firmanteNom}</strong> con DNI <strong>${firmanteDni}</strong>, domiciliado en Huancayo, Perú, a quien en adelante se le denominará <strong>EL PROVEEDOR</strong>; y de la otra parte <strong>${empresa}</strong>, identificado con RUC/DNI <strong>${ruc}</strong>, representado por <strong>${rep}</strong>, con domicilio en <strong>${dir}</strong>, a quien en adelante se le denominará <strong>EL CLIENTE</strong>, en los términos y condiciones siguientes:</p>
+                <p><strong class="text-blue-700">PRIMERA — OBJETO:</strong> EL PROVEEDOR otorga a EL CLIENTE una licencia de uso no exclusiva, intransferible y temporal del sistema <strong>${servicio}</strong>, alojado en infraestructura en la nube, incluyendo configuración inicial y acceso web para su operación comercial a partir del <strong>${fechaBonita}</strong>.</p>
+                ${bloqueAlcance}
+                <p><strong class="text-blue-700">SEGUNDA — INVERSIÓN Y FORMA DE PAGO:</strong> EL CLIENTE abonará por concepto de suscripción la suma de <strong>S/ ${monto.toFixed(2)}</strong> bajo modalidad <strong>${modalidad}</strong>.${setup > 0 ? ` Adicionalmente, se acuerda un pago único de implementación (Setup) de <strong>S/ ${setup.toFixed(2)}</strong>.` : ''} En planes mensuales, el ciclo se unifica al día 1 de cada mes con un período de tolerancia de 72 horas (3 días); vencido dicho plazo sin conciliación de pago, la plataforma suspenderá el acceso automáticamente hasta su regularización.</p>
+                <p><strong class="text-blue-700">TERCERA — PROPIEDAD INTELECTUAL Y LICENCIAMIENTO:</strong> El código fuente, arquitectura, diseño e infraestructura del software son propiedad exclusiva de EL PROVEEDOR. EL CLIENTE mantiene en todo momento la propiedad exclusiva sobre la información comercial y registros ingresados en su base de datos.</p>
+                <p><strong class="text-blue-700">CUARTA — DISPONIBILIDAD (SLA) Y SOPORTE TÉCNICO:</strong> EL PROVEEDOR garantiza una disponibilidad del 99% del servicio en la nube y brinda soporte técnico para incidencias operativas de lunes a viernes de 9:00 a.m. a 6:00 p.m. y sábados de 9:00 a.m. a 1:00 p.m. vía WhatsApp oficial. Módulos nuevos o desarrollos a medida adicionales serán cotizados por separado.</p>
+                <p><strong class="text-blue-700">QUINTA — CONFIDENCIALIDAD Y PROTECCIÓN DE DATOS (LEY N° 29733):</strong> Ambas partes se obligan a mantener estricta reserva de la información. EL CLIENTE actúa como Titular del Banco de Datos y es responsable de obtener el consentimiento de sus usuarios finales; EL PROVEEDOR actúa como Encargado de Tratamiento técnico.</p>
+                <p><strong class="text-blue-700">SEXTA — VIGENCIA Y CANCELACIÓN:</strong> El contrato rige desde el <strong>${fechaBonita}</strong> y se renueva automáticamente por períodos iguales salvo aviso escrito de EL CLIENTE con al menos 5 días de anticipación al próximo vencimiento. Al ser un servicio prepago, no proceden devoluciones por ciclos iniciados. En señal de conformidad, ambas partes suscriben el presente documento.</p>`;
+            } else {
+                body.innerHTML = `
+                <h1 class="text-center font-black text-slate-900 text-[15px] uppercase tracking-wide mb-3">CONTRATO DE PRESTACIÓN DE SERVICIOS DE DISEÑO GRÁFICO Y CONTENT STUDIO</h1>
+                <p>Conste por el presente documento el Contrato de Servicios Creativos y Gestión Digital que celebran, de una parte <strong>MAS DIGITAL PERU S.A.C.</strong>, representado por <strong>${firmanteNom}</strong> con DNI <strong>${firmanteDni}</strong>, domiciliado en Huancayo, Perú, en adelante <strong>LA AGENCIA</strong>; y de la otra parte <strong>${empresa}</strong>, identificado con RUC/DNI <strong>${ruc}</strong>, representado por <strong>${rep}</strong>, con domicilio en <strong>${dir}</strong>, en adelante <strong>EL CLIENTE</strong>, bajo las siguientes cláusulas:</p>
+                <p><strong class="text-pink-700">PRIMERA — OBJETO DEL SERVICIO:</strong> LA AGENCIA se compromete a desarrollar y ejecutar para EL CLIENTE el servicio de <strong>${servicio}</strong>, con inicio programado el <strong>${fechaBonita}</strong>, de acuerdo con la línea gráfica, cronograma y objetivos comerciales previamente coordinados.</p>
+                ${bloqueAlcance}
+                <p><strong class="text-pink-700">SEGUNDA — HONORARIOS Y CONDICIONES DE PAGO:</strong> Por los servicios descritos, EL CLIENTE abonará la suma de <strong>S/ ${monto.toFixed(2)}</strong> bajo la modalidad <strong>${modalidad}</strong>. Para servicios por proyecto, el inicio de producción requiere el abono del 50% de adelanto y el 50% restante contra entrega final; para planes mensuales de gestión de redes, el pago se realiza por adelantado al inicio de cada ciclo.</p>
+                <p><strong class="text-pink-700">TERCERA — REVISIONES, APROBACIONES Y INSUMOS:</strong> Cada pieza gráfica o audiovisual incluye hasta dos (2) rondas de correcciones menores sin costo adicional. EL CLIENTE deberá proporcionar oportunamente logotipos, fotos de productos/locales, accesos a redes sociales y aprobaciones del cronograma; retrasos en la entrega de insumos desplazarán proporcionalmente las fechas de publicación.</p>
+                <p><strong class="text-pink-700">CUARTA — DERECHOS DE USO Y PROPIEDAD CREATIVA:</strong> Una vez cancelado el 100% del servicio, EL CLIENTE adquiere los derechos de uso comercial de las piezas finales entregadas (PNG, JPG, PDF o MP4). Los archivos editables nativos no están incluidos salvo pacto expreso. LA AGENCIA podrá exhibir los trabajos realizados en su portafolio comercial.</p>
+                <p><strong class="text-pink-700">QUINTA — PAUTA PUBLICITARIA Y RESULTADOS:</strong> Los honorarios corresponden exclusivamente a la creación y gestión de contenido. Cualquier inversión en pauta pagada (Meta Ads, TikTok Ads o Google Ads) será asumida directamente por EL CLIENTE desde sus propios medios de pago.</p>
+                <p><strong class="text-pink-700">SEXTA — CONFIDENCIALIDAD Y CONFORMIDAD:</strong> LA AGENCIA mantendrá absoluta confidencialidad sobre los accesos, cuentas y estrategias comerciales de EL CLIENTE. En señal de aceptación total, ambas partes firman el presente contrato el <strong>${fechaBonita}</strong>.</p>`;
+            }
+        }
+
+        async function exportarContratoPDF() {
+            inicializarLogoPNGParaPDF();
+            toggleLoader(true, "Generando Contrato PDF...");
+            const element = document.getElementById('contrato-pdf-sheet');
+            const empresa = (document.getElementById('con-empresa')?.value || 'Cliente').replace(/[^a-z0-9]/gi, '_');
+            const tipo = document.getElementById('con-tipo')?.value || 'SOFTWARE';
+
+            const opt = {
+                margin: [0, 0, 0, 0],
+                filename: `Contrato_${tipo}_${empresa}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, logging: false, scrollY: 0 },
+                jsPDF: { unit: 'px', format: [794, Math.max(1123, element.scrollHeight + 16)], orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                toggleLoader(false);
+                toast("Contrato PDF descargado con éxito");
+            }).catch(() => {
+                toggleLoader(false);
+                toast("Error al exportar el contrato", true);
             });
+        }
+
+        // =====================================================
+        // MÓDULO REUNIONES GOOGLE MEET + GOOGLE CALENDAR
+        // =====================================================
+        function calcularTiempoRestanteReunion(fechaStr, horaStr) {
+            if (!fechaStr) return { diffMin: null, badge: 'Sin fecha', badgeCls: 'bg-slate-100 text-slate-600' };
+            const fClean = String(fechaStr).split('T')[0];
+            const hClean = /^\d{2}:\d{2}/.test(String(horaStr || '').trim()) ? String(horaStr).trim().slice(0, 5) : '10:00';
+            const target = new Date(`${fClean}T${hClean}:00`);
+            if (isNaN(target.getTime())) return { diffMin: null, badge: 'Programada', badgeCls: 'bg-slate-100 text-slate-600' };
+
+            const now = new Date();
+            const diffMin = Math.round((target.getTime() - now.getTime()) / 60000);
+
+            if (diffMin < -60) {
+                return { diffMin, badge: 'Finalizada', badgeCls: 'bg-slate-100 text-slate-500' };
+            }
+            if (diffMin <= 0) {
+                return { diffMin, badge: '¡En curso ahora!', badgeCls: 'bg-emerald-100 text-emerald-800' };
+            }
+            if (diffMin <= 15) {
+                return { diffMin, badge: `Faltan ${diffMin} min`, badgeCls: 'bg-rose-100 text-rose-700' };
+            }
+            if (diffMin < 60) {
+                return { diffMin, badge: `Faltan ${diffMin} min`, badgeCls: 'bg-amber-100 text-amber-800' };
+            }
+            const horas = Math.floor(diffMin / 60);
+            const mins = diffMin % 60;
+            if (horas < 24) {
+                return { diffMin, badge: `En ${horas}h${mins > 0 ? ' ' + mins + 'm' : ''}`, badgeCls: 'bg-blue-50 text-blue-700' };
+            }
+            const dias = Math.ceil(horas / 24);
+            return { diffMin, badge: dias === 1 ? 'Mañana' : `En ${dias} días`, badgeCls: 'bg-slate-100 text-slate-700' };
+        }
+
+        function construirMensajeRecordatorioReal(r) {
+            const info = calcularTiempoRestanteReunion(r.fechaReunion, r.horaReunion);
+            const fechaTxt = formatearFechaBonita(r.fechaReunion);
+            const horaTxt = r.horaReunion || 'la hora pactada';
+            const link = r.linkMeet || '';
+
+            if (info.diffMin === null) {
+                return `¡Hola *${r.clienteNombre}*! 😊✨ Te recordamos nuestra reunión sobre *${r.titulo}* 🚀.\n🔗 ${link}\n\n¡Nos vemos pronto! 🙌`;
+            }
+            if (info.diffMin <= 1) {
+                return `¡Hola *${r.clienteNombre}*! 🚀✨ ¡Ya estamos listos y en sala para empezar nuestra reunión sobre *${r.titulo}*!\n\nIngresa aquí al toque:\n🔗 ${link}\n\n¡Te esperamos! 😊🙌`;
+            }
+            if (info.diffMin < 60) {
+                return `¡Hola *${r.clienteNombre}*! ⏳😊 En exactamente *${info.diffMin} minutos* arrancamos nuestra reunión sobre *${r.titulo}* 🚀.\n\nProcuremos ser puntuales para aprovechar cada minuto al máximo:\n🔗 ${link}\n\n¡Nos vemos en un ratito! ✨🙌`;
+            }
+            const horas = Math.floor(info.diffMin / 60);
+            const mins = info.diffMin % 60;
+            if (horas < 24) {
+                const tiempoTxt = `${horas} hora${horas === 1 ? '' : 's'}${mins > 0 ? ` y ${mins} min` : ''}`;
+                return `¡Hola *${r.clienteNombre}*! 😊✨ Te recordamos con mucho gusto que hoy en *${tiempoTxt}* (a las *${horaTxt}*) tenemos nuestra reunión por Google Meet sobre *${r.titulo}* 🚀.\n\nTe dejo el enlace a la mano:\n🔗 ${link}\n\n¡Nos vemos más tardecito! 🙌`;
+            }
+            const dias = Math.ceil(horas / 24);
+            const cuandoTxt = dias === 1 ? `mañana (*${fechaTxt}*)` : `en *${dias} días* (*${fechaTxt}*)`;
+            return `¡Hola *${r.clienteNombre}*! 😊✨ Te recordamos amigablemente que ${cuandoTxt} a las *${horaTxt}* tenemos agendada nuestra reunión sobre *${r.titulo}* 🚀.\n\n🔗 *Enlace Meet:* ${link}\n\n¡Cualquier cosita nos escribes por aquí! Un saludo de *MAS Digital* 🙌`;
+        }
+
+        function abrirRecordatorioDinamicoWsp(idReunion) {
+            const r = globalReuniones.find(x => String(x.id) === String(idReunion));
+            if (!r || !r.clienteCelular) return toast("Esta reunión no tiene celular registrado", true);
+            const msg = construirMensajeRecordatorioReal(r);
+            window.open(buildWhatsAppUrl(r.clienteCelular, msg), '_blank');
         }
 
         function agregarVentajaUI(v = { titulo: '', desc: '' }) {
@@ -3872,15 +4093,17 @@
             globalReuniones.forEach(r => {
                 const fechaTxt = formatearFechaBonita(r.fechaReunion);
                 const celClean = formatWspPhone(r.clienteCelular);
+                const tiempoInfo = calcularTiempoRestanteReunion(r.fechaReunion, r.horaReunion);
                 const msgInv = `¡Hola *${r.clienteNombre}*! 😊 Qué gusto saludarte ✨\n\nYa tenemos todo listo para nuestra reunión por *Google Meet* sobre *${r.titulo}* 🚀:\n📅 *Fecha:* ${fechaTxt}\n⏰ *Hora:* ${r.horaReunion || 'Por confirmar'}\n🔗 *Link de ingreso:* ${r.linkMeet}\n\n¡Nos va a encantar conversar contigo! Un abrazo del equipo de *MAS Digital* 🙌`;
-                const msg10 = `¡Hola *${r.clienteNombre}*! 😊✨ En solo *10 minutitos* arrancamos nuestra reunión sobre *${r.titulo}* 🚀.\n\nTe dejo el enlace a la mano para entrar al toque:\n🔗 ${r.linkMeet}\n\n¡Nos vemos en un ratito! 🙌`;
-                const msg5 = `¡Ya casi empezamos, *${r.clienteNombre}*! ⏳🚀 En *5 minutos* nos conectamos para nuestra reunión de *${r.titulo}* ✨.\n\nProcuremos ser puntuales para aprovechar cada minuto al máximo:\n🔗 ${r.linkMeet}\n\n¡Te esperamos en sala! 😊`;
 
                 list.innerHTML += `
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
                     <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
                         <div>
-                            <h4 class="font-bold text-slate-900 text-sm">${r.titulo}</h4>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h4 class="font-bold text-slate-900 text-sm">${r.titulo}</h4>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${tiempoInfo.badgeCls}">${tiempoInfo.badge}</span>
+                            </div>
                             <p class="text-xs text-slate-500 mt-0.5">${r.clienteNombre} ${r.clienteEmail ? '· ' + r.clienteEmail : ''}</p>
                         </div>
                         <select onchange="cambiarEstadoReunion('${r.id}', this.value)" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 outline-none cursor-pointer">
@@ -3897,8 +4120,7 @@
                     <div class="flex flex-wrap items-center gap-2">
                         ${celClean ? `
                             <a href="${buildWhatsAppUrl(r.clienteCelular, msgInv)}" target="_blank" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition-colors">WSP Link</a>
-                            <a href="${buildWhatsAppUrl(r.clienteCelular, msg10)}" target="_blank" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold rounded-lg transition-colors">Aviso 10m</a>
-                            <a href="${buildWhatsAppUrl(r.clienteCelular, msg5)}" target="_blank" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-semibold rounded-lg transition-colors">Aviso 5m</a>
+                            <button onclick="abrirRecordatorioDinamicoWsp('${r.id}')" class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold rounded-lg transition-colors">Recordatorio (${tiempoInfo.badge})</button>
                         ` : ''}
                         ${r.clienteEmail ? `<button onclick="reenviarCorreoReunion('${r.id}')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition-colors">Reenviar Correo</button>` : ''}
                         <button onclick="eliminarReunion('${r.id}')" class="ml-auto p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors" title="Eliminar"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
