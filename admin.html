@@ -219,7 +219,7 @@
 
     <script>
         // URL DEL BACKEND DE GOOGLE APPS SCRIPT
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbwu7T9A4lDndYPDyqpYdn3HcPkR3raVufGE3hUuhcM2oFPBgAQkc5mqpDhUzbmYtXqOuA/exec";
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbzRyFE54V7c_huSftBPhDYNBetBUD_JmaKqkAGscDRblpfBYPWvks0CcSCkJZurmJA3/exec";
     </script>
 
     <!-- LOADER GLOBAL -->
@@ -440,7 +440,7 @@
                     </div>
 
                     <!-- Listas Rápidas de Acción -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
                         <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
                             <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
                                 <h4 class="font-bold text-sm text-slate-900">Suscripciones por Vencer (Próximos 5 días)</h4>
@@ -455,6 +455,42 @@
                                 <button onclick="switchView('leads')" class="text-xs font-semibold text-blue-600 hover:underline">Ir a Leads</button>
                             </div>
                             <div id="dash-list-leads" class="space-y-2.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- Agenda Operativa: Publicaciones, Grabaciones/Visitas y Reuniones Meet -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900">Días de Publicación (7 días)</h4>
+                                    <p class="text-[11px] text-slate-400">Contenido programado para publicar</p>
+                                </div>
+                                <button onclick="switchView('cronograma')" class="text-xs font-semibold text-blue-600 hover:underline">Cronograma</button>
+                            </div>
+                            <div id="dash-list-publicar" class="space-y-2.5"></div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900">Grabaciones & Visitas (14 días)</h4>
+                                    <p class="text-[11px] text-slate-400">Salidas a grabar y visitas en Calendar</p>
+                                </div>
+                                <button onclick="abrirModalCronograma(null, 'GRABACION')" class="text-xs font-semibold text-orange-600 hover:underline">+ Agendar</button>
+                            </div>
+                            <div id="dash-list-grabaciones" class="space-y-2.5"></div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900">Próximas Reuniones Meet</h4>
+                                    <p class="text-[11px] text-slate-400">Videollamadas agendadas</p>
+                                </div>
+                                <button onclick="switchView('reuniones')" class="text-xs font-semibold text-purple-600 hover:underline">Ver Meet</button>
+                            </div>
+                            <div id="dash-list-reuniones" class="space-y-2.5"></div>
                         </div>
                     </div>
                 </div>
@@ -565,7 +601,7 @@
 
                     <!-- Barra de Filtros del Cronograma -->
                     <div class="bg-white border border-slate-200 rounded-2xl p-4 md:p-5 mb-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-end">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 items-end">
                             <div>
                                 <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Cliente (CRM)</label>
                                 <select id="cro-filtro-cliente" onchange="onCambioFiltroClienteCrono()" class="ui-input text-xs font-semibold">
@@ -576,6 +612,16 @@
                                 <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Proyecto / Plan</label>
                                 <select id="cro-filtro-proyecto" onchange="renderCronograma()" class="ui-input text-xs font-medium">
                                     <option value="ALL">Todos los proyectos</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Actividad</label>
+                                <select id="cro-filtro-tipo" onchange="renderCronograma()" class="ui-input text-xs font-semibold">
+                                    <option value="ALL">Todas las actividades</option>
+                                    <option value="PUBLICACION">Publicaciones</option>
+                                    <option value="GRABACION">Grabaciones / Rodaje</option>
+                                    <option value="VISITA">Visitas al Cliente</option>
+                                    <option value="REUNION_CREATIVA">Planificación</option>
                                 </select>
                             </div>
                             <div>
@@ -731,6 +777,129 @@
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-600 mb-1.5">Agenda / Puntos a Tratar (Opcional)</label>
                                     <textarea id="reu-notas" class="ui-input h-20" placeholder="Ej. Revisión de accesos, cronograma mensual y automatización de mensajes."></textarea>
+                                </div>
+
+                                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5">
+                                    <label class="flex items-center gap-2.5 text-xs font-semibold text-slate-800 cursor-pointer">
+                                        <input type="checkbox" id="reu-agendar-calendar" checked class="w-4 h-4 rounded text-blue-600">
+                                        Agendar en mi Google Calendar e invitar al cliente
+                                    </label>
+                                    <label class="flex items-center gap-2.5 text-xs font-semibold text-slate-800 cursor-pointer">
+                                        <input type="checkbox" id="reu-enviar-correo" checked class="w-4 h-4 rounded text-blue-600">
+                                        Enviar correo corporativo claro con logo + archivo .ics
+                                    </label>
+                                    <div class="pt-1.5 border-t border-slate-200/80">
+                                        <p class="text-[11px] font-semibold text-slate-500 mb-1.5">Notificaciones en Google Calendar:</p>
+                                        <div class="flex flex-wrap gap-3 text-xs text-slate-700 font-medium">
+                                            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" value="30" class="reu-noti-chk rounded"> 30 min</label>
+                                            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" value="10" checked class="reu-noti-chk rounded"> 10 min</label>
+                                            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" value="5" checked class="reu-noti-chk rounded"> 5 min</label>
+                                            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" value="0" class="reu-noti-chk rounded"> Al iniciar</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button onclick="guardarReunion()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-xl shadow-sm transition-colors text-sm flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                    Crear Reunión, Agendar y Enviar Correo
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Columna Derecha: Confirmación Instantánea + Lista de Reuniones -->
+                        <div class="xl:col-span-7 space-y-5">
+                            <!-- Tarjeta Verde Instantánea de Reunión Recién Creada -->
+                            <div id="reu-recien-creada" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-5 shadow-xs">
+                                <div class="flex items-start justify-between gap-3 mb-2">
+                                    <h4 class="font-bold text-emerald-900 text-sm" id="reu-ok-titulo">¡Reunión creada!</h4>
+                                    <button onclick="document.getElementById('reu-recien-creada').classList.add('hidden')" class="text-emerald-700 hover:text-emerald-900 text-xs font-bold">✕</button>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5 mb-3" id="reu-ok-badges"></div>
+                                <div class="flex items-center gap-2 bg-white border border-emerald-200 rounded-xl px-3 py-2 mb-3">
+                                    <a id="reu-ok-link" href="#" target="_blank" class="text-xs font-mono font-semibold text-blue-600 hover:underline truncate flex-1"></a>
+                                    <button onclick="copiarLinkReunionReciente()" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold rounded-lg shrink-0">Copiar</button>
+                                </div>
+                                <div class="flex flex-wrap gap-2" id="reu-ok-acciones"></div>
+                            </div>
+
+                            <!-- Lista de Reuniones -->
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <h3 class="font-bold text-sm text-slate-900">Agenda de Reuniones</h3>
+                                    <span class="text-xs font-bold bg-white border border-slate-200 text-slate-700 px-2.5 py-1 rounded-lg">Total: <span id="reu-total-badge">0</span></span>
+                                </div>
+                                <div id="reuniones-list" class="space-y-3.5"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VISTA 3: COTIZADOR PDF OFICIAL -->
+                <div id="view-cotizador" class="hidden max-w-4xl mx-auto">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.03)] relative overflow-hidden">
+                        <div class="h-1 w-full grad-mas absolute top-0 left-0"></div>
+                        <div class="mb-6 pb-4 border-b border-slate-100 mt-1">
+                            <h3 class="text-lg font-bold text-slate-900">Generador de Cotización Oficial PDF</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Selecciona el cliente (con RUC automático), el sistema o servicio y personaliza la firma antes de descargar.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Cliente (desde CRM)</label>
+                                <select id="pdf-cliente" class="ui-input font-semibold"></select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Sistema SaaS o Servicio Studio</label>
+                                <select id="pdf-producto" class="ui-input font-semibold"></select>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Notas / Condiciones Comerciales (Opcional)</label>
+                                <textarea id="pdf-notas" class="ui-input h-20" placeholder="Ej. Promoción válida hasta fin de mes. Incluye capacitación virtual y soporte por WhatsApp."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Configuración de Firma -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Datos del Firmante (Cotización y Contratos)</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Nombre del Firmante</label>
+                                    <input type="text" id="pdf-firma-nombre" value="Michael Amaya" class="ui-input text-xs font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">DNI</label>
+                                    <input type="text" id="pdf-firma-dni" value="71473447" class="ui-input text-xs font-mono font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Cargo / Empresa</label>
+                                    <input type="text" id="pdf-firma-cargo" value="MAS DIGITAL PERU S.A.C." class="ui-input text-xs">
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-4">
+                                <label class="px-3.5 py-2 bg-white hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 cursor-pointer transition-colors">
+                                    Subir imagen de firma (PNG/JPG)
+                                    <input type="file" id="pdf-firma-img-input" accept="image/*" onchange="cargarImagenFirma(event)" class="hidden">
+                                </label>
+                                <div class="h-12 px-4 bg-white border border-dashed border-slate-300 rounded-xl flex items-center justify-center min-w-[160px]">
+                                    <span id="pdf-firma-empty-hint" class="text-[11px] text-slate-400">Sin imagen de firma</span>
+                                    <img id="pdf-firma-preview-img" src="" alt="Vista previa firma" class="hidden max-h-10 max-w-[150px] object-contain">
+                                </div>
+                                <button id="btn-limpiar-firma" onclick="limpiarImagenFirma()" class="hidden text-xs font-semibold text-rose-600 hover:underline">Quitar firma</button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="generarPDFCotizacion()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition-colors flex items-center gap-2 text-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                Descargar Cotización PDF
+                            </button>
+                            <button onclick="abrirModalProrrateo()" class="bg-white hover:bg-slate-50 text-blue-700 border border-blue-200 font-semibold px-5 py-3 rounded-xl transition-colors text-sm">
+                                Calcular Prorrateo Día 1
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- VISTA 3.2: GENERADOR DE CONTRATOS PDF (SOFTWARE SAAS VS DISEÑO / CONTENT STUDIO) -->
                 <div id="view-contratos" class="hidden w-full">
                     <div class="flex flex-col xl:flex-row gap-6 items-start">
@@ -1540,27 +1709,42 @@
     <!-- MODAL ITEM DE CRONOGRAMA DE CONTENIDO -->
     <div id="modal-cronograma" class="fixed inset-0 bg-slate-900/55 backdrop-blur-[2px] z-[300] hidden items-center justify-center p-4">
         <div class="bg-white p-6 md:p-7 rounded-2xl w-full max-w-lg shadow-2xl modal-enter border border-slate-200 relative max-h-[90vh] overflow-y-auto">
-            <h3 class="font-bold text-lg text-slate-900">Programar Publicación</h3>
-            <p class="text-xs text-slate-500 mt-0.5 mb-5 pb-4 border-b border-slate-100">Registra una pieza en el cronograma de contenido del cliente.</p>
+            <h3 class="font-bold text-lg text-slate-900">Programar Actividad de Contenido</h3>
+            <p class="text-xs text-slate-500 mt-0.5 mb-5 pb-4 border-b border-slate-100">Registra publicaciones, días de grabación o visitas al cliente y sincronízalos con tu Google Calendar.</p>
             <input type="hidden" id="mcro-id">
             <div class="space-y-4 mb-6">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Tipo de Actividad</label>
+                        <select id="mcro-tipo" onchange="onCambioTipoCronoModal()" class="ui-input font-semibold">
+                            <option value="PUBLICACION">Publicación en Redes</option>
+                            <option value="GRABACION">Día de Grabación / Rodaje</option>
+                            <option value="VISITA">Visita Presencial al Cliente</option>
+                            <option value="REUNION_CREATIVA">Planificación Creativa</option>
+                        </select>
+                    </div>
+                    <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Cliente (CRM)</label>
                         <select id="mcro-cliente" onchange="llenarProyectosModalCrono()" class="ui-input font-medium"></select>
                     </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Proyecto Asociado (Opcional)</label>
                         <select id="mcro-proyecto" class="ui-input font-medium"></select>
                     </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Ubicación / Dirección (Para Visita o Grabación)</label>
+                        <input type="text" id="mcro-ubicacion" class="ui-input text-xs" placeholder="Ej. Local del cliente / Consultorio">
+                    </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3.5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Fecha de Publicación</label>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Fecha Programada</label>
                         <input type="date" id="mcro-fecha" class="ui-input font-medium">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Hora Sugerida</label>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Hora</label>
                         <input type="time" id="mcro-hora" class="ui-input" value="18:00">
                     </div>
                 </div>
@@ -1575,6 +1759,7 @@
                             <option value="Instagram / TikTok">Instagram / TikTok</option>
                             <option value="Google Maps">Google Maps</option>
                             <option value="LinkedIn">LinkedIn</option>
+                            <option value="Presencial / Campo">Presencial / Campo</option>
                         </select>
                     </div>
                     <div>
@@ -1585,6 +1770,8 @@
                             <option value="Reel / Video">Reel / Video</option>
                             <option value="Historia (Story)">Historia (Story)</option>
                             <option value="Portada / Banner">Portada / Banner</option>
+                            <option value="Sesión de Grabación">Sesión de Grabación</option>
+                            <option value="Visita Comercial / Técnica">Visita Comercial / Técnica</option>
                         </select>
                     </div>
                     <div>
@@ -1599,17 +1786,24 @@
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Tema / Título de la Pieza</label>
-                    <input type="text" id="mcro-tema" class="ui-input font-semibold" placeholder="Ej. 3 señales para acudir a consulta preventiva">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Tema / Título</label>
+                    <input type="text" id="mcro-tema" class="ui-input font-semibold" placeholder="Ej. Grabación de 4 Reels en consultorio / Post preventivo">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Copy / Objetivo / Indicaciones Creativas</label>
-                    <textarea id="mcro-copy" class="ui-input h-24" placeholder="Escribe el enfoque del texto, llamado a la acción (CTA) o notas de producción..."></textarea>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Copy / Guion / Indicaciones</label>
+                    <textarea id="mcro-copy" class="ui-input h-20" placeholder="Escribe el enfoque del texto, lista de tomas o notas de la visita..."></textarea>
+                </div>
+                <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5">
+                    <label class="flex items-center gap-2.5 text-xs font-semibold text-blue-900 cursor-pointer">
+                        <input type="checkbox" id="mcro-agendar-calendar" checked class="w-4 h-4 rounded text-blue-600">
+                        Sincronizar con mi Google Calendar (con recordatorios automáticos)
+                    </label>
+                    <p class="text-[11px] text-blue-700/80 mt-1">Para grabaciones y visitas crea alerta 1 día antes y 1 hora antes; para publicaciones avisa 30 min antes.</p>
                 </div>
             </div>
             <div class="flex justify-end gap-2.5 pt-3 border-t border-slate-100">
                 <button onclick="cerrarModal('modal-cronograma')" class="px-4 py-2.5 bg-white hover:bg-slate-50 border border-slate-200 transition-colors text-slate-700 font-semibold rounded-xl text-sm">Cancelar</button>
-                <button id="btn-save-cro" onclick="guardarItemCronograma()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 transition-colors text-white font-semibold rounded-xl text-sm shadow-xs">Guardar Publicación</button>
+                <button id="btn-save-cro" onclick="guardarItemCronograma()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 transition-colors text-white font-semibold rounded-xl text-sm shadow-xs">Guardar en Cronograma</button>
             </div>
         </div>
     </div>
@@ -1953,71 +2147,92 @@
             }
         }
 
-        function showConfirm(msg, onOk) {
-            confirmCallback = onOk;
-            document.getElementById('confirm-msg').innerText = msg;
-            const modal = document.getElementById('confirm-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+        function showConfirm(msg, callback) {
+            const m = document.getElementById('confirm-modal');
+            const txt = document.getElementById('confirm-msg');
+            if (txt) txt.innerText = msg || '¿Estás seguro de continuar?';
+            confirmCallback = callback;
+            if (m) {
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
         }
 
         function cerrarModal(id) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.classList.add('hidden');
-            el.classList.remove('flex');
+            const m = document.getElementById(id);
+            if (!m) return;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
         }
 
-        function formatWspPhone(raw) {
-            let digits = String(raw || '').replace(/\D/g, '');
+        function toggleSidebar() {
+            const side = document.getElementById('admin-sidebar');
+            const ov = document.getElementById('sidebar-overlay');
+            if (!side) return;
+            const isClosed = side.classList.contains('-translate-x-full');
+            if (isClosed) {
+                side.classList.remove('-translate-x-full');
+                if (ov) ov.classList.remove('hidden');
+            } else {
+                side.classList.add('-translate-x-full');
+                if (ov) ov.classList.add('hidden');
+            }
+        }
+
+        function formatWspPhone(phone) {
+            let digits = String(phone || '').replace(/\D/g, '');
             if (!digits) return '';
             if (digits.length === 9 && digits.startsWith('9')) digits = '51' + digits;
             return digits;
         }
 
         function buildWhatsAppUrl(phone, text) {
-            const clean = formatWspPhone(phone);
-            if (!clean) return '#';
-            return `https://api.whatsapp.com/send?phone=${clean}&text=${encodeURIComponent(text)}`;
+            const num = formatWspPhone(phone);
+            if (!num) return '';
+            return `https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(text || '')}`;
         }
 
         function copiarTextoSeguro(texto, msgOk = "Copiado al portapapeles") {
+            const ta = document.createElement('textarea');
+            ta.value = texto;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
             try {
-                const ta = document.createElement('textarea');
-                ta.value = texto;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.focus();
-                ta.select();
                 document.execCommand('copy');
-                ta.remove();
                 toast(msgOk);
             } catch (e) {
                 toast("No se pudo copiar automáticamente", true);
             }
-        }
-
-        function mostrarErrorAuth(msg) {
-            const box = document.getElementById('auth-error-msg');
-            if (!box) return;
-            if (msg) {
-                box.innerText = msg;
-                box.classList.remove('hidden');
-            } else {
-                box.innerText = '';
-                box.classList.add('hidden');
-            }
+            document.body.removeChild(ta);
         }
 
         function formatearFechaBonita(fechaStr) {
-            if (!fechaStr) return 'Sin fecha';
-            const clean = String(fechaStr).split('T')[0];
-            const p = clean.split('-');
-            if (p.length !== 3) return clean;
-            const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-            const mIdx = parseInt(p[1], 10) - 1;
-            return `${parseInt(p[2], 10)} ${meses[mIdx] || p[1]} ${p[0]}`;
+            if (!fechaStr) return '—';
+            const clean = String(fechaStr).trim().split('T')[0];
+            if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
+                const [y, m, d] = clean.split('-');
+                return `${d}/${m}/${y}`;
+            }
+            return clean;
+        }
+
+        function calcularDiasRestantesFecha(fechaStr) {
+            if (!fechaStr) return null;
+            const clean = String(fechaStr).trim().split('T')[0];
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(clean)) return null;
+            const [y, m, d] = clean.split('-').map(n => parseInt(n, 10));
+            const target = new Date(y, m - 1, d);
+            const now = new Date();
+            const hoy = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            return Math.round((target.getTime() - hoy.getTime()) / (1000 * 60 * 60 * 24));
+        }
+
+        function obtenerPagadoProyecto(idCon) {
+            return (globalFinanzas || [])
+                .filter(f => f.tipo === 'Ingreso' && String(f.idSuscripcion) === String(idCon))
+                .reduce((acc, f) => acc + (Number(f.monto) || 0), 0);
         }
 
         function inicializarLogoPNGParaPDF() {
@@ -2029,205 +2244,174 @@
                 ctx.lineCap = 'round';
                 ctx.lineJoin = 'round';
 
-                const g1 = ctx.createLinearGradient(32, 30, 100, 110);
-                g1.addColorStop(0, '#2563EB');
-                g1.addColorStop(1, '#8B5CF6');
-                ctx.strokeStyle = g1;
-                ctx.lineWidth = 32;
-                ctx.beginPath();
-                ctx.moveTo(32, 110);
-                ctx.lineTo(32, 65);
-                ctx.arc(66, 65, 34, Math.PI, 0, false);
-                ctx.lineTo(100, 110);
-                ctx.stroke();
+                const g1 = ctx.createLinearGradient(0, 0, 140, 140);
+                g1.addColorStop(0, '#2563EB'); g1.addColorStop(1, '#8B5CF6');
+                ctx.strokeStyle = g1; ctx.lineWidth = 30;
+                ctx.beginPath(); ctx.moveTo(32, 112); ctx.lineTo(32, 65); ctx.arc(66, 65, 34, Math.PI, 0, false); ctx.lineTo(100, 112); ctx.stroke();
 
-                const g2 = ctx.createLinearGradient(100, 30, 168, 110);
-                g2.addColorStop(0, '#8B5CF6');
-                g2.addColorStop(1, '#EC4899');
-                ctx.strokeStyle = g2;
-                ctx.lineWidth = 32;
-                ctx.beginPath();
-                ctx.moveTo(100, 110);
-                ctx.lineTo(100, 65);
-                ctx.arc(134, 65, 34, Math.PI, 0, false);
-                ctx.lineTo(168, 110);
-                ctx.stroke();
+                const g2 = ctx.createLinearGradient(100, 0, 200, 140);
+                g2.addColorStop(0, '#8B5CF6'); g2.addColorStop(1, '#EC4899');
+                ctx.strokeStyle = g2; ctx.lineWidth = 30;
+                ctx.beginPath(); ctx.moveTo(100, 112); ctx.lineTo(100, 65); ctx.arc(134, 65, 34, Math.PI, 0, false); ctx.lineTo(168, 112); ctx.stroke();
 
-                const g3 = ctx.createLinearGradient(209, 13, 249, 53);
-                g3.addColorStop(0, '#EC4899');
-                g3.addColorStop(1, '#F97316');
-                ctx.strokeStyle = g3;
-                ctx.lineWidth = 24;
-                ctx.beginPath();
-                ctx.moveTo(229, 13);
-                ctx.lineTo(229, 53);
-                ctx.moveTo(209, 33);
-                ctx.lineTo(249, 33);
-                ctx.stroke();
+                const g3 = ctx.createLinearGradient(200, 10, 260, 70);
+                g3.addColorStop(0, '#EC4899'); g3.addColorStop(1, '#F97316');
+                ctx.strokeStyle = g3; ctx.lineWidth = 24;
+                ctx.beginPath(); ctx.moveTo(229, 14); ctx.lineTo(229, 54); ctx.moveTo(209, 34); ctx.lineTo(249, 34); ctx.stroke();
 
-                const dataUrl = canvas.toDataURL('image/png');
-                logoBase64Global = dataUrl;
-                const imgCot = document.getElementById('pdf-logo-img');
-                if (imgCot) imgCot.src = dataUrl;
-                const imgCro = document.getElementById('pdf-crono-logo-img');
-                if (imgCro) imgCro.src = dataUrl;
-                const imgCon = document.getElementById('con-logo-img');
-                if (imgCon) imgCon.src = dataUrl;
+                logoBase64Global = canvas.toDataURL('image/png');
+                ['pdf-logo-img', 'pdf-crono-logo-img', 'con-logo-img'].forEach(id => {
+                    const img = document.getElementById(id);
+                    if (img) img.src = logoBase64Global;
+                });
             } catch (e) {}
+        }
+
+        // =====================================================
+        // AUTENTICACIÓN, SESIÓN Y NAVEGACIÓN PRINCIPAL
+        // =====================================================
+        function mostrarErrorAuth(msg) {
+            const box = document.getElementById('auth-error-msg');
+            if (!box) return;
+            if (!msg) {
+                box.classList.add('hidden');
+                box.innerText = '';
+            } else {
+                box.innerText = msg;
+                box.classList.remove('hidden');
+            }
         }
 
         function toggleAuth(mode) {
             mostrarErrorAuth('');
-            const fLogin = document.getElementById('form-login');
+            const fLog = document.getElementById('form-login');
             const fReg = document.getElementById('form-register');
+            if (!fLog || !fReg) return;
             if (mode === 'register') {
-                fLogin.classList.add('hidden');
+                fLog.classList.add('hidden');
                 fReg.classList.remove('hidden');
             } else {
                 fReg.classList.add('hidden');
-                fLogin.classList.remove('hidden');
+                fLog.classList.remove('hidden');
             }
         }
 
-        async function login(event) {
-            if (event && typeof event.preventDefault === 'function') event.preventDefault();
+        function login(e) {
+            if (e && typeof e.preventDefault === 'function') e.preventDefault();
             mostrarErrorAuth('');
-
             const usuario = (document.getElementById('log-user')?.value || '').trim();
             const pass = (document.getElementById('log-pass')?.value || '').trim();
             if (!usuario || !pass) {
-                mostrarErrorAuth("Ingresa tu usuario y contraseña.");
-                return toast("Ingresa tu usuario y contraseña", true);
+                mostrarErrorAuth('Ingresa tu usuario y contraseña.');
+                return;
             }
 
-            const btn = document.getElementById('btn-login-submit');
-            if (btn) btn.disabled = true;
-            toggleLoader(true, "Validando credenciales...");
-
-            try {
-                const response = await fetch(URL_BACKEND, {
-                    method: 'POST',
-                    redirect: 'follow',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ accion: 'loginAdmin', payload: { usuario, pass } })
-                });
-
-                const rawText = await response.text();
-                let res;
-                try {
-                    res = JSON.parse(rawText);
-                } catch (parseErr) {
-                    toggleLoader(false);
-                    if (btn) btn.disabled = false;
-                    const errTxt = "El servidor respondió con un formato no válido. Verifica en Apps Script que la implementación esté publicada para 'Cualquier persona' y sin marcas ``` en Code.gs.";
-                    mostrarErrorAuth(errTxt);
-                    return toast("Respuesta inválida del servidor", true);
-                }
-
-                if (res && res.success) {
-                    currentSession = { token: res.token, user: res.user };
-                    try {
-                        localStorage.setItem('mas_admin_session', JSON.stringify(currentSession));
-                    } catch (storageErr) {
-                        console.warn('localStorage no disponible:', storageErr);
-                    }
-                    if (btn) btn.disabled = false;
-                    showDashboard();
-                } else {
-                    toggleLoader(false);
-                    if (btn) btn.disabled = false;
-                    const errMsg = (res && res.message) ? res.message : "Credenciales incorrectas";
-                    mostrarErrorAuth(errMsg);
-                    toast(errMsg, true);
-                }
-            } catch (err) {
-                toggleLoader(false);
-                if (btn) btn.disabled = false;
-                const netMsg = "Error de conexión con el servidor. Verifica tu internet o la URL del Apps Script.";
-                mostrarErrorAuth(netMsg);
-                toast(netMsg, true);
-            }
-        }
-        window.login = login;
-
-        function registrarAdmin() {
-            const nombres = (document.getElementById('reg-nom').value || '').trim();
-            const apellidos = (document.getElementById('reg-ape').value || '').trim();
-            const email = (document.getElementById('reg-email').value || '').trim();
-            const pass = (document.getElementById('reg-pass').value || '').trim();
-            if (!nombres || !apellidos || !email || !pass) return toast("Completa todos los campos", true);
-
-            toggleLoader(true, "Creando cuenta...");
+            toggleLoader(true, 'Verificando credenciales...');
             fetch(URL_BACKEND, {
                 method: 'POST',
-                body: JSON.stringify({ accion: 'registrarAdmin', payload: { nombres, apellidos, email, pass } })
-            }).then(r => r.json()).then(res => {
+                redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ accion: 'loginAdmin', payload: { usuario, pass } })
+            })
+            .then(r => r.json())
+            .then(res => {
                 toggleLoader(false);
-                if (res.success) {
-                    toast(res.message || "Cuenta creada con éxito");
+                if (res && res.success) {
+                    currentSession = { token: res.token, user: res.user };
+                    try { localStorage.setItem('mas_admin_session', JSON.stringify(currentSession)); } catch (_) {}
+                    showDashboard();
+                } else {
+                    mostrarErrorAuth((res && res.message) ? res.message : 'Credenciales incorrectas.');
+                }
+            })
+            .catch(err => {
+                toggleLoader(false);
+                mostrarErrorAuth('Error de conexión con el servidor. Verifica la URL del backend o tu conexión.');
+                console.error(err);
+            });
+        }
+
+        function registrarAdmin() {
+            mostrarErrorAuth('');
+            const nombres = (document.getElementById('reg-nom')?.value || '').trim();
+            const apellidos = (document.getElementById('reg-ape')?.value || '').trim();
+            const email = (document.getElementById('reg-email')?.value || '').trim();
+            const pass = (document.getElementById('reg-pass')?.value || '').trim();
+            if (!nombres || !apellidos || !email || !pass) {
+                mostrarErrorAuth('Completa todos los campos para crear tu cuenta.');
+                return;
+            }
+
+            toggleLoader(true, 'Creando cuenta...');
+            fetch(URL_BACKEND, {
+                method: 'POST',
+                redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ accion: 'registrarAdmin', payload: { nombres, apellidos, email, pass } })
+            })
+            .then(r => r.json())
+            .then(res => {
+                toggleLoader(false);
+                if (res && res.success) {
+                    toast(res.message || 'Cuenta creada correctamente');
                     toggleAuth('login');
                 } else {
-                    toast(res.message || "No se pudo registrar", true);
+                    mostrarErrorAuth((res && res.message) ? res.message : 'No se pudo registrar la cuenta.');
                 }
-            }).catch(() => {
+            })
+            .catch(() => {
                 toggleLoader(false);
-                toast("Error de conexión", true);
+                mostrarErrorAuth('Error de red al registrar operador.');
             });
         }
 
         function logout() {
-            localStorage.removeItem('mas_admin_session');
             currentSession = null;
-            document.getElementById('dashboard').classList.add('hidden');
-            document.getElementById('auth-box').classList.remove('hidden');
-            document.getElementById('log-pass').value = '';
+            try { localStorage.removeItem('mas_admin_session'); } catch (_) {}
+            document.getElementById('dashboard')?.classList.add('hidden');
+            document.getElementById('auth-box')?.classList.remove('hidden');
+            const passEl = document.getElementById('log-pass');
+            if (passEl) passEl.value = '';
+            toast('Sesión cerrada');
         }
 
         function showDashboard() {
-            document.getElementById('auth-box').classList.add('hidden');
-            document.getElementById('dashboard').classList.remove('hidden');
+            if (!currentSession || !currentSession.user) return;
+            document.getElementById('auth-box')?.classList.add('hidden');
+            document.getElementById('dashboard')?.classList.remove('hidden');
 
             const u = currentSession.user;
-            document.getElementById('user-name-display').innerText = u.nombres || u.usuario;
-            document.getElementById('user-role-display').innerText = u.rol || 'Operador';
-            document.getElementById('user-avatar').innerText = (u.nombres || u.usuario || 'U').charAt(0).toUpperCase();
+            const nom = u.nombres || u.usuario || 'Usuario';
+            const rol = u.rol || 'Operador';
+            document.getElementById('user-avatar').innerText = nom.charAt(0).toUpperCase();
+            document.getElementById('user-name-display').innerText = nom;
+            document.getElementById('user-role-display').innerText = rol;
 
-            const menuSA = document.getElementById('menu-superadmin');
-            if (menuSA) menuSA.classList.toggle('hidden', u.rol !== 'SuperAdmin');
-
-            const filtroFin = document.getElementById('filtro-vendedor-container');
-            if (filtroFin) filtroFin.classList.toggle('hidden', u.rol !== 'SuperAdmin');
-
-            const filtroSus = document.getElementById('filtro-sus-vendedor-container');
-            if (filtroSus) filtroSus.classList.toggle('hidden', u.rol !== 'SuperAdmin');
-
-            const hoy = new Date();
             const hDate = document.getElementById('header-date');
-            if (hDate) hDate.innerText = hoy.toLocaleDateString('es-PE', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+            if (hDate) {
+                hDate.innerText = new Date().toLocaleDateString('es-PE', {
+                    weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+                });
+            }
 
-            inicializarLogoPNGParaPDF();
+            const isSuper = rol === 'SuperAdmin';
+            document.getElementById('menu-superadmin')?.classList.toggle('hidden', !isSuper);
+            document.getElementById('filtro-sus-vendedor-container')?.classList.toggle('hidden', !isSuper);
+            document.getElementById('filtro-vendedor-container')?.classList.toggle('hidden', !isSuper);
+
             setTxTipo('Ingreso');
+            inicializarLogoPNGParaPDF();
             switchView('inicio');
             cargarDataGlobal();
         }
 
-        function toggleSidebar() {
-            const sb = document.getElementById('admin-sidebar');
-            const ov = document.getElementById('sidebar-overlay');
-            if (!sb || !ov) return;
-            const isClosed = sb.classList.contains('-translate-x-full');
-            if (isClosed) {
-                sb.classList.remove('-translate-x-full');
-                ov.classList.remove('hidden');
-            } else {
-                sb.classList.add('-translate-x-full');
-                ov.classList.add('hidden');
-            }
-        }
-
-        function switchView(viewName) {
-            const vistas = ['inicio', 'crm', 'leads', 'suscripciones', 'contenido', 'cronograma', 'reuniones', 'cotizador', 'contratos', 'politicas', 'finanzas', 'productos', 'servicios', 'promo'];
-            const titulos = {
+        function switchView(view) {
+            const views = [
+                'inicio', 'crm', 'leads', 'suscripciones', 'contenido', 'cronograma',
+                'reuniones', 'cotizador', 'contratos', 'politicas', 'finanzas',
+                'productos', 'servicios', 'promo'
+            ];
+            const titles = {
                 inicio: 'Inicio / Resumen',
                 crm: 'Directorio CRM',
                 leads: 'Bandeja Leads',
@@ -2235,290 +2419,305 @@
                 contenido: 'Proyectos de Contenido',
                 cronograma: 'Cronograma de Contenido',
                 reuniones: 'Reuniones Google Meet',
-                cotizador: 'Cotizador PDF Oficial',
-                contratos: 'Generador de Contratos PDF',
+                cotizador: 'Cotizador PDF',
+                contratos: 'Contratos PDF',
                 politicas: 'Políticas Comerciales',
                 finanzas: 'Flujo de Caja',
-                productos: 'Catálogo Sistemas & SaaS',
-                servicios: 'Catálogo Content Studio',
-                promo: 'Ofertas Globales & Contacto'
+                productos: 'Sistemas & SaaS (CMS)',
+                servicios: 'Content Studio (CMS)',
+                promo: 'Ofertas Globales'
             };
 
-            vistas.forEach(v => {
-                const el = document.getElementById('view-' + v);
-                if (el) el.classList.toggle('hidden', v !== viewName);
-                const nav = document.getElementById('nav-' + v);
-                if (nav) {
-                    if (v === viewName) {
-                        nav.className = 'w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] bg-slate-800/90 text-white flex items-center gap-3 transition-colors';
+            views.forEach(v => {
+                const sec = document.getElementById('view-' + v);
+                if (sec) sec.classList.toggle('hidden', v !== view);
+                const btn = document.getElementById('nav-' + v);
+                if (btn) {
+                    if (v === view) {
+                        btn.className = 'w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] bg-slate-800/90 text-white flex items-center gap-3 transition-colors';
                     } else {
-                        nav.className = 'w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400';
+                        btn.className = 'w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400';
                     }
                 }
             });
 
-            const ht = document.getElementById('header-title');
-            if (ht) ht.innerText = titulos[viewName] || 'Panel Administrador';
+            const headerTitle = document.getElementById('header-title');
+            if (headerTitle) headerTitle.innerText = titles[view] || 'Panel Administrador';
 
-            if (window.innerWidth < 768) {
-                const sb = document.getElementById('admin-sidebar');
-                const ov = document.getElementById('sidebar-overlay');
-                if (sb && !sb.classList.contains('-translate-x-full')) {
-                    sb.classList.add('-translate-x-full');
-                    if (ov) ov.classList.add('hidden');
-                }
+            // Cerrar menú lateral en móvil al seleccionar vista
+            const side = document.getElementById('admin-sidebar');
+            const ov = document.getElementById('sidebar-overlay');
+            if (window.innerWidth < 768 && side && !side.classList.contains('-translate-x-full')) {
+                side.classList.add('-translate-x-full');
+                if (ov) ov.classList.add('hidden');
             }
 
-            if (viewName === 'politicas') renderizarLogosPoliticas();
-            if (viewName === 'contratos') inicializarVistaContratos();
-            if (viewName === 'reuniones') inicializarVistaReuniones();
-            if (viewName === 'cronograma') inicializarVistaCronograma();
+            if (view === 'inicio') renderDashboardInicio();
+            else if (view === 'politicas') renderizarLogosPoliticas();
+            else if (view === 'contratos') inicializarVistaContratos();
+            else if (view === 'reuniones') inicializarVistaReuniones();
+            else if (view === 'cronograma') inicializarVistaCronograma();
         }
 
         function cargarDataGlobal() {
-            if (!currentSession) return;
-            toggleLoader(true, "Sincronizando base de datos...");
+            if (!currentSession || !currentSession.user) return;
+            toggleLoader(true, 'Sincronizando datos...');
             fetch(URL_BACKEND, {
                 method: 'POST',
+                redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
                     accion: 'obtenerDashboardAdmin',
                     payload: { usuario: currentSession.user.usuario, token: currentSession.token }
                 })
-            }).then(r => r.json()).then(res => {
+            })
+            .then(r => r.json())
+            .then(res => {
                 toggleLoader(false);
-                if (!res.success) {
-                    toast(res.message || "Sesión expirada", true);
-                    logout();
+                if (!res || !res.success) {
+                    if (res && res.message === 'Sesión inválida.') {
+                        logout();
+                        toast('Tu sesión expiró. Vuelve a iniciar sesión.', true);
+                    } else {
+                        toast((res && res.message) ? res.message : 'Error al sincronizar datos', true);
+                    }
                     return;
                 }
-                globalCRM = res.crm || [];
-                filteredCRM = [...globalCRM];
-                globalLeads = res.leads || [];
-                globalSuscripciones = res.suscripciones || [];
-                globalContenido = res.contenido || [];
-                globalFinanzas = (res.finanzas && res.finanzas.transacciones) ? res.finanzas.transacciones : [];
-                globalProductos = (res.catalogo && res.catalogo.productos) ? res.catalogo.productos : [];
-                globalServicios = (res.catalogo && res.catalogo.servicios) ? res.catalogo.servicios : [];
-                globalReuniones = res.reuniones || [];
-                globalCronograma = res.cronograma || [];
-                dataPromo = res.promo || dataPromo;
 
+                globalCRM = Array.isArray(res.crm) ? res.crm : [];
+                filteredCRM = [...globalCRM];
+                globalLeads = Array.isArray(res.leads) ? res.leads : [];
+                globalSuscripciones = Array.isArray(res.suscripciones) ? res.suscripciones : [];
+                globalContenido = Array.isArray(res.contenido) ? res.contenido : [];
+                globalFinanzas = (res.finanzas && Array.isArray(res.finanzas.transacciones)) ? res.finanzas.transacciones : [];
+                globalProductos = (res.catalogo && Array.isArray(res.catalogo.productos)) ? res.catalogo.productos : [];
+                globalServicios = (res.catalogo && Array.isArray(res.catalogo.servicios)) ? res.catalogo.servicios : [];
+                globalReuniones = Array.isArray(res.reuniones) ? res.reuniones : [];
+                globalCronograma = Array.isArray(res.cronograma) ? res.cronograma : [];
+                if (res.promo) dataPromo = res.promo;
+
+                llenarFiltrosVendedores();
                 renderCRM();
                 renderLeads();
-                llenarFiltrosVendedores();
                 renderSuscripcionesList();
                 renderContenido();
-                renderFinanzasList();
-                renderDashboardInicio();
                 llenarSelectsFinanzas();
-                llenarSelectsCotizadorYPoliticas();
+                renderFinanzasList();
                 renderProductos();
                 renderServicios();
                 renderPromo();
-                inicializarVistaContratos();
+                llenarSelectsCotizadorYPoliticas();
                 inicializarVistaReuniones();
                 inicializarVistaCronograma();
-            }).catch(() => {
+                inicializarVistaContratos();
+                renderDashboardInicio();
+            })
+            .catch(err => {
                 toggleLoader(false);
-                toast("Error al sincronizar datos", true);
+                console.error(err);
+                toast('Error al sincronizar datos con el servidor', true);
             });
         }
 
-        // =====================================================
-        // MÓDULO INICIO / DASHBOARD OPERATIVO & PRORRATEO
-        // =====================================================
-        function calcularDiasRestantesFecha(fechaStr) {
-            if (!fechaStr) return null;
-            const clean = String(fechaStr).split('T')[0];
-            const p = clean.split('-');
-            if (p.length !== 3) return null;
-            const dObj = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
-            const hoy = new Date();
-            const dHoy = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
-            return Math.round((dObj.getTime() - dHoy.getTime()) / (1000 * 60 * 60 * 24));
-        }
-
-        function obtenerPagadoProyecto(idProyecto) {
-            return (globalFinanzas || [])
-                .filter(f => f.tipo === 'Ingreso' && String(f.idSuscripcion) === String(idProyecto))
-                .reduce((acc, f) => acc + (Number(f.monto) || 0), 0);
-        }
-
         function renderDashboardInicio() {
-            // 1. MRR Esperado (normalizado a mensual)
+            // 1. MRR Esperado (Suscripciones activas/aviso normalizadas a mensual)
             let mrr = 0;
-            let activas = 0;
+            let activasCount = 0;
             const porVencer = [];
 
             (globalSuscripciones || []).forEach(s => {
                 if (s.estado !== 'SUSPENDIDO') {
-                    activas++;
+                    activasCount++;
                     const ciclo = Math.max(1, parseInt(s.ciclo || '1', 10));
                     mrr += (Number(s.monto) || 0) / ciclo;
                 }
                 const diff = calcularDiasRestantesFecha(s.proximoPago);
-                if (diff !== null && diff <= 5 && s.estado !== 'SUSPENDIDO') {
+                if (diff !== null && diff <= 5) {
                     porVencer.push({ ...s, diff });
                 }
             });
 
             // 2. Leads sin contactar
-            const leadsNuevos = (globalLeads || []).filter(l => (l.estado || '').toLowerCase() === 'nuevo');
+            const leadsNuevos = (globalLeads || []).filter(l => (l.estado || 'Nuevo') === 'Nuevo');
 
-            // 3. Saldo por cobrar Content Studio
-            let saldoStudio = 0;
-            let proyConSaldo = 0;
+            // 3. Saldo pendiente Content Studio
+            let saldoStudioTotal = 0;
+            let proyectosConSaldo = 0;
             (globalContenido || []).forEach(c => {
                 if (c.estado === 'CANCELADO') return;
+                const total = Number(c.monto) || 0;
                 const pagado = obtenerPagadoProyecto(c.id);
-                const saldo = Math.max(0, (Number(c.monto) || 0) - pagado);
+                const saldo = Math.max(0, total - pagado);
                 if (saldo > 0) {
-                    saldoStudio += saldo;
-                    proyConSaldo++;
+                    saldoStudioTotal += saldo;
+                    proyectosConSaldo++;
                 }
             });
 
             const elMrr = document.getElementById('kpi-mrr');
             if (elMrr) elMrr.innerText = `S/ ${mrr.toFixed(2)}`;
             const elMrrSub = document.getElementById('kpi-mrr-sub');
-            if (elMrrSub) elMrrSub.innerText = `${activas} licencia${activas === 1 ? '' : 's'} activa${activas === 1 ? '' : 's'}`;
-            const elVenc = document.getElementById('kpi-vencer');
-            if (elVenc) elVenc.innerText = porVencer.length;
+            if (elMrrSub) elMrrSub.innerText = `${activasCount} licencia${activasCount === 1 ? '' : 's'} activa${activasCount === 1 ? '' : 's'}`;
+            const elVencer = document.getElementById('kpi-vencer');
+            if (elVencer) elVencer.innerText = porVencer.length;
             const elLeads = document.getElementById('kpi-leads');
             if (elLeads) elLeads.innerText = leadsNuevos.length;
             const elSaldo = document.getElementById('kpi-saldo-studio');
-            if (elSaldo) elSaldo.innerText = `S/ ${saldoStudio.toFixed(2)}`;
+            if (elSaldo) elSaldo.innerText = `S/ ${saldoStudioTotal.toFixed(2)}`;
             const elSaldoSub = document.getElementById('kpi-saldo-studio-sub');
-            if (elSaldoSub) elSaldoSub.innerText = `${proyConSaldo} proyecto${proyConSaldo === 1 ? '' : 's'} con saldo`;
+            if (elSaldoSub) elSaldoSub.innerText = `${proyectosConSaldo} proyecto${proyectosConSaldo === 1 ? '' : 's'} con saldo`;
 
-            // Lista rápida: Suscripciones por vencer
-            const listVenc = document.getElementById('dash-list-vencer');
-            if (listVenc) {
+            // Lista Suscripciones por Vencer
+            const boxVencer = document.getElementById('dash-list-vencer');
+            if (boxVencer) {
+                porVencer.sort((a, b) => a.diff - b.diff);
                 if (porVencer.length === 0) {
-                    listVenc.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">Excelente, no tienes licencias próximas a vencer en los próximos 5 días.</p>';
+                    boxVencer.innerHTML = '<p class="text-xs text-slate-400 py-4 text-center">No hay suscripciones por vencer en los próximos 5 días.</p>';
                 } else {
-                    porVencer.sort((a, b) => a.diff - b.diff);
-                    listVenc.innerHTML = porVencer.slice(0, 6).map(s => {
+                    boxVencer.innerHTML = porVencer.slice(0, 6).map(s => {
                         const cli = globalCRM.find(c => String(c.id) === String(s.idCliente));
-                        const nombre = cli ? cli.empresa : 'Cliente';
-                        const badgeTxt = s.diff < 0 ? `Venció hace ${Math.abs(s.diff)}d` : (s.diff === 0 ? 'Vence HOY' : `En ${s.diff} días`);
-                        const badgeCls = s.diff <= 0 ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-amber-50 text-amber-700 border-amber-200';
-                        const wspUrl = cli && cli.celular
-                            ? buildWhatsAppUrl(cli.celular, `¡Hola ${cli.responsable || cli.empresa}! 😊 Te saludamos de *MAS Digital*. Te recordamos amigablemente que tu plan de *${s.sistema}* (S/ ${Number(s.monto || 0).toFixed(2)}) vence el *${formatearFechaBonita(s.proximoPago)}*. ¡Cualquier cosita nos escribes por aquí! 🙌`)
-                            : '';
+                        const nom = cli ? cli.empresa : 'Cliente';
+                        const badgeTxt = s.diff < 0 ? `Vencida (${Math.abs(s.diff)}d)` : (s.diff === 0 ? 'Vence HOY' : `En ${s.diff}d`);
+                        const wsp = (cli && cli.celular) ? buildWhatsAppUrl(cli.celular, `¡Hola ${cli.responsable || nom}! 😊 Te recordamos de *MAS Digital* que tu suscripción de *${s.sistema}* (S/ ${Number(s.monto || 0).toFixed(2)}) vence el *${formatearFechaBonita(s.proximoPago)}*.`) : '';
                         return `
-                        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
                             <div class="min-w-0">
-                                <p class="text-xs font-bold text-slate-900 truncate">${nombre}</p>
+                                <p class="text-xs font-bold text-slate-900 truncate">${nom}</p>
                                 <p class="text-[11px] text-slate-500 truncate">${s.sistema} · S/ ${Number(s.monto || 0).toFixed(2)}</p>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${badgeCls}">${badgeTxt}</span>
-                                ${wspUrl ? `<a href="${wspUrl}" target="_blank" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded-lg">WSP</a>` : ''}
-                                <button onclick="renovarYCobrarSuscripcion('${s.id}')" class="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold rounded-lg">Cobrar</button>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">${badgeTxt}</span>
+                                ${wsp ? `<a href="${wsp}" target="_blank" class="px-2 py-1 bg-emerald-600 text-white text-[10px] font-bold rounded-lg">WSP</a>` : ''}
+                                <button onclick="renovarYCobrarSuscripcion('${s.id}')" class="px-2 py-1 bg-slate-900 text-white text-[10px] font-bold rounded-lg">Cobrar</button>
                             </div>
                         </div>`;
                     }).join('');
                 }
             }
 
-            // Lista rápida: Leads nuevos
-            const listLeads = document.getElementById('dash-list-leads');
-            if (listLeads) {
+            // Lista Leads Nuevos
+            const boxLeads = document.getElementById('dash-list-leads');
+            if (boxLeads) {
                 if (leadsNuevos.length === 0) {
-                    listLeads.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">No hay leads nuevos pendientes de contactar.</p>';
+                    boxLeads.innerHTML = '<p class="text-xs text-slate-400 py-4 text-center">Todos los leads han sido atendidos.</p>';
                 } else {
-                    listLeads.innerHTML = leadsNuevos.slice(0, 6).map(l => {
-                        const wspUrl = buildWhatsAppUrl(l.celular, `¡Hola ${l.nombre}! 😊 Qué gusto saludarte desde *MAS Digital*. Recibimos tu consulta sobre *${l.requerimiento}*, ¿en qué horario te viene bien conversar? 🚀`);
+                    boxLeads.innerHTML = leadsNuevos.slice(0, 6).map(l => {
+                        const wsp = l.celular ? buildWhatsAppUrl(l.celular, `¡Hola ${l.nombre}! 😊 Te saludamos de *MAS Digital* respecto a tu consulta sobre *${l.requerimiento || 'nuestros servicios'}*.`) : '';
                         return `
-                        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
                             <div class="min-w-0">
                                 <p class="text-xs font-bold text-slate-900 truncate">${l.nombre}</p>
-                                <p class="text-[11px] text-slate-500 truncate">${l.requerimiento || 'Consulta general'}</p>
+                                <p class="text-[11px] text-slate-500 truncate">${l.requerimiento || 'Consulta web'}</p>
                             </div>
-                            <a href="${wspUrl}" target="_blank" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold rounded-lg shrink-0">Contactar</a>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                ${wsp ? `<a href="${wsp}" target="_blank" class="px-2.5 py-1 bg-emerald-600 text-white text-[10px] font-bold rounded-lg">WhatsApp</a>` : ''}
+                            </div>
                         </div>`;
                     }).join('');
                 }
             }
+
+            // Agenda Operativa: Publicaciones (7d) y Grabaciones/Visitas (14d)
+            const boxPub = document.getElementById('dash-list-publicar');
+            const boxGrab = document.getElementById('dash-list-grabaciones');
+            const proxPubs = [];
+            const proxGrabs = [];
+
+            (globalCronograma || []).forEach(it => {
+                const diff = calcularDiasRestantesFecha(it.fechaPub);
+                if (diff === null || diff < 0) return;
+                const tipo = it.tipoActividad || 'PUBLICACION';
+                if (tipo === 'PUBLICACION' && diff <= 7 && it.estado !== 'PUBLICADO') {
+                    proxPubs.push({ ...it, diff });
+                } else if ((tipo === 'GRABACION' || tipo === 'VISITA' || tipo === 'REUNION_CREATIVA') && diff <= 14) {
+                    proxGrabs.push({ ...it, diff });
+                }
+            });
+
+            if (boxPub) {
+                proxPubs.sort((a, b) => (a.fechaPub + a.horaPub).localeCompare(b.fechaPub + b.horaPub));
+                boxPub.innerHTML = proxPubs.length === 0
+                    ? '<p class="text-xs text-slate-400 py-4 text-center">Sin publicaciones pendientes en los próximos 7 días.</p>'
+                    : proxPubs.slice(0, 5).map(it => {
+                        const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
+                        return `
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                            <div class="flex justify-between text-[10px] font-bold text-blue-600 mb-0.5">
+                                <span>${formatearFechaBonita(it.fechaPub)} · ${it.horaPub || ''}</span>
+                                <span>${it.redSocial}</span>
+                            </div>
+                            <p class="text-xs font-bold text-slate-900 truncate">${it.tema}</p>
+                            <p class="text-[11px] text-slate-500 truncate">${cli ? cli.empresa : 'Cliente'} · ${it.formato}</p>
+                        </div>`;
+                    }).join('');
+            }
+
+            if (boxGrab) {
+                proxGrabs.sort((a, b) => (a.fechaPub + a.horaPub).localeCompare(b.fechaPub + b.horaPub));
+                boxGrab.innerHTML = proxGrabs.length === 0
+                    ? '<p class="text-xs text-slate-400 py-4 text-center">Sin grabaciones ni visitas agendadas en los próximos 14 días.</p>'
+                    : proxGrabs.slice(0, 5).map(it => {
+                        const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
+                        return `
+                        <div class="p-2.5 rounded-xl bg-orange-50/50 border border-orange-100">
+                            <div class="flex justify-between text-[10px] font-bold text-orange-700 mb-0.5">
+                                <span>${formatearFechaBonita(it.fechaPub)} · ${it.horaPub || ''}</span>
+                                <span>${it.tipoActividad}</span>
+                            </div>
+                            <p class="text-xs font-bold text-slate-900 truncate">${it.tema}</p>
+                            <p class="text-[11px] text-slate-500 truncate">${cli ? cli.empresa : 'Cliente'}${it.ubicacion ? ' · ' + it.ubicacion : ''}</p>
+                        </div>`;
+                    }).join('');
+            }
+
+            // Próximas Reuniones Meet
+            const boxReu = document.getElementById('dash-list-reuniones');
+            if (boxReu) {
+                const proxReu = (globalReuniones || [])
+                    .filter(r => r.estado === 'PROGRAMADA')
+                    .filter(r => {
+                        const d = calcularDiasRestantesFecha(r.fechaReunion);
+                        return d !== null && d >= 0;
+                    })
+                    .sort((a, b) => (a.fechaReunion + a.horaReunion).localeCompare(b.fechaReunion + b.horaReunion));
+
+                boxReu.innerHTML = proxReu.length === 0
+                    ? '<p class="text-xs text-slate-400 py-4 text-center">No hay reuniones Meet programadas.</p>'
+                    : proxReu.slice(0, 5).map(r => `
+                        <div class="p-2.5 rounded-xl bg-purple-50/50 border border-purple-100 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="text-[10px] font-bold text-purple-700">${formatearFechaBonita(r.fechaReunion)} · ${r.horaReunion || ''}</p>
+                                <p class="text-xs font-bold text-slate-900 truncate">${r.titulo}</p>
+                                <p class="text-[11px] text-slate-500 truncate">${r.clienteNombre}</p>
+                            </div>
+                            ${r.linkMeet ? `<a href="${r.linkMeet}" target="_blank" class="px-2.5 py-1 bg-purple-600 text-white text-[10px] font-bold rounded-lg shrink-0">Meet</a>` : ''}
+                        </div>`).join('');
+            }
         }
 
-        function abrirModalProrrateo() {
-            const fInp = document.getElementById('pro-fecha');
-            if (fInp && !fInp.value) fInp.value = new Date().toISOString().split('T')[0];
-            calcularProrrateoUI();
-            const m = document.getElementById('modal-prorrateo');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function calcularProrrateoDatos() {
-            const mensual = parseFloat(document.getElementById('pro-mensual').value) || 0;
-            const setup = parseFloat(document.getElementById('pro-setup').value) || 0;
-            const fechaStr = document.getElementById('pro-fecha').value || new Date().toISOString().split('T')[0];
-            const p = fechaStr.split('-');
-            const y = parseInt(p[0], 10);
-            const m = parseInt(p[1], 10);
-            const d = parseInt(p[2], 10);
-
-            const diasMes = new Date(y, m, 0).getDate();
-            const diasRestantes = Math.max(1, (diasMes - d) + 1);
-            const valorDiario = mensual / diasMes;
-            const prorrateo = valorDiario * diasRestantes;
-            const totalHoy = prorrateo + setup;
-            const proxFecha = new Date(y, m, 1);
-            const proxStr = `${String(proxFecha.getDate()).padStart(2, '0')}/${String(proxFecha.getMonth() + 1).padStart(2, '0')}/${proxFecha.getFullYear()}`;
-            return { mensual, setup, fechaStr, diasMes, diasRestantes, valorDiario, prorrateo, totalHoy, proxStr };
-        }
-
-        function calcularProrrateoUI() {
-            const r = calcularProrrateoDatos();
-            document.getElementById('pro-res-dias').innerText = `${r.diasRestantes} de ${r.diasMes} días`;
-            document.getElementById('pro-res-diario').innerText = `S/ ${r.valorDiario.toFixed(2)} / día`;
-            document.getElementById('pro-res-prorrateo').innerText = `S/ ${r.prorrateo.toFixed(2)}`;
-            document.getElementById('pro-res-setup').innerText = `S/ ${r.setup.toFixed(2)}`;
-            document.getElementById('pro-res-total').innerText = `S/ ${r.totalHoy.toFixed(2)}`;
-            document.getElementById('pro-res-prox').innerText = `${r.proxStr} (S/ ${r.mensual.toFixed(2)})`;
-        }
-
-        function construirTextoProrrateo() {
-            const r = calcularProrrateoDatos();
-            return `¡Hola! 😊 Te comparto el cálculo justo de inicio (Prorrateo Día 1) de *MAS Digital* 🚀:\n\n` +
-                `📅 *Fecha de inicio:* ${formatearFechaBonita(r.fechaStr)}\n` +
-                `🗓️ *Días del mes actual:* ${r.diasRestantes} de ${r.diasMes} días\n` +
-                `💰 *Prorrateo del mes:* S/ ${r.prorrateo.toFixed(2)}\n` +
-                (r.setup > 0 ? `⚙️ *Implementación (Setup único):* S/ ${r.setup.toFixed(2)}\n` : '') +
-                `✅ *Total a abonar hoy:* S/ ${r.totalHoy.toFixed(2)}\n\n` +
-                `Tu siguiente mensualidad normal (S/ ${r.mensual.toFixed(2)}) será recién el *${r.proxStr}*. ¡Quedamos listos para arrancar! 🙌`;
-        }
-
-        function copiarDesgloseProrrateo() {
-            copiarTextoSeguro(construirTextoProrrateo(), "Desglose de prorrateo copiado");
-        }
-
-        function enviarProrrateoWhatsApp() {
-            const txt = construirTextoProrrateo();
-            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(txt)}`, '_blank');
-        }
+        // Exponer funciones clave en window para botones inline
+        window.login = login;
+        window.toggleAuth = toggleAuth;
 
         // =====================================================
-        // MÓDULO CRM
+        // MÓDULO CRM, BANDEJA LEADS, FILTROS Y PRORRATEO
         // =====================================================
         function buscarCRM() {
-            const q = (document.getElementById('crm-search').value || '').toLowerCase().trim();
-            filteredCRM = globalCRM.filter(c =>
+            const q = (document.getElementById('crm-search')?.value || '').trim().toLowerCase();
+            filteredCRM = (globalCRM || []).filter(c =>
                 (c.empresa || '').toLowerCase().includes(q) ||
                 (c.ruc || '').toLowerCase().includes(q) ||
                 (c.responsable || '').toLowerCase().includes(q) ||
                 (c.celular || '').toLowerCase().includes(q) ||
-                (c.email || '').toLowerCase().includes(q)
+                (c.email || '').toLowerCase().includes(q) ||
+                (c.direccion || '').toLowerCase().includes(q)
             );
             crmPage = 1;
             renderCRM();
         }
 
         function changeCrmPage(delta) {
-            const totalPages = Math.max(1, Math.ceil(filteredCRM.length / crmPerPage));
+            const totalPages = Math.max(1, Math.ceil((filteredCRM || []).length / crmPerPage));
             crmPage = Math.min(totalPages, Math.max(1, crmPage + delta));
             renderCRM();
         }
@@ -2526,50 +2725,56 @@
         function renderCRM() {
             const tb = document.getElementById('crm-table-body');
             if (!tb) return;
-            tb.innerHTML = '';
             const total = filteredCRM.length;
             const totalPages = Math.max(1, Math.ceil(total / crmPerPage));
             if (crmPage > totalPages) crmPage = totalPages;
 
-            const start = (crmPage - 1) * crmPerPage;
-            const slice = filteredCRM.slice(start, start + crmPerPage);
+            const startIdx = (crmPage - 1) * crmPerPage;
+            const pageItems = filteredCRM.slice(startIdx, startIdx + crmPerPage);
 
-            document.getElementById('crm-pagination-info').innerText = total === 0
-                ? 'Mostrando 0 de 0'
-                : `Mostrando ${start + 1} - ${Math.min(start + crmPerPage, total)} de ${total}`;
-            document.getElementById('crm-btn-prev').disabled = crmPage <= 1;
-            document.getElementById('crm-btn-next').disabled = crmPage >= totalPages;
+            const infoEl = document.getElementById('crm-pagination-info');
+            if (infoEl) infoEl.innerText = total === 0 ? 'Mostrando 0 de 0' : `Mostrando ${startIdx + 1}–${Math.min(startIdx + crmPerPage, total)} de ${total}`;
 
-            if (slice.length === 0) {
-                tb.innerHTML = '<tr><td colspan="4" class="p-10 text-center text-slate-400 text-sm">No se encontraron clientes en el directorio.</td></tr>';
+            const btnPrev = document.getElementById('crm-btn-prev');
+            const btnNext = document.getElementById('crm-btn-next');
+            if (btnPrev) btnPrev.disabled = crmPage <= 1;
+            if (btnNext) btnNext.disabled = crmPage >= totalPages;
+
+            tb.innerHTML = '';
+            if (pageItems.length === 0) {
+                tb.innerHTML = '<tr><td colspan="4" class="p-10 text-center text-slate-400 text-sm">No se encontraron clientes en el directorio CRM.</td></tr>';
                 return;
             }
 
-            slice.forEach(c => {
-                const isSA = currentSession && currentSession.user.rol === 'SuperAdmin';
+            pageItems.forEach(c => {
+                const celClean = formatWspPhone(c.celular);
+                const wspUrl = celClean ? buildWhatsAppUrl(c.celular, `¡Hola ${c.responsable || c.empresa}! 😊 Te saludamos del equipo de *MAS Digital*.`) : '';
                 tb.innerHTML += `
                 <tr>
                     <td>
                         <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">${(c.empresa || '?').charAt(0).toUpperCase()}</div>
-                            <div>
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <p class="font-bold text-slate-900 text-sm">${c.empresa}</p>
-                                    ${c.ruc ? `<span class="text-[10px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200 px-1.5 py-0.5 rounded">RUC: ${c.ruc}</span>` : ''}
+                            <div class="w-9 h-9 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">${(c.empresa || '?').charAt(0).toUpperCase()}</div>
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-slate-900 truncate">${c.empresa || 'Sin nombre'}</p>
+                                <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                                    ${c.ruc ? `<span class="text-[10px] font-mono font-semibold bg-blue-50 text-blue-700 border border-blue-100 px-1.5 py-0.5 rounded">RUC: ${c.ruc}</span>` : ''}
+                                    ${c.direccion ? `<span class="text-[11px] text-slate-400 truncate max-w-[220px]">${c.direccion}</span>` : ''}
                                 </div>
-                                <p class="text-xs text-slate-500">${c.direccion || 'Sin dirección'}</p>
                             </div>
                         </div>
                     </td>
-                    <td><p class="font-medium text-slate-700 text-sm">${c.responsable || '-'}</p></td>
                     <td>
-                        <p class="text-xs font-semibold text-slate-800">${c.celular || '-'}</p>
-                        <p class="text-xs text-slate-500">${c.email || '-'}</p>
+                        <p class="text-xs font-semibold text-slate-800">${c.responsable || '—'}</p>
+                    </td>
+                    <td>
+                        <p class="text-xs font-medium text-slate-700">${c.celular || '—'}</p>
+                        <p class="text-[11px] text-slate-400 truncate max-w-[200px]">${c.email || ''}</p>
                     </td>
                     <td class="text-center">
-                        <div class="flex items-center justify-center gap-1.5">
-                            <button onclick="abrirModalCRM('${c.id}')" class="px-2.5 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 rounded-lg transition-colors">Ficha</button>
-                            ${isSA ? `<button onclick="eliminarCRM('${c.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors" title="Eliminar"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>` : ''}
+                        <div class="flex items-center justify-center gap-1">
+                            ${wspUrl ? `<a href="${wspUrl}" target="_blank" title="WhatsApp" class="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg text-[10px] font-bold transition-colors">WSP</a>` : ''}
+                            <button onclick="abrirModalCRM('${c.id}')" title="Editar" class="text-slate-500 hover:text-blue-600 hover:bg-blue-50 p-1.5 rounded-lg transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>
+                            <button onclick="eliminarCRM('${c.id}')" title="Eliminar" class="text-slate-400 hover:text-rose-600 hover:bg-rose-50 p-1.5 rounded-lg transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
                         </div>
                     </td>
                 </tr>`;
@@ -2577,7 +2782,8 @@
         }
 
         function abrirModalCRM(id) {
-            const qa = document.getElementById('crm-quick-actions');
+            const quick = document.getElementById('crm-quick-actions');
+            const avatar = document.getElementById('crm-modal-avatar');
             if (id) {
                 const c = globalCRM.find(x => String(x.id) === String(id));
                 if (!c) return;
@@ -2588,8 +2794,8 @@
                 document.getElementById('mcrm-celular').value = c.celular || '';
                 document.getElementById('mcrm-email').value = c.email || '';
                 document.getElementById('mcrm-direccion').value = c.direccion || '';
-                document.getElementById('crm-modal-avatar').innerText = (c.empresa || '?').charAt(0).toUpperCase();
-                if (qa) qa.classList.remove('hidden');
+                if (avatar) avatar.innerText = (c.empresa || '?').charAt(0).toUpperCase();
+                if (quick) quick.classList.remove('hidden');
             } else {
                 document.getElementById('mcrm-id').value = '';
                 document.getElementById('mcrm-empresa').value = '';
@@ -2598,8 +2804,8 @@
                 document.getElementById('mcrm-celular').value = '';
                 document.getElementById('mcrm-email').value = '';
                 document.getElementById('mcrm-direccion').value = '';
-                document.getElementById('crm-modal-avatar').innerText = '?';
-                if (qa) qa.classList.add('hidden');
+                if (avatar) avatar.innerText = '?';
+                if (quick) quick.classList.add('hidden');
             }
             const m = document.getElementById('modal-crm');
             m.classList.remove('hidden');
@@ -2621,7 +2827,10 @@
             toggleLoader(true, "Guardando cliente...");
             fetch(URL_BACKEND, {
                 method: 'POST',
-                body: JSON.stringify({ accion: 'guardarClienteCRM', payload: { usuario: currentSession.user.usuario, token: currentSession.token, cliente } })
+                body: JSON.stringify({
+                    accion: 'guardarClienteCRM',
+                    payload: { usuario: currentSession.user.usuario, token: currentSession.token, cliente }
+                })
             }).then(r => r.json()).then(res => {
                 if (res.success) {
                     cerrarModal('modal-crm');
@@ -2629,57 +2838,73 @@
                     cargarDataGlobal();
                 } else {
                     toggleLoader(false);
-                    toast(res.message || "Error al guardar", true);
+                    toast(res.message || "Error al guardar cliente", true);
                 }
             }).catch(() => { toggleLoader(false); toast("Error de red", true); });
         }
 
         function eliminarCRM(id) {
-            showConfirm("¿Eliminar este cliente del directorio CRM?", () => {
-                toggleLoader(true);
+            showConfirm("¿Eliminar este cliente del CRM?", () => {
+                toggleLoader(true, "Eliminando cliente...");
                 fetch(URL_BACKEND, {
                     method: 'POST',
-                    body: JSON.stringify({ accion: 'eliminarClienteCRM', payload: { usuario: currentSession.user.usuario, token: currentSession.token, id } })
+                    body: JSON.stringify({
+                        accion: 'eliminarClienteCRM',
+                        payload: { usuario: currentSession.user.usuario, token: currentSession.token, id }
+                    })
                 }).then(r => r.json()).then(res => {
-                    if (res.success) cargarDataGlobal();
-                    else { toggleLoader(false); toast(res.message || "No se pudo eliminar", true); }
+                    if (res.success) {
+                        toast("Cliente eliminado");
+                        cargarDataGlobal();
+                    } else {
+                        toggleLoader(false);
+                        toast(res.message || "Sin permisos para eliminar", true);
+                    }
                 }).catch(() => { toggleLoader(false); toast("Error de red", true); });
             });
         }
 
-        // =====================================================
-        // MÓDULO BANDEJA LEADS
-        // =====================================================
         function renderLeads() {
             const tb = document.getElementById('leads-body');
             if (!tb) return;
             tb.innerHTML = '';
-            if (globalLeads.length === 0) {
+            if (!globalLeads || globalLeads.length === 0) {
                 tb.innerHTML = '<tr><td colspan="5" class="p-10 text-center text-slate-400 text-sm">No hay leads registrados todavía.</td></tr>';
                 return;
             }
             globalLeads.forEach(l => {
-                const wspUrl = l.celular ? buildWhatsAppUrl(l.celular, `¡Hola ${l.nombre}! 😊 Te saludamos de *MAS Digital*. Recibimos tu solicitud sobre *${l.requerimiento}*. ¿Cómo podemos ayudarte? 🚀`) : '';
+                const celClean = formatWspPhone(l.celular);
+                const wspUrl = celClean ? buildWhatsAppUrl(l.celular, `¡Hola ${l.nombre}! 😊 Te saludamos de *MAS Digital*. Recibimos tu consulta sobre *${l.requerimiento || 'nuestros servicios'}*.`) : '';
+                const estCls = {
+                    'Nuevo': 'bg-purple-50 text-purple-700 border-purple-200',
+                    'Contactado': 'bg-blue-50 text-blue-700 border-blue-200',
+                    'En Negociación': 'bg-amber-50 text-amber-700 border-amber-200',
+                    'Cerrado': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                    'Descartado': 'bg-slate-100 text-slate-500 border-slate-200'
+                }[l.estado] || 'bg-slate-100 text-slate-600 border-slate-200';
+
                 tb.innerHTML += `
                 <tr>
-                    <td class="text-xs text-slate-500 font-medium">${l.fecha || '-'}</td>
+                    <td class="text-xs text-slate-500 font-medium">${l.fecha || '—'}</td>
                     <td>
-                        <p class="font-bold text-slate-900 text-sm">${l.nombre}</p>
-                        <p class="text-[11px] text-slate-400">${l.origen || 'Web'}</p>
+                        <p class="text-xs font-bold text-slate-900">${l.nombre || 'Sin nombre'}</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">${l.origen || 'Web'}</p>
                     </td>
                     <td>
-                        <p class="text-xs font-semibold text-slate-800">${l.celular || '-'}</p>
-                        <p class="text-xs text-slate-500">${l.email || '-'}</p>
-                        ${wspUrl ? `<a href="${wspUrl}" target="_blank" class="inline-block mt-1 text-[11px] font-bold text-emerald-600 hover:underline">Escribir por WhatsApp →</a>` : ''}
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-medium text-slate-700">${l.celular || '—'}</span>
+                            ${wspUrl ? `<a href="${wspUrl}" target="_blank" class="px-2 py-0.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded">WSP</a>` : ''}
+                        </div>
+                        <p class="text-[11px] text-slate-400 truncate max-w-[190px]">${l.email || ''}</p>
                     </td>
-                    <td class="text-xs text-slate-700">${l.requerimiento || '-'}</td>
+                    <td class="text-xs text-slate-700">${l.requerimiento || '—'}</td>
                     <td class="text-center">
-                        <select onchange="cambiarEstadoLead('${l.id}', this.value)" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 outline-none cursor-pointer">
-                            <option value="Nuevo" ${l.estado === 'Nuevo' ? 'selected' : ''}>Nuevo</option>
-                            <option value="Contactado" ${l.estado === 'Contactado' ? 'selected' : ''}>Contactado</option>
-                            <option value="Cotizado" ${l.estado === 'Cotizado' ? 'selected' : ''}>Cotizado</option>
-                            <option value="Cerrado" ${l.estado === 'Cerrado' ? 'selected' : ''}>Cerrado</option>
-                            <option value="Descartado" ${l.estado === 'Descartado' ? 'selected' : ''}>Descartado</option>
+                        <select onchange="cambiarEstadoLead('${l.id}', this.value)" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border outline-none cursor-pointer ${estCls}">
+                            <option value="Nuevo" ${l.estado==='Nuevo'?'selected':''}>Nuevo</option>
+                            <option value="Contactado" ${l.estado==='Contactado'?'selected':''}>Contactado</option>
+                            <option value="En Negociación" ${l.estado==='En Negociación'?'selected':''}>En Negociación</option>
+                            <option value="Cerrado" ${l.estado==='Cerrado'?'selected':''}>Cerrado</option>
+                            <option value="Descartado" ${l.estado==='Descartado'?'selected':''}>Descartado</option>
                         </select>
                     </td>
                 </tr>`;
@@ -2687,38 +2912,103 @@
         }
 
         function cambiarEstadoLead(idLead, nuevoEstado) {
-            toggleLoader(true);
+            toggleLoader(true, "Actualizando lead...");
             fetch(URL_BACKEND, {
                 method: 'POST',
-                body: JSON.stringify({ accion: 'actualizarLeadEstado', payload: { usuario: currentSession.user.usuario, token: currentSession.token, idLead, nuevoEstado } })
+                body: JSON.stringify({
+                    accion: 'actualizarLeadEstado',
+                    payload: { usuario: currentSession.user.usuario, token: currentSession.token, idLead, nuevoEstado }
+                })
             }).then(r => r.json()).then(res => {
-                if (res.success) cargarDataGlobal();
-                else { toggleLoader(false); toast("Error al actualizar estado", true); }
+                if (res.success) {
+                    toast("Estado de lead actualizado");
+                    cargarDataGlobal();
+                } else {
+                    toggleLoader(false);
+                    toast("No se pudo actualizar el lead", true);
+                }
             }).catch(() => { toggleLoader(false); toast("Error de red", true); });
         }
 
-        // =====================================================
-        // MÓDULO SUSCRIPCIONES SAAS & LICENCIAS
-        // =====================================================
         function llenarFiltrosVendedores() {
-            const vendedores = Array.from(new Set([
-                ...globalSuscripciones.map(s => s.vendedor).filter(Boolean),
-                ...globalFinanzas.map(f => f.registradoPor).filter(Boolean)
-            ]));
+            const vendedores = new Set();
+            (globalSuscripciones || []).forEach(s => { if (s.vendedor) vendedores.add(s.vendedor); });
+            (globalFinanzas || []).forEach(f => { if (f.registradoPor) vendedores.add(f.registradoPor); });
+
             const selSus = document.getElementById('dash-filtro-sus-vendedor');
             if (selSus) {
                 const prev = selSus.value || 'ALL';
                 selSus.innerHTML = '<option value="ALL">Todas las Licencias</option>';
                 vendedores.forEach(v => selSus.innerHTML += `<option value="${v}">${v}</option>`);
-                selSus.value = prev;
+                selSus.value = Array.from(selSus.options).some(o => o.value === prev) ? prev : 'ALL';
             }
+
             const selFin = document.getElementById('dash-filtro-vendedor');
             if (selFin) {
-                const prevF = selFin.value || 'ALL';
+                const prev = selFin.value || 'ALL';
                 selFin.innerHTML = '<option value="ALL">Ventas Unificadas (Consolidado)</option>';
                 vendedores.forEach(v => selFin.innerHTML += `<option value="${v}">${v}</option>`);
-                selFin.value = prevF;
+                selFin.value = Array.from(selFin.options).some(o => o.value === prev) ? prev : 'ALL';
             }
+        }
+
+        function abrirModalProrrateo() {
+            const fInp = document.getElementById('pro-fecha');
+            if (fInp && !fInp.value) fInp.value = new Date().toISOString().split('T')[0];
+            calcularProrrateoUI();
+            const m = document.getElementById('modal-prorrateo');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function calcularProrrateoUI() {
+            const mensual = parseFloat(document.getElementById('pro-mensual')?.value) || 0;
+            const setup = parseFloat(document.getElementById('pro-setup')?.value) || 0;
+            const fechaStr = document.getElementById('pro-fecha')?.value || new Date().toISOString().split('T')[0];
+            const p = fechaStr.split('-');
+            const y = parseInt(p[0], 10);
+            const m = parseInt(p[1], 10) - 1;
+            const d = parseInt(p[2], 10);
+
+            const diasMes = new Date(y, m + 1, 0).getDate();
+            const diasRestantes = Math.max(1, diasMes - d + 1);
+            const valorDiario = mensual / diasMes;
+            const prorrateo = valorDiario * diasRestantes;
+            const total = prorrateo + setup;
+
+            const proxMesDate = new Date(y, m + 1, 1);
+            const proxStr = proxMesDate.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+            document.getElementById('pro-res-dias').innerText = `${diasRestantes} de ${diasMes} días`;
+            document.getElementById('pro-res-diario').innerText = `S/ ${valorDiario.toFixed(2)} / día`;
+            document.getElementById('pro-res-prorrateo').innerText = `S/ ${prorrateo.toFixed(2)}`;
+            document.getElementById('pro-res-setup').innerText = `S/ ${setup.toFixed(2)}`;
+            document.getElementById('pro-res-total').innerText = `S/ ${total.toFixed(2)}`;
+            document.getElementById('pro-res-prox').innerText = proxStr;
+        }
+
+        function obtenerTextoProrrateo() {
+            const mensual = parseFloat(document.getElementById('pro-mensual')?.value) || 0;
+            const setup = parseFloat(document.getElementById('pro-setup')?.value) || 0;
+            const dias = document.getElementById('pro-res-dias').innerText;
+            const prorrateo = document.getElementById('pro-res-prorrateo').innerText;
+            const total = document.getElementById('pro-res-total').innerText;
+            const prox = document.getElementById('pro-res-prox').innerText;
+            return `¡Hola! 😊 Te comparto el cálculo exacto de ingreso (Prorrateo al Día 1) de *MAS Digital*:\n\n` +
+                `📌 Plan mensual regular: S/ ${mensual.toFixed(2)}\n` +
+                `📅 Días restantes de este mes: ${dias}\n` +
+                `💳 Monto prorrateado: ${prorrateo}\n` +
+                (setup > 0 ? `⚙️ Setup / Implementación única: S/ ${setup.toFixed(2)}\n` : '') +
+                `✅ *Total a abonar hoy:* ${total}\n` +
+                `🗓️ Próxima cuota mensual completa: ${prox}`;
+        }
+
+        function copiarDesgloseProrrateo() {
+            copiarTextoSeguro(obtenerTextoProrrateo(), "Desglose de prorrateo copiado");
+        }
+
+        function enviarProrrateoWhatsApp() {
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(obtenerTextoProrrateo())}`, '_blank');
         }
 
         function renderSuscripcionesList() {
@@ -3796,6 +4086,35 @@
             window.open(buildWhatsAppUrl(r.clienteCelular, msg), '_blank');
         }
 
+        function renderProductos() {
+            const grid = document.getElementById('prod-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            if (!globalProductos || globalProductos.length === 0) {
+                grid.innerHTML = '<div class="col-span-full bg-white border border-slate-200 rounded-2xl p-10 text-center text-slate-400 text-sm">No hay sistemas SaaS registrados en el catálogo.</div>';
+                return;
+            }
+            globalProductos.forEach(p => {
+                let planesCount = 0;
+                try { planesCount = JSON.parse(p.planes || '[]').length; } catch (e) {}
+                grid.innerHTML += `
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-blue-50 text-blue-700">${p.tag || p.icono || 'SaaS'}</span>
+                            <span class="text-[11px] font-semibold text-slate-400">${planesCount} plan${planesCount === 1 ? '' : 'es'}</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-base">${p.titulo}</h4>
+                        <p class="text-xs text-slate-500 mt-1 line-clamp-3">${p.descripcion || ''}</p>
+                    </div>
+                    <div class="flex justify-end gap-2 mt-4 pt-3 border-t border-slate-100">
+                        <button onclick="abrirModalProducto('${p.id}')" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">Editar</button>
+                        <button onclick="eliminarProducto('${p.id}')" class="px-3 py-1.5 text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg">Eliminar</button>
+                    </div>
+                </div>`;
+            });
+        }
+
         function agregarVentajaUI(v = { titulo: '', desc: '' }) {
             const list = document.getElementById('mp-ventajas-list');
             const div = document.createElement('div');
@@ -4319,6 +4638,7 @@
         function obtenerCronogramaFiltrado() {
             const cliId = document.getElementById('cro-filtro-cliente').value;
             const proyId = document.getElementById('cro-filtro-proyecto').value;
+            const tipoVal = document.getElementById('cro-filtro-tipo')?.value || 'ALL';
             const modo = document.getElementById('cro-filtro-modo').value;
             const mesVal = document.getElementById('cro-filtro-mes').value;
             const semVal = document.getElementById('cro-filtro-semana').value;
@@ -4336,6 +4656,7 @@
                 .filter(item => {
                     if (cliId !== 'ALL' && String(item.idCliente) !== String(cliId)) return false;
                     if (proyId !== 'ALL' && String(item.idProyecto) !== String(proyId)) return false;
+                    if (tipoVal !== 'ALL' && (item.tipoActividad || 'PUBLICACION') !== tipoVal) return false;
                     if (estVal !== 'ALL' && item.estado !== estVal) return false;
                     if (modo === 'MENSUAL' && mesVal) {
                         if (!item.fechaPub || !String(item.fechaPub).startsWith(mesVal)) return false;
@@ -4360,7 +4681,7 @@
 
             const total = items.length;
             const posts = items.filter(x => /post|carrusel|portada|historia/i.test(x.formato)).length;
-            const reels = items.filter(x => /reel|video/i.test(x.formato)).length;
+            const reels = items.filter(x => /reel|video|grabación/i.test(x.formato)).length;
             const listos = items.filter(x => x.estado === 'APROBADO' || x.estado === 'PUBLICADO').length;
 
             document.getElementById('cro-kpi-total').innerText = total;
@@ -4370,13 +4691,21 @@
 
             tb.innerHTML = '';
             if (items.length === 0) {
-                tb.innerHTML = '<tr><td colspan="6" class="p-10 text-center text-slate-400 text-sm">No hay publicaciones programadas para este período o filtro.</td></tr>';
+                tb.innerHTML = '<tr><td colspan="6" class="p-10 text-center text-slate-400 text-sm">No hay actividades programadas para este período o filtro.</td></tr>';
                 return;
             }
+
+            const tipoBadgeMap = {
+                'PUBLICACION': { txt: 'Publicación', cls: 'bg-blue-50 text-blue-700 border-blue-200' },
+                'GRABACION': { txt: 'Grabación', cls: 'bg-orange-50 text-orange-700 border-orange-200' },
+                'VISITA': { txt: 'Visita', cls: 'bg-teal-50 text-teal-700 border-teal-200' },
+                'REUNION_CREATIVA': { txt: 'Planificación', cls: 'bg-purple-50 text-purple-700 border-purple-200' }
+            };
 
             items.forEach(item => {
                 const cli = globalCRM.find(c => String(c.id) === String(item.idCliente));
                 const nombreCli = cli ? cli.empresa : 'Sin cliente';
+                const tInfo = tipoBadgeMap[item.tipoActividad || 'PUBLICACION'] || tipoBadgeMap['PUBLICACION'];
                 const estBadge = {
                     'BORRADOR': 'bg-slate-100 text-slate-600 border-slate-200',
                     'EN_DISENO': 'bg-blue-50 text-blue-700 border-blue-200',
@@ -4390,16 +4719,21 @@
                     <td>
                         <p class="text-xs font-bold text-slate-900">${formatearFechaBonita(item.fechaPub)}</p>
                         <p class="text-[11px] text-slate-400 mt-0.5">${item.horaPub || '10:00'}</p>
+                        ${item.calendarEventId ? `<span class="inline-block mt-1 text-[9px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">En Calendar</span>` : ''}
                     </td>
                     <td>
                         <p class="text-xs font-bold text-slate-800">${nombreCli}</p>
-                        <span class="inline-block mt-1 text-[10px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded">${item.redSocial}</span>
+                        <div class="flex flex-wrap gap-1 mt-1">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${tInfo.cls}">${tInfo.txt}</span>
+                            <span class="text-[10px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded">${item.redSocial}</span>
+                        </div>
                     </td>
                     <td>
                         <span class="text-xs font-semibold text-purple-700 bg-purple-50 border border-purple-100 px-2.5 py-1 rounded-md inline-block">${item.formato}</span>
                     </td>
                     <td>
                         <p class="text-xs font-bold text-slate-900">${item.tema}</p>
+                        ${item.ubicacion ? `<p class="text-[10px] font-semibold text-teal-700 mt-0.5">Lugar: ${item.ubicacion}</p>` : ''}
                         ${item.copy ? `<p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2">${item.copy}</p>` : ''}
                     </td>
                     <td class="text-center">
@@ -4421,6 +4755,19 @@
             });
         }
 
+        function onCambioTipoCronoModal() {
+            const tipo = document.getElementById('mcro-tipo').value;
+            const red = document.getElementById('mcro-red');
+            const fmt = document.getElementById('mcro-formato');
+            if (tipo === 'GRABACION') {
+                if (red) red.value = 'Presencial / Campo';
+                if (fmt) fmt.value = 'Sesión de Grabación';
+            } else if (tipo === 'VISITA') {
+                if (red) red.value = 'Presencial / Campo';
+                if (fmt) fmt.value = 'Visita Comercial / Técnica';
+            }
+        }
+
         function llenarProyectosModalCrono() {
             const cliId = document.getElementById('mcro-cliente').value;
             const selProy = document.getElementById('mcro-proyecto');
@@ -4430,9 +4777,14 @@
                 .forEach(p => {
                     selProy.innerHTML += `<option value="${p.id}">${p.servicio}${p.detalle ? ' - ' + p.detalle : ''}</option>`;
                 });
+            const cli = globalCRM.find(c => String(c.id) === String(cliId));
+            const ubInp = document.getElementById('mcro-ubicacion');
+            if (cli && cli.direccion && ubInp && !ubInp.value.trim()) {
+                ubInp.value = cli.direccion;
+            }
         }
 
-        function abrirModalCronograma(id) {
+        function abrirModalCronograma(id, tipoInicial = null) {
             const selCli = document.getElementById('mcro-cliente');
             selCli.innerHTML = '<option value="">Seleccione Cliente CRM...</option>';
             globalCRM.forEach(c => selCli.innerHTML += `<option value="${c.id}">${c.empresa}</option>`);
@@ -4441,9 +4793,11 @@
                 const item = globalCronograma.find(x => String(x.id) === String(id));
                 if (!item) return;
                 document.getElementById('mcro-id').value = item.id;
+                document.getElementById('mcro-tipo').value = item.tipoActividad || 'PUBLICACION';
                 selCli.value = item.idCliente;
                 llenarProyectosModalCrono();
                 document.getElementById('mcro-proyecto').value = item.idProyecto || '';
+                document.getElementById('mcro-ubicacion').value = item.ubicacion || '';
                 document.getElementById('mcro-fecha').value = item.fechaPub || '';
                 document.getElementById('mcro-hora').value = item.horaPub || '18:00';
                 document.getElementById('mcro-red').value = item.redSocial || 'Instagram / Facebook';
@@ -4451,46 +4805,56 @@
                 document.getElementById('mcro-estado').value = item.estado || 'BORRADOR';
                 document.getElementById('mcro-tema').value = item.tema || '';
                 document.getElementById('mcro-copy').value = item.copy || '';
+                document.getElementById('mcro-agendar-calendar').checked = true;
             } else {
-                const filtroCli = document.getElementById('cro-filtro-cliente').value;
+                const filtroCli = document.getElementById('cro-filtro-cliente')?.value || 'ALL';
                 document.getElementById('mcro-id').value = '';
+                document.getElementById('mcro-tipo').value = tipoInicial || 'PUBLICACION';
                 selCli.value = (filtroCli && filtroCli !== 'ALL') ? filtroCli : '';
+                document.getElementById('mcro-ubicacion').value = '';
                 llenarProyectosModalCrono();
                 document.getElementById('mcro-fecha').value = new Date().toISOString().split('T')[0];
-                document.getElementById('mcro-hora').value = '18:00';
+                document.getElementById('mcro-hora').value = (tipoInicial === 'GRABACION' || tipoInicial === 'VISITA') ? '10:00' : '18:00';
                 document.getElementById('mcro-red').value = 'Instagram / Facebook';
                 document.getElementById('mcro-formato').value = 'Post Gráfico';
                 document.getElementById('mcro-estado').value = 'BORRADOR';
                 document.getElementById('mcro-tema').value = '';
                 document.getElementById('mcro-copy').value = '';
+                document.getElementById('mcro-agendar-calendar').checked = true;
+                if (tipoInicial) onCambioTipoCronoModal();
             }
-            document.getElementById('modal-cronograma').classList.replace('hidden', 'flex');
+            const modal = document.getElementById('modal-cronograma');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
         function guardarItemCronograma() {
             const item = {
                 id: document.getElementById('mcro-id').value,
+                tipoActividad: document.getElementById('mcro-tipo').value,
                 idCliente: document.getElementById('mcro-cliente').value,
                 idProyecto: document.getElementById('mcro-proyecto').value,
+                ubicacion: document.getElementById('mcro-ubicacion').value.trim(),
                 fechaPub: document.getElementById('mcro-fecha').value,
                 horaPub: document.getElementById('mcro-hora').value,
                 redSocial: document.getElementById('mcro-red').value,
                 formato: document.getElementById('mcro-formato').value,
                 estado: document.getElementById('mcro-estado').value,
                 tema: document.getElementById('mcro-tema').value.trim(),
-                copy: document.getElementById('mcro-copy').value.trim()
+                copy: document.getElementById('mcro-copy').value.trim(),
+                agendarCalendar: document.getElementById('mcro-agendar-calendar').checked
             };
             if (!item.idCliente || !item.fechaPub || !item.tema) {
-                return toast("Selecciona cliente, fecha y tema de la publicación", true);
+                return toast("Selecciona cliente, fecha y tema", true);
             }
-            toggleLoader(true, "Guardando publicación...");
+            toggleLoader(true, item.agendarCalendar ? "Guardando y agendando en Google Calendar..." : "Guardando actividad...");
             fetch(URL_BACKEND, {
                 method: 'POST',
                 body: JSON.stringify({ accion: 'guardarItemCronograma', payload: { usuario: currentSession.user.usuario, token: currentSession.token, item } })
             }).then(r => r.json()).then(res => {
                 if (res.success) {
                     cerrarModal('modal-cronograma');
-                    toast(res.message || "Publicación guardada");
+                    toast(res.message || "Actividad guardada");
                     cargarDataGlobal();
                 } else {
                     toggleLoader(false);
