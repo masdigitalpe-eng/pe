@@ -219,7 +219,7 @@
 
     <script>
         // URL DEL BACKEND DE GOOGLE APPS SCRIPT
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbzRyFE54V7c_huSftBPhDYNBetBUD_JmaKqkAGscDRblpfBYPWvks0CcSCkJZurmJA3/exec";
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbwF4I3QcyQ_jcRZ8IGcKjlg2rEkKRd3atZHWlowqnNS1RER_sRcpvQcug_kSJE71k1waA/exec";
     </script>
 
     <!-- LOADER GLOBAL -->
@@ -338,6 +338,14 @@
             </div>
 
             <nav class="flex-1 overflow-y-auto py-5 px-3 space-y-0.5">
+                <a href="estudio.html" class="w-full mb-4 px-3 py-2.5 rounded-xl font-bold text-[12px] text-white flex items-center justify-between gap-2 transition-all hover:opacity-95 shadow-sm" style="background: linear-gradient(90deg, #E11D48 0%, #F43F5E 35%, #F97316 75%, #FBBF24 100%);">
+                    <span class="flex items-center gap-2.5">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        MAS Content Studio
+                    </span>
+                    <svg class="w-3.5 h-3.5 shrink-0 opacity-90" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+
                 <p class="text-[10px] font-semibold uppercase tracking-widest mb-2 px-3 mt-1 text-slate-500">Resumen</p>
                 <button onclick="switchView('inicio')" id="nav-inicio" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] bg-slate-800/90 text-white flex items-center gap-3 transition-colors"><svg class="w-[18px] h-[18px] shrink-0 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg> Inicio / Resumen</button>
 
@@ -1000,54 +1008,62 @@
                         <div class="flex-1 w-full bg-slate-800 rounded-2xl p-4 md:p-8 overflow-x-auto flex flex-col items-center shadow-inner">
                             <div id="contrato-pdf-sheet" class="w-[794px] bg-white text-slate-900 shadow-2xl relative overflow-hidden" style="box-sizing: border-box;">
                                 <div class="w-full h-2.5" style="background: linear-gradient(90deg, #2563EB 0%, #7C3AED 45%, #DB2777 80%, #EA580C 100%);"></div>
-                                <div class="p-10 md:p-12">
-                                    <!-- Cabecera -->
-                                    <div class="flex justify-between items-center border-b border-slate-200 pb-5 mb-6">
-                                        <div class="flex items-center gap-3">
+                                <div class="px-11 py-9">
+                                    <!-- Cabecera Ejecutiva -->
+                                    <div class="flex justify-between items-center border-b-2 border-slate-900 pb-5 mb-6">
+                                        <div class="flex items-center gap-3.5">
                                             <img id="con-logo-img" src="" width="76" height="40" alt="MAS Digital" style="display:block;width:76px;height:40px;object-fit:contain;">
                                             <div>
                                                 <div class="flex items-baseline leading-none">
-                                                    <span style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:22px;color:#0F172A;letter-spacing:-0.8px;">MAS</span>
-                                                    <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:22px;color:#0F172A;letter-spacing:-0.8px;margin-left:4px;">Digital</span>
+                                                    <span style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:23px;color:#0F172A;letter-spacing:-0.8px;">MAS</span>
+                                                    <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:23px;color:#0F172A;letter-spacing:-0.8px;margin-left:4px;">Digital</span>
                                                     <span style="display:inline-block;width:6px;height:6px;background-color:#EA580C;border-radius:50%;margin-left:3px;"></span>
                                                 </div>
-                                                <p class="text-[10px] text-slate-500 font-semibold uppercase tracking-widest mt-0.5">MAS DIGITAL PERU S.A.C. · Huancayo, Perú</p>
+                                                <p class="text-[9.5px] text-slate-500 font-bold uppercase tracking-widest mt-1">MAS DIGITAL PERU S.A.C. · Software & Agencia Creativa</p>
                                             </div>
                                         </div>
                                         <div class="text-right">
                                             <span id="con-badge-tipo" class="bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider inline-block">CONTRATO DE SOFTWARE SAAS</span>
-                                            <p class="text-[11px] font-semibold text-slate-500 mt-1" id="con-doc-fecha">Fecha: --/--/----</p>
+                                            <p class="text-[10px] font-mono font-bold text-slate-400 mt-1" id="con-doc-codigo">N° CTR-2026-001</p>
+                                            <p class="text-[11px] font-semibold text-slate-600 mt-0.5" id="con-doc-fecha">Fecha: --/--/----</p>
                                         </div>
                                     </div>
 
-                                    <!-- Cuerpo Editable del Contrato -->
-                                    <div id="contrato-doc-body" class="text-[11.5px] leading-relaxed text-slate-700 space-y-4 text-justify editable" contenteditable="true"></div>
+                                    <!-- Cuadro Resumen Ejecutivo del Contrato -->
+                                    <div id="contrato-resumen-box" class="mb-6"></div>
+
+                                    <!-- Cuerpo Editable del Contrato (10 Cláusulas Completas) -->
+                                    <div id="contrato-doc-body" class="text-[11px] leading-[1.65] text-slate-700 space-y-3.5 text-justify editable" contenteditable="true"></div>
 
                                     <!-- Bloque Doble de Firmas -->
-                                    <div class="grid grid-cols-2 gap-10 mt-12 pt-4">
-                                        <div class="text-center">
-                                            <div class="h-16 flex items-end justify-center pb-1">
-                                                <img id="con-firma-mas-img" src="" alt="Firma MAS Digital" class="hidden max-h-14 max-w-[180px] object-contain mx-auto">
+                                    <div class="mt-10 pt-5 border-t border-slate-200">
+                                        <p class="text-[10.5px] text-slate-500 text-center mb-6 italic" id="con-ciudad-fecha">Suscrito en la ciudad de Huancayo, Perú, en señal de plena conformidad.</p>
+                                        <div class="grid grid-cols-2 gap-10">
+                                            <div class="bg-slate-50/70 border border-slate-200 rounded-xl p-4 text-center">
+                                                <div class="h-16 flex items-end justify-center pb-1">
+                                                    <img id="con-firma-mas-img" src="" alt="Firma MAS Digital" class="hidden max-h-14 max-w-[180px] object-contain mx-auto">
+                                                </div>
+                                                <div class="border-t border-slate-400 pt-2">
+                                                    <p class="text-xs font-extrabold text-slate-900 uppercase" id="con-firma-mas-nom">MICHAEL AMAYA</p>
+                                                    <p class="text-[10px] font-semibold text-slate-600">DNI: <span id="con-firma-mas-dni">71473447</span></p>
+                                                    <p class="text-[9.5px] font-bold text-blue-700 uppercase mt-0.5">EL PROVEEDOR — MAS DIGITAL PERU S.A.C.</p>
+                                                </div>
                                             </div>
-                                            <div class="border-t border-slate-400 pt-2">
-                                                <p class="text-xs font-bold text-slate-900 uppercase" id="con-firma-mas-nom">MICHAEL AMAYA</p>
-                                                <p class="text-[10px] font-semibold text-slate-600">DNI: <span id="con-firma-mas-dni">71473447</span></p>
-                                                <p class="text-[10px] font-bold text-blue-700 uppercase mt-0.5">EL PROVEEDOR — MAS DIGITAL</p>
-                                            </div>
-                                        </div>
-                                        <div class="text-center">
-                                            <div class="h-16"></div>
-                                            <div class="border-t border-slate-400 pt-2">
-                                                <p class="text-xs font-bold text-slate-900 uppercase" id="con-firma-cli-rep">REPRESENTANTE DEL CLIENTE</p>
-                                                <p class="text-[10px] font-semibold text-slate-600" id="con-firma-cli-ruc">RUC / DNI: —</p>
-                                                <p class="text-[10px] font-bold text-slate-700 uppercase mt-0.5" id="con-firma-cli-emp">EL CLIENTE</p>
+                                            <div class="bg-slate-50/70 border border-slate-200 rounded-xl p-4 text-center">
+                                                <div class="h-16"></div>
+                                                <div class="border-t border-slate-400 pt-2">
+                                                    <p class="text-xs font-extrabold text-slate-900 uppercase" id="con-firma-cli-rep">REPRESENTANTE DEL CLIENTE</p>
+                                                    <p class="text-[10px] font-semibold text-slate-600" id="con-firma-cli-ruc">RUC / DNI: —</p>
+                                                    <p class="text-[9.5px] font-bold text-slate-700 uppercase mt-0.5" id="con-firma-cli-emp">EL CLIENTE</p>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="bg-[#0F172A] px-10 py-3.5 flex justify-between items-center text-[10px] text-slate-300 font-semibold">
+                                <div class="bg-[#0F172A] px-11 py-3.5 flex justify-between items-center text-[10px] text-slate-300 font-semibold">
                                     <span>MAS DIGITAL PERU S.A.C. · www.masdigital.pe</span>
-                                    <span>Soporte y Contacto: +51 929 389 268</span>
+                                    <span>Documento Legal Corporativo</span>
+                                    <span>Soporte Oficial: +51 929 389 268</span>
                                 </div>
                             </div>
                         </div>
@@ -2218,6 +2234,39 @@
             return clean;
         }
 
+        function normalizarHoraInput(horaVal) {
+            if (!horaVal) return '10:00';
+            const str = String(horaVal).trim();
+            const m = str.match(/(\d{1,2}):(\d{2})/);
+            if (m) {
+                const hh = String(parseInt(m[1], 10)).padStart(2, '0');
+                return `${hh}:${m[2]}`;
+            }
+            return '10:00';
+        }
+
+        function formatearHoraBonita(horaVal) {
+            if (!horaVal) return '—';
+            const norm = normalizarHoraInput(horaVal);
+            const parts = norm.split(':');
+            let hh = parseInt(parts[0], 10);
+            const mm = parts[1] || '00';
+            if (isNaN(hh)) return '—';
+            const ampm = hh >= 12 ? 'PM' : 'AM';
+            const h12 = hh % 12 === 0 ? 12 : hh % 12;
+            return `${String(h12).padStart(2, '0')}:${mm} ${ampm}`;
+        }
+
+        function obtenerPartesFechaCorta(fechaStr) {
+            const meses = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+            const clean = String(fechaStr || '').trim().split('T')[0];
+            if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
+                const [y, m, d] = clean.split('-');
+                return { dia: d, mes: meses[parseInt(m, 10) - 1] || 'MES' };
+            }
+            return { dia: '--', mes: '---' };
+        }
+
         function calcularDiasRestantesFecha(fechaStr) {
             if (!fechaStr) return null;
             const clean = String(fechaStr).trim().split('T')[0];
@@ -2635,37 +2684,60 @@
             });
 
             if (boxPub) {
-                proxPubs.sort((a, b) => (a.fechaPub + a.horaPub).localeCompare(b.fechaPub + b.horaPub));
+                proxPubs.sort((a, b) => (a.fechaPub + ' ' + normalizarHoraInput(a.horaPub)).localeCompare(b.fechaPub + ' ' + normalizarHoraInput(b.horaPub)));
                 boxPub.innerHTML = proxPubs.length === 0
-                    ? '<p class="text-xs text-slate-400 py-4 text-center">Sin publicaciones pendientes en los próximos 7 días.</p>'
+                    ? '<p class="text-xs text-slate-400 py-6 text-center">Sin publicaciones pendientes en los próximos 7 días.</p>'
                     : proxPubs.slice(0, 5).map(it => {
                         const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
+                        const pf = obtenerPartesFechaCorta(it.fechaPub);
+                        const cuando = it.diff === 0 ? 'Hoy' : (it.diff === 1 ? 'Mañana' : `En ${it.diff}d`);
                         return `
-                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                            <div class="flex justify-between text-[10px] font-bold text-blue-600 mb-0.5">
-                                <span>${formatearFechaBonita(it.fechaPub)} · ${it.horaPub || ''}</span>
-                                <span>${it.redSocial}</span>
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50/80 hover:bg-blue-50/40 border border-slate-200/80 transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-white border border-blue-200 flex flex-col items-center justify-center shrink-0 shadow-2xs">
+                                <span class="text-sm font-black text-blue-700 leading-none">${pf.dia}</span>
+                                <span class="text-[9px] font-bold text-slate-400 uppercase mt-0.5">${pf.mes}</span>
                             </div>
-                            <p class="text-xs font-bold text-slate-900 truncate">${it.tema}</p>
-                            <p class="text-[11px] text-slate-500 truncate">${cli ? cli.empresa : 'Cliente'} · ${it.formato}</p>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center justify-between gap-1.5 mb-1">
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100/80 text-blue-700 truncate">${it.redSocial}</span>
+                                    <span class="text-[10px] font-semibold text-slate-500 shrink-0">${formatearHoraBonita(it.horaPub)} · ${cuando}</span>
+                                </div>
+                                <p class="text-xs font-bold text-slate-900 truncate">${it.tema}</p>
+                                <p class="text-[11px] text-slate-500 truncate mt-0.5">${cli ? cli.empresa : 'Cliente'} · ${it.formato}</p>
+                            </div>
                         </div>`;
                     }).join('');
             }
 
             if (boxGrab) {
-                proxGrabs.sort((a, b) => (a.fechaPub + a.horaPub).localeCompare(b.fechaPub + b.horaPub));
+                proxGrabs.sort((a, b) => (a.fechaPub + ' ' + normalizarHoraInput(a.horaPub)).localeCompare(b.fechaPub + ' ' + normalizarHoraInput(b.horaPub)));
+                const tipoLabel = {
+                    'GRABACION': { txt: 'Grabación', cls: 'bg-orange-100 text-orange-800 border-orange-200' },
+                    'VISITA': { txt: 'Visita', cls: 'bg-teal-100 text-teal-800 border-teal-200' },
+                    'REUNION_CREATIVA': { txt: 'Planificación', cls: 'bg-purple-100 text-purple-800 border-purple-200' }
+                };
                 boxGrab.innerHTML = proxGrabs.length === 0
-                    ? '<p class="text-xs text-slate-400 py-4 text-center">Sin grabaciones ni visitas agendadas en los próximos 14 días.</p>'
+                    ? '<p class="text-xs text-slate-400 py-6 text-center">Sin grabaciones ni visitas agendadas en los próximos 14 días.</p>'
                     : proxGrabs.slice(0, 5).map(it => {
                         const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
+                        const pf = obtenerPartesFechaCorta(it.fechaPub);
+                        const tl = tipoLabel[it.tipoActividad] || tipoLabel['GRABACION'];
+                        const cuando = it.diff === 0 ? 'Hoy' : (it.diff === 1 ? 'Mañana' : `En ${it.diff}d`);
                         return `
-                        <div class="p-2.5 rounded-xl bg-orange-50/50 border border-orange-100">
-                            <div class="flex justify-between text-[10px] font-bold text-orange-700 mb-0.5">
-                                <span>${formatearFechaBonita(it.fechaPub)} · ${it.horaPub || ''}</span>
-                                <span>${it.tipoActividad}</span>
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-orange-50/40 hover:bg-orange-50/80 border border-orange-200/70 transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-white border border-orange-200 flex flex-col items-center justify-center shrink-0 shadow-2xs">
+                                <span class="text-sm font-black text-orange-600 leading-none">${pf.dia}</span>
+                                <span class="text-[9px] font-bold text-slate-400 uppercase mt-0.5">${pf.mes}</span>
                             </div>
-                            <p class="text-xs font-bold text-slate-900 truncate">${it.tema}</p>
-                            <p class="text-[11px] text-slate-500 truncate">${cli ? cli.empresa : 'Cliente'}${it.ubicacion ? ' · ' + it.ubicacion : ''}</p>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center justify-between gap-1.5 mb-1">
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${tl.cls}">${tl.txt}</span>
+                                    <span class="text-[10px] font-semibold text-slate-600 shrink-0">${formatearHoraBonita(it.horaPub)} · ${cuando}</span>
+                                </div>
+                                <p class="text-xs font-bold text-slate-900 truncate">${it.tema}</p>
+                                <p class="text-[11px] text-slate-600 truncate mt-0.5">${cli ? cli.empresa : 'Cliente'}${it.ubicacion ? ' · ' + it.ubicacion : ''}</p>
+                            </div>
+                            <button onclick="abrirModalCronograma('${it.id}')" class="text-[10px] font-bold text-orange-700 hover:underline shrink-0 self-center">Ver</button>
                         </div>`;
                     }).join('');
             }
@@ -2679,19 +2751,30 @@
                         const d = calcularDiasRestantesFecha(r.fechaReunion);
                         return d !== null && d >= 0;
                     })
-                    .sort((a, b) => (a.fechaReunion + a.horaReunion).localeCompare(b.fechaReunion + b.horaReunion));
+                    .sort((a, b) => (a.fechaReunion + ' ' + normalizarHoraInput(a.horaReunion)).localeCompare(b.fechaReunion + ' ' + normalizarHoraInput(b.horaReunion)));
 
                 boxReu.innerHTML = proxReu.length === 0
-                    ? '<p class="text-xs text-slate-400 py-4 text-center">No hay reuniones Meet programadas.</p>'
-                    : proxReu.slice(0, 5).map(r => `
-                        <div class="p-2.5 rounded-xl bg-purple-50/50 border border-purple-100 flex items-center justify-between gap-2">
-                            <div class="min-w-0">
-                                <p class="text-[10px] font-bold text-purple-700">${formatearFechaBonita(r.fechaReunion)} · ${r.horaReunion || ''}</p>
-                                <p class="text-xs font-bold text-slate-900 truncate">${r.titulo}</p>
-                                <p class="text-[11px] text-slate-500 truncate">${r.clienteNombre}</p>
+                    ? '<p class="text-xs text-slate-400 py-6 text-center">No hay reuniones Meet programadas.</p>'
+                    : proxReu.slice(0, 5).map(r => {
+                        const pf = obtenerPartesFechaCorta(r.fechaReunion);
+                        const tInfo = calcularTiempoRestanteReunion(r.fechaReunion, r.horaReunion);
+                        return `
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-purple-50/40 hover:bg-purple-50/80 border border-purple-200/70 transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-white border border-purple-200 flex flex-col items-center justify-center shrink-0 shadow-2xs">
+                                <span class="text-sm font-black text-purple-700 leading-none">${pf.dia}</span>
+                                <span class="text-[9px] font-bold text-slate-400 uppercase mt-0.5">${pf.mes}</span>
                             </div>
-                            ${r.linkMeet ? `<a href="${r.linkMeet}" target="_blank" class="px-2.5 py-1 bg-purple-600 text-white text-[10px] font-bold rounded-lg shrink-0">Meet</a>` : ''}
-                        </div>`).join('');
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center justify-between gap-1.5 mb-1">
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded ${tInfo.badgeCls}">${tInfo.badge}</span>
+                                    <span class="text-[10px] font-semibold text-slate-600 shrink-0">${formatearHoraBonita(r.horaReunion)}</span>
+                                </div>
+                                <p class="text-xs font-bold text-slate-900 truncate">${r.titulo}</p>
+                                <p class="text-[11px] text-slate-500 truncate mt-0.5">${r.clienteNombre}</p>
+                            </div>
+                            ${r.linkMeet ? `<a href="${r.linkMeet}" target="_blank" class="px-2.5 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-[10px] font-bold rounded-lg shrink-0 self-center">Meet</a>` : ''}
+                        </div>`;
+                    }).join('');
             }
         }
 
@@ -3946,7 +4029,17 @@
                     : 'bg-pink-50 text-pink-700 border border-pink-200 px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider inline-block';
             }
             const docFecha = document.getElementById('con-doc-fecha');
-            if (docFecha) docFecha.innerText = 'Fecha: ' + fechaBonita;
+            if (docFecha) docFecha.innerText = 'Fecha de suscripción: ' + fechaBonita;
+
+            const docCod = document.getElementById('con-doc-codigo');
+            if (docCod) {
+                const pref = tipo === 'SOFTWARE' ? 'SAAS' : 'STDO';
+                const yr = (fecha || '2026').slice(0, 4);
+                docCod.innerText = `N° CTR-${pref}-${yr}`;
+            }
+
+            const ciudadFecha = document.getElementById('con-ciudad-fecha');
+            if (ciudadFecha) ciudadFecha.innerText = `Suscrito en la ciudad de Huancayo, Perú, el ${fechaBonita}, en dos ejemplares de igual tenor y validez legal.`;
 
             const fMasImg = document.getElementById('con-firma-mas-img');
             if (fMasImg) {
@@ -3963,35 +4056,93 @@
             document.getElementById('con-firma-cli-ruc').innerText = 'RUC / DNI: ' + ruc;
             document.getElementById('con-firma-cli-emp').innerText = 'EL CLIENTE — ' + empresa.toUpperCase();
 
+            // Cuadro Resumen Ejecutivo
+            const resBox = document.getElementById('contrato-resumen-box');
+            const accentHex = tipo === 'SOFTWARE' ? '#2563EB' : '#DB2777';
+            if (resBox) {
+                resBox.innerHTML = `
+                <div class="grid grid-cols-2 gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4 text-[10.5px]">
+                    <div class="space-y-1">
+                        <p class="text-[9px] font-black uppercase tracking-widest" style="color:${accentHex};">Datos de El Proveedor</p>
+                        <p class="font-bold text-slate-900">MAS DIGITAL PERU S.A.C.</p>
+                        <p class="text-slate-600">Representante: <strong class="text-slate-800">${firmanteNom}</strong> (DNI ${firmanteDni})</p>
+                        <p class="text-slate-600">Sede: Huancayo, Junín, Perú · Soporte: +51 929 389 268</p>
+                    </div>
+                    <div class="space-y-1 border-l border-slate-200 pl-4">
+                        <p class="text-[9px] font-black uppercase tracking-widest text-slate-500">Datos de El Cliente</p>
+                        <p class="font-bold text-slate-900">${empresa}</p>
+                        <p class="text-slate-600">RUC / DNI: <strong class="font-mono text-slate-800">${ruc}</strong> · Rep.: ${rep}</p>
+                        <p class="text-slate-600">Domicilio: ${dir}</p>
+                    </div>
+                    <div class="col-span-2 grid grid-cols-4 gap-2 pt-3 mt-1 border-t border-slate-200">
+                        <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-2">
+                            <span class="block text-[8.5px] font-bold uppercase text-slate-400">Servicio / Sistema</span>
+                            <strong class="text-[10.5px] text-slate-900 leading-tight block mt-0.5">${servicio}</strong>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-2">
+                            <span class="block text-[8.5px] font-bold uppercase text-slate-400">Inversión</span>
+                            <strong class="text-[11px] block mt-0.5" style="color:${accentHex};">S/ ${monto.toFixed(2)}</strong>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-2">
+                            <span class="block text-[8.5px] font-bold uppercase text-slate-400">Modalidad</span>
+                            <strong class="text-[10.5px] text-slate-900 block mt-0.5">${modalidad}</strong>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-2">
+                            <span class="block text-[8.5px] font-bold uppercase text-slate-400">${tipo === 'SOFTWARE' ? 'Setup Inicial' : 'Fecha de Inicio'}</span>
+                            <strong class="text-[10.5px] text-slate-900 block mt-0.5">${tipo === 'SOFTWARE' ? (setup > 0 ? 'S/ ' + setup.toFixed(2) : 'Exonerado / S/ 0.00') : fechaBonita}</strong>
+                        </div>
+                    </div>
+                </div>`;
+            }
+
             const body = document.getElementById('contrato-doc-body');
             if (!body) return;
 
             const bloqueAlcance = alcance
-                ? `<div class="bg-slate-50 border border-slate-200 rounded-lg p-3 my-2"><strong class="text-slate-900">Detalle / Entregables acordados:</strong><br>${alcance.replace(/\n/g, '<br>')}</div>`
+                ? `<div class="bg-slate-50 border-l-4 rounded-r-lg p-3 my-2" style="border-left-color:${accentHex};"><strong class="text-slate-900 block mb-1">ANEXO DE ALCANCE Y ENTREGABLES ESPECÍFICOS:</strong>${alcance.replace(/\n/g, '<br>')}</div>`
                 : '';
+
+            const clausula = (num, titulo, contenido) => `
+                <div class="pl-3 border-l-2 border-slate-200">
+                    <p><strong style="color:${accentHex};" class="uppercase tracking-wide">${num} — ${titulo}:</strong> ${contenido}</p>
+                </div>`;
 
             if (tipo === 'SOFTWARE') {
                 body.innerHTML = `
-                <h1 class="text-center font-black text-slate-900 text-[15px] uppercase tracking-wide mb-3">CONTRATO DE LICENCIA DE USO DE SOFTWARE (SaaS) Y SOPORTE TÉCNICO</h1>
-                <p>Conste por el presente documento el Contrato de Prestación de Servicios Tecnológicos que celebran, de una parte <strong>MAS DIGITAL PERU S.A.C.</strong>, representado por <strong>${firmanteNom}</strong> con DNI <strong>${firmanteDni}</strong>, domiciliado en Huancayo, Perú, a quien en adelante se le denominará <strong>EL PROVEEDOR</strong>; y de la otra parte <strong>${empresa}</strong>, identificado con RUC/DNI <strong>${ruc}</strong>, representado por <strong>${rep}</strong>, con domicilio en <strong>${dir}</strong>, a quien en adelante se le denominará <strong>EL CLIENTE</strong>, en los términos y condiciones siguientes:</p>
-                <p><strong class="text-blue-700">PRIMERA — OBJETO:</strong> EL PROVEEDOR otorga a EL CLIENTE una licencia de uso no exclusiva, intransferible y temporal del sistema <strong>${servicio}</strong>, alojado en infraestructura en la nube, incluyendo configuración inicial y acceso web para su operación comercial a partir del <strong>${fechaBonita}</strong>.</p>
+                <div class="text-center mb-4">
+                    <h1 class="font-black text-slate-900 text-[14.5px] uppercase tracking-wide">CONTRATO DE LICENCIA DE USO DE SOFTWARE EN LA NUBE (SaaS), IMPLEMENTACIÓN Y SOPORTE TÉCNICO</h1>
+                    <p class="text-[10px] text-slate-500 mt-1">Celebrado bajo las leyes de la República del Perú</p>
+                </div>
+                <p>Conste por el presente documento privado el <strong>Contrato de Prestación de Servicios Tecnológicos y Licenciamiento de Software (SaaS)</strong> que celebran, de una parte <strong>MAS DIGITAL PERU S.A.C.</strong>, representado por <strong>${firmanteNom}</strong> con DNI N° <strong>${firmanteDni}</strong>, en adelante <strong>EL PROVEEDOR</strong>; y de la otra parte <strong>${empresa}</strong>, identificado con RUC/DNI N° <strong>${ruc}</strong>, representado por <strong>${rep}</strong>, con domicilio en <strong>${dir}</strong>, en adelante <strong>EL CLIENTE</strong>, quienes convienen sujetarse a las siguientes cláusulas:</p>
+                ${clausula('PRIMERA', 'OBJETO DEL CONTRATO', `EL PROVEEDOR otorga a EL CLIENTE una licencia de uso no exclusiva, intransferible y temporal del sistema <strong>${servicio}</strong>, alojado en infraestructura en la nube con acceso web, con inicio operativo el <strong>${fechaBonita}</strong>.`)}
                 ${bloqueAlcance}
-                <p><strong class="text-blue-700">SEGUNDA — INVERSIÓN Y FORMA DE PAGO:</strong> EL CLIENTE abonará por concepto de suscripción la suma de <strong>S/ ${monto.toFixed(2)}</strong> bajo modalidad <strong>${modalidad}</strong>.${setup > 0 ? ` Adicionalmente, se acuerda un pago único de implementación (Setup) de <strong>S/ ${setup.toFixed(2)}</strong>.` : ''} En planes mensuales, el ciclo se unifica al día 1 de cada mes con un período de tolerancia de 72 horas (3 días); vencido dicho plazo sin conciliación de pago, la plataforma suspenderá el acceso automáticamente hasta su regularización.</p>
-                <p><strong class="text-blue-700">TERCERA — PROPIEDAD INTELECTUAL Y LICENCIAMIENTO:</strong> El código fuente, arquitectura, diseño e infraestructura del software son propiedad exclusiva de EL PROVEEDOR. EL CLIENTE mantiene en todo momento la propiedad exclusiva sobre la información comercial y registros ingresados en su base de datos.</p>
-                <p><strong class="text-blue-700">CUARTA — DISPONIBILIDAD (SLA) Y SOPORTE TÉCNICO:</strong> EL PROVEEDOR garantiza una disponibilidad del 99% del servicio en la nube y brinda soporte técnico para incidencias operativas de lunes a viernes de 9:00 a.m. a 6:00 p.m. y sábados de 9:00 a.m. a 1:00 p.m. vía WhatsApp oficial. Módulos nuevos o desarrollos a medida adicionales serán cotizados por separado.</p>
-                <p><strong class="text-blue-700">QUINTA — CONFIDENCIALIDAD Y PROTECCIÓN DE DATOS (LEY N° 29733):</strong> Ambas partes se obligan a mantener estricta reserva de la información. EL CLIENTE actúa como Titular del Banco de Datos y es responsable de obtener el consentimiento de sus usuarios finales; EL PROVEEDOR actúa como Encargado de Tratamiento técnico.</p>
-                <p><strong class="text-blue-700">SEXTA — VIGENCIA Y CANCELACIÓN:</strong> El contrato rige desde el <strong>${fechaBonita}</strong> y se renueva automáticamente por períodos iguales salvo aviso escrito de EL CLIENTE con al menos 5 días de anticipación al próximo vencimiento. Al ser un servicio prepago, no proceden devoluciones por ciclos iniciados. En señal de conformidad, ambas partes suscriben el presente documento.</p>`;
+                ${clausula('SEGUNDA', 'IMPLEMENTACIÓN (SETUP) Y CAPACITACIÓN', `La puesta en marcha incluye la creación de base de datos dedicada, personalización visual básica (logotipo y colores corporativos de EL CLIENTE), configuración inicial de accesos y una sesión virtual de capacitación para el equipo operativo.${setup > 0 ? ` El costo único por concepto de implementación (Setup) asciende a <strong>S/ ${setup.toFixed(2)}</strong>, pagadero al inicio del servicio.` : ' Para la modalidad contratada, el costo de implementación (Setup) se encuentra exonerado.'}`)}
+                ${clausula('TERCERA', 'RETRIBUCIÓN ECONÓMICA Y CICLOS DE FACTURACIÓN', `EL CLIENTE abonará por concepto de suscripción la suma de <strong>S/ ${monto.toFixed(2)}</strong> bajo modalidad <strong>${modalidad}</strong>, mediante pago adelantado (prepago). Para planes mensuales, el ciclo de facturación se unifica estrictamente al <strong>día 1 de cada mes</strong>; si el ingreso ocurre en fecha posterior, se aplicará prorrateo exacto por los días restantes del primer mes. Los planes trimestrales o anuales siguen ciclo aniversario desde la fecha de suscripción.`)}
+                ${clausula('CUARTA', 'TOLERANCIA, VALIDACIÓN Y SUSPENSIÓN AUTOMÁTICA', `Emitido el aviso de pago, EL CLIENTE dispone de un <strong>período de gracia de setenta y dos (72) horas (3 días calendario)</strong> para remitir su comprobante de transferencia o billetera digital (Yape/Plin) al canal oficial de soporte. Vencido dicho plazo sin conciliación, la plataforma restringirá automáticamente el acceso hasta la regularización del 100% de la cuota vigente, sin cargos adicionales por reconexión. Los días en pausa por mora se consideran parte del ciclo y no generan descuentos.`)}
+                ${clausula('QUINTA', 'DISPONIBILIDAD DEL SERVICIO (SLA) Y ACTUALIZACIONES', `EL PROVEEDOR garantiza una disponibilidad operativa en la nube del <strong>99% mensual</strong> y provee sin costo adicional las actualizaciones correctivas y mejoras generales del código base. EL PROVEEDOR no asume responsabilidad por interrupciones derivadas de fallas globales de proveedores cloud, cortes de internet local de EL CLIENTE o fuerza mayor.`)}
+                ${clausula('SEXTA', 'SOPORTE TÉCNICO Y DESARROLLOS ADICIONALES', `La suscripción incluye soporte técnico para incidencias operativas y consultas de uso, atendido exclusivamente por el WhatsApp oficial de MAS Digital en horario de <strong>lunes a viernes de 9:00 a.m. a 6:00 p.m. y sábados de 9:00 a.m. a 1:00 p.m.</strong> Cualquier módulo nuevo, integración externa o personalización estructural fuera del alcance estándar será cotizado por separado.`)}
+                ${clausula('SÉPTIMA', 'PROPIEDAD INTELECTUAL Y PROPIEDAD DE LA DATA', `El código fuente, arquitectura, algoritmos, diseño y marcas del software son propiedad exclusiva de EL PROVEEDOR, prohibiéndose su copia, reventa o ingeniería inversa. Por su parte, EL CLIENTE conserva en todo momento la propiedad exclusiva e íntegra sobre toda la información comercial, clientes y registros ingresados a su base de datos.`)}
+                ${clausula('OCTAVA', 'CONFIDENCIALIDAD Y PROTECCIÓN DE DATOS (LEY N° 29733)', `Ambas partes guardarán estricta confidencialidad sobre información técnica, financiera y comercial. En cumplimiento de la <strong>Ley N° 29733 (Ley de Protección de Datos Personales del Perú)</strong>, EL CLIENTE actúa como <em>Titular del Banco de Datos</em> y asume la responsabilidad legal de obtener el consentimiento de sus usuarios finales e inscribir sus bancos de datos ante la ANPD; EL PROVEEDOR actúa únicamente como <em>Encargado de Tratamiento</em> técnico.`)}
+                ${clausula('NOVENA', 'VIGENCIA, CANCELACIÓN Y EXPORTACIÓN DE DATOS', `El presente contrato entra en vigor el <strong>${fechaBonita}</strong> y se renueva automáticamente por períodos iguales, salvo notificación escrita de EL CLIENTE con un mínimo de <strong>cinco (5) días calendario</strong> de anticipación al próximo vencimiento. Al ser un servicio prepago, no proceden reembolsos por períodos iniciados. Al término del vínculo, EL CLIENTE podrá solicitar la exportación de su base de datos en formato Excel antes de la baja definitiva de la plataforma.`)}
+                ${clausula('DÉCIMA', 'SOLUCIÓN DE CONTROVERSIAS Y JURISDICCIÓN', `Para cualquier divergencia derivada de la interpretación o ejecución del presente contrato, las partes procurarán una solución directa de buena fe; en su defecto, se someten a la competencia territorial de los jueces y tribunales del Distrito Judicial de <strong>Huancayo, Perú</strong>, señalando como válidos los domicilios indicados en el cuadro resumen.`)}`;
             } else {
                 body.innerHTML = `
-                <h1 class="text-center font-black text-slate-900 text-[15px] uppercase tracking-wide mb-3">CONTRATO DE PRESTACIÓN DE SERVICIOS DE DISEÑO GRÁFICO Y CONTENT STUDIO</h1>
-                <p>Conste por el presente documento el Contrato de Servicios Creativos y Gestión Digital que celebran, de una parte <strong>MAS DIGITAL PERU S.A.C.</strong>, representado por <strong>${firmanteNom}</strong> con DNI <strong>${firmanteDni}</strong>, domiciliado en Huancayo, Perú, en adelante <strong>LA AGENCIA</strong>; y de la otra parte <strong>${empresa}</strong>, identificado con RUC/DNI <strong>${ruc}</strong>, representado por <strong>${rep}</strong>, con domicilio en <strong>${dir}</strong>, en adelante <strong>EL CLIENTE</strong>, bajo las siguientes cláusulas:</p>
-                <p><strong class="text-pink-700">PRIMERA — OBJETO DEL SERVICIO:</strong> LA AGENCIA se compromete a desarrollar y ejecutar para EL CLIENTE el servicio de <strong>${servicio}</strong>, con inicio programado el <strong>${fechaBonita}</strong>, de acuerdo con la línea gráfica, cronograma y objetivos comerciales previamente coordinados.</p>
+                <div class="text-center mb-4">
+                    <h1 class="font-black text-slate-900 text-[14.5px] uppercase tracking-wide">CONTRATO DE PRESTACIÓN DE SERVICIOS DE DISEÑO GRÁFICO, MARKETING DIGITAL Y CONTENT STUDIO</h1>
+                    <p class="text-[10px] text-slate-500 mt-1">Celebrado bajo las leyes de la República del Perú</p>
+                </div>
+                <p>Conste por el presente documento privado el <strong>Contrato de Servicios Creativos, Gestión de Redes Sociales y Producción de Contenido Digital</strong> que celebran, de una parte <strong>MAS DIGITAL PERU S.A.C.</strong>, representado por <strong>${firmanteNom}</strong> con DNI N° <strong>${firmanteDni}</strong>, en adelante <strong>LA AGENCIA</strong>; y de la otra parte <strong>${empresa}</strong>, identificado con RUC/DNI N° <strong>${ruc}</strong>, representado por <strong>${rep}</strong>, con domicilio en <strong>${dir}</strong>, en adelante <strong>EL CLIENTE</strong>, bajo los términos y cláusulas siguientes:</p>
+                ${clausula('PRIMERA', 'OBJETO DEL SERVICIO', `LA AGENCIA se obliga a planificar, diseñar, producir y/o gestionar para EL CLIENTE el servicio de <strong>${servicio}</strong>, con fecha de inicio el <strong>${fechaBonita}</strong>, alineado a la identidad visual, objetivos comerciales y público objetivo definidos conjuntamente.`)}
                 ${bloqueAlcance}
-                <p><strong class="text-pink-700">SEGUNDA — HONORARIOS Y CONDICIONES DE PAGO:</strong> Por los servicios descritos, EL CLIENTE abonará la suma de <strong>S/ ${monto.toFixed(2)}</strong> bajo la modalidad <strong>${modalidad}</strong>. Para servicios por proyecto, el inicio de producción requiere el abono del 50% de adelanto y el 50% restante contra entrega final; para planes mensuales de gestión de redes, el pago se realiza por adelantado al inicio de cada ciclo.</p>
-                <p><strong class="text-pink-700">TERCERA — REVISIONES, APROBACIONES Y INSUMOS:</strong> Cada pieza gráfica o audiovisual incluye hasta dos (2) rondas de correcciones menores sin costo adicional. EL CLIENTE deberá proporcionar oportunamente logotipos, fotos de productos/locales, accesos a redes sociales y aprobaciones del cronograma; retrasos en la entrega de insumos desplazarán proporcionalmente las fechas de publicación.</p>
-                <p><strong class="text-pink-700">CUARTA — DERECHOS DE USO Y PROPIEDAD CREATIVA:</strong> Una vez cancelado el 100% del servicio, EL CLIENTE adquiere los derechos de uso comercial de las piezas finales entregadas (PNG, JPG, PDF o MP4). Los archivos editables nativos no están incluidos salvo pacto expreso. LA AGENCIA podrá exhibir los trabajos realizados en su portafolio comercial.</p>
-                <p><strong class="text-pink-700">QUINTA — PAUTA PUBLICITARIA Y RESULTADOS:</strong> Los honorarios corresponden exclusivamente a la creación y gestión de contenido. Cualquier inversión en pauta pagada (Meta Ads, TikTok Ads o Google Ads) será asumida directamente por EL CLIENTE desde sus propios medios de pago.</p>
-                <p><strong class="text-pink-700">SEXTA — CONFIDENCIALIDAD Y CONFORMIDAD:</strong> LA AGENCIA mantendrá absoluta confidencialidad sobre los accesos, cuentas y estrategias comerciales de EL CLIENTE. En señal de aceptación total, ambas partes firman el presente contrato el <strong>${fechaBonita}</strong>.</p>`;
+                ${clausula('SEGUNDA', 'ALCANCE, ENTREGABLES Y CRONOGRAMA', `Los contenidos, piezas gráficas, videos/reels, copys y fechas de publicación se organizarán mediante un cronograma de contenido compartido con EL CLIENTE. Las piezas no consumidas o reprogramadas por causas atribuibles a EL CLIENTE no son acumulables para ciclos posteriores salvo acuerdo expreso por escrito.`)}
+                ${clausula('TERCERA', 'HONORARIOS Y CONDICIONES DE PAGO', `Por la prestación integral de los servicios, EL CLIENTE abonará la suma de <strong>S/ ${monto.toFixed(2)}</strong> bajo modalidad <strong>${modalidad}</strong>. En servicios por proyecto único (branding, creación de cuentas, piezas puntuales), se requiere un <strong>adelanto del 50%</strong> para iniciar producción y el <strong>50% restante contra entrega final</strong>. En planes mensuales recurrentes, el pago es 100% por adelantado al inicio de cada ciclo; el retraso mayor a 3 días facultará a LA AGENCIA a pausar la publicación y producción hasta la regularización.`)}
+                ${clausula('CUARTA', 'INSUMOS, ACCESOS Y OBLIGACIONES DE EL CLIENTE', `Para cumplir el cronograma, EL CLIENTE se compromete a entregar oportunamente logotipos en alta calidad, precios, promociones, fotografías/videos de respaldo y accesos administrativos necesarios (Meta Business Suite, Instagram, TikTok, WhatsApp Business o Google Business Profile). Toda demora en la entrega de insumos o aprobaciones desplazará proporcionalmente las fechas de publicación sin responsabilidad para LA AGENCIA.`)}
+                ${clausula('QUINTA', 'APROBACIONES Y RONDAS DE CORRECCIONES', `Cada pieza gráfica o audiovisual incluye hasta <strong>dos (2) rondas de correcciones menores</strong> (ajustes de texto, color o ubicación) sin costo adicional, siempre que no impliquen un cambio total del concepto previamente aprobado. Cambios estructurales posteriores a la aprobación o rondas adicionales serán cotizados aparte. Si EL CLIENTE no emite observaciones dentro de las 24 horas hábiles de enviada una pieza, se considerará aprobada para no afectar el cronograma.`)}
+                ${clausula('SEXTA', 'GRABACIONES PRESENCIALES Y VISITAS DE CAMPO', `Cuando el plan contratado incluya jornadas de grabación o visitas al local de EL CLIENTE, estas se agendarán con al menos 48 horas de anticipación en Google Calendar. La cancelación o reprogramación por parte de EL CLIENTE con menos de 12 horas de aviso podrá contabilizarse como jornada ejecutada. Los traslados fuera del radio urbano de Huancayo o alquiler de locaciones/equipos especiales serán asumidos por EL CLIENTE previa coordinación.`)}
+                ${clausula('SÉPTIMA', 'PAUTA PUBLICITARIA Y ALCANCE DE RESULTADOS', `Los honorarios pactados cubren exclusivamente estrategia, diseño, producción y gestión de contenido. Toda inversión en pauta publicitaria pagada (Meta Ads, TikTok Ads o Google Ads) será asumida directamente por EL CLIENTE mediante su propia tarjeta o cuenta publicitaria. LA AGENCIA aplica buenas prácticas profesionales de marketing digital, sin garantizar un número fijo de ventas, dado que estas dependen también de precios, atención comercial, stock y mercado.`)}
+                ${clausula('OCTAVA', 'PROPIEDAD INTELECTUAL, EDITABLES Y PORTAFOLIO', `Una vez cancelado el 100% de los honorarios acordados, EL CLIENTE adquiere los derechos de uso comercial de las piezas finales entregadas (formatos PNG, JPG, PDF y/o MP4). Los archivos nativos editables (.AI, .PSD, proyectos de Premiere/After Effects) permanecen bajo propiedad de LA AGENCIA salvo adquisición expresa por separado. EL CLIENTE autoriza a LA AGENCIA a exhibir los trabajos ejecutados en su portafolio y redes sociales como caso de éxito.`)}
+                ${clausula('NOVENA', 'CONFIDENCIALIDAD Y SEGURIDAD DE CUENTAS', `LA AGENCIA se obliga a mantener absoluta reserva sobre contraseñas, accesos a plataformas, listas de clientes, tarifas internas y estrategias comerciales de EL CLIENTE, utilizándolos exclusivamente para la ejecución del presente contrato.`)}
+                ${clausula('DÉCIMA', 'VIGENCIA, TERMINACIÓN Y JURISDICCIÓN', `El contrato rige desde el <strong>${fechaBonita}</strong> y, tratándose de planes mensuales, podrá renovarse de mutuo acuerdo o finalizarse dando aviso escrito con al menos <strong>cinco (5) días calendario</strong> de anticipación al siguiente ciclo. No proceden reembolsos por trabajos ya iniciados o ciclos en curso. Para cualquier controversia, las partes se someten a los jueces y tribunales de <strong>Huancayo, Perú</strong>.`)}`;
             }
         }
 
@@ -4025,7 +4176,7 @@
         function calcularTiempoRestanteReunion(fechaStr, horaStr) {
             if (!fechaStr) return { diffMin: null, badge: 'Sin fecha', badgeCls: 'bg-slate-100 text-slate-600' };
             const fClean = String(fechaStr).split('T')[0];
-            const hClean = /^\d{2}:\d{2}/.test(String(horaStr || '').trim()) ? String(horaStr).trim().slice(0, 5) : '10:00';
+            const hClean = normalizarHoraInput(horaStr);
             const target = new Date(`${fClean}T${hClean}:00`);
             if (isNaN(target.getTime())) return { diffMin: null, badge: 'Programada', badgeCls: 'bg-slate-100 text-slate-600' };
 
@@ -4056,7 +4207,7 @@
         function construirMensajeRecordatorioReal(r) {
             const info = calcularTiempoRestanteReunion(r.fechaReunion, r.horaReunion);
             const fechaTxt = formatearFechaBonita(r.fechaReunion);
-            const horaTxt = r.horaReunion || 'la hora pactada';
+            const horaTxt = formatearHoraBonita(r.horaReunion);
             const link = r.linkMeet || '';
 
             if (info.diffMin === null) {
@@ -4411,9 +4562,10 @@
 
             globalReuniones.forEach(r => {
                 const fechaTxt = formatearFechaBonita(r.fechaReunion);
+                const horaTxt = formatearHoraBonita(r.horaReunion);
                 const celClean = formatWspPhone(r.clienteCelular);
                 const tiempoInfo = calcularTiempoRestanteReunion(r.fechaReunion, r.horaReunion);
-                const msgInv = `¡Hola *${r.clienteNombre}*! 😊 Qué gusto saludarte ✨\n\nYa tenemos todo listo para nuestra reunión por *Google Meet* sobre *${r.titulo}* 🚀:\n📅 *Fecha:* ${fechaTxt}\n⏰ *Hora:* ${r.horaReunion || 'Por confirmar'}\n🔗 *Link de ingreso:* ${r.linkMeet}\n\n¡Nos va a encantar conversar contigo! Un abrazo del equipo de *MAS Digital* 🙌`;
+                const msgInv = `¡Hola *${r.clienteNombre}*! 😊 Qué gusto saludarte ✨\n\nYa tenemos todo listo para nuestra reunión por *Google Meet* sobre *${r.titulo}* 🚀:\n📅 *Fecha:* ${fechaTxt}\n⏰ *Hora:* ${horaTxt}\n🔗 *Link de ingreso:* ${r.linkMeet}\n\n¡Nos va a encantar conversar contigo! Un abrazo del equipo de *MAS Digital* 🙌`;
 
                 list.innerHTML += `
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
@@ -4433,7 +4585,7 @@
                     </div>
                     <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600 bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 mb-3">
                         <span class="font-bold text-blue-700">${fechaTxt}</span>
-                        <span>${r.horaReunion || '--:--'} (${r.duracionMin || 45} min)</span>
+                        <span>${horaTxt} (${r.duracionMin || 45} min)</span>
                         <a href="${r.linkMeet}" target="_blank" class="text-blue-600 font-semibold hover:underline ml-auto">Abrir Meet →</a>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
@@ -4522,7 +4674,7 @@
             `;
 
             const celClean = formatWspPhone(r.clienteCelular);
-            const msgInv = `¡Hola *${r.clienteNombre}*! 😊 Qué gusto saludarte ✨\n\nYa quedó agendada nuestra reunión virtual por *Google Meet* sobre *${r.titulo}* 🚀:\n\n📅 *Fecha:* ${fechaTxt}\n⏰ *Hora:* ${r.horaReunion || 'Por confirmar'} (${durTxt})\n🔗 *Enlace Meet:* ${r.linkMeet}${r.notas ? `\n📝 *Agenda:* ${r.notas}` : ''}\n\nTambién te enviamos la invitación a tu correo y calendario para que te avise antes de empezar. ¡Nos vemos pronto! Un saludo del equipo de *MAS Digital* 🙌`;
+            const msgInv = `¡Hola *${r.clienteNombre}*! 😊 Qué gusto saludarte ✨\n\nYa quedó agendada nuestra reunión virtual por *Google Meet* sobre *${r.titulo}* 🚀:\n\n📅 *Fecha:* ${fechaTxt}\n⏰ *Hora:* ${formatearHoraBonita(r.horaReunion)} (${durTxt})\n🔗 *Enlace Meet:* ${r.linkMeet}${r.notas ? `\n📝 *Agenda:* ${r.notas}` : ''}\n\nTambién te enviamos la invitación a tu correo y calendario para que te avise antes de empezar. ¡Nos vemos pronto! Un saludo del equipo de *MAS Digital* 🙌`;
             const urlInv = buildWhatsAppUrl(r.clienteCelular, msgInv);
 
             const accionesEl = document.getElementById('reu-ok-acciones');
@@ -4718,7 +4870,7 @@
                 <tr>
                     <td>
                         <p class="text-xs font-bold text-slate-900">${formatearFechaBonita(item.fechaPub)}</p>
-                        <p class="text-[11px] text-slate-400 mt-0.5">${item.horaPub || '10:00'}</p>
+                        <p class="text-[11px] text-slate-500 font-medium mt-0.5">${formatearHoraBonita(item.horaPub)}</p>
                         ${item.calendarEventId ? `<span class="inline-block mt-1 text-[9px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">En Calendar</span>` : ''}
                     </td>
                     <td>
@@ -4799,7 +4951,7 @@
                 document.getElementById('mcro-proyecto').value = item.idProyecto || '';
                 document.getElementById('mcro-ubicacion').value = item.ubicacion || '';
                 document.getElementById('mcro-fecha').value = item.fechaPub || '';
-                document.getElementById('mcro-hora').value = item.horaPub || '18:00';
+                document.getElementById('mcro-hora').value = normalizarHoraInput(item.horaPub || '18:00');
                 document.getElementById('mcro-red').value = item.redSocial || 'Instagram / Facebook';
                 document.getElementById('mcro-formato').value = item.formato || 'Post Gráfico';
                 document.getElementById('mcro-estado').value = item.estado || 'BORRADOR';
@@ -4947,7 +5099,7 @@
                 <tr style="background-color: ${rowBg}; border-bottom: 1px solid #E2E8F0;">
                     <td class="py-3 px-3.5 align-top">
                         <div class="text-xs font-bold text-slate-900">${formatearFechaBonita(it.fechaPub)}</div>
-                        <div class="text-[10px] text-slate-500 mt-0.5">${it.horaPub || '10:00'}</div>
+                        <div class="text-[10px] text-slate-500 font-semibold mt-0.5">${formatearHoraBonita(it.horaPub)}</div>
                     </td>
                     <td class="py-3 px-3.5 align-top">
                         <span class="text-[11px] font-semibold text-slate-700">${it.redSocial}</span>
