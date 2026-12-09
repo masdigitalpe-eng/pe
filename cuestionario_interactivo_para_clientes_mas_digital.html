@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario para el Cliente — MAS Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif']
+                    },
+                    colors: {
+                        ink: '#0B1120',
+                        canvas: '#FAF9F7'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* --- ESTÉTICA EDITORIAL MAS DIGITAL (MANUAL DE MARCA v5) --- */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #FAF9F7;
+            color: #0B1120;
+            -webkit-font-smoothing: antialiased;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        /* Retícula sutil inspirada en la lámina del símbolo M+ */
+        .bg-brand-grid {
+            background-color: #FAF9F7;
+            background-image:
+                linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+        .grad-mas-corp {
+            background: linear-gradient(90deg, #2563EB 0%, #8B5CF6 45%, #EC4899 80%, #F97316 100%);
+        }
+        /* Campos limpios tipo estudio creativo */
+        .studio-field {
+            width: 100%;
+            background-color: #FFFFFF;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 12px 15px;
+            font-size: 16px; /* Evita zoom automático en iOS/Android */
+            color: #0B1120;
+            outline: none;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+        }
+        @media (min-width: 768px) {
+            .studio-field { font-size: 0.9rem; padding: 12px 16px; }
+        }
+        /* Respeta el área segura inferior en celulares con barra de gestos */
+        .mobile-nav-safe {
+            padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+        }
+        @media (min-width: 640px) {
+            .mobile-nav-safe { padding-bottom: 0; }
+        }
+        @media (min-width: 640px) {
+            .studio-field { font-size: 0.9rem; padding: 12px 16px; }
+        }
+        .studio-field::placeholder {
+            color: #94A3B8;
+        }
+        .studio-field:hover {
+            border-color: #CBD5E1;
+        }
+        .studio-field:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.09);
+            background-color: #FFFFFF;
+        }
+        textarea.studio-field {
+            min-height: 96px;
+            resize: vertical;
+            line-height: 1.55;
+        }
+        /* Chips interactivos para responder rápido sin aburrirse */
+        .quick-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .quick-chip:hover {
+            border-color: #2563EB;
+            color: #2563EB;
+            background: #EFF6FF;
+            transform: translateY(-1px);
+        }
+        .quick-chip.selected {
+            background: #0B1120;
+            border-color: #0B1120;
+            color: #FFFFFF;
+        }
+        /* Escala interactiva 1-5 */
+        .scale-pill {
+            flex: 1;
+            min-height: 44px;
+            border-radius: 11px;
+            border: 1.5px solid #E2E8F0;
+            font-weight: 700;
+            font-size: 14px;
+            color: #475569;
+            background: #FFFFFF;
+            transition: all 0.16s ease;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .scale-pill:hover {
+            border-color: #2563EB;
+            color: #2563EB;
+            background: #EFF6FF;
+        }
+        .scale-pill.active {
+            background: #0B1120;
+            border-color: #0B1120;
+            color: #FFFFFF;
+            box-shadow: 0 6px 14px -4px rgba(11, 17, 32, 0.35);
+        }
+        /* Transición suave entre pasos */
+        .step-animate {
+            animation: stepReveal 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes stepReveal {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Toast discreto */
+        #toast-container {
+            position: fixed;
+            bottom: 84px;
+            right: 16px;
+            left: 16px;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+        @media (min-width: 640px) {
+            #toast-container { left: auto; bottom: 22px; right: 22px; }
+        }
+        .toast {
+            background: #0B1120;
+            color: #F8FAFC;
+            border-left: 3px solid #2563EB;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 14px 30px rgba(11, 17, 32, 0.22);
+        }
+        .toast-error { border-left-color: #E11D48; }
+        /* Barra lateral de pasos */
+        .rail-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            text-align: left;
+            padding: 9px 12px;
+            border-radius: 12px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #64748B;
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+        .rail-item:hover {
+            background: rgba(15, 23, 42, 0.04);
+            color: #0B1120;
+        }
+        .rail-item.active {
+            background: #FFFFFF;
+            color: #0B1120;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+            border: 1px solid #E2E8F0;
+        }
+        .rail-item.done {
+            color: #0F172A;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-brand-grid">
+
+    <div id="toast-container"></div>
+
+    <script>
+        // URL DEL BACKEND DE GOOGLE APPS SCRIPT (SINCRONIZADO CON index.html Y estudio.html)
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbzvfoPTgSsYT4MTaE4pu129ep4ak4RsUkA2cNfZq45B2Q2l8uAVMdxsK0gku1HPs2IQww/exec";
+        const WSP_AGENCIA = "51929389268";
+    </script>
+
+    <!-- LOADER -->
+    <div id="loader" class="fixed inset-0 bg-slate-950/50 backdrop-blur-[3px] z-[9999] hidden items-center justify-center">
+        <div class="bg-white px-8 py-7 rounded-3xl shadow-2xl border border-slate-200 flex flex-col items-center gap-3.5 max-w-xs text-center">
+            <svg class="animate-spin h-8 w-8 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-20" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3.5"></circle>
+                <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <p class="text-xs font-bold text-slate-800" id="loader-txt">Guardando tus respuestas...</p>
+        </div>
+    </div>
+
+    <!-- TOPBAR LIMPIO Y EDITORIAL -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+        <div class="h-1 w-full grad-mas-corp"></div>
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <svg viewBox="0 0 280 150" class="h-7 sm:h-8 w-auto shrink-0" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="mb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#8B5CF6"/></linearGradient>
+                        <linearGradient id="mb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#EC4899"/></linearGradient>
+                        <linearGradient id="mb3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EC4899"/><stop offset="100%" stop-color="#F97316"/></linearGradient>
+                    </defs>
+                    <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+                        <path d="M 32 110 L 32 65 A 34 34 0 0 1 100 65 L 100 110" stroke="url(#mb1)" stroke-width="32" />
+                        <path d="M 100 110 L 100 65 A 34 34 0 0 1 168 65 L 168 110" stroke="url(#mb2)" stroke-width="32" />
+                        <path d="M 229 13.2 L 229 53.2 M 209 33.2 L 249 33.2" stroke="url(#mb3)" stroke-width="24" />
+                    </g>
+                </svg>
+                <div class="leading-none min-w-0">
+                    <div class="flex items-baseline">
+                        <span class="font-display font-[900] text-base sm:text-lg text-ink tracking-tighter">MAS</span>
+                        <span class="font-display font-[700] text-base sm:text-lg text-ink tracking-tighter ml-1">Digital</span>
+                        <span class="inline-block w-1.5 h-1.5 rounded-full bg-orange-500 ml-0.5"></span>
+                    </div>
+                    <span id="hdr-brief-subtitle" class="text-[9.5px] sm:text-[10px] font-bold text-slate-500 uppercase tracking-wider block mt-0.5 truncate">Cuestionario de Identidad Visual</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+                <span id="autosave-pill" class="hidden md:inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Guardado automático
+                </span>
+                <div class="flex items-center gap-1.5 bg-slate-100/90 border border-slate-200/80 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full">
+                    <span id="step-indicator-badge" class="text-[11px] font-bold text-slate-800 whitespace-nowrap">Paso 1 / 11</span>
+                    <span id="step-pct-badge" class="text-[11px] font-extrabold text-blue-600">9%</span>
+                </div>
+            </div>
+        </div>
+        <div class="w-full h-[3px] bg-slate-100">
+            <div id="progress-bar" class="h-full grad-mas-corp transition-all duration-300" style="width: 9%;"></div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR EDITORIAL RESPONSIVO (CELULAR, TABLET Y COMPUTADORA) -->
+    <main class="flex-1 max-w-4xl lg:max-w-6xl w-full mx-auto px-3.5 sm:px-6 md:px-8 pt-5 pb-28 sm:py-7 md:py-9 lg:py-10">
+
+        <!-- Selector interno OCULTO por defecto para clientes (solo visible si se abre con ?admin=1) -->
+        <div id="modo-switcher" class="hidden flex-wrap items-center gap-1.5 mb-6 bg-white border border-slate-200 p-2 rounded-2xl shadow-xs">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-2">Vista Admin:</span>
+            <button type="button" id="tab-modo-identidad" onclick="cambiarModoBrief('identidad')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-ink text-white">Identidad Visual</button>
+            <button type="button" id="tab-modo-video" onclick="cambiarModoBrief('video')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600">Contenido & Video</button>
+            <button type="button" id="tab-modo-redes" onclick="cambiarModoBrief('redes')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600">Gestión RRSS</button>
+            <button type="button" id="tab-modo-foto" onclick="cambiarModoBrief('foto')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600">Sesión Foto</button>
+            <button type="button" id="tab-modo-ads" onclick="cambiarModoBrief('ads')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600">Pauta Ads</button>
+            <button type="button" id="tab-modo-web" onclick="cambiarModoBrief('web')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600">Web / Sistema</button>
+            <button type="button" id="tab-modo-kickoff" onclick="cambiarModoBrief('kickoff')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600">Accesos & Kickoff</button>
+            <button type="button" id="tab-modo-onboarding" onclick="cambiarModoBrief('onboarding')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600">Cuestionario Exprés</button>
+            <button type="button" id="tab-modo-satisfaccion" onclick="cambiarModoBrief('satisfaccion')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600">Satisfacción</button>
+        </div>
+
+        <div id="brief-form-container" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-7 items-start">
+
+            <!-- COLUMNA IZQUIERDA (COMPUTADORA) / CABECERA COMPACTA (CELULAR Y TABLET) -->
+            <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-24 space-y-3 sm:space-y-4">
+                <div id="welcome-card" class="bg-white border border-slate-200/90 rounded-2xl sm:rounded-3xl p-4 sm:p-5 md:p-6 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-[10px] font-extrabold uppercase tracking-widest text-blue-600" id="side-tag">CUESTIONARIO AL CLIENTE</p>
+                        <span class="lg:hidden text-[10.5px] font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">⏱ <span id="intro-tiempo-mob">25–35 min</span></span>
+                    </div>
+                    <h1 id="welcome-title" class="font-display font-black text-base sm:text-lg text-ink leading-snug mt-1">Cuestionario de Marca — Empecemos juntos</h1>
+                    <p id="welcome-desc" class="text-xs sm:text-[13px] text-slate-500 mt-1.5 leading-relaxed">Responde con tus propias palabras. Si algo no lo tienes claro, escribe <em>"no lo tengo claro"</em> y lo trabajamos juntos.</p>
+
+                    <div class="hidden lg:flex mt-4 pt-4 border-t border-slate-100 items-center justify-between text-[11px] text-slate-500">
+                        <span>Tiempo estimado</span>
+                        <strong id="intro-tiempo" class="text-ink">25–35 min</strong>
+                    </div>
+                </div>
+
+                <!-- Lista vertical de pasos (Computadora / Tablet horizontal grande >= 1024px) -->
+                <div class="hidden lg:block bg-white/80 backdrop-blur-xs border border-slate-200/80 rounded-3xl p-3">
+                    <p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 px-3 pt-1 pb-2">Tu recorrido</p>
+                    <div id="step-rail" class="space-y-1"></div>
+                </div>
+
+                <!-- Píldoras táctiles (Celular y Tablet < 1024px) -->
+                <div id="step-pills-mobile" class="flex lg:hidden gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1"></div>
+            </aside>
+
+            <!-- COLUMNA DERECHA: LIENZO DE PREGUNTAS -->
+            <div class="lg:col-span-8 xl:col-span-9">
+                <form id="brief-form" novalidate>
+
+                    <!-- ==================== MODO 1: BRIEF IDENTIDAD VISUAL (11 PASOS) ==================== -->
+                    <section class="brief-step bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-step="1">
+                        <div class="mb-7">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mb-1.5">01 · Punto de partida</span>
+                            <h2 class="font-display font-black text-2xl sm:text-[26px] text-ink tracking-tight">Cuéntanos lo esencial de tu negocio</h2>
+                            <p class="text-sm text-slate-500 mt-1">Empecemos por tus datos de contacto y el estado actual de tu marca.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="md:col-span-2"><label class="block text-xs font-bold text-slate-700 mb-1.5">Nombre de la marca o negocio *</label><input type="text" name="marca" id="f-marca" class="studio-field" placeholder="Si aún no está definido, cuéntanos tu idea o descriptor"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Razón social y RUC (si aplica)</label><input type="text" name="razonRuc" class="studio-field" placeholder="Ej. Empresa S.A.C. · RUC 2060..."></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Rubro o sector *</label><input type="text" name="rubro" class="studio-field" placeholder="Ej. Salud, gastronomía, educación, retail..."></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Responsable / contacto principal *</label><input type="text" name="responsable" id="f-responsable" class="studio-field" placeholder="Tu nombre completo"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Cargo</label><input type="text" name="cargo" class="studio-field" placeholder="Ej. Fundadora, Gerente, Director"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Celular / WhatsApp *</label><input type="text" name="celular" id="f-celular" class="studio-field" placeholder="Ej. 999 888 777"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Correo electrónico</label><input type="email" name="email" id="f-email" class="studio-field" placeholder="correo@empresa.com"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Ciudad y dirección del negocio</label><input type="text" name="ciudadDireccion" class="studio-field" placeholder="Ej. Lima / Huancayo"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Redes sociales actuales (si tienes)</label><input type="text" name="redesActuales" class="studio-field" placeholder="@tumarca en IG / FB / TikTok"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Página web (si tiene)</label><input type="text" name="webActual" class="studio-field" placeholder="www.tumarca.pe"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Año de inicio / colaboradores</label><input type="text" name="anioInicio" class="studio-field" placeholder="Ej. 2026 · 3 personas"></div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">¿La marca es nueva o es un rediseño?</label>
+                                <select name="tipoProyecto" class="studio-field font-semibold">
+                                    <option value="Marca nueva">Es una marca nueva (desde cero)</option>
+                                    <option value="Rediseño / Rebranding">Es un rediseño / evolución de marca actual</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="brief-step hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-step="2">
+                        <div class="mb-7">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mb-1.5">02 · ADN & Esencia</span>
+                            <h2 class="font-display font-black text-2xl sm:text-[26px] text-ink tracking-tight">La historia y propósito detrás de tu marca</h2>
+                            <p class="text-sm text-slate-500 mt-1">Las marcas que conectan nacen de una motivación real. Cuéntanos la tuya sin filtros.</p>
+                        </div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Cómo nació tu negocio? Cuéntanos la historia detrás.</label><textarea name="historia" class="studio-field" placeholder="Qué te motivó a crearlo, qué problema viste en el mercado..."></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Por qué existe tu marca? ¿Qué problema resuelve o qué cambio quiere generar?</label><textarea name="proposito" class="studio-field"></textarea></div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Misión: ¿qué hace tu marca hoy, para quién y cómo?</label><textarea name="mision" class="studio-field"></textarea></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Visión: ¿dónde quieres que esté en 3 a 5 años?</label><textarea name="vision" class="studio-field"></textarea></div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Valores: elige o escribe 3 a 5 principios que guían tu negocio</label>
+                                <div class="flex flex-wrap gap-1.5 mb-2" data-chips-for="valores">
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'valores','Empatía')">+ Empatía</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'valores','Excelencia')">+ Excelencia</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'valores','Transparencia')">+ Transparencia</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'valores','Humanidad')">+ Humanidad</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'valores','Innovación')">+ Innovación</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'valores','Puntualidad')">+ Puntualidad</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'valores','Compromiso')">+ Compromiso</button>
+                                </div>
+                                <textarea name="valores" class="studio-field" placeholder="Haz clic arriba o escribe tus propios valores..."></textarea>
+                            </div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué te hace sentir más orgulloso(a) de tu marca?</label><textarea name="orgullo" class="studio-field"></textarea></div>
+                        </div>
+                    </section>
+
+                    <section class="brief-step hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-step="3">
+                        <div class="mb-7">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mb-1.5">03 · Oferta & Valor</span>
+                            <h2 class="font-display font-black text-2xl sm:text-[26px] text-ink tracking-tight">Productos, servicios y por qué elegirte</h2>
+                        </div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué productos o servicios ofreces? Ordénalos del más al menos importante.</label><textarea name="serviciosLista" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Cuál es tu producto o servicio estrella y por qué?</label><textarea name="servicioEstrella" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Rango de precios (económico, medio, premium) y precio promedio</label><textarea name="precios" class="studio-field" placeholder="Ej. Nivel medio-alto · Consulta S/ 200, Domicilio S/ 250..."></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Por qué un cliente debería elegirte a ti y no a otro?</label><textarea name="diferencial" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué dicen tus clientes actuales de ti? (frases o reseñas que repiten)</label><textarea name="resenas" class="studio-field"></textarea></div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">¿Cómo vendes hoy?</label>
+                                <div class="flex flex-wrap gap-1.5 mb-2">
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'canalesVenta','WhatsApp')">+ WhatsApp</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'canalesVenta','Redes sociales')">+ Redes sociales</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'canalesVenta','Local físico / Consultorio')">+ Local físico</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'canalesVenta','Atención a domicilio')">+ Domicilio</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'canalesVenta','Recomendaciones')">+ Recomendaciones</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'canalesVenta','Página web')">+ Página web</button>
+                                </div>
+                                <input type="text" name="canalesVenta" class="studio-field">
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="brief-step hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-step="4">
+                        <div class="mb-7">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mb-1.5">04 · Audiencia</span>
+                            <h2 class="font-display font-black text-2xl sm:text-[26px] text-ink tracking-tight">¿A quién le estamos hablando?</h2>
+                        </div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Describe a tu cliente ideal: edad, género, ciudad, ocupación, nivel socioeconómico.</label><textarea name="clienteIdeal" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué problema, necesidad o deseo tiene cuando te busca?</label><textarea name="problemaCliente" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué le preocupa o lo frena antes de comprar?</label><textarea name="objeciones" class="studio-field"></textarea></div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">¿Dónde pasa su tiempo?</label>
+                                    <div class="flex flex-wrap gap-1.5 mb-2">
+                                        <button type="button" class="quick-chip" onclick="toggleChip(this,'dondeEsta','TikTok')">+ TikTok</button>
+                                        <button type="button" class="quick-chip" onclick="toggleChip(this,'dondeEsta','Instagram')">+ Instagram</button>
+                                        <button type="button" class="quick-chip" onclick="toggleChip(this,'dondeEsta','Facebook')">+ Facebook</button>
+                                        <button type="button" class="quick-chip" onclick="toggleChip(this,'dondeEsta','Google')">+ Google</button>
+                                        <button type="button" class="quick-chip" onclick="toggleChip(this,'dondeEsta','Grupos WhatsApp')">+ WhatsApp</button>
+                                    </div>
+                                    <input type="text" name="dondeEsta" class="studio-field">
+                                </div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Vendes a personas, empresas o ambos?</label>
+                                    <select name="tipoPublico" class="studio-field font-semibold">
+                                        <option value="Personas (B2C)">Personas (B2C)</option>
+                                        <option value="Empresas (B2B)">Empresas (B2B)</option>
+                                        <option value="Ambos (B2C y B2B)">Ambos (B2C y B2B)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué valora más al elegir? (precio, calidad, rapidez, confianza, cercanía)</label><textarea name="queValora" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Hay algún público nuevo al que quieras llegar?</label><input type="text" name="publicoNuevo" class="studio-field"></div>
+                        </div>
+                    </section>
+
+                    <section class="brief-step hidden bg-white border border-slate-200/90 rounded-3xl p-5 sm:p-7 md:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-step="5">
+                        <div class="mb-7">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mb-1.5">05 · Mercado</span>
+                            <h2 class="font-display font-black text-xl sm:text-[26px] text-ink tracking-tight">Competencia y panorama actual</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">Menciona hasta 3 competidores principales (locales o de otras ciudades).</p>
+                        </div>
+                        <div class="space-y-4">
+                            <!-- Tarjetas responsivas de competidores (sin scroll horizontal en celular) -->
+                            <div class="grid grid-cols-1 gap-3.5">
+                                <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/90 space-y-2.5">
+                                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-blue-700">Competidor 01</p>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                                        <input type="text" name="comp1_nom" class="studio-field text-sm py-2.5" placeholder="Nombre, red social o web">
+                                        <input type="text" name="comp1_bien" class="studio-field text-sm py-2.5" placeholder="¿Qué hace bien?">
+                                        <input type="text" name="comp1_falta" class="studio-field text-sm py-2.5" placeholder="¿Qué le falta?">
+                                        <input type="text" name="comp1_dif" class="studio-field text-sm py-2.5" placeholder="¿En qué te diferencias tú?">
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/90 space-y-2.5">
+                                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Competidor 02 (Opcional)</p>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                                        <input type="text" name="comp2_nom" class="studio-field text-sm py-2.5" placeholder="Nombre, red social o web">
+                                        <input type="text" name="comp2_bien" class="studio-field text-sm py-2.5" placeholder="¿Qué hace bien?">
+                                        <input type="text" name="comp2_falta" class="studio-field text-sm py-2.5" placeholder="¿Qué le falta?">
+                                        <input type="text" name="comp2_dif" class="studio-field text-sm py-2.5" placeholder="¿En qué te diferencias tú?">
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/90 space-y-2.5">
+                                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Competidor 03 (Opcional)</p>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                                        <input type="text" name="comp3_nom" class="studio-field text-sm py-2.5" placeholder="Nombre, red social o web">
+                                        <input type="text" name="comp3_bien" class="studio-field text-sm py-2.5" placeholder="¿Qué hace bien?">
+                                        <input type="text" name="comp3_falta" class="studio-field text-sm py-2.5" placeholder="¿Qué le falta?">
+                                        <input type="text" name="comp3_dif" class="studio-field text-sm py-2.5" placeholder="¿En qué te diferencias tú?">
+                                    </div>
+                                </div>
+                            </div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Hay alguna marca (de tu rubro o de otro) que admires? ¿Por qué?</label><textarea name="marcaAdmirada" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Cómo ves tu mercado hoy? (crece, está saturado, hay oportunidades)</label><input type="text" name="estadoMercado" class="studio-field"></div>
+                        </div>
+                    </section>
+
+                    <section class="brief-step hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-step="6">
+                        <div class="mb-7">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mb-1.5">06 · Carácter</span>
+                            <h2 class="font-display font-black text-2xl sm:text-[26px] text-ink tracking-tight">Si tu marca cobrara vida, ¿cómo sería?</h2>
+                        </div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Imagina que tu marca es una persona (edad, forma de vestir, hablar y actitud)</label><textarea name="marcaPersona" class="studio-field"></textarea></div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Elige 3 a 5 adjetivos que SÍ describan tu marca</label>
+                                <div class="flex flex-wrap gap-1.5 mb-2">
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'adjetivosSi','Profesional')">+ Profesional</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'adjetivosSi','Elegante')">+ Elegante</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'adjetivosSi','Cercana')">+ Cercana</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'adjetivosSi','Moderna')">+ Moderna</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'adjetivosSi','Confiable')">+ Confiable</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'adjetivosSi','Humana')">+ Humana</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'adjetivosSi','Sofisticada')">+ Sofisticada</button>
+                                </div>
+                                <input type="text" name="adjetivosSi" class="studio-field" placeholder="Toca las etiquetas o escribe tus adjetivos...">
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-rose-700 mb-1.5">3 adjetivos que NO quieres que se asocien</label><input type="text" name="adjetivosNo" class="studio-field" placeholder="Ej. Informal, barata, fría..."></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Cómo le hablas a tus clientes? (tú/usted, tono)</label><input type="text" name="tonoVoz" class="studio-field"></div>
+                            </div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué quieres que sienta una persona al ver tu marca por primera vez?</label><input type="text" name="primeraImpresion" class="studio-field"></div>
+
+                            <div class="pt-5 border-t border-slate-100">
+                                <h3 class="font-display font-extrabold text-sm text-ink mb-1">Termómetro de personalidad (1 al 5)</h3>
+                                <p class="text-xs text-slate-500 mb-4">Toca el número donde se ubica tu marca entre cada extremo.</p>
+                                <div id="escalas-container" class="space-y-2.5"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="brief-step hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-step="7">
+                        <div class="mb-7">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mb-1.5">07 · Naming & Logo</span>
+                            <h2 class="font-display font-black text-2xl sm:text-[26px] text-ink tracking-tight">Nombre, eslogan y elementos actuales</h2>
+                        </div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué significa el nombre de tu marca o por qué lo elegiste?</label><textarea name="significadoNombre" class="studio-field"></textarea></div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿El nombre ya está definido o necesitas ayuda?</label><input type="text" name="estadoNombre" class="studio-field"></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Tienes un eslogan o frase de marca?</label><input type="text" name="eslogan" class="studio-field"></div>
+                            </div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Tienes logo actualmente? ¿Qué te gusta y qué no te gusta de él?</label><textarea name="logoActual" class="studio-field"></textarea></div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Hay elementos que deban mantenerse?</label><input type="text" name="elementosMantener" class="studio-field"></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Está registrado en INDECOPI o en proceso?</label><input type="text" name="indecopi" class="studio-field"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="brief-step hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-step="8">
+                        <div class="mb-7">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mb-1.5">08 · Dirección Visual</span>
+                            <h2 class="font-display font-black text-2xl sm:text-[26px] text-ink tracking-tight">Colores, tipografía y referencias</h2>
+                        </div>
+                        <div class="space-y-5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué colores te gustaría usar? ¿Por qué?</label><textarea name="coloresSi" class="studio-field" placeholder="Ej. Tierra, beige dorado, verde olivo, azul marino..."></textarea></div>
+                                <div><label class="block text-xs font-bold text-rose-700 mb-1.5">¿Qué colores definitivamente NO quieres?</label><textarea name="coloresNo" class="studio-field" placeholder="Ej. Colores neón, chillones, rojo, morado..."></textarea></div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Estilo de letra que prefieres</label><input type="text" name="estiloLetra" class="studio-field" placeholder="Clásica, moderna, manuscrita, elegante..."></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Tipo de logo que imaginas</label>
+                                    <select name="tipoLogo" class="studio-field font-semibold">
+                                        <option value="Símbolo + texto">Símbolo + texto</option>
+                                        <option value="Solo texto (Logotipo)">Solo texto (Logotipo)</option>
+                                        <option value="Iniciales (Monograma)">Iniciales (Monograma)</option>
+                                        <option value="Emblema / Sello">Emblema / Sello</option>
+                                        <option value="No lo sé, abierto a propuestas">No lo sé, abierto a propuestas</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Símbolos o elementos que te representen</label><textarea name="simbolosSi" class="studio-field"></textarea></div>
+                                <div><label class="block text-xs font-bold text-rose-700 mb-1.5">Símbolos o estilos que NO quieres</label><textarea name="simbolosNo" class="studio-field"></textarea></div>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100">
+                                <h3 class="text-xs font-bold text-slate-700 mb-2.5">Referencias visuales (3 a 5 marcas o enlaces que te gusten)</h3>
+                                <div class="space-y-2.5">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"><input type="text" name="ref1_nom" class="studio-field text-xs py-2.5" placeholder="1. Marca o enlace"><input type="text" name="ref1_gusto" class="studio-field text-xs py-2.5" placeholder="¿Qué te gusta de ella?"></div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"><input type="text" name="ref2_nom" class="studio-field text-xs py-2.5" placeholder="2. Marca o enlace"><input type="text" name="ref2_gusto" class="studio-field text-xs py-2.5" placeholder="¿Qué te gusta de ella?"></div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"><input type="text" name="ref3_nom" class="studio-field text-xs py-2.5" placeholder="3. Marca o enlace"><input type="text" name="ref3_gusto" class="studio-field text-xs py-2.5" placeholder="¿Qué te gusta de ella?"></div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"><input type="text" name="ref4_nom" class="studio-field text-xs py-2.5" placeholder="4. Marca o enlace (opcional)"><input type="text" name="ref4_gusto" class="studio-field text-xs py-2.5" placeholder="¿Qué te gusta de ella?"></div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"><input type="text" name="ref5_nom" class="studio-field text-xs py-2.5" placeholder="5. Marca o enlace (opcional)"><input type="text" name="ref5_gusto" class="studio-field text-xs py-2.5" placeholder="¿Qué te gusta de ella?"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="brief-step hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-step="9">
+                        <div class="mb-7">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mb-1.5">09 · Aplicaciones</span>
+                            <h2 class="font-display font-black text-2xl sm:text-[26px] text-ink tracking-tight">¿Dónde vivirá tu marca?</h2>
+                            <p class="text-sm text-slate-500 mt-1">Marca todos los formatos donde aparecerá tu logo para asegurarnos de que funcione perfecto.</p>
+                        </div>
+                        <div id="aplicaciones-container" class="space-y-2.5"></div>
+                    </section>
+
+                    <section class="brief-step hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-step="10">
+                        <div class="mb-7">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mb-1.5">10 · Metas & Tiempos</span>
+                            <h2 class="font-display font-black text-2xl sm:text-[26px] text-ink tracking-tight">Objetivos, fechas clave y aprobación</h2>
+                        </div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué quieres lograr con tu nueva identidad visual?</label><textarea name="objetivoVisual" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Cómo sabrás que el proyecto fue un éxito? (corto, mediano y largo plazo)</label><textarea name="exitoProyecto" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Tienes una fecha importante para tener la marca lista?</label><input type="text" name="fechasImportantes" class="studio-field"></div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Quién o quiénes aprueban las propuestas?</label><input type="text" name="quienAprueba" class="studio-field"></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Quién será nuestro contacto para coordinaciones?</label><input type="text" name="contactoCoordinacion" class="studio-field"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="brief-step hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-step="11">
+                        <div class="mb-7">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-emerald-600 mb-1.5">11 · ¡Último paso!</span>
+                            <h2 class="font-display font-black text-2xl sm:text-[26px] text-ink tracking-tight">Comentarios finales y confirmación</h2>
+                        </div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Hay algo más que debamos saber sobre tu marca o negocio?</label><textarea name="comentariosExtra" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué es lo que más te preocupa de este proyecto?</label><textarea name="preocupaciones" class="studio-field"></textarea></div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Nombre de quien completó el brief</label><input type="text" name="nombreConfirmacion" id="f-confirm-nombre" class="studio-field"></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Fecha</label><input type="date" name="fechaConfirmacion" id="f-confirm-fecha" class="studio-field"></div>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                                <label class="flex items-start gap-3 text-xs text-slate-700 cursor-pointer">
+                                    <input type="checkbox" id="f-conformidad" checked class="w-4 h-4 mt-0.5 rounded text-blue-600">
+                                    <span>Confirmo que la información registrada servirá como base confidencial para que <strong>MAS Digital</strong> trabaje mi proyecto de identidad visual.</span>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== MODO 2: BRIEF CONTENIDO & VIDEO (6 PASOS) ==================== -->
+                    <section class="brief-step-video hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-vstep="1">
+                        <div class="mb-7">
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-purple-600">Paso 01 · Contenido & Video</span>
+                            <h2 class="font-display font-black text-2xl text-ink mt-1">Tu marca y canales actuales</h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Nombre de la marca / centro / empresa *</label><input type="text" name="v_marca" id="fv-marca" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Rubro / Especialidad</label><input type="text" name="v_rubro" class="studio-field" placeholder="Ej. Centro médico, clínica dental..."></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Responsable *</label><input type="text" name="v_responsable" id="fv-responsable" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp *</label><input type="text" name="v_celular" id="fv-celular" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Correo electrónico</label><input type="email" name="v_email" id="fv-email" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Dirección y horarios de atención</label><input type="text" name="v_direccion" class="studio-field"></div>
+                            <div class="md:col-span-2"><label class="block text-xs font-bold text-slate-700 mb-1.5">Redes sociales actuales (Instagram, TikTok, Facebook)</label><input type="text" name="v_redes" class="studio-field"></div>
+                        </div>
+                    </section>
+
+                    <section class="brief-step-video hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-vstep="2">
+                        <div class="mb-7">
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-purple-600">Paso 02 · Contenido & Video</span>
+                            <h2 class="font-display font-black text-2xl text-ink mt-1">¿A dónde quieren llegar con los videos?</h2>
+                        </div>
+                        <div class="space-y-5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Objetivo principal de los videos</label>
+                                <div class="flex flex-wrap gap-1.5 mb-2">
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_objetivo','Generar más citas por WhatsApp')">+ Más citas por WhatsApp</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_objetivo','Educar y generar confianza')">+ Educar y generar confianza</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_objetivo','Posicionar especialistas')">+ Posicionar especialistas</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_objetivo','Aumentar alcance local')">+ Alcance local</button>
+                                </div>
+                                <textarea name="v_objetivo" class="studio-field"></textarea>
+                            </div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué resultado concreto te gustaría ver en 3 a 6 meses?</label><textarea name="v_metaPlazo" class="studio-field"></textarea></div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Llamado a la acción principal (CTA)</label><input type="text" name="v_cta" class="studio-field" placeholder="Ej. Escríbenos al WhatsApp / Agenda tu cita"></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Invertirán en pauta (anuncios pagados)?</label><input type="text" name="v_pauta" class="studio-field" placeholder="Sí / No / Más adelante"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="brief-step-video hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-vstep="3">
+                        <div class="mb-7">
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-purple-600">Paso 03 · Contenido & Video</span>
+                            <h2 class="font-display font-black text-2xl text-ink mt-1">¿Qué queremos comunicar en cada video?</h2>
+                        </div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Servicios / especialidades prioritarias a impulsar</label><textarea name="v_servicios" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Mensajes clave o diferenciales que el público DEBE recordar</label><textarea name="v_mensajes" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Las 5 preguntas que más repiten tus pacientes/clientes</label><textarea name="v_faqs" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-rose-700 mb-1.5">Temas, palabras o escenas que NO debemos mostrar</label><textarea name="v_restricciones" class="studio-field"></textarea></div>
+                        </div>
+                    </section>
+
+                    <section class="brief-step-video hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-vstep="4">
+                        <div class="mb-7">
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-purple-600">Paso 04 · Contenido & Video</span>
+                            <h2 class="font-display font-black text-2xl text-ink mt-1">Público y tono de comunicación</h2>
+                        </div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Quién ve los videos y quién toma la decisión de agendar/comprar?</label><textarea name="v_publico" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Principales dudas, miedos u objeciones antes de acudir</label><textarea name="v_objeciones" class="studio-field"></textarea></div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Tono deseado en cámara</label>
+                                <div class="flex flex-wrap gap-1.5 mb-2">
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_tono','Cálido y empático')">+ Cálido y empático</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_tono','Educativo y claro')">+ Educativo y claro</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_tono','Profesional y elegante')">+ Profesional</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_tono','Dinámico y juvenil')">+ Dinámico</button>
+                                </div>
+                                <input type="text" name="v_tono" class="studio-field">
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="brief-step-video hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-vstep="5">
+                        <div class="mb-7">
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-purple-600">Paso 05 · Contenido & Video</span>
+                            <h2 class="font-display font-black text-2xl text-ink mt-1">Voceros, formatos y referencias</h2>
+                        </div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Quiénes saldrán en cámara? (doctores, especialistas, equipo)</label><textarea name="v_voceros" class="studio-field"></textarea></div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Formatos que más te gustan</label>
+                                <div class="flex flex-wrap gap-1.5 mb-2">
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_formatos','Entrevista guiada')">+ Entrevista guiada</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_formatos','Tips rápidos')">+ Tips rápidos</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_formatos','Mitos vs. Realidades')">+ Mitos vs. Realidades</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_formatos','Recorrido de instalaciones')">+ Recorrido</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_formatos','Testimonios reales')">+ Testimonios</button>
+                                </div>
+                                <input type="text" name="v_formatos" class="studio-field">
+                            </div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Enlaces de 2 o 3 cuentas o Reels de referencia que te gusten</label><textarea name="v_referencias" class="studio-field"></textarea></div>
+                        </div>
+                    </section>
+
+                    <section class="brief-step-video hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-vstep="6">
+                        <div class="mb-7">
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-600">Paso 06 · ¡Último paso!</span>
+                            <h2 class="font-display font-black text-2xl text-ink mt-1">Logística de grabación y confirmación</h2>
+                        </div>
+                        <div class="space-y-5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Días y horarios ideales para grabar en local</label><input type="text" name="v_horarios" class="studio-field" placeholder="Ej. Martes y jueves de 9 a 11 am"></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Quién aprueba guiones y videos finales?</label><input type="text" name="v_aprobador" class="studio-field"></div>
+                            </div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Enlace a su manual de marca o logo actual (opcional)</label><input type="url" name="v_manual" class="studio-field" placeholder="https://drive.google.com/..."></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Nombre de confirmación</label><input type="text" name="v_confirmNombre" id="fv-confirm-nombre" class="studio-field"></div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                                <label class="flex items-start gap-3 text-xs text-slate-700 cursor-pointer">
+                                    <input type="checkbox" id="fv-conformidad" checked class="w-4 h-4 mt-0.5 rounded text-blue-600">
+                                    <span>Confirmo estas respuestas para que <strong>MAS Digital</strong> diseñe la estrategia y guiones de video de mi marca.</span>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== MODO 3: GESTIÓN DE REDES SOCIALES (4 PASOS) ==================== -->
+                    <section class="brief-step-redes hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-rstep="1">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-rose-600">Paso 01 · Gestión RRSS</span><h2 class="font-display font-black text-2xl text-ink mt-1">Datos de marca y redes activas</h2></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Nombre de la marca / empresa *</label><input type="text" name="r_marca" id="fr-marca" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Rubro / Especialidad</label><input type="text" name="r_rubro" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Responsable *</label><input type="text" name="r_responsable" id="fr-responsable" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp de coordinación y ventas *</label><input type="text" name="r_celular" id="fr-celular" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Correo electrónico</label><input type="email" name="r_email" id="fr-email" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Redes prioritarias</label><input type="text" name="r_plataformas" class="studio-field" placeholder="Instagram, Facebook, TikTok, Google Maps"></div>
+                            <div class="md:col-span-2"><label class="block text-xs font-bold text-slate-700 mb-1.5">Usuarios o enlaces actuales</label><input type="text" name="r_redes" class="studio-field"></div>
+                        </div>
+                    </section>
+                    <section class="brief-step-redes hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-rstep="2">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-rose-600">Paso 02 · Gestión RRSS</span><h2 class="font-display font-black text-2xl text-ink mt-1">Objetivos del mes y servicios a impulsar</h2></div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué resultados quieres lograr en los próximos 90 días?</label><textarea name="r_objetivo" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué servicios, productos o promociones priorizaremos este mes?</label><textarea name="r_servicios" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Fechas importantes o campañas próximas</label><input type="text" name="r_fechas" class="studio-field"></div>
+                        </div>
+                    </section>
+                    <section class="brief-step-redes hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-rstep="3">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-rose-600">Paso 03 · Gestión RRSS</span><h2 class="font-display font-black text-2xl text-ink mt-1">Público, tono y estilo</h2></div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Quién es tu cliente ideal y qué preguntas hace siempre?</label><textarea name="r_publico" class="studio-field"></textarea></div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Tono de comunicación</label><input type="text" name="r_tono" class="studio-field"></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Cuentas o marcas que te inspiran</label><input type="text" name="r_referencias" class="studio-field"></div>
+                            </div>
+                            <div><label class="block text-xs font-bold text-rose-700 mb-1.5">¿Qué temas, colores o estilos NO debemos usar?</label><textarea name="r_restricciones" class="studio-field"></textarea></div>
+                        </div>
+                    </section>
+                    <section class="brief-step-redes hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-rstep="4">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-600">Paso 04 · ¡Último paso!</span><h2 class="font-display font-black text-2xl text-ink mt-1">Flujo de aprobación y confirmación</h2></div>
+                        <div class="space-y-5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Quién aprueba la parrilla y diseños?</label><input type="text" name="r_aprobador" class="studio-field"></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Incluirán inversión en pauta Ads?</label><input type="text" name="r_pauta" class="studio-field"></div>
+                            </div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Enlace a fotos, videos o logo actual (opcional)</label><input type="url" name="r_drive" class="studio-field" placeholder="https://drive.google.com/..."></div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                                <label class="flex items-start gap-3 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="fr-conformidad" checked class="w-4 h-4 mt-0.5 rounded text-blue-600"><span>Confirmo estas pautas para que <strong>MAS Digital</strong> planifique mi cronograma mensual.</span></label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== MODO 4: SESIÓN FOTOGRÁFICA / PRODUCCIÓN (3 PASOS) ==================== -->
+                    <section class="brief-step-foto hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-fstep="1">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-teal-700">Paso 01 · Sesión Foto / Producción</span><h2 class="font-display font-black text-2xl text-ink mt-1">Datos de marca y tipo de producción</h2></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Nombre de la marca / empresa *</label><input type="text" name="f_marca" id="ff-marca" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Responsable *</label><input type="text" name="f_responsable" id="ff-responsable" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp *</label><input type="text" name="f_celular" id="ff-celular" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Tipo de producción</label>
+                                <select name="f_tipoSesion" class="studio-field font-semibold">
+                                    <option value="Fotografía de Productos / Carta / Catálogo">Fotografía de Productos / Carta / Catálogo</option>
+                                    <option value="Retratos Corporativos / Equipo Médico / Personal">Retratos Corporativos / Equipo Médico / Personal</option>
+                                    <option value="Instalaciones + Experiencia de Atención">Instalaciones + Experiencia de Atención</option>
+                                    <option value="Producción Mixta (Fotos + Reels)">Producción Mixta (Fotos + Reels)</option>
+                                </select>
+                            </div>
+                            <div class="md:col-span-2"><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Dónde se usarán estas fotos/videos?</label><input type="text" name="f_usos" class="studio-field" placeholder="Redes sociales, página web, carta, banners, Google Maps"></div>
+                        </div>
+                    </section>
+                    <section class="brief-step-foto hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-fstep="2">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-teal-700">Paso 02 · Sesión Foto / Producción</span><h2 class="font-display font-black text-2xl text-ink mt-1">Lista de tomas (Shotlist) y estilo</h2></div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué productos, personas, equipos o espacios NO pueden faltar?</label><textarea name="f_shotlist" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Estilo visual deseado (luz natural, limpio, cálido, editorial)</label><input type="text" name="f_estilo" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Enlaces de referencia</label><textarea name="f_referencias" class="studio-field"></textarea></div>
+                        </div>
+                    </section>
+                    <section class="brief-step-foto hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-fstep="3">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-600">Paso 03 · ¡Último paso!</span><h2 class="font-display font-black text-2xl text-ink mt-1">Locación, fecha ideal y confirmación</h2></div>
+                        <div class="space-y-5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Dirección de la locación</label><input type="text" name="f_locacion" class="studio-field"></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Fecha y horario sugerido</label><input type="text" name="f_fechaIdeal" class="studio-field"></div>
+                            </div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Notas de vestuario, utilería o permisos</label><textarea name="f_notas" class="studio-field"></textarea></div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><label class="flex items-start gap-3 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="ff-conformidad" checked class="w-4 h-4 mt-0.5 rounded text-blue-600"><span>Confirmo estos detalles para coordinar la jornada de producción con <strong>MAS Digital</strong>.</span></label></div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== MODO 5: PAUTA PUBLICITARIA ADS (4 PASOS) ==================== -->
+                    <section class="brief-step-ads hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-astep="1">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-700">Paso 01 · Pauta Ads</span><h2 class="font-display font-black text-2xl text-ink mt-1">Marca, objetivo y oferta gancho</h2></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Nombre de la marca *</label><input type="text" name="a_marca" id="fa-marca" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Rubro</label><input type="text" name="a_rubro" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Responsable *</label><input type="text" name="a_responsable" id="fa-responsable" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp que recibirá los mensajes *</label><input type="text" name="a_celular" id="fa-celular" class="studio-field"></div>
+                            <div class="md:col-span-2"><label class="block text-xs font-bold text-slate-700 mb-1.5">Objetivo principal de la campaña</label>
+                                <select name="a_objetivo" class="studio-field font-semibold">
+                                    <option value="Mensajes directos a WhatsApp">Mensajes directos a WhatsApp</option>
+                                    <option value="Alcance local y reconocimiento de marca">Alcance local y reconocimiento de marca</option>
+                                    <option value="Tráfico a página web / formulario de citas">Tráfico a página web / formulario de citas</option>
+                                    <option value="Lanzamiento de campaña / promoción puntual">Lanzamiento de campaña / promoción puntual</option>
+                                </select>
+                            </div>
+                            <div class="md:col-span-2"><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué servicio, promoción o gancho anunciaremos?</label><textarea name="a_oferta" class="studio-field"></textarea></div>
+                        </div>
+                    </section>
+                    <section class="brief-step-ads hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-astep="2">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-700">Paso 02 · Pauta Ads</span><h2 class="font-display font-black text-2xl text-ink mt-1">Segmentación de público y zona</h2></div>
+                        <div class="space-y-5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Ciudades, distritos o radio (km)</label><input type="text" name="a_zona" class="studio-field" placeholder="Ej. Huancayo, El Tambo, Chilca (10 km)"></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Rango de edad y género</label><input type="text" name="a_edad" class="studio-field" placeholder="Ej. Mujeres y hombres de 25 a 55 años"></div>
+                            </div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Perfil del comprador</label><textarea name="a_perfil" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Has hecho anuncios antes? ¿Qué funcionó o qué no?</label><textarea name="a_experiencia" class="studio-field"></textarea></div>
+                        </div>
+                    </section>
+                    <section class="brief-step-ads hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-astep="3">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-700">Paso 03 · Pauta Ads</span><h2 class="font-display font-black text-2xl text-ink mt-1">Presupuesto, plataformas y horarios</h2></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Presupuesto estimado para pauta</label><input type="text" name="a_presupuesto" class="studio-field" placeholder="Ej. S/ 20 diarios o S/ 400 al mes"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Plataformas deseadas</label><input type="text" name="a_plataformas" class="studio-field" placeholder="Facebook + Instagram / TikTok Ads"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Fechas de inicio y duración</label><input type="text" name="a_fechas" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Horario en que responden WhatsApp</label><input type="text" name="a_horario" class="studio-field"></div>
+                        </div>
+                    </section>
+                    <section class="brief-step-ads hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-astep="4">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-600">Paso 04 · ¡Último paso!</span><h2 class="font-display font-black text-2xl text-ink mt-1">Creativos, cuenta y confirmación</h2></div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Ya tienes videos/fotos para los anuncios o los producimos nosotros?</label><input type="text" name="a_creativos" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Cuentas con tarjeta habilitada para compras online en Meta/TikTok?</label><input type="text" name="a_tarjeta" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Comentarios adicionales</label><textarea name="a_notas" class="studio-field"></textarea></div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><label class="flex items-start gap-3 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="fa-conformidad" checked class="w-4 h-4 mt-0.5 rounded text-blue-600"><span>Confirmo estos parámetros para que <strong>MAS Digital</strong> configure mi campaña publicitaria.</span></label></div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== MODO 6: PÁGINA WEB / SISTEMA (4 PASOS) ==================== -->
+                    <section class="brief-step-web hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-wstep="1">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-cyan-700">Paso 01 · Web / Sistema</span><h2 class="font-display font-black text-2xl text-ink mt-1">Datos generales y tipo de proyecto</h2></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Nombre de la empresa / marca *</label><input type="text" name="w_marca" id="fw-marca" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Rubro</label><input type="text" name="w_rubro" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Responsable *</label><input type="text" name="w_responsable" id="fw-responsable" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp *</label><input type="text" name="w_celular" id="fw-celular" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Correo electrónico</label><input type="email" name="w_email" id="fw-email" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Tipo de solución</label>
+                                <select name="w_tipoProyecto" class="studio-field font-semibold">
+                                    <option value="Landing Page Comercial">Landing Page Comercial</option>
+                                    <option value="Página Web Corporativa">Página Web Corporativa</option>
+                                    <option value="Catálogo Digital / Carta QR">Catálogo Digital / Carta QR</option>
+                                    <option value="Sistema Web a Medida (SaaS)">Sistema Web a Medida (SaaS)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="brief-step-web hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-wstep="2">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-cyan-700">Paso 02 · Web / Sistema</span><h2 class="font-display font-black text-2xl text-ink mt-1">Secciones y funcionalidades</h2></div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Objetivo principal de la web o sistema</label><textarea name="w_objetivo" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Secciones o módulos que necesitas</label><textarea name="w_secciones" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Funciones especiales (WhatsApp, reservas, pagos, reportes, usuarios)</label><textarea name="w_funciones" class="studio-field"></textarea></div>
+                        </div>
+                    </section>
+                    <section class="brief-step-web hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-wstep="3">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-cyan-700">Paso 03 · Web / Sistema</span><h2 class="font-display font-black text-2xl text-ink mt-1">Estilo visual y referencias</h2></div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">2 o 3 páginas web de referencia que te gusten</label><textarea name="w_referencias" class="studio-field"></textarea></div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Tienes logo, textos y fotos listas?</label><input type="text" name="w_material" class="studio-field"></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Estilo visual deseado</label><input type="text" name="w_estilo" class="studio-field"></div>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="brief-step-web hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-wstep="4">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-600">Paso 04 · ¡Último paso!</span><h2 class="font-display font-black text-2xl text-ink mt-1">Dominio, plazos y confirmación</h2></div>
+                        <div class="space-y-5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Ya tienes dominio (.pe / .com) y hosting?</label><input type="text" name="w_dominio" class="studio-field"></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Fecha ideal de lanzamiento</label><input type="text" name="w_plazo" class="studio-field"></div>
+                            </div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Comentarios adicionales</label><textarea name="w_notas" class="studio-field"></textarea></div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><label class="flex items-start gap-3 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="fw-conformidad" checked class="w-4 h-4 mt-0.5 rounded text-blue-600"><span>Confirmo estos requerimientos para que <strong>MAS Digital</strong> diseñe la arquitectura de mi proyecto.</span></label></div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== MODO 7: ACCESOS & KICKOFF (3 PASOS) ==================== -->
+                    <section class="brief-step-kickoff hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-kstep="1">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-orange-600">Paso 01 · Accesos & Kickoff</span><h2 class="font-display font-black text-2xl text-ink mt-1">Datos de contacto para arranque</h2></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Marca / Empresa *</label><input type="text" name="k_marca" id="fk-marca" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Responsable *</label><input type="text" name="k_responsable" id="fk-responsable" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp *</label><input type="text" name="k_celular" id="fk-celular" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Correo electrónico</label><input type="email" name="k_email" id="fk-email" class="studio-field"></div>
+                        </div>
+                    </section>
+                    <section class="brief-step-kickoff hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-kstep="2">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-orange-600">Paso 02 · Accesos & Kickoff</span><h2 class="font-display font-black text-2xl text-ink mt-1">Marca los accesos que ya tienes listos</h2></div>
+                        <div class="space-y-2.5 mb-5">
+                            <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white text-xs font-semibold cursor-pointer"><input type="checkbox" class="k-acc-chk w-4 h-4 rounded text-blue-600" value="Facebook / Meta Business Suite"> Página de Facebook / Meta Business Suite</label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white text-xs font-semibold cursor-pointer"><input type="checkbox" class="k-acc-chk w-4 h-4 rounded text-blue-600" value="Instagram Profesional"> Cuenta de Instagram Profesional</label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white text-xs font-semibold cursor-pointer"><input type="checkbox" class="k-acc-chk w-4 h-4 rounded text-blue-600" value="TikTok Empresa"> Cuenta de TikTok</label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white text-xs font-semibold cursor-pointer"><input type="checkbox" class="k-acc-chk w-4 h-4 rounded text-blue-600" value="WhatsApp Business"> WhatsApp Business activo</label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white text-xs font-semibold cursor-pointer"><input type="checkbox" class="k-acc-chk w-4 h-4 rounded text-blue-600" value="Google Maps / Business Profile"> Perfil de Google Maps</label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white text-xs font-semibold cursor-pointer"><input type="checkbox" class="k-acc-chk w-4 h-4 rounded text-blue-600" value="Logo y fotos en Google Drive"> Logo en alta calidad y fotos en Drive</label>
+                        </div>
+                        <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Enlace a tu carpeta de Google Drive</label><input type="url" name="k_drive" class="studio-field" placeholder="https://drive.google.com/..."></div>
+                    </section>
+                    <section class="brief-step-kickoff hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-kstep="3">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-600">Paso 03 · ¡Último paso!</span><h2 class="font-display font-black text-2xl text-ink mt-1">Aprobaciones y horarios de trabajo</h2></div>
+                        <div class="space-y-5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Quién aprueba el contenido?</label><input type="text" name="k_aprobador" class="studio-field"></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Días y horarios ideales para grabar</label><input type="text" name="k_horarios" class="studio-field"></div>
+                            </div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Dirección exacta del local</label><input type="text" name="k_direccion" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Notas o accesos pendientes</label><textarea name="k_notas" class="studio-field"></textarea></div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><label class="flex items-start gap-3 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="fk-conformidad" checked class="w-4 h-4 mt-0.5 rounded text-blue-600"><span>Confirmo estos datos de arranque para iniciar operaciones con <strong>MAS Digital</strong>.</span></label></div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== MODO 8: CUESTIONARIO EXPRÉS (3 PASOS) ==================== -->
+                    <section class="brief-step-onboarding hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-ostep="1">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-pink-600">Paso 01 · Cuestionario Exprés</span><h2 class="font-display font-black text-2xl text-ink mt-1">Conocemos tu marca en 5 minutos</h2></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Nombre de la marca *</label><input type="text" name="o_marca" id="fo-marca" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Rubro</label><input type="text" name="o_rubro" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Responsable *</label><input type="text" name="o_responsable" id="fo-responsable" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp *</label><input type="text" name="o_celular" id="fo-celular" class="studio-field"></div>
+                            <div class="md:col-span-2"><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Cómo nació tu negocio y cuál es su propósito?</label><textarea name="o_historia" class="studio-field"></textarea></div>
+                        </div>
+                    </section>
+                    <section class="brief-step-onboarding hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-ostep="2">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-pink-600">Paso 02 · Cuestionario Exprés</span><h2 class="font-display font-black text-2xl text-ink mt-1">Servicios estrella y cliente ideal</h2></div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Tus 3 servicios o productos principales</label><textarea name="o_servicios" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Describe brevemente a tu cliente ideal</label><textarea name="o_publico" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué te diferencia de tu competencia?</label><textarea name="o_diferencial" class="studio-field"></textarea></div>
+                        </div>
+                    </section>
+                    <section class="brief-step-onboarding hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-ostep="3">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-600">Paso 03 · ¡Último paso!</span><h2 class="font-display font-black text-2xl text-ink mt-1">Estilo visual y meta a 90 días</h2></div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Colores, estilos o marcas que te inspiran</label><textarea name="o_estilo" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Cuál es tu meta principal en los próximos 90 días?</label><textarea name="o_meta90" class="studio-field"></textarea></div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><label class="flex items-start gap-3 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="fo-conformidad" checked class="w-4 h-4 mt-0.5 rounded text-blue-600"><span>Enviar mi cuestionario exprés a <strong>MAS Digital</strong>.</span></label></div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== MODO 9: SATISFACCIÓN & TESTIMONIO (3 PASOS) ==================== -->
+                    <section class="brief-step-sat hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-sstep="1">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-700">Paso 01 · Satisfacción</span><h2 class="font-display font-black text-2xl text-ink mt-1">Tu opinión nos ayuda a mejorar</h2></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Nombre de tu marca / empresa *</label><input type="text" name="s_marca" id="fs-marca" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Tu nombre *</label><input type="text" name="s_responsable" id="fs-responsable" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Servicio contratado</label><input type="text" name="s_servicio" class="studio-field" placeholder="Gestión de Redes / Video / Sistema SaaS"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Calificación general (1 al 5)</label>
+                                <select name="s_calificacion" class="studio-field font-bold">
+                                    <option value="5 / 5 - Excelente">5 / 5 — Excelente</option>
+                                    <option value="4 / 5 - Muy bueno">4 / 5 — Muy bueno</option>
+                                    <option value="3 / 5 - Bueno">3 / 5 — Bueno</option>
+                                    <option value="2 / 5 - Regular">2 / 5 — Regular</option>
+                                    <option value="1 / 5 - Por mejorar">1 / 5 — Por mejorar</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="brief-step-sat hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-sstep="2">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-700">Paso 02 · Satisfacción</span><h2 class="font-display font-black text-2xl text-ink mt-1">Lo mejor y oportunidades de mejora</h2></div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué es lo que más te ha gustado de trabajar con MAS Digital?</label><textarea name="s_loMejor" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué podríamos mejorar para el próximo mes o proyecto?</label><textarea name="s_mejorar" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué resultados o cambios positivos has notado?</label><textarea name="s_resultados" class="studio-field"></textarea></div>
+                        </div>
+                    </section>
+                    <section class="brief-step-sat hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-sstep="3">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-700">Paso 03 · ¡Último paso!</span><h2 class="font-display font-black text-2xl text-ink mt-1">Testimonio y recomendación</h2></div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Si tuvieras que recomendar a MAS Digital en 1 o 2 frases, ¿qué dirías?</label><textarea name="s_testimonio" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Nos autorizas a compartir tu reseña en nuestra web o redes?</label>
+                                <select name="s_autoriza" class="studio-field font-semibold">
+                                    <option value="Sí, con mucho gusto">Sí, con mucho gusto</option>
+                                    <option value="Prefiero mantenerlo interno">Prefiero mantenerlo interno</option>
+                                </select>
+                            </div>
+                            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4"><label class="flex items-start gap-3 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="fs-conformidad" checked class="w-4 h-4 mt-0.5 rounded text-emerald-600"><span>¡Listo! Enviar mi evaluación a <strong>MAS Digital</strong>.</span></label></div>
+                        </div>
+                    </section>
+
+                    <!-- BARRA DE NAVEGACIÓN INFERIOR (FIJA EN CELULAR, INLINE EN TABLET Y COMPUTADORA) -->
+                    <div class="mobile-nav-safe fixed sm:static bottom-0 left-0 right-0 z-30 bg-white/95 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none border-t sm:border-t-0 border-slate-200 px-4 pt-3 sm:p-0 sm:mt-6 flex items-center justify-between gap-2.5 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] sm:shadow-none">
+                        <button type="button" id="btn-prev" onclick="cambiarPaso(-1)" class="px-4 sm:px-5 py-3 sm:py-3.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold rounded-xl sm:rounded-2xl text-xs sm:text-sm transition-colors disabled:opacity-35 shrink-0">← Anterior</button>
+                        <div class="flex items-center gap-2 flex-1 sm:flex-none justify-end">
+                            <button type="button" id="btn-next" onclick="cambiarPaso(1)" class="w-full sm:w-auto px-6 sm:px-7 py-3 sm:py-3.5 bg-ink hover:bg-slate-800 text-white font-bold rounded-xl sm:rounded-2xl text-xs sm:text-sm shadow-sm transition-all">Continuar →</button>
+                            <button type="button" id="btn-submit" onclick="enviarBrief()" class="hidden w-full sm:w-auto px-5 sm:px-7 py-3 sm:py-3.5 grad-mas-corp hover:opacity-95 text-white font-extrabold rounded-xl sm:rounded-2xl text-xs sm:text-sm shadow-lg transition-opacity">Enviar & Descargar PDF ✓</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- PANTALLA DE ÉXITO -->
+        <div id="brief-success-screen" class="hidden max-w-2xl mx-auto bg-white border border-slate-200 rounded-3xl p-8 sm:p-12 text-center shadow-lg relative overflow-hidden">
+            <div class="h-1.5 w-full grad-mas-corp absolute top-0 left-0"></div>
+            <div class="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto mb-5 text-3xl font-black">✓</div>
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-ink">¡Listo, ya recibimos tus respuestas!</h2>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Gracias por tomarte este tiempo. En este momento se está descargando tu <strong>resumen estructurado en PDF</strong> para que también lo tengas a la mano.</p>
+            <p class="text-xs font-mono font-bold text-blue-700 bg-blue-50 border border-blue-200 inline-block px-4 py-1.5 rounded-full mt-5" id="success-code-badge">Código: BRF-0000</p>
+            <div class="flex flex-wrap justify-center gap-3 mt-8">
+                <button type="button" onclick="descargarCopiaBriefPDF()" class="px-6 py-3.5 bg-ink hover:bg-slate-800 text-white font-bold rounded-2xl text-sm">Descargar Copia PDF</button>
+                <a id="btn-success-wsp" href="#" target="_blank" class="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl text-sm">Avisar por WhatsApp a MAS Digital →</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- PLANTILLA OCULTA PARA AUTO-PDF ESTRUCTURADO EN TARJETAS -->
+    <div id="pdf-brief-wrap" class="fixed top-0 -left-[9999px] w-[794px] bg-white text-slate-900 z-[-9999] opacity-0 pointer-events-none">
+        <div id="pdf-brief-sheet" class="w-[794px] bg-white" style="box-sizing:border-box;">
+            <div class="w-full h-2.5 grad-mas-corp"></div>
+            <div class="p-9">
+                <div class="flex justify-between items-center border-b-2 border-slate-900 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <img id="pdf-brief-logo" src="" width="76" height="40" alt="MAS Digital" style="width:76px;height:40px;object-fit:contain;">
+                        <div>
+                            <div class="flex items-baseline leading-none">
+                                <span style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:22px;color:#0F172A;">MAS</span>
+                                <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:22px;color:#0F172A;margin-left:4px;">Digital</span>
+                                <span style="display:inline-block;width:6px;height:6px;background:#F97316;border-radius:50%;margin-left:3px;"></span>
+                            </div>
+                            <p class="text-[9.5px] text-slate-500 font-bold uppercase tracking-widest mt-1">Consultoría de Marketing & Estrategia Digital</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span id="pdf-brief-badge" class="bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider">Brief Oficial</span>
+                        <p class="text-[11px] font-semibold text-slate-600 mt-1" id="pdf-brief-fecha">--/--/----</p>
+                    </div>
+                </div>
+                <div id="pdf-brief-content" class="space-y-4"></div>
+            </div>
+            <div class="bg-[#0B1120] px-9 py-3.5 flex justify-between items-center text-[10px] text-slate-300 font-semibold">
+                <span>MAS DIGITAL PERÚ S.A.C. · www.masdigital.pe</span>
+                <span>Documento Confidencial de Cliente</span>
+                <span>+51 929 389 268</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let briefMode = 'identidad';
+        let currentStep = 1;
+        let clientIdParam = '';
+        let logoCorpBase64 = '';
+        const escalasState = {};
+
+        const ESCALAS_CONFIG = [
+            { id: 'clasica_moderna', a: 'Clásica', b: 'Moderna' },
+            { id: 'seria_divertida', a: 'Seria', b: 'Divertida' },
+            { id: 'accesible_exclusiva', a: 'Accesible', b: 'Exclusiva / Premium' },
+            { id: 'femenina_masculina', a: 'Femenina', b: 'Masculina' },
+            { id: 'tradicional_innovadora', a: 'Tradicional', b: 'Innovadora' },
+            { id: 'minimalista_expresiva', a: 'Minimalista', b: 'Expresiva / Llamativa' },
+            { id: 'corporativa_cercana', a: 'Corporativa', b: 'Cercana / Familiar' },
+            { id: 'sobria_colorida', a: 'Sobria', b: 'Colorida' },
+            { id: 'local_global', a: 'Local', b: 'Global' }
+        ];
+
+        const APLICACIONES_LIST = [
+            'Redes sociales (perfil, publicaciones, historias)',
+            'Página web',
+            'Tarjetas de presentación',
+            'Letrero o fachada del local',
+            'Empaques, etiquetas o stickers',
+            'Uniformes o merchandising',
+            'Papelería (hojas membretadas, facturas, recetas, sobres)',
+            'Vehículos',
+            'Material impreso (flyers, banners, catálogos)',
+            'Otros (lapiceros, cuadernos, regalos corporativos)'
+        ];
+
+        const STEP_LABELS = {
+            identidad: ['Datos generales', 'Historia y propósito', 'Servicios y valor', 'Público objetivo', 'Competencia', 'Personalidad', 'Nombre y logo', 'Dirección visual', 'Usos de marca', 'Objetivos y plazos', 'Confirmación'],
+            video: ['Marca y canales', 'Objetivos de video', 'Qué comunicar', 'Público y tono', 'Voceros y formatos', 'Logística de rodaje'],
+            redes: ['Marca y redes', 'Objetivos del mes', 'Público y tono', 'Aprobaciones'],
+            foto: ['Tipo de sesión', 'Shotlist y estilo', 'Locación y fecha'],
+            ads: ['Oferta gancho', 'Segmentación', 'Presupuesto Ads', 'Cuenta y cierre'],
+            web: ['Proyecto digital', 'Secciones', 'Estilo y referencias', 'Dominio y plazos'],
+            kickoff: ['Contacto', 'Accesos digitales', 'Horarios y cierre'],
+            onboarding: ['Tu marca', 'Servicios y público', 'Estilo y meta 90d'],
+            satisfaccion: ['Calificación', 'Experiencia', 'Testimonio']
+        };
+
+        function toast(msg, isError = false) {
+            const c = document.getElementById('toast-container');
+            if (!c) return;
+            const d = document.createElement('div');
+            d.className = 'toast' + (isError ? ' toast-error' : '');
+            d.innerText = msg;
+            c.appendChild(d);
+            setTimeout(() => d.remove(), 3500);
+        }
+
+        function toggleLoader(show, txt = 'Procesando...') {
+            const l = document.getElementById('loader');
+            const t = document.getElementById('loader-txt');
+            if (t) t.innerText = txt;
+            if (!l) return;
+            l.classList.toggle('hidden', !show);
+            l.classList.toggle('flex', show);
+        }
+
+        // Chips interactivos para agilizar el llenado
+        function toggleChip(btn, fieldName, value) {
+            const el = document.querySelector(`[name="${fieldName}"]`);
+            if (!el) return;
+            const isSel = btn.classList.toggle('selected');
+            const parts = el.value.split(',').map(s => s.trim()).filter(Boolean);
+            if (isSel) {
+                if (!parts.includes(value)) parts.push(value);
+            } else {
+                const idx = parts.indexOf(value);
+                if (idx !== -1) parts.splice(idx, 1);
+            }
+            el.value = parts.join(', ');
+            guardarBorradorLocal();
+        }
+
+        function generarLogoCorporativoPDF() {
+            try {
+                const c = document.createElement('canvas');
+                c.width = 280; c.height = 150;
+                const ctx = c.getContext('2d');
+                ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+                const g1 = ctx.createLinearGradient(0, 0, 140, 140);
+                g1.addColorStop(0, '#2563EB'); g1.addColorStop(1, '#8B5CF6');
+                ctx.strokeStyle = g1; ctx.lineWidth = 32;
+                ctx.beginPath(); ctx.moveTo(32, 110); ctx.lineTo(32, 65); ctx.arc(66, 65, 34, Math.PI, 0, false); ctx.lineTo(100, 110); ctx.stroke();
+                const g2 = ctx.createLinearGradient(100, 0, 200, 140);
+                g2.addColorStop(0, '#8B5CF6'); g2.addColorStop(1, '#EC4899');
+                ctx.strokeStyle = g2; ctx.lineWidth = 32;
+                ctx.beginPath(); ctx.moveTo(100, 110); ctx.lineTo(100, 65); ctx.arc(134, 65, 34, Math.PI, 0, false); ctx.lineTo(168, 110); ctx.stroke();
+                const g3 = ctx.createLinearGradient(200, 10, 260, 60);
+                g3.addColorStop(0, '#EC4899'); g3.addColorStop(1, '#F97316');
+                ctx.strokeStyle = g3; ctx.lineWidth = 24;
+                ctx.beginPath(); ctx.moveTo(229, 13.2); ctx.lineTo(229, 53.2); ctx.moveTo(209, 33.2); ctx.lineTo(249, 33.2); ctx.stroke();
+                logoCorpBase64 = c.toDataURL('image/png');
+                const img = document.getElementById('pdf-brief-logo');
+                if (img) img.src = logoCorpBase64;
+            } catch (e) {}
+        }
+
+        function renderEscalasUI() {
+            const box = document.getElementById('escalas-container');
+            if (!box) return;
+            box.innerHTML = ESCALAS_CONFIG.map(sc => {
+                const val = escalasState[sc.id] || 0;
+                return `
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-3.5 rounded-2xl bg-slate-50/80 border border-slate-200/80">
+                    <div class="flex justify-between items-center sm:hidden text-xs font-bold text-slate-700 mb-0.5">
+                        <span>${sc.a}</span>
+                        <span>${sc.b}</span>
+                    </div>
+                    <span class="hidden sm:block sm:col-span-3 text-xs font-bold text-slate-700">${sc.a}</span>
+                    <div class="sm:col-span-6 flex items-center gap-1.5">
+                        ${[1,2,3,4,5].map(n => `<button type="button" onclick="setEscala('${sc.id}', ${n})" class="scale-pill ${val === n ? 'active' : ''}">${n}</button>`).join('')}
+                    </div>
+                    <span class="hidden sm:block sm:col-span-3 text-xs font-bold text-slate-700 sm:text-right">${sc.b}</span>
+                </div>`;
+            }).join('');
+        }
+
+        function setEscala(id, val) {
+            escalasState[id] = val;
+            renderEscalasUI();
+            guardarBorradorLocal();
+        }
+
+        function renderAplicacionesUI() {
+            const box = document.getElementById('aplicaciones-container');
+            if (!box) return;
+            box.innerHTML = APLICACIONES_LIST.map((nom, idx) => `
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center p-3 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white transition-colors">
+                    <label class="sm:col-span-7 flex items-center gap-3 text-xs font-semibold text-slate-800 cursor-pointer">
+                        <input type="checkbox" class="app-chk w-4 h-4 rounded text-blue-600" data-idx="${idx}" value="${nom}">
+                        <span>${nom}</span>
+                    </label>
+                    <input type="text" class="app-com sm:col-span-5 studio-field text-xs py-2" data-idx="${idx}" placeholder="Nota opcional">
+                </div>`).join('');
+        }
+
+        function getTotalSteps() {
+            return (STEP_LABELS[briefMode] || STEP_LABELS.identidad).length;
+        }
+
+        function cambiarModoBrief(modo) {
+            const validModes = ['identidad', 'video', 'redes', 'foto', 'ads', 'web', 'kickoff', 'onboarding', 'satisfaccion'];
+            briefMode = validModes.includes(modo) ? modo : 'identidad';
+            currentStep = 1;
+
+            validModes.forEach(m => {
+                const btn = document.getElementById('tab-modo-' + m);
+                if (!btn) return;
+                btn.className = (briefMode === m)
+                    ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-ink text-white'
+                    : 'px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-ink';
+            });
+
+            const meta = {
+                identidad: { tag: 'CUESTIONARIO AL CLIENTE · BRANDING', sub: 'Cuestionario de Identidad Visual', tiempo: '25–35 min', desc: 'Este cuestionario es el punto de partida para diseñar una marca que te represente de verdad. Responde con tus propias palabras.' },
+                video: { tag: 'CUESTIONARIO AL CLIENTE · VIDEO', sub: 'Cuestionario de Contenido & Video', tiempo: '10–15 min', desc: 'Definimos a dónde quiere llegar tu marca, qué servicios priorizar, qué comunicar en cada video y cómo organizar las grabaciones.' },
+                redes: { tag: 'CUESTIONARIO AL CLIENTE · RRSS', sub: 'Cuestionario de Redes Sociales', tiempo: '8–10 min', desc: 'Alineamos objetivos del mes, servicios estrella, tono de comunicación y flujo de aprobación de tu parrilla.' },
+                foto: { tag: 'CUESTIONARIO AL CLIENTE · PRODUCCIÓN', sub: 'Cuestionario de Sesión Fotográfica', tiempo: '5–8 min', desc: 'Preparamos tu lista de tomas (shotlist), estilo visual, locación y fecha para aprovechar al máximo la sesión.' },
+                ads: { tag: 'CUESTIONARIO AL CLIENTE · ADS', sub: 'Cuestionario de Pauta Publicitaria', tiempo: '5–8 min', desc: 'Estructuramos tu oferta gancho, zona geográfica, público objetivo y presupuesto para campañas enfocadas en resultados.' },
+                web: { tag: 'CUESTIONARIO AL CLIENTE · WEB', sub: 'Cuestionario de Página Web / Sistema', tiempo: '8–12 min', desc: 'Definimos secciones, funcionalidades, referencias visuales y dominio para tu plataforma digital.' },
+                kickoff: { tag: 'CUESTIONARIO AL CLIENTE · ARRANQUE', sub: 'Cuestionario de Accesos & Kickoff', tiempo: '3–5 min', desc: 'Confirmamos tus accesos digitales, responsables de aprobación y horarios ideales para iniciar sin demoras.' },
+                onboarding: { tag: 'CUESTIONARIO AL CLIENTE · EXPRÉS', sub: 'Cuestionario Exprés de Marca', tiempo: '5 min', desc: 'Tres pasos rápidos para conocer tu historia, tus servicios estrella y tu meta a 90 días.' },
+                satisfaccion: { tag: 'ENCUESTA AL CLIENTE', sub: 'Encuesta de Satisfacción', tiempo: '2 min', desc: 'Tu opinión nos impulsa a seguir superando tus expectativas en cada proyecto.' }
+            }[briefMode];
+
+            document.title = `${meta.sub} — MAS Digital`;
+            document.getElementById('hdr-brief-subtitle').innerText = meta.sub;
+            document.getElementById('side-tag').innerText = meta.tag;
+            document.getElementById('intro-tiempo').innerText = meta.tiempo;
+            const tMob = document.getElementById('intro-tiempo-mob');
+            if (tMob) tMob.innerText = meta.tiempo;
+            document.getElementById('welcome-desc').innerText = meta.desc;
+            actualizarVistaPaso();
+        }
+
+        function actualizarVistaPaso() {
+            const total = getTotalSteps();
+            const mapSelectors = [
+                ['identidad', '.brief-step', 'data-step'],
+                ['video', '.brief-step-video', 'data-vstep'],
+                ['redes', '.brief-step-redes', 'data-rstep'],
+                ['foto', '.brief-step-foto', 'data-fstep'],
+                ['ads', '.brief-step-ads', 'data-astep'],
+                ['web', '.brief-step-web', 'data-wstep'],
+                ['kickoff', '.brief-step-kickoff', 'data-kstep'],
+                ['onboarding', '.brief-step-onboarding', 'data-ostep'],
+                ['satisfaccion', '.brief-step-sat', 'data-sstep']
+            ];
+            mapSelectors.forEach(([mode, sel, attr]) => {
+                document.querySelectorAll(sel).forEach(sec => {
+                    const s = parseInt(sec.getAttribute(attr), 10);
+                    const show = briefMode === mode && s === currentStep;
+                    sec.classList.toggle('hidden', !show);
+                    if (show) {
+                        sec.classList.remove('step-animate');
+                        void sec.offsetWidth;
+                        sec.classList.add('step-animate');
+                    }
+                });
+            });
+
+            const pct = Math.round((currentStep / total) * 100);
+            document.getElementById('step-indicator-badge').innerHTML = `<span class="hidden sm:inline">Paso </span>${currentStep} / ${total}`;
+            document.getElementById('step-pct-badge').innerText = `${pct}%`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+
+            // En celular y tablet muestra la bienvenida en el paso 1 y prioriza las preguntas desde el paso 2; en computadora siempre visible
+            const wCard = document.getElementById('welcome-card');
+            if (wCard) {
+                wCard.classList.toggle('hidden', currentStep > 1);
+                wCard.classList.add('lg:block');
+            }
+
+            const labels = STEP_LABELS[briefMode] || STEP_LABELS.identidad;
+            const rail = document.getElementById('step-rail');
+            if (rail) {
+                rail.innerHTML = labels.map((lbl, idx) => {
+                    const n = idx + 1;
+                    const active = n === currentStep;
+                    const done = n < currentStep;
+                    const numBadge = done
+                        ? `<span class="w-5 h-5 rounded-full bg-emerald-500 text-white text-[10px] font-black flex items-center justify-center shrink-0">✓</span>`
+                        : `<span class="w-5 h-5 rounded-full ${active ? 'bg-ink text-white' : 'bg-slate-200/80 text-slate-500'} text-[10px] font-extrabold flex items-center justify-center shrink-0">${n}</span>`;
+                    return `<button type="button" onclick="irAPaso(${n})" class="rail-item ${active ? 'active' : (done ? 'done' : '')}">${numBadge}<span class="truncate">${lbl}</span></button>`;
+                }).join('');
+            }
+
+            const mob = document.getElementById('step-pills-mobile');
+            if (mob) {
+                mob.innerHTML = labels.map((lbl, idx) => {
+                    const n = idx + 1;
+                    const active = n === currentStep;
+                    const done = n < currentStep;
+                    return `<button type="button" data-mob-step="${n}" onclick="irAPaso(${n})" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition-all ${active ? 'bg-ink text-white shadow-xs' : (done ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-white text-slate-500 border border-slate-200')}">${done ? '✓ ' : n + '. '}${lbl}</button>`;
+                }).join('');
+                const activePill = mob.querySelector(`[data-mob-step="${currentStep}"]`);
+                if (activePill && activePill.scrollIntoView) {
+                    activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                }
+            }
+
+            document.getElementById('btn-prev').disabled = currentStep <= 1;
+            document.getElementById('btn-next').classList.toggle('hidden', currentStep >= total);
+            document.getElementById('btn-submit').classList.toggle('hidden', currentStep < total);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cambiarPaso(delta) {
+            const total = getTotalSteps();
+            currentStep = Math.min(total, Math.max(1, currentStep + delta));
+            guardarBorradorLocal();
+            actualizarVistaPaso();
+        }
+
+        function irAPaso(n) {
+            currentStep = n;
+            guardarBorradorLocal();
+            actualizarVistaPaso();
+        }
+
+        function recolectarDatosBrief() {
+            const fd = new FormData(document.getElementById('brief-form'));
+            const campos = {};
+            fd.forEach((v, k) => { campos[k] = String(v || '').trim(); });
+
+            if (briefMode === 'video') {
+                return {
+                    tipoBrief: 'CONTENIDO_VIDEO', idCliente: clientIdParam,
+                    marca: campos.v_marca || '', rubro: campos.v_rubro || '', responsable: campos.v_responsable || '',
+                    celular: campos.v_celular || '', email: campos.v_email || '', ciudadDireccion: campos.v_direccion || '',
+                    redesActuales: campos.v_redes || '', objetivoVideo: campos.v_objetivo || '', metaPlazo: campos.v_metaPlazo || '',
+                    ctaPrincipal: campos.v_cta || '', pautaAds: campos.v_pauta || '', serviciosPrioritarios: campos.v_servicios || '',
+                    mensajesClave: campos.v_mensajes || '', preguntasFrecuentes: campos.v_faqs || '', restricciones: campos.v_restricciones || '',
+                    clienteIdeal: campos.v_publico || '', objeciones: campos.v_objeciones || '', tonoVoz: campos.v_tono || '',
+                    voceros: campos.v_voceros || '', formatosVideo: campos.v_formatos || '', referenciasVideo: campos.v_referencias || '',
+                    horariosGrabacion: campos.v_horarios || '', quienAprueba: campos.v_aprobador || '', manualMarca: campos.v_manual || '',
+                    nombreConfirmacion: campos.v_confirmNombre || campos.v_responsable || '', fechaConfirmacion: new Date().toISOString().split('T')[0]
+                };
+            }
+            if (briefMode === 'redes') {
+                return {
+                    tipoBrief: 'GESTION_REDES', idCliente: clientIdParam,
+                    marca: campos.r_marca || '', rubro: campos.r_rubro || '', responsable: campos.r_responsable || '',
+                    celular: campos.r_celular || '', email: campos.r_email || '', plataformas: campos.r_plataformas || '',
+                    redesActuales: campos.r_redes || '', objetivoRedes: campos.r_objetivo || '', serviciosPrioritarios: campos.r_servicios || '',
+                    fechasImportantes: campos.r_fechas || '', clienteIdeal: campos.r_publico || '', tonoVoz: campos.r_tono || '',
+                    referenciasRedes: campos.r_referencias || '', restricciones: campos.r_restricciones || '', quienAprueba: campos.r_aprobador || '',
+                    pautaAds: campos.r_pauta || '', linkDrive: campos.r_drive || '',
+                    nombreConfirmacion: campos.r_responsable || '', fechaConfirmacion: new Date().toISOString().split('T')[0]
+                };
+            }
+            if (briefMode === 'foto') {
+                return {
+                    tipoBrief: 'SESION_FOTO', idCliente: clientIdParam,
+                    marca: campos.f_marca || '', responsable: campos.f_responsable || '', celular: campos.f_celular || '',
+                    tipoSesion: campos.f_tipoSesion || '', usosMaterial: campos.f_usos || '', shotlist: campos.f_shotlist || '',
+                    estiloVisual: campos.f_estilo || '', referenciasFoto: campos.f_referencias || '', locacion: campos.f_locacion || '',
+                    fechaIdeal: campos.f_fechaIdeal || '', comentariosExtra: campos.f_notas || '',
+                    nombreConfirmacion: campos.f_responsable || '', fechaConfirmacion: new Date().toISOString().split('T')[0]
+                };
+            }
+            if (briefMode === 'ads') {
+                return {
+                    tipoBrief: 'PAUTA_ADS', idCliente: clientIdParam,
+                    marca: campos.a_marca || '', rubro: campos.a_rubro || '', responsable: campos.a_responsable || '',
+                    celular: campos.a_celular || '', objetivoCampana: campos.a_objetivo || '', ofertaAnuncio: campos.a_oferta || '',
+                    zonaSegmentacion: campos.a_zona || '', edadGenero: campos.a_edad || '', perfilPublico: campos.a_perfil || '',
+                    experienciaPrevia: campos.a_experiencia || '', presupuestoAds: campos.a_presupuesto || '', plataformasAds: campos.a_plataformas || '',
+                    fechasCampana: campos.a_fechas || '', horarioAtencion: campos.a_horario || '', creativosAds: campos.a_creativos || '',
+                    tarjetaCuenta: campos.a_tarjeta || '', comentariosExtra: campos.a_notas || '',
+                    nombreConfirmacion: campos.a_responsable || '', fechaConfirmacion: new Date().toISOString().split('T')[0]
+                };
+            }
+            if (briefMode === 'web') {
+                return {
+                    tipoBrief: 'WEB_SISTEMA', idCliente: clientIdParam,
+                    marca: campos.w_marca || '', rubro: campos.w_rubro || '', responsable: campos.w_responsable || '',
+                    celular: campos.w_celular || '', email: campos.w_email || '', tipoWeb: campos.w_tipoProyecto || '',
+                    objetivoWeb: campos.w_objetivo || '', seccionesModulos: campos.w_secciones || '', funcionesEspeciales: campos.w_funciones || '',
+                    referenciasWeb: campos.w_referencias || '', materialActual: campos.w_material || '', estiloVisual: campos.w_estilo || '',
+                    dominioInfo: campos.w_dominio || '', plazoLanzamiento: campos.w_plazo || '', comentariosExtra: campos.w_notas || '',
+                    nombreConfirmacion: campos.w_responsable || '', fechaConfirmacion: new Date().toISOString().split('T')[0]
+                };
+            }
+            if (briefMode === 'kickoff') {
+                const accesos = Array.from(document.querySelectorAll('.k-acc-chk:checked')).map(el => el.value);
+                return {
+                    tipoBrief: 'KICKOFF_ACCESOS', idCliente: clientIdParam,
+                    marca: campos.k_marca || '', responsable: campos.k_responsable || '', celular: campos.k_celular || '',
+                    email: campos.k_email || '', accesosConfirmados: accesos, linkDrive: campos.k_drive || '',
+                    quienAprueba: campos.k_aprobador || '', horariosGrabacion: campos.k_horarios || '', ciudadDireccion: campos.k_direccion || '',
+                    comentariosExtra: campos.k_notas || '',
+                    nombreConfirmacion: campos.k_responsable || '', fechaConfirmacion: new Date().toISOString().split('T')[0]
+                };
+            }
+            if (briefMode === 'onboarding') {
+                return {
+                    tipoBrief: 'CUESTIONARIO_RAPIDO', idCliente: clientIdParam,
+                    marca: campos.o_marca || '', rubro: campos.o_rubro || '', responsable: campos.o_responsable || '',
+                    celular: campos.o_celular || '', historia: campos.o_historia || '', serviciosLista: campos.o_servicios || '',
+                    clienteIdeal: campos.o_publico || '', diferencial: campos.o_diferencial || '',
+                    referenciasVisuales: campos.o_estilo || '', meta90: campos.o_meta90 || '',
+                    nombreConfirmacion: campos.o_responsable || '', fechaConfirmacion: new Date().toISOString().split('T')[0]
+                };
+            }
+            if (briefMode === 'satisfaccion') {
+                return {
+                    tipoBrief: 'SATISFACCION', idCliente: clientIdParam,
+                    marca: campos.s_marca || '', responsable: campos.s_responsable || '', servicioContratado: campos.s_servicio || '',
+                    calificacion: campos.s_calificacion || '', loMejor: campos.s_loMejor || '', porMejorar: campos.s_mejorar || '',
+                    resultadosPercibidos: campos.s_resultados || '', testimonio: campos.s_testimonio || '', autorizaPublicar: campos.s_autoriza || '',
+                    nombreConfirmacion: campos.s_responsable || '', fechaConfirmacion: new Date().toISOString().split('T')[0]
+                };
+            }
+
+            const competidores = [1, 2, 3].map(i => ({
+                nombre: campos[`comp${i}_nom`] || '',
+                bien: campos[`comp${i}_bien`] || '',
+                falta: campos[`comp${i}_falta`] || '',
+                diferencial: campos[`comp${i}_dif`] || ''
+            })).filter(c => c.nombre || c.bien || c.falta);
+
+            const referencias = [1, 2, 3, 4, 5].map(i => ({
+                nombre: campos[`ref${i}_nom`] || '',
+                gusto: campos[`ref${i}_gusto`] || ''
+            })).filter(r => r.nombre || r.gusto);
+
+            const aplicaciones = [];
+            document.querySelectorAll('.app-chk').forEach(chk => {
+                if (chk.checked) {
+                    const idx = chk.getAttribute('data-idx');
+                    const com = document.querySelector(`.app-com[data-idx="${idx}"]`)?.value.trim() || '';
+                    aplicaciones.push(com ? `${chk.value} (${com})` : chk.value);
+                }
+            });
+
+            return {
+                tipoBrief: 'IDENTIDAD_VISUAL', idCliente: clientIdParam,
+                ...campos,
+                escalas: { ...escalasState },
+                competidores, referencias, aplicaciones
+            };
+        }
+
+        function guardarBorradorLocal() {
+            try {
+                localStorage.setItem('mas_brief_draft_' + briefMode, JSON.stringify(recolectarDatosBrief()));
+            } catch (_) {}
+        }
+
+        function enviarBrief() {
+            const chkIdMap = {
+                identidad: 'f-conformidad', video: 'fv-conformidad', redes: 'fr-conformidad',
+                foto: 'ff-conformidad', ads: 'fa-conformidad', web: 'fw-conformidad',
+                kickoff: 'fk-conformidad', onboarding: 'fo-conformidad', satisfaccion: 'fs-conformidad'
+            };
+            const chkOk = document.getElementById(chkIdMap[briefMode]);
+            if (chkOk && !chkOk.checked) return toast('Marca la casilla de confirmación antes de enviar', true);
+
+            const datos = recolectarDatosBrief();
+            if (!datos.marca && !datos.responsable) {
+                return toast('Ingresa al menos el nombre de tu marca y tu nombre en el Paso 1', true);
+            }
+
+            toggleLoader(true, 'Enviando respuestas y generando tu PDF...');
+            fetch(URL_BACKEND, {
+                method: 'POST', redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ accion: 'guardarBriefCliente', payload: { brief: datos } })
+            }).then(r => r.json()).then(res => {
+                toggleLoader(false);
+                if (res && res.success) {
+                    const codigo = res.id || ('BRF-' + Date.now());
+                    document.getElementById('brief-form-container').classList.add('hidden');
+                    document.getElementById('brief-success-screen').classList.remove('hidden');
+                    document.getElementById('success-code-badge').innerText = 'Código de registro: ' + codigo;
+
+                    const tipoTxtMap = {
+                        CONTENIDO_VIDEO: 'Brief de Contenido & Video',
+                        GESTION_REDES: 'Brief de Gestión de Redes Sociales',
+                        SESION_FOTO: 'Brief de Sesión Fotográfica / Producción',
+                        PAUTA_ADS: 'Brief de Pauta Publicitaria (Ads)',
+                        WEB_SISTEMA: 'Brief de Página Web / Sistema',
+                        KICKOFF_ACCESOS: 'Checklist de Accesos & Kickoff',
+                        CUESTIONARIO_RAPIDO: 'Cuestionario Exprés de Marca',
+                        SATISFACCION: 'Encuesta de Satisfacción & Feedback',
+                        IDENTIDAD_VISUAL: 'Brief de Identidad Visual'
+                    };
+                    const msgWsp = `¡Hola equipo de *MAS Digital*! 😊✨ Acabo de completar el *${tipoTxtMap[datos.tipoBrief] || 'Brief'}* de *${datos.marca || 'mi marca'}* (Código: ${codigo}). ¡Quedo atento para revisarlo juntos! 🚀`;
+                    document.getElementById('btn-success-wsp').href = `https://api.whatsapp.com/send?phone=${WSP_AGENCIA}&text=${encodeURIComponent(msgWsp)}`;
+
+                    try { localStorage.removeItem('mas_brief_draft_' + briefMode); } catch (_) {}
+                    toast('¡Respuestas enviadas! Descargando tu resumen PDF...');
+                    setTimeout(() => descargarCopiaBriefPDF(), 450);
+                } else {
+                    toast((res && res.message) || 'No se pudo enviar el formulario', true);
+                }
+            }).catch(() => {
+                toggleLoader(false);
+                toast('Error de conexión. Verifica tu internet e intenta nuevamente.', true);
+            });
+        }
+
+        async function descargarCopiaBriefPDF() {
+            const d = recolectarDatosBrief();
+            generarLogoCorporativoPDF();
+
+            const tipoNombreMap = {
+                CONTENIDO_VIDEO: 'Brief Contenido & Video',
+                GESTION_REDES: 'Brief Gestión RRSS',
+                SESION_FOTO: 'Brief Sesión Foto/Video',
+                PAUTA_ADS: 'Brief Pauta Ads',
+                WEB_SISTEMA: 'Brief Web / Sistema',
+                KICKOFF_ACCESOS: 'Accesos & Kickoff',
+                CUESTIONARIO_RAPIDO: 'Cuestionario Exprés',
+                SATISFACCION: 'Encuesta Satisfacción',
+                IDENTIDAD_VISUAL: 'Brief Identidad Visual'
+            };
+            document.getElementById('pdf-brief-badge').innerText = tipoNombreMap[d.tipoBrief] || 'Brief Oficial';
+            document.getElementById('pdf-brief-fecha').innerText = 'Emitido el ' + new Date().toLocaleDateString('es-PE');
+
+            const cardBox = (num, titulo, pairs, accent = '#2563EB') => {
+                const valid = pairs.filter(([, v]) => v);
+                if (!valid.length) return '';
+                return `
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white">
+                    <div class="px-4 py-2 text-white font-bold text-[11px] uppercase tracking-wider" style="background:#0B1120;border-left:4px solid ${accent};">${num} · ${titulo}</div>
+                    <div class="p-3.5 grid grid-cols-2 gap-2.5">
+                        ${valid.map(([k, v, full]) => `<div class="${full ? 'col-span-2' : ''} bg-slate-50 border border-slate-200 rounded-xl p-2.5"><p class="text-[9px] font-extrabold uppercase text-slate-400 mb-0.5">${k}</p><div class="text-[11px] text-slate-800 whitespace-pre-line">${v}</div></div>`).join('')}
+                    </div>
+                </div>`;
+            };
+
+            const resumenTop = `
+            <div class="grid grid-cols-3 gap-3 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                <div><span class="block text-[9px] font-bold uppercase text-slate-400">Marca / Empresa</span><strong class="text-sm text-slate-900">${d.marca || 'Sin especificar'}</strong></div>
+                <div><span class="block text-[9px] font-bold uppercase text-slate-400">Responsable</span><strong class="text-xs text-slate-800">${d.responsable || '—'}</strong></div>
+                <div><span class="block text-[9px] font-bold uppercase text-slate-400">Contacto</span><strong class="text-xs text-blue-700">${[d.celular, d.email].filter(Boolean).join(' · ') || '—'}</strong></div>
+            </div>`;
+
+            let html = resumenTop;
+            if (d.tipoBrief === 'CONTENIDO_VIDEO') {
+                html += [
+                    cardBox('01', 'Marca y Canales', [['Rubro', d.rubro], ['Dirección / Horarios', d.ciudadDireccion], ['Redes Actuales', d.redesActuales, true]], '#2563EB'),
+                    cardBox('02', 'Objetivos de Video', [['Objetivo Principal', d.objetivoVideo, true], ['Meta 3–6 Meses', d.metaPlazo, true], ['CTA Principal', d.ctaPrincipal], ['Pauta Ads', d.pautaAds]], '#8B5CF6'),
+                    cardBox('03', 'Qué Comunicar', [['Servicios Prioritarios', d.serviciosPrioritarios, true], ['Mensajes Clave', d.mensajesClave, true], ['Preguntas Frecuentes', d.preguntasFrecuentes, true], ['Restricciones', d.restricciones, true]], '#EC4899'),
+                    cardBox('04', 'Público, Voceros y Grabación', [['Público Ideal', d.clienteIdeal, true], ['Objeciones', d.objeciones, true], ['Tono', d.tonoVoz], ['Voceros', d.voceros], ['Formatos', d.formatosVideo, true], ['Referencias', d.referenciasVideo, true], ['Horarios Grabación', d.horariosGrabacion], ['Aprobador', d.quienAprueba]], '#F97316')
+                ].join('');
+            } else if (d.tipoBrief === 'GESTION_REDES') {
+                html += [
+                    cardBox('01', 'Marca y Redes Activas', [['Rubro', d.rubro], ['Plataformas Prioritarias', d.plataformas], ['Redes Actuales', d.redesActuales, true]], '#E11D48'),
+                    cardBox('02', 'Objetivos y Servicios del Mes', [['Objetivos 90 Días', d.objetivoRedes, true], ['Servicios / Promos', d.serviciosPrioritarios, true], ['Fechas Clave', d.fechasImportantes, true]], '#8B5CF6'),
+                    cardBox('03', 'Público, Tono y Aprobación', [['Cliente Ideal', d.clienteIdeal, true], ['Tono', d.tonoVoz], ['Referencias', d.referenciasRedes], ['Restricciones', d.restricciones, true], ['Quién Aprueba', d.quienAprueba], ['Pauta Ads', d.pautaAds], ['Enlace Drive', d.linkDrive, true]], '#F97316')
+                ].join('');
+            } else if (d.tipoBrief === 'SESION_FOTO') {
+                html += [
+                    cardBox('01', 'Producción', [['Tipo de Sesión', d.tipoSesion, true], ['Dónde se usará', d.usosMaterial, true]], '#0F766E'),
+                    cardBox('02', 'Shotlist y Estilo', [['Lista de Tomas (Shotlist)', d.shotlist, true], ['Estilo Visual', d.estiloVisual, true], ['Referencias', d.referenciasFoto, true]], '#2563EB'),
+                    cardBox('03', 'Logística', [['Locación', d.locacion], ['Fecha Ideal', d.fechaIdeal], ['Notas / Vestuario', d.comentariosExtra, true]], '#10B981')
+                ].join('');
+            } else if (d.tipoBrief === 'PAUTA_ADS') {
+                html += [
+                    cardBox('01', 'Campaña y Oferta', [['Rubro', d.rubro], ['Objetivo', d.objetivoCampana], ['Oferta Gancho', d.ofertaAnuncio, true]], '#F97316'),
+                    cardBox('02', 'Segmentación', [['Zona', d.zonaSegmentacion], ['Edad y Género', d.edadGenero], ['Perfil Comprador', d.perfilPublico, true], ['Experiencia Previa', d.experienciaPrevia, true]], '#8B5CF6'),
+                    cardBox('03', 'Presupuesto y Cuenta', [['Presupuesto', d.presupuestoAds], ['Plataformas', d.plataformasAds], ['Fechas', d.fechasCampana], ['Horario Atención', d.horarioAtencion], ['Creativos', d.creativosAds, true], ['Tarjeta / Cuenta', d.tarjetaCuenta, true], ['Notas', d.comentariosExtra, true]], '#2563EB')
+                ].join('');
+            } else if (d.tipoBrief === 'WEB_SISTEMA') {
+                html += [
+                    cardBox('01', 'Proyecto Digital', [['Rubro', d.rubro], ['Tipo Solución', d.tipoWeb], ['Objetivo', d.objetivoWeb, true]], '#2563EB'),
+                    cardBox('02', 'Estructura y Funciones', [['Secciones / Módulos', d.seccionesModulos, true], ['Funciones Especiales', d.funcionesEspeciales, true]], '#8B5CF6'),
+                    cardBox('03', 'Diseño, Dominio y Plazos', [['Referencias', d.referenciasWeb, true], ['Material Actual', d.materialActual], ['Estilo', d.estiloVisual], ['Dominio / Hosting', d.dominioInfo], ['Plazo Lanzamiento', d.plazoLanzamiento], ['Notas', d.comentariosExtra, true]], '#EC4899')
+                ].join('');
+            } else if (d.tipoBrief === 'KICKOFF_ACCESOS') {
+                html += [
+                    cardBox('01', 'Accesos Confirmados', [['Plataformas Listas', (d.accesosConfirmados || []).join('\n'), true], ['Enlace Drive / Logo', d.linkDrive, true]], '#2563EB'),
+                    cardBox('02', 'Aprobaciones y Horarios', [['Quién Aprueba', d.quienAprueba], ['Horarios Grabación', d.horariosGrabacion], ['Dirección del Local', d.ciudadDireccion, true], ['Notas', d.comentariosExtra, true]], '#F97316')
+                ].join('');
+            } else if (d.tipoBrief === 'CUESTIONARIO_RAPIDO') {
+                html += [
+                    cardBox('01', 'Tu Marca', [['Rubro', d.rubro], ['Historia y Propósito', d.historia, true]], '#2563EB'),
+                    cardBox('02', 'Servicios y Cliente', [['Servicios Estrella', d.serviciosLista, true], ['Cliente Ideal', d.clienteIdeal, true], ['Diferencial', d.diferencial, true]], '#8B5CF6'),
+                    cardBox('03', 'Estilo y Meta 90 Días', [['Referencias Visuales', d.referenciasVisuales, true], ['Meta 90 Días', d.meta90, true]], '#EC4899')
+                ].join('');
+            } else if (d.tipoBrief === 'SATISFACCION') {
+                html += [
+                    cardBox('01', 'Evaluación General', [['Servicio Evaluado', d.servicioContratado], ['Calificación', d.calificacion]], '#059669'),
+                    cardBox('02', 'Experiencia y Testimonio', [['Lo que más gustó', d.loMejor, true], ['Oportunidades de Mejora', d.porMejorar, true], ['Resultados Percibidos', d.resultadosPercibidos, true], ['Testimonio', d.testimonio, true], ['Autoriza Publicar', d.autorizaPublicar]], '#2563EB')
+                ].join('');
+            } else {
+                const escTxt = ESCALAS_CONFIG.map(sc => d.escalas && d.escalas[sc.id] ? `${sc.a} [${d.escalas[sc.id]}/5] ${sc.b}` : '').filter(Boolean).join(' · ');
+                const compTxt = (d.competidores || []).map((c, i) => `${i + 1}. ${c.nombre} — Bien: ${c.bien || '-'} | Falta: ${c.falta || '-'} | Tu diferencial: ${c.diferencial || '-'}`).join('\n');
+                const refTxt = (d.referencias || []).map((r, i) => `${i + 1}. ${r.nombre}: ${r.gusto || ''}`).join('\n');
+                html += [
+                    cardBox('01', 'Datos Generales', [['Razón Social / RUC', d.razonRuc], ['Rubro', d.rubro], ['Cargo', d.cargo], ['Ciudad / Dirección', d.ciudadDireccion], ['Redes Actuales', d.redesActuales], ['Web / Inicio', [d.webActual, d.anioInicio].filter(Boolean).join(' · ')], ['Tipo de Proyecto', d.tipoProyecto]], '#2563EB'),
+                    cardBox('02', 'Historia y Propósito', [['Historia', d.historia, true], ['Propósito', d.proposito, true], ['Misión', d.mision], ['Visión', d.vision], ['Valores', d.valores], ['Orgullo de Marca', d.orgullo]], '#7C3AED'),
+                    cardBox('03', 'Servicios y Propuesta de Valor', [['Productos / Servicios', d.serviciosLista, true], ['Servicio Estrella', d.servicioEstrella, true], ['Precios', d.precios], ['Canales de Venta', d.canalesVenta], ['Diferencial', d.diferencial, true], ['Reseñas Actuales', d.resenas, true]], '#EC4899'),
+                    cardBox('04', 'Público y Competencia', [['Cliente Ideal', d.clienteIdeal, true], ['Problema que Busca Resolver', d.problemaCliente, true], ['Objeciones', d.objeciones], ['Dónde Está', d.dondeEsta], ['Qué Valora Más', d.queValora], ['Tipo Público / Nuevo', [d.tipoPublico, d.publicoNuevo].filter(Boolean).join(' · ')], ['Competidores', compTxt, true], ['Marca Admirada / Mercado', [d.marcaAdmirada, d.estadoMercado].filter(Boolean).join(' · '), true]], '#F97316'),
+                    cardBox('05', 'Personalidad y Visual', [['Marca como Persona', d.marcaPersona, true], ['Adjetivos SÍ', d.adjetivosSi], ['Adjetivos NO', d.adjetivosNo], ['Primera Impresión', d.primeraImpresion], ['Tono de Voz', d.tonoVoz], ['Escalas 1–5', escTxt, true], ['Colores SÍ', d.coloresSi], ['Colores NO', d.coloresNo], ['Tipografía / Logo', [d.estiloLetra, d.tipoLogo].filter(Boolean).join(' · ')], ['Símbolos SÍ / NO', [d.simbolosSi, d.simbolosNo].filter(Boolean).join(' | ')], ['Referencias', refTxt, true], ['Aplicaciones', (d.aplicaciones || []).join(', '), true]], '#2563EB'),
+                    cardBox('06', 'Objetivos y Cierre', [['Objetivo Visual', d.objetivoVisual, true], ['Éxito del Proyecto', d.exitoProyecto, true], ['Fechas Clave', d.fechasImportantes], ['Aprobador / Contacto', [d.quienAprueba, d.contactoCoordinacion].filter(Boolean).join(' · ')], ['Comentarios / Preocupaciones', [d.comentariosExtra, d.preocupaciones].filter(Boolean).join('\n'), true]], '#059669')
+                ].join('');
+            }
+
+            document.getElementById('pdf-brief-content').innerHTML = html;
+            const wrap = document.getElementById('pdf-brief-wrap');
+            const sheet = document.getElementById('pdf-brief-sheet');
+            wrap.style.left = '0px';
+            wrap.style.zIndex = '9998'; wrap.style.opacity = '1';
+            await new Promise(r => setTimeout(r, 200));
+
+            const h = Math.max(1080, sheet.scrollHeight + 24);
+            const nom = (d.marca || 'Cliente').replace(/[^a-z0-9]/gi, '_');
+            html2pdf().set({
+                margin: [0, 0, 0, 0],
+                filename: `${d.tipoBrief}_${nom}_MASDigital.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+                jsPDF: { unit: 'px', format: [794, h], orientation: 'portrait' }
+            }).from(sheet).save().then(() => {
+                wrap.style.opacity = '0'; wrap.style.zIndex = '-9999'; wrap.style.left = '-9999px';
+            }).catch(() => {
+                wrap.style.opacity = '0'; wrap.style.zIndex = '-9999'; wrap.style.left = '-9999px';
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            generarLogoCorporativoPDF();
+            renderEscalasUI();
+            renderAplicacionesUI();
+
+            const fFecha = document.getElementById('f-confirm-fecha');
+            if (fFecha && !fFecha.value) fFecha.value = new Date().toISOString().split('T')[0];
+
+            const params = new URLSearchParams(window.location.search);
+            clientIdParam = params.get('cid') || '';
+            const marcaParam = params.get('marca') || '';
+            const clienteParam = params.get('cliente') || '';
+            const celParam = params.get('cel') || '';
+            const emailParam = params.get('email') || '';
+            const tipoParam = (params.get('tipo') || '').toLowerCase();
+
+            // El selector de formularios permanece OCULTO siempre para clientes; solo aparece con ?admin=1
+            if (params.get('admin') === '1') {
+                const sw = document.getElementById('modo-switcher');
+                if (sw) { sw.classList.remove('hidden'); sw.classList.add('flex'); }
+            }
+
+            if (marcaParam) {
+                ['f-marca', 'fv-marca', 'fr-marca', 'ff-marca', 'fa-marca', 'fw-marca', 'fk-marca', 'fo-marca', 'fs-marca'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && !el.value) el.value = marcaParam;
+                });
+            }
+            if (clienteParam) {
+                ['f-responsable', 'f-confirm-nombre', 'fv-responsable', 'fv-confirm-nombre', 'fr-responsable', 'ff-responsable', 'fa-responsable', 'fw-responsable', 'fk-responsable', 'fo-responsable', 'fs-responsable'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && !el.value) el.value = clienteParam;
+                });
+                document.getElementById('welcome-title').innerText = `¡Hola ${clienteParam}! Empecemos con tu marca`;
+            }
+            if (celParam) {
+                ['f-celular', 'fv-celular', 'fr-celular', 'ff-celular', 'fa-celular', 'fw-celular', 'fk-celular', 'fo-celular'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && !el.value) el.value = celParam;
+                });
+            }
+            if (emailParam) {
+                ['f-email', 'fv-email', 'fr-email', 'fw-email', 'fk-email'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && !el.value) el.value = emailParam;
+                });
+            }
+
+            const mapUrlTipo = {
+                video: 'video', contenido: 'video',
+                redes: 'redes', rrss: 'redes',
+                foto: 'foto', fotografia: 'foto',
+                ads: 'ads', pauta: 'ads',
+                web: 'web', sistema: 'web',
+                kickoff: 'kickoff', accesos: 'kickoff',
+                onboarding: 'onboarding', rapido: 'onboarding',
+                satisfaccion: 'satisfaccion', feedback: 'satisfaccion'
+            };
+            cambiarModoBrief(mapUrlTipo[tipoParam] || 'identidad');
+        });
+    </script>
+</body>
+</html>
