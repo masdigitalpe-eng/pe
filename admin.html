@@ -219,7 +219,7 @@
 
     <script>
         // URL DEL BACKEND DE GOOGLE APPS SCRIPT
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbwF4I3QcyQ_jcRZ8IGcKjlg2rEkKRd3atZHWlowqnNS1RER_sRcpvQcug_kSJE71k1waA/exec";
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbxwpbxmx-foqTHMmUsIIQQXA1rBR8n9q7COjVQD0ndJF9YUjkog3hAcC8cEe4DQn5hj2g/exec";
     </script>
 
     <!-- LOADER GLOBAL -->
@@ -445,6 +445,18 @@
                             <p class="text-2xl font-extrabold text-pink-600 mt-1.5 tracking-tight" id="kpi-saldo-studio">S/ 0.00</p>
                             <p class="text-[11px] text-slate-400 mt-1" id="kpi-saldo-studio-sub">0 proyectos con saldo</p>
                         </div>
+                    </div>
+
+                    <!-- Aviso rápido de Cuestionarios / Briefs recibidos desde Content Studio -->
+                    <div id="dash-briefs-banner" class="hidden mb-6 bg-blue-50/80 border border-blue-200 rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-black text-xs flex items-center justify-center shrink-0" id="dash-briefs-count">0</span>
+                            <div>
+                                <p class="text-xs font-bold text-slate-900" id="dash-briefs-txt">Tienes cuestionarios de clientes pendientes por revisar</p>
+                                <p class="text-[11px] text-slate-600">Revísalos, descarga su PDF o genera su Brand Book directamente en MAS Content Studio.</p>
+                            </div>
+                        </div>
+                        <a href="estudio.html" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition-colors shrink-0">Abrir Content Studio ↗</a>
                     </div>
 
                     <!-- Listas Rápidas de Acción -->
@@ -1329,144 +1341,84 @@
                 <div id="view-finanzas" class="hidden max-w-7xl mx-auto">
                     <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <p class="text-slate-500 text-xs md:text-sm">Control de ingresos, egresos y utilidad neta de la agencia.</p>
-                        <!-- Filtro Financiero (RBAC SuperAdmin) -->
-                        <div id="filtro-vendedor-container" class="hidden flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 w-full md:w-max">
-                            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
-                            <select id="dash-filtro-vendedor" onchange="renderFinanzasList()" class="text-xs font-semibold bg-transparent outline-none cursor-pointer text-slate-700 w-full">
-                                <option value="ALL">Ventas Unificadas (Consolidado)</option>
-                            </select>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <!-- Filtro por Mes / Año -->
+                            <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-slate-200">
+                                <span class="text-[11px] font-semibold text-slate-400">Mes:</span>
+                                <input type="month" id="fin-filtro-mes" onchange="renderFinanzasList()" class="text-xs font-semibold bg-transparent outline-none text-slate-700 cursor-pointer">
+                                <button type="button" onclick="limpiarFiltroMesFinanzas()" title="Ver historial completo" class="text-[10px] font-bold text-blue-600 hover:underline ml-1">Todo</button>
+                            </div>
+                            <!-- Filtro Financiero (RBAC SuperAdmin) -->
+                            <div id="filtro-vendedor-container" class="hidden flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 w-full md:w-max">
+                                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+                                <select id="dash-filtro-vendedor" onchange="renderFinanzasList()" class="text-xs font-semibold bg-transparent outline-none cursor-pointer text-slate-700 w-full">
+                                    <option value="ALL">Ventas Unificadas (Consolidado)</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
 
-                    <div id="finanzas-dash-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                        <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-col justify-between">
-                            <div class="flex items-center justify-between mb-2">
-                                <p class="text-xs font-semibold text-slate-500">Ingresos</p>
-                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                            </div>
-                            <p class="text-2xl font-bold text-slate-900 tracking-tight truncate" id="dash-ingresos">S/ 0.00</p>
+                    <!-- KPIs Financieros -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                            <p class="text-xs font-semibold text-slate-500">Ingresos Totales</p>
+                            <p class="text-2xl font-extrabold text-emerald-600 mt-1" id="dash-ingresos">S/ 0.00</p>
                         </div>
-                        <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-col justify-between">
-                            <div class="flex items-center justify-between mb-2">
-                                <p class="text-xs font-semibold text-slate-500">Egresos</p>
-                                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-                            </div>
-                            <p class="text-2xl font-bold text-slate-900 tracking-tight truncate" id="dash-egresos">S/ 0.00</p>
+                        <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                            <p class="text-xs font-semibold text-slate-500">Egresos Totales</p>
+                            <p class="text-2xl font-extrabold text-rose-600 mt-1" id="dash-egresos">S/ 0.00</p>
                         </div>
-                        <div class="bg-[#0F172A] p-5 rounded-xl shadow-sm lg:col-span-2 text-white sm:col-span-2 flex flex-col justify-between border border-slate-800">
-                            <div class="flex items-center justify-between mb-2">
-                                <p class="text-xs font-medium text-slate-400" id="dash-bal-title">Ganancia Neta (Utilidad)</p>
+                        <div class="bg-[#0F172A] text-white p-5 rounded-2xl shadow-sm flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="text-xs font-semibold text-slate-300">Balance Neto</p>
                                 <span id="dash-badge" class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-500/15 border border-emerald-500/25 text-emerald-300">Rentable</span>
                             </div>
-                            <p class="text-3xl font-bold tracking-tight truncate text-white" id="dash-balance">S/ 0.00</p>
+                            <p class="text-2xl font-extrabold text-white mt-1" id="dash-balance">S/ 0.00</p>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
-                        <div class="xl:col-span-1">
-                            <div class="bg-white border border-slate-200 p-6 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-                                <h3 class="font-bold text-base mb-5 text-slate-900">Registrar Movimiento</h3>
-                                <div class="space-y-4">
-                                    <div class="flex gap-1.5 p-1 bg-slate-100 rounded-lg">
-                                        <button onclick="setTxTipo('Ingreso')" id="btn-tx-ing" class="flex-1 py-2 text-xs font-semibold rounded-md bg-white shadow-xs text-emerald-700 transition-all">Ingreso (+)</button>
-                                        <button onclick="setTxTipo('Egreso')" id="btn-tx-egr" class="flex-1 py-2 text-xs font-semibold rounded-md text-slate-500 hover:text-slate-800 transition-all">Egreso (-)</button>
-                                    </div>
-                                    <input type="hidden" id="tx-tipo" value="Ingreso">
-
-                                    <div id="div-tx-sus">
-                                        <label class="block text-xs font-semibold text-blue-700 mb-1.5">Vincular a Suscripción / Proyecto</label>
-                                        <select id="tx-sus-id" class="w-full bg-blue-50/50 border border-blue-200 rounded-lg px-3.5 py-2.5 text-sm font-medium outline-none text-slate-800 focus:border-blue-500"></select>
-                                    </div>
-
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Categoría</label>
-                                        <select id="tx-cat" class="ui-input font-medium"></select>
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Importe (S/)</label>
-                                        <input type="number" id="tx-monto" class="ui-input text-lg font-bold text-slate-900" placeholder="0.00">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Concepto / Detalle</label>
-                                        <input type="text" id="tx-detalle" class="ui-input" placeholder="Ej. Pago mensualidad cliente">
-                                    </div>
-                                    <button onclick="guardarTransaccion()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-xl shadow-xs mt-2 transition-colors text-sm">Registrar en Caja</button>
-                                </div>
+                    <!-- Formulario + Historial de Movimientos -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <div class="lg:col-span-4 bg-white border border-slate-200 rounded-2xl p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                            <h3 class="font-bold text-sm text-slate-900 mb-4">Registrar Movimiento</h3>
+                            <input type="hidden" id="tx-tipo" value="Ingreso">
+                            <div class="flex gap-1 p-1 bg-slate-100 rounded-xl mb-4">
+                                <button type="button" id="btn-tx-ing" onclick="setTxTipo('Ingreso')" class="flex-1 py-2 text-xs font-semibold rounded-md bg-white shadow-xs text-emerald-700 transition-all">Ingreso</button>
+                                <button type="button" id="btn-tx-egr" onclick="setTxTipo('Egreso')" class="flex-1 py-2 text-xs font-semibold rounded-md text-slate-500 hover:text-slate-800 transition-all">Egreso</button>
                             </div>
-                        </div>
-                        <div class="xl:col-span-2">
-                            <div class="modern-table-container h-full flex flex-col min-h-[400px]">
-                                <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between sm:items-center bg-slate-50/70 gap-2">
-                                    <h3 class="font-bold text-base text-slate-900">Historial de Transacciones</h3>
-                                    <span class="text-[11px] font-medium text-slate-500 bg-white border border-slate-200 px-2.5 py-1 rounded-md w-max">Sincronizado</span>
-                                </div>
-                                <div class="flex-1 overflow-y-auto">
-                                    <table class="modern-table" style="min-width: 600px;">
-                                        <thead>
-                                            <tr><th class="w-[20%]">Fecha</th><th class="w-[45%]">Concepto & Categoría</th><th class="text-right w-[20%]">Importe</th><th class="text-center w-[15%]">Acción</th></tr>
-                                        </thead>
-                                        <tbody id="finanzas-body"></tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- VISTA 5: PRODUCTOS SAAS CMS -->
-                <div id="view-productos" class="hidden max-w-7xl mx-auto">
-                    <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-6 gap-4">
-                        <div><p class="text-slate-500 text-sm">Administra los sistemas, ventajas, planes y costos de implementación de la web.</p></div>
-                        <button onclick="abrirModalProducto()" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-sm flex items-center justify-center gap-2 shrink-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path d="M12 4v16m8-8H4"></path></svg> Nuevo Sistema</button>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" id="prod-grid"></div>
-                </div>
-
-                <!-- VISTA 6: CONTENT STUDIO CMS -->
-                <div id="view-servicios" class="hidden max-w-7xl mx-auto">
-                    <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-6 gap-4">
-                        <div><p class="text-slate-500 text-sm">Gestiona los servicios de agencia creativa, gestión de redes, branding y audiovisual.</p></div>
-                        <div class="flex flex-wrap gap-2">
-                            <button onclick="cargarPlantillaStudio('creacion')" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-3.5 py-2.5 rounded-xl font-semibold text-xs transition-colors flex items-center gap-1.5">+ Plantilla Creación RRSS</button>
-                            <button onclick="cargarPlantillaStudio('gestion300')" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-3.5 py-2.5 rounded-xl font-semibold text-xs transition-colors flex items-center gap-1.5">+ Plantilla Gestión S/ 300</button>
-                            <button onclick="abrirModalServicio()" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-sm flex items-center justify-center gap-2 shrink-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path d="M12 4v16m8-8H4"></path></svg> Nuevo Servicio</button>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" id="serv-grid"></div>
-                </div>
-
-                <!-- VISTA 7: PROMO GLOBAL -->
-                <div id="view-promo" class="hidden max-w-3xl mx-auto">
-                    <div class="bg-white border border-slate-200 p-6 md:p-8 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-                        <h3 class="text-lg font-bold text-slate-900 mb-1">Configuración Global Web</h3>
-                        <p class="text-xs text-slate-500 mb-6 pb-4 border-b border-slate-100">Administra campañas promocionales y canales oficiales de contacto.</p>
-                        <div class="space-y-4">
-                            <div class="flex items-center justify-between p-4 border border-slate-200 rounded-xl bg-slate-50/70">
+                            <div class="space-y-3.5">
                                 <div>
-                                    <p class="font-semibold text-sm text-slate-900">Activar Banner Promocional</p>
-                                    <p class="text-xs text-slate-500">Muestra el banner de oferta en la web y aplica descuentos automáticos.</p>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Categoría</label>
+                                    <select id="tx-cat" class="ui-input text-xs font-medium"></select>
                                 </div>
-                                <label class="relative inline-flex items-center cursor-pointer shrink-0 ml-4">
-                                    <input type="checkbox" id="promo-activa" class="sr-only peer">
-                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                                </label>
+                                <div id="div-tx-sus">
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Vincular Suscripción / Proyecto (Opcional)</label>
+                                    <select id="tx-sus-id" class="ui-input text-xs"></select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Monto (S/)</label>
+                                    <input type="number" id="tx-monto" class="ui-input font-bold" placeholder="0.00">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Detalle / Concepto</label>
+                                    <input type="text" id="tx-detalle" class="ui-input text-xs" placeholder="Ej. Pago mensualidad Yape">
+                                </div>
+                                <button type="button" onclick="guardarTransaccion()" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl text-xs transition-colors shadow-xs">Registrar en Caja</button>
                             </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div><label class="block text-xs font-semibold text-slate-600 mb-1.5">Nombre de Oferta</label><input type="text" id="promo-nombre" class="ui-input" placeholder="BLACK FRIDAY"></div>
-                                <div><label class="block text-xs font-semibold text-slate-600 mb-1.5">% Descuento</label><input type="number" id="promo-descuento" class="ui-input" placeholder="20"></div>
-                            </div>
+                        </div>
 
-                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 pt-4 border-t border-slate-100">Redes Sociales & Contacto</h4>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div><label class="block text-xs font-semibold text-slate-600 mb-1.5">WhatsApp (Ventas)</label><input type="text" id="promo-wsp" class="ui-input" placeholder="51999888777"></div>
-                                <div><label class="block text-xs font-semibold text-slate-600 mb-1.5">Correo Oficial</label><input type="email" id="promo-email" class="ui-input"></div>
-                                <div><label class="block text-xs font-semibold text-slate-600 mb-1.5">Enlace Facebook</label><input type="text" id="promo-fb" class="ui-input"></div>
-                                <div><label class="block text-xs font-semibold text-slate-600 mb-1.5">Enlace Instagram</label><input type="text" id="promo-ig" class="ui-input"></div>
-                            </div>
-
-                            <div class="pt-2">
-                                <button onclick="guardarPromo()" class="w-full sm:w-auto px-6 bg-slate-900 text-white font-semibold py-3 rounded-xl shadow-sm text-sm hover:bg-slate-800 transition-colors">Guardar Cambios</button>
-                            </div>
+                        <div class="lg:col-span-8 modern-table-container">
+                            <table class="modern-table" style="min-width: 560px;">
+                                <thead>
+                                    <tr>
+                                        <th class="w-[18%]">Fecha</th>
+                                        <th class="w-[50%]">Concepto & Categoría</th>
+                                        <th class="w-[20%] text-right">Monto</th>
+                                        <th class="w-[12%] text-center">Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="finanzas-body"></tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
@@ -2129,6 +2081,7 @@
         let globalServicios = [];
         let globalReuniones = [];
         let globalCronograma = [];
+        let globalBriefs = [];
         let dataPromo = { activa: false, nombre: '', descuento: 0, wsp: '51929389268', email: 'hola@masdigital.pe', fb: '', ig: '' };
 
         // Estado temporal de la imagen de firma para el Cotizador PDF y Logo PNG global para correos
@@ -2292,21 +2245,23 @@
                 const ctx = canvas.getContext('2d');
                 ctx.lineCap = 'round';
                 ctx.lineJoin = 'round';
+                ctx.globalCompositeOperation = 'multiply';
 
                 const g1 = ctx.createLinearGradient(0, 0, 140, 140);
                 g1.addColorStop(0, '#2563EB'); g1.addColorStop(1, '#8B5CF6');
-                ctx.strokeStyle = g1; ctx.lineWidth = 30;
-                ctx.beginPath(); ctx.moveTo(32, 112); ctx.lineTo(32, 65); ctx.arc(66, 65, 34, Math.PI, 0, false); ctx.lineTo(100, 112); ctx.stroke();
+                ctx.strokeStyle = g1; ctx.lineWidth = 32;
+                ctx.beginPath(); ctx.moveTo(32, 110); ctx.lineTo(32, 65); ctx.arc(66, 65, 34, Math.PI, 0, false); ctx.lineTo(100, 110); ctx.stroke();
 
                 const g2 = ctx.createLinearGradient(100, 0, 200, 140);
                 g2.addColorStop(0, '#8B5CF6'); g2.addColorStop(1, '#EC4899');
-                ctx.strokeStyle = g2; ctx.lineWidth = 30;
-                ctx.beginPath(); ctx.moveTo(100, 112); ctx.lineTo(100, 65); ctx.arc(134, 65, 34, Math.PI, 0, false); ctx.lineTo(168, 112); ctx.stroke();
+                ctx.strokeStyle = g2; ctx.lineWidth = 32;
+                ctx.beginPath(); ctx.moveTo(100, 110); ctx.lineTo(100, 65); ctx.arc(134, 65, 34, Math.PI, 0, false); ctx.lineTo(168, 110); ctx.stroke();
 
+                ctx.globalCompositeOperation = 'source-over';
                 const g3 = ctx.createLinearGradient(200, 10, 260, 70);
                 g3.addColorStop(0, '#EC4899'); g3.addColorStop(1, '#F97316');
                 ctx.strokeStyle = g3; ctx.lineWidth = 24;
-                ctx.beginPath(); ctx.moveTo(229, 14); ctx.lineTo(229, 54); ctx.moveTo(209, 34); ctx.lineTo(249, 34); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(229, 13.2); ctx.lineTo(229, 53.2); ctx.moveTo(209, 33.2); ctx.lineTo(249, 33.2); ctx.stroke();
 
                 logoBase64Global = canvas.toDataURL('image/png');
                 ['pdf-logo-img', 'pdf-crono-logo-img', 'con-logo-img'].forEach(id => {
@@ -2543,6 +2498,7 @@
                 globalServicios = (res.catalogo && Array.isArray(res.catalogo.servicios)) ? res.catalogo.servicios : [];
                 globalReuniones = Array.isArray(res.reuniones) ? res.reuniones : [];
                 globalCronograma = Array.isArray(res.cronograma) ? res.cronograma : [];
+                globalBriefs = Array.isArray(res.briefs) ? res.briefs : [];
                 if (res.promo) dataPromo = res.promo;
 
                 llenarFiltrosVendedores();
@@ -2615,6 +2571,19 @@
             if (elSaldo) elSaldo.innerText = `S/ ${saldoStudioTotal.toFixed(2)}`;
             const elSaldoSub = document.getElementById('kpi-saldo-studio-sub');
             if (elSaldoSub) elSaldoSub.innerText = `${proyectosConSaldo} proyecto${proyectosConSaldo === 1 ? '' : 's'} con saldo`;
+
+            // Aviso de cuestionarios/briefs pendientes recibidos
+            const briefsPend = (globalBriefs || []).filter(b => (b.estado || 'PENDIENTE') === 'PENDIENTE');
+            const bBanner = document.getElementById('dash-briefs-banner');
+            if (bBanner) {
+                if (briefsPend.length > 0) {
+                    document.getElementById('dash-briefs-count').innerText = briefsPend.length;
+                    document.getElementById('dash-briefs-txt').innerText = `Tienes ${briefsPend.length} cuestionario${briefsPend.length === 1 ? '' : 's'} de cliente${briefsPend.length === 1 ? '' : 's'} pendiente${briefsPend.length === 1 ? '' : 's'} por revisar`;
+                    bBanner.classList.remove('hidden');
+                } else {
+                    bBanner.classList.add('hidden');
+                }
+            }
 
             // Lista Suscripciones por Vencer
             const boxVencer = document.getElementById('dash-list-vencer');
@@ -2982,16 +2951,32 @@
                     </td>
                     <td class="text-xs text-slate-700">${l.requerimiento || '—'}</td>
                     <td class="text-center">
-                        <select onchange="cambiarEstadoLead('${l.id}', this.value)" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border outline-none cursor-pointer ${estCls}">
-                            <option value="Nuevo" ${l.estado==='Nuevo'?'selected':''}>Nuevo</option>
-                            <option value="Contactado" ${l.estado==='Contactado'?'selected':''}>Contactado</option>
-                            <option value="En Negociación" ${l.estado==='En Negociación'?'selected':''}>En Negociación</option>
-                            <option value="Cerrado" ${l.estado==='Cerrado'?'selected':''}>Cerrado</option>
-                            <option value="Descartado" ${l.estado==='Descartado'?'selected':''}>Descartado</option>
-                        </select>
+                        <div class="flex items-center justify-center gap-1.5">
+                            <select onchange="cambiarEstadoLead('${l.id}', this.value)" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border outline-none cursor-pointer ${estCls}">
+                                <option value="Nuevo" ${l.estado==='Nuevo'?'selected':''}>Nuevo</option>
+                                <option value="Contactado" ${l.estado==='Contactado'?'selected':''}>Contactado</option>
+                                <option value="En Negociación" ${l.estado==='En Negociación'?'selected':''}>En Negociación</option>
+                                <option value="Cerrado" ${l.estado==='Cerrado'?'selected':''}>Cerrado</option>
+                                <option value="Descartado" ${l.estado==='Descartado'?'selected':''}>Descartado</option>
+                            </select>
+                            <button type="button" onclick="convertirLeadACRM('${l.id}')" title="Pasar prospecto a Cliente CRM" class="px-2 py-1.5 bg-slate-900 hover:bg-blue-600 text-white text-[10px] font-bold rounded-lg transition-colors shrink-0">+ CRM</button>
+                        </div>
                     </td>
                 </tr>`;
             });
+        }
+
+        function convertirLeadACRM(idLead) {
+            const l = (globalLeads || []).find(x => String(x.id) === String(idLead));
+            if (!l) return;
+            abrirModalCRM();
+            document.getElementById('mcrm-empresa').value = l.nombre || '';
+            document.getElementById('mcrm-responsable').value = l.nombre || '';
+            document.getElementById('mcrm-celular').value = l.celular || '';
+            document.getElementById('mcrm-email').value = l.email || '';
+            const av = document.getElementById('crm-modal-avatar');
+            if (av) av.innerText = (l.nombre || '?').charAt(0).toUpperCase();
+            toast('Datos del lead cargados. Completa RUC o dirección y guarda en CRM.');
         }
 
         function cambiarEstadoLead(idLead, nuevoEstado) {
@@ -3588,20 +3573,21 @@
         // MÓDULO FINANZAS
         // =====================================================
         function setTxTipo(tipo) {
-            document.getElementById('tx-tipo').value = tipo;
+            const inpTipo = document.getElementById('tx-tipo');
+            if (inpTipo) inpTipo.value = tipo;
             const bIng = document.getElementById('btn-tx-ing');
             const bEgr = document.getElementById('btn-tx-egr');
             const divSus = document.getElementById('div-tx-sus');
             const selCat = document.getElementById('tx-cat');
 
             if (tipo === 'Ingreso') {
-                bIng.className = 'flex-1 py-2 text-xs font-semibold rounded-md bg-white shadow-xs text-emerald-700 transition-all';
-                bEgr.className = 'flex-1 py-2 text-xs font-semibold rounded-md text-slate-500 hover:text-slate-800 transition-all';
+                if (bIng) bIng.className = 'flex-1 py-2 text-xs font-semibold rounded-md bg-white shadow-xs text-emerald-700 transition-all';
+                if (bEgr) bEgr.className = 'flex-1 py-2 text-xs font-semibold rounded-md text-slate-500 hover:text-slate-800 transition-all';
                 if (divSus) divSus.classList.remove('hidden');
                 if (selCat) selCat.innerHTML = '<option value="Suscripción SaaS">Suscripción SaaS</option><option value="Implementación / Setup">Implementación / Setup</option><option value="Content Studio">Content Studio</option><option value="Desarrollo a Medida">Desarrollo a Medida</option><option value="Otros Ingresos">Otros Ingresos</option>';
             } else {
-                bEgr.className = 'flex-1 py-2 text-xs font-semibold rounded-md bg-white shadow-xs text-rose-700 transition-all';
-                bIng.className = 'flex-1 py-2 text-xs font-semibold rounded-md text-slate-500 hover:text-slate-800 transition-all';
+                if (bEgr) bEgr.className = 'flex-1 py-2 text-xs font-semibold rounded-md bg-white shadow-xs text-rose-700 transition-all';
+                if (bIng) bIng.className = 'flex-1 py-2 text-xs font-semibold rounded-md text-slate-500 hover:text-slate-800 transition-all';
                 if (divSus) divSus.classList.add('hidden');
                 if (selCat) selCat.innerHTML = '<option value="Servidores / Hosting">Servidores / Hosting</option><option value="Publicidad / Ads">Publicidad / Ads</option><option value="Equipo / Freelancers">Equipo / Freelancers</option><option value="Herramientas / Software">Herramientas / Software</option><option value="Gastos Operativos">Gastos Operativos</option>';
             }
@@ -3610,22 +3596,38 @@
         function llenarSelectsFinanzas() {
             const sel = document.getElementById('tx-sus-id');
             if (!sel) return;
-            sel.innerHTML = '<option value="">(Sin vincular)</option>';
-            globalSuscripciones.forEach(s => {
+            sel.innerHTML = '<option value="">-- Ninguno (Ingreso directo) --</option>';
+            (globalSuscripciones || []).forEach(s => {
                 const cli = globalCRM.find(c => String(c.id) === String(s.idCliente));
-                sel.innerHTML += `<option value="${s.id}">[SaaS] ${cli ? cli.empresa : s.idCliente} - ${s.sistema}</option>`;
+                sel.innerHTML += `<option value="${s.id}">[SaaS] ${cli ? cli.empresa : 'Cliente'} - ${s.sistema} (S/ ${Number(s.monto || 0).toFixed(2)})</option>`;
             });
-            globalContenido.forEach(c => {
+            (globalContenido || []).forEach(c => {
                 const cli = globalCRM.find(x => String(x.id) === String(c.idCliente));
-                sel.innerHTML += `<option value="${c.id}">[Studio] ${cli ? cli.empresa : c.idCliente} - ${c.servicio}</option>`;
+                sel.innerHTML += `<option value="${c.id}">[Studio] ${cli ? cli.empresa : 'Cliente'} - ${c.servicio} (S/ ${Number(c.monto || 0).toFixed(2)})</option>`;
             });
+        }
+
+        function limpiarFiltroMesFinanzas() {
+            const inp = document.getElementById('fin-filtro-mes');
+            if (inp) inp.value = '';
+            renderFinanzasList();
         }
 
         function renderFinanzasList() {
             const tb = document.getElementById('finanzas-body');
             if (!tb) return;
             const filtroV = document.getElementById('dash-filtro-vendedor')?.value || 'ALL';
-            const lista = globalFinanzas.filter(f => filtroV === 'ALL' || f.registradoPor === filtroV);
+            const filtroMes = (document.getElementById('fin-filtro-mes')?.value || '').trim(); // YYYY-MM
+
+            const lista = globalFinanzas.filter(f => {
+                if (filtroV !== 'ALL' && f.registradoPor !== filtroV) return false;
+                if (filtroMes && /^\d{4}-\d{2}$/.test(filtroMes)) {
+                    const [fy, fm] = filtroMes.split('-');
+                    const partes = String(f.fecha || '').split('/'); // dd/MM/yyyy
+                    if (partes.length === 3 && (partes[1] !== fm || partes[2] !== fy)) return false;
+                }
+                return true;
+            });
 
             let ing = 0, egr = 0;
             tb.innerHTML = '';
