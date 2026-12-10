@@ -222,7 +222,7 @@
 
     <script>
         // Backend sincronizado con Panel Administrador MAS Digital
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbxwpbxmx-foqTHMmUsIIQQXA1rBR8n9q7COjVQD0ndJF9YUjkog3hAcC8cEe4DQn5hj2g/exec";
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbxRDdv63Zi3ZXZJH7LOY7Xl4mzLyU1M2wJ5oGdJQyG_21j7wjfZq1ZAgFtZpZAZTyDgYA/exec";
     </script>
 
     <!-- LOADER GLOBAL -->
@@ -287,7 +287,7 @@
             </div>
             <button type="submit" class="w-full grad-sunset text-white font-bold py-3 rounded-xl text-sm shadow-md hover:opacity-95 transition-opacity">Ingresar a Content Studio</button>
             <div class="text-center pt-1">
-                <a href="index.html" class="text-xs font-semibold text-stone-500 hover:text-rose-600 transition-colors">← Volver al Panel Administrador</a>
+                <a href="admin.html" class="text-xs font-semibold text-stone-500 hover:text-rose-600 transition-colors">← Volver al Panel Administrador</a>
             </div>
         </form>
     </div>
@@ -804,11 +804,14 @@
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-stone-100">
                                 <div>
                                     <h3 class="font-display font-bold text-sm text-stone-900">Banco de Guiones & Referencias</h3>
-                                    <p class="text-[11px] text-stone-400">Envía cualquier idea directo a tu Parrilla Editorial con 1 clic.</p>
+                                    <p class="text-[11px] text-stone-400">Envía guiones al cliente por WhatsApp/PDF o pásalos a tu Parrilla en 1 clic.</p>
                                 </div>
-                                <select id="ideas-filtro-cli" onchange="renderIdeasCreativas()" class="ui-input text-xs font-semibold w-48">
-                                    <option value="ALL">Todos los clientes</option>
-                                </select>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <select id="ideas-filtro-cli" onchange="renderIdeasCreativas()" class="ui-input text-xs font-semibold w-44">
+                                        <option value="ALL">Todos los clientes</option>
+                                    </select>
+                                    <button type="button" onclick="exportarGuionesPDF()" class="px-3 py-2 bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold rounded-xl shrink-0">Exportar Guiones PDF</button>
+                                </div>
                             </div>
                             <div id="ideas-list" class="space-y-3"></div>
                         </div>
@@ -966,7 +969,8 @@
                         </div>
 
                         <div class="flex-1 w-full bg-slate-900 rounded-2xl p-4 md:p-8 overflow-x-auto flex justify-center">
-                            <div id="reporte-pdf-sheet" class="w-[794px] bg-white text-slate-900 shadow-2xl overflow-hidden" style="box-sizing:border-box;">
+                            <div id="reporte-pdf-sheet" class="w-[794px] min-h-[1123px] bg-white text-slate-900 shadow-2xl overflow-hidden flex flex-col justify-between" style="box-sizing:border-box;">
+                                <div>
                                 <div class="w-full h-2.5 grad-mas-corp"></div>
                                 <div class="p-10">
                                     <!-- Cabecera Corporativa -->
@@ -979,7 +983,7 @@
                                                     <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:22px;color:#0F172A;margin-left:4px;">Digital</span>
                                                     <span style="display:inline-block;width:6px;height:6px;background:#F97316;border-radius:50%;margin-left:3px;"></span>
                                                 </div>
-                                                <p class="text-[9.5px] text-blue-600 font-extrabold uppercase tracking-widest mt-1">MAS Digital Perú · Informe Mensual de Resultados</p>
+                                                <p class="text-[9.5px] text-blue-600 font-extrabold uppercase tracking-widest mt-1">MAS Digital · Informe Mensual de Resultados</p>
                                             </div>
                                         </div>
                                         <div class="text-right">
@@ -1063,8 +1067,9 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="bg-[#0F172A] px-10 py-3.5 flex justify-between items-center text-[10px] text-slate-300 font-semibold">
-                                    <span>MAS DIGITAL PERÚ S.A.C. · www.masdigital.pe</span>
+                                </div>
+                                <div class="mt-auto bg-[#0F172A] px-10 py-3.5 flex justify-between items-center text-[10px] text-slate-300 font-semibold">
+                                    <span>MAS DIGITAL · Huancayo, Perú</span>
                                     <span>Consultoría & Marketing Digital</span>
                                     <span>+51 929 389 268</span>
                                 </div>
@@ -1313,8 +1318,15 @@
                             <input type="hidden" id="doc-tipo-actual" value="BRIEF_VIDEO">
 
                             <div class="space-y-3">
+                                <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                                    <label class="block text-[11px] font-extrabold text-emerald-800">1. Cargar Respuestas Recibidas del Cliente</label>
+                                    <select id="doc-brief-select" onchange="seleccionarBriefEnEtapa2()" class="ui-input text-xs font-bold bg-white border-emerald-300">
+                                        <option value="">-- Elegir cuestionario respondido --</option>
+                                    </select>
+                                    <div id="doc-brief-preview-box" class="hidden max-h-40 overflow-y-auto bg-white border border-emerald-200/80 rounded-lg p-2.5 text-[10.5px] text-slate-700 space-y-1"></div>
+                                </div>
                                 <div>
-                                    <label class="block text-[11px] font-semibold text-blue-700 mb-1">Autocompletar Cliente (CRM)</label>
+                                    <label class="block text-[11px] font-semibold text-blue-700 mb-1">2. Autocompletar Cliente (CRM)</label>
                                     <select id="doc-crm-select" onchange="seleccionarClienteDocEstrategico()" class="ui-input text-xs font-bold bg-blue-50/40 border-blue-200"></select>
                                 </div>
                                 <div class="grid grid-cols-2 gap-2.5">
@@ -1374,7 +1386,8 @@
 
                         <!-- Panel Derecho: Lienzo Corporativo MAS Digital (Logo Original Azul/Morado/Rosa/Naranja) -->
                         <div class="flex-1 w-full bg-slate-900 rounded-2xl p-4 md:p-8 overflow-x-auto flex justify-center shadow-inner">
-                            <div id="doc-estrategico-pdf-sheet" class="w-[794px] bg-white text-slate-900 shadow-2xl overflow-hidden" style="box-sizing:border-box;">
+                            <div id="doc-estrategico-pdf-sheet" class="w-[794px] min-h-[1123px] bg-white text-slate-900 shadow-2xl overflow-hidden flex flex-col justify-between" style="box-sizing:border-box;">
+                                <div>
                                 <!-- Barra superior corporativa oficial MAS Digital -->
                                 <div class="w-full h-2.5 grad-mas-corp"></div>
                                 <div class="px-11 py-9">
@@ -1400,12 +1413,13 @@
                                     <!-- Cuerpo Dinámico Editable del Documento -->
                                     <div id="doc-estrategico-body" class="doc-editable space-y-6 text-slate-700" contenteditable="true"></div>
                                 </div>
+                                </div>
 
-                                <!-- Pie de Página Corporativo MAS Digital -->
-                                <div class="bg-[#0F172A] px-11 py-4 flex justify-between items-center text-[10px] text-slate-300 font-semibold">
-                                    <span>MAS DIGITAL PERÚ S.A.C. · Consultoría de Marketing</span>
+                                <!-- Pie de Página Corporativo MAS Digital (Siempre al pie de la hoja) -->
+                                <div class="mt-auto bg-[#0F172A] px-11 py-4 flex justify-between items-center text-[10px] text-slate-300 font-semibold">
+                                    <span>MAS DIGITAL · Consultoría de Marketing</span>
                                     <span id="doc-footer-mid">Documento Estratégico</span>
-                                    <span>www.masdigital.pe · +51 929 389 268</span>
+                                    <span>Huancayo, Perú · +51 929 389 268</span>
                                 </div>
                             </div>
                         </div>
@@ -1593,8 +1607,10 @@
 
     <!-- PLANTILLA OCULTA PDF CRONOGRAMA (LOGO Y COLORES CORPORATIVOS MAS DIGITAL) -->
     <div id="pdf-crono-wrap" class="fixed top-0 left-0 w-[960px] bg-white text-slate-900 z-[-9999] opacity-0 pointer-events-none">
-        <div id="pdf-crono-sheet" class="w-[960px] p-9 bg-white" style="box-sizing:border-box;">
-            <div class="w-full h-2.5 rounded-full mb-6 grad-mas-corp"></div>
+        <div id="pdf-crono-sheet" class="w-[960px] min-h-[1123px] bg-white flex flex-col justify-between overflow-hidden" style="box-sizing:border-box;">
+            <div>
+            <div class="w-full h-2.5 grad-mas-corp"></div>
+            <div class="p-9">
             <div class="flex justify-between items-center border-b border-slate-200 pb-5 mb-6">
                 <div class="flex items-center gap-3.5">
                     <img id="pdf-st-logo" src="" width="82" height="44" alt="MAS Digital" style="width:82px;height:44px;object-fit:contain;">
@@ -1604,7 +1620,7 @@
                             <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:24px;color:#0F172A;margin-left:4px;">Digital</span>
                             <span style="display:inline-block;width:6px;height:6px;background:#F97316;border-radius:50%;margin-left:3px;"></span>
                         </div>
-                        <p class="text-[10px] text-slate-500 font-extrabold uppercase tracking-widest mt-1">MAS Digital Perú · Planificación Estratégica de Contenido</p>
+                        <p class="text-[10px] text-slate-500 font-extrabold uppercase tracking-widest mt-1">MAS Digital · Planificación Estratégica de Contenido</p>
                     </div>
                 </div>
                 <div class="text-right">
@@ -1638,8 +1654,10 @@
                     <tbody id="pdf-st-tbody"></tbody>
                 </table>
             </div>
-            <div class="border-t border-slate-200 pt-3 flex justify-between items-center text-[10px] text-slate-500 font-semibold">
-                <span>MAS DIGITAL PERÚ S.A.C. · www.masdigital.pe</span>
+            </div>
+            </div>
+            <div class="mt-auto bg-[#0F172A] px-9 py-3.5 flex justify-between items-center text-[10px] text-slate-300 font-semibold">
+                <span>MAS DIGITAL · Huancayo, Perú</span>
                 <span id="pdf-st-emitido"></span>
                 <span>+51 929 389 268</span>
             </div>
@@ -1720,7 +1738,7 @@
 
         function buildWhatsAppUrl(phone, text) {
             const num = formatWspPhone(phone);
-            return num ? `https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(text || '')}` : '';
+            return num ? `https://wa.me/${num}?text=${encodeURIComponent(text || '')}` : '';
         }
 
         function copiarTextoSeguro(texto, msgOk = 'Copiado al portapapeles') {
@@ -1988,6 +2006,7 @@
                 if (brBadge) brBadge.innerText = globalBriefs.length;
 
                 llenarSelectsStudio();
+                llenarSelectBriefsEtapa2();
                 renderResumenStudio();
                 renderHorariosSemanales();
                 renderCalendarioVisual();
@@ -2574,7 +2593,7 @@
             wrap.style.zIndex = '9998'; wrap.style.opacity = '1';
             await new Promise(r => setTimeout(r, 200));
 
-            const h = Math.max(700, sheet.scrollHeight + 20);
+            const h = Math.max(1123, sheet.scrollHeight + 20);
             const nom = (customCliName || (cli ? cli.empresa : 'General')).replace(/[^a-z0-9]/gi, '_');
             html2pdf().set({
                 margin: [0,0,0,0],
@@ -2615,7 +2634,7 @@
             grid.innerHTML = lista.map(it => {
                 const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
                 const nomCli = cli ? cli.empresa : 'Cliente';
-                const wsp = (cli && cli.celular) ? buildWhatsAppUrl(cli.celular, `¡Hola ${cli.responsable || nomCli}! 😊✨ Te confirmamos nuestra jornada de *${it.tipoActividad === 'VISITA' ? 'Visita Presencial' : 'Grabación de Contenido'}* con *MAS Digital*:\n\n📅 *Fecha:* ${formatearFechaBonita(it.fechaPub)}\n⏰ *Hora:* ${formatearHoraBonita(it.horaPub)}\n📍 *Lugar:* ${it.ubicacion || 'Tu local'}\n🎬 *Agenda:* ${it.tema}\n\n¡Nos vemos con toda la energía! 🚀🙌`) : '';
+                const wsp = (cli && cli.celular) ? buildWhatsAppUrl(cli.celular, `Hola ${cli.responsable || nomCli}, te confirmamos nuestra jornada de *${it.tipoActividad === 'VISITA' ? 'Visita Presencial' : 'Grabación de Contenido'}* con *MAS Digital*:\n\n- *Fecha:* ${formatearFechaBonita(it.fechaPub)}\n- *Hora:* ${formatearHoraBonita(it.horaPub)}\n- *Lugar:* ${it.ubicacion || 'Tu local'}\n- *Agenda:* ${it.tema}\n\nQuedamos atentos para cualquier coordinación.`) : '';
                 return `<div class="studio-card p-5 flex flex-col justify-between">
                     <div>
                         <div class="flex justify-between items-center gap-2 mb-2">
@@ -2748,14 +2767,16 @@
             box.innerHTML = lista.map(i => {
                 const cli = globalCRM.find(c => String(c.id) === String(i.idCliente));
                 return `<div class="p-4 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E5]">
-                    <div class="flex justify-between items-start gap-2">
+                    <div class="flex flex-wrap justify-between items-start gap-2">
                         <div>
                             <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-700">${i.formato}</span>
                             <span class="text-[10px] font-semibold text-stone-500 ml-1.5">${cli ? cli.empresa : 'General'}</span>
                             <h4 class="font-bold text-sm text-stone-900 mt-1">${i.titulo}</h4>
                         </div>
-                        <div class="flex gap-1.5 shrink-0">
-                            <button onclick="pasarIdeaACronograma('${i.id}')" class="px-2.5 py-1 bg-[#18181B] text-white text-[10px] font-bold rounded-lg">Pasar a Parrilla →</button>
+                        <div class="flex flex-wrap gap-1.5 shrink-0">
+                            <button onclick="enviarIdeaWsp('${i.id}')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded-lg">Enviar WSP</button>
+                            <button onclick="copiarIdeaTexto('${i.id}')" class="px-2.5 py-1 bg-white hover:bg-stone-100 text-stone-700 border border-stone-200 text-[10px] font-bold rounded-lg">Copiar</button>
+                            <button onclick="pasarIdeaACronograma('${i.id}')" class="px-2.5 py-1 bg-[#18181B] text-white text-[10px] font-bold rounded-lg">A Parrilla →</button>
                             <button onclick="eliminarIdeaCreativa('${i.id}')" class="px-2 py-1 text-stone-400 hover:text-rose-600 text-xs font-bold">✕</button>
                         </div>
                     </div>
@@ -2764,6 +2785,72 @@
                     ${i.ref ? `<a href="${i.ref}" target="_blank" class="inline-block text-[11px] font-bold text-blue-600 hover:underline mt-1.5">Ver referencia ↗</a>` : ''}
                 </div>`;
             }).join('');
+        }
+
+        function construirTextoIdeaCliente(i) {
+            const cli = globalCRM.find(c => String(c.id) === String(i.idCliente));
+            const saludo = cli ? (cli.responsable || cli.empresa) : '';
+            return `Hola${saludo ? ' ' + saludo : ''}, te comparto la propuesta de guion preparada por *MAS Digital* para tu revisión y visto bueno:\n\n` +
+                `*Formato:* ${i.formato || 'Reel / Video'}\n` +
+                `*Título:* ${i.titulo}\n` +
+                (i.hook ? `*Gancho (primeros 3 seg):* "${i.hook}"\n` : '') +
+                (i.guion ? `\n*Desarrollo / Guion:*\n${i.guion}\n` : '') +
+                (i.ref ? `\n*Referencia visual:* ${i.ref}\n` : '') +
+                `\nAvísame si te gusta así o si deseas algún ajuste antes de pasar a grabación.`;
+        }
+
+        function copiarIdeaTexto(idIdea) {
+            const i = globalIdeas.find(x => x.id === idIdea);
+            if (!i) return;
+            copiarTextoSeguro(construirTextoIdeaCliente(i), 'Guion copiado para enviar al cliente');
+        }
+
+        function enviarIdeaWsp(idIdea) {
+            const i = globalIdeas.find(x => x.id === idIdea);
+            if (!i) return;
+            const cli = globalCRM.find(c => String(c.id) === String(i.idCliente));
+            const msg = construirTextoIdeaCliente(i);
+            if (cli && cli.celular) {
+                window.open(buildWhatsAppUrl(cli.celular, msg), '_blank');
+            } else {
+                copiarTextoSeguro(msg, 'Guion copiado (el cliente no tiene celular registrado)');
+            }
+        }
+
+        function exportarGuionesPDF() {
+            const fil = document.getElementById('ideas-filtro-cli')?.value || 'ALL';
+            const lista = globalIdeas.filter(i => fil === 'ALL' || String(i.idCliente) === String(fil));
+            if (!lista.length) return toast('No hay guiones guardados para exportar', true);
+
+            const cli = globalCRM.find(c => String(c.id) === String(fil));
+            const marca = cli ? cli.empresa : 'Guiones Creativos';
+            const body = document.getElementById('doc-estrategico-body');
+            if (!body) return;
+
+            document.getElementById('doc-marca').value = marca;
+            document.getElementById('doc-out-badge').innerText = 'PROPUESTA DE GUIONES & IDEAS';
+            document.getElementById('doc-out-meta').innerText = `${lista.length} guion${lista.length === 1 ? '' : 'es'} · ${new Date().toLocaleDateString('es-PE')}`;
+            document.getElementById('doc-footer-mid').innerText = `Propuesta de Guiones · ${marca}`;
+
+            body.innerHTML = `
+                <div>
+                    <h1 class="font-display font-black text-2xl text-slate-900 leading-tight">Propuesta de Guiones & Conceptos Creativos</h1>
+                    <p class="text-xs text-slate-600 mt-1">Documento preparado por <strong>MAS Digital</strong> para <strong>${marca}</strong>. Revisa cada gancho y desarrollo antes de nuestra jornada de grabación.</p>
+                </div>` +
+                lista.map((it, idx) => `
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white">
+                    <div class="px-4 py-2.5 bg-[#0F172A] text-white flex justify-between items-center">
+                        <span class="font-bold text-xs">GUION ${String(idx + 1).padStart(2, '0')} · ${it.titulo}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-600 text-white">${it.formato}</span>
+                    </div>
+                    <div class="p-4 space-y-2.5 text-xs">
+                        ${it.hook ? `<div class="bg-amber-50 border border-amber-200 rounded-xl p-3"><strong class="text-amber-800 uppercase text-[10px] block mb-0.5">Gancho (Primeros 3 segundos)</strong><p class="font-bold text-slate-900">"${it.hook}"</p></div>` : ''}
+                        ${it.guion ? `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><strong class="text-slate-500 uppercase text-[10px] block mb-1">Desarrollo / Escenas / CTA</strong><p class="text-slate-800 whitespace-pre-line leading-relaxed">${it.guion}</p></div>` : ''}
+                        ${it.ref ? `<p class="text-[11px] text-blue-700 font-semibold">Referencia: ${it.ref}</p>` : ''}
+                    </div>
+                </div>`).join('');
+
+            exportarDocEstrategicoPDF();
         }
 
         function pasarIdeaACronograma(idIdea) {
@@ -3120,6 +3207,60 @@
         // =====================================================
         // VISTA 10: DOCS ESTRATÉGICOS & BRAND BOOK (2 ETAPAS CLARAS)
         // =====================================================
+        function llenarSelectBriefsEtapa2() {
+            const sel = document.getElementById('doc-brief-select');
+            if (!sel) return;
+            const prev = sel.value || '';
+            const labelMap = {
+                'IDENTIDAD_VISUAL': 'Identidad Visual',
+                'CONTENIDO_VIDEO': 'Contenido & Video',
+                'GESTION_REDES': 'Gestión RRSS',
+                'SESION_FOTO': 'Sesión Foto/Video',
+                'PAUTA_ADS': 'Pauta Ads',
+                'WEB_SISTEMA': 'Web / Sistema',
+                'KICKOFF_ACCESOS': 'Accesos & Kickoff',
+                'CUESTIONARIO_RAPIDO': 'Cuestionario Exprés',
+                'SATISFACCION': 'Satisfacción'
+            };
+            sel.innerHTML = '<option value="">-- Elegir cuestionario respondido --</option>' +
+                (globalBriefs || []).map(b => {
+                    const t = labelMap[b.tipoBrief || (b.datos && b.datos.tipoBrief)] || 'Cuestionario';
+                    return `<option value="${b.id}">${b.marca || 'Sin marca'} · ${t} (${b.fecha})</option>`;
+                }).join('');
+            if (prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+        }
+
+        function renderVistaRapidaBriefEtapa2(br) {
+            const box = document.getElementById('doc-brief-preview-box');
+            if (!box) return;
+            if (!br || !br.datos) {
+                box.classList.add('hidden');
+                box.innerHTML = '';
+                return;
+            }
+            const d = br.datos || {};
+            const ignore = new Set(['tipoBrief', 'idCliente', 'escalas', 'competidores', 'referencias', 'aplicaciones', 'nombreConfirmacion', 'fechaConfirmacion']);
+            const entries = Object.entries(d).filter(([k, v]) => v && !ignore.has(k) && (!Array.isArray(v) || v.length));
+            if (!entries.length) {
+                box.classList.add('hidden');
+                return;
+            }
+            box.innerHTML = `<p class="text-[10px] font-extrabold uppercase text-emerald-700 mb-1">Respuestas del cliente (${br.marca || 'Sin marca'}):</p>` +
+                entries.map(([k, v]) => `<div><strong class="capitalize text-slate-900">${k.replace(/([A-Z])/g, ' $1')}:</strong> <span class="text-slate-600">${Array.isArray(v) ? v.join(', ') : String(v)}</span></div>`).join('');
+            box.classList.remove('hidden');
+        }
+
+        function seleccionarBriefEnEtapa2() {
+            const idBrief = document.getElementById('doc-brief-select')?.value;
+            if (!idBrief) {
+                activeBriefDatos = null;
+                renderVistaRapidaBriefEtapa2(null);
+                renderDocEstrategico();
+                return;
+            }
+            cargarBriefEnBrandBook(idBrief);
+        }
+
         function switchDocEtapa(etapa) {
             const e1 = document.getElementById('doc-etapa-1-wrap');
             const e2 = document.getElementById('doc-etapa-2-wrap');
@@ -3263,11 +3404,20 @@
                     <div class="border border-rose-200 rounded-xl p-3.5 bg-rose-50/40 whitespace-pre-line"><strong class="text-rose-800 block mb-1">Restricciones / Qué NO mostrar</strong>${resTxt}</div>
                 </div>`;
             } else if (tipo === 'AUDITORIA') {
+                const bd = activeBriefDatos || {};
+                const redesTxt = bd.redesActuales || bd.plataformas || 'Instagram, Facebook, TikTok y WhatsApp Business';
                 body.innerHTML = `
                 <div>
                     <h1 class="font-display font-black text-2xl text-slate-900 leading-tight">Auditoría Integral de Redes Sociales y Activos Digitales</h1>
                     <p class="text-xs text-slate-600 mt-1.5">Diagnóstico inicial de los canales actuales de <strong>${marca}</strong> (${rubro}) realizado por <strong>MAS Digital</strong> antes de iniciar la producción de contenido.</p>
                 </div>
+                ${bd.redesActuales || bd.plataformas || bd.webActual || bd.linkDrive ? `
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-[11px] space-y-1">
+                    <strong class="text-blue-700 uppercase text-[10px] block">Canales declarados por el cliente</strong>
+                    <p><strong>Redes / Plataformas:</strong> ${redesTxt}</p>
+                    ${bd.webActual ? `<p><strong>Web actual:</strong> ${bd.webActual}</p>` : ''}
+                    ${bd.linkDrive ? `<p><strong>Carpeta de material:</strong> ${bd.linkDrive}</p>` : ''}
+                </div>` : ''}
 
                 ${capHdr('01', 'Semáforo de Canales Actuales', 'Estado de optimización plataforma por plataforma')}
                 <table class="w-full text-[11px] border border-slate-200 rounded-xl overflow-hidden border-collapse">
@@ -3287,11 +3437,22 @@
                     <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50">• Crear 4 Historias Destacadas clave: <em>Servicios, Ubicación, Equipo, Citas</em>.<br>• Fijar 3 publicaciones estratégicas en el inicio del perfil.</div>
                 </div>`;
             } else if (tipo === 'ESTRATEGIA') {
+                const bd = activeBriefDatos || {};
+                const objEst = bd.objetivoRedes || bd.objetivoVideo || bd.objetivoCampana || bd.meta90 || '';
+                const srvEst = bd.serviciosPrioritarios || bd.ofertaAnuncio || bd.serviciosLista || '';
                 body.innerHTML = `
                 <div>
                     <h1 class="font-display font-black text-2xl text-slate-900 leading-tight">Estrategia de Contenidos & Arquitectura de Pilares</h1>
                     <p class="text-xs text-slate-600 mt-1.5">Hoja de ruta mensual de contenidos digitales y video para <strong>${marca}</strong> (${rubro}), diseñada para atraer, educar y convertir clientes en ${sectores}.</p>
                 </div>
+                ${objEst || srvEst || bd.tonoVoz || bd.plataformas ? `
+                <div class="grid grid-cols-2 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-4 text-[11px]">
+                    <div><strong class="text-blue-700 block mb-0.5">Objetivos del Cliente</strong><span class="whitespace-pre-line">${objEst || 'Crecimiento orgánico y consultas directas por WhatsApp.'}</span></div>
+                    <div><strong class="text-purple-700 block mb-0.5">Servicios / Ofertas Prioritarias</strong><span class="whitespace-pre-line">${srvEst || 'Servicios principales de ' + marca}</span></div>
+                    ${bd.plataformas || bd.plataformasAds ? `<div><strong class="text-slate-700 block mb-0.5">Plataformas Activas</strong>${bd.plataformas || bd.plataformasAds}</div>` : ''}
+                    ${bd.tonoVoz || bd.restricciones ? `<div><strong class="text-rose-700 block mb-0.5">Tono & Restricciones</strong>${[bd.tonoVoz, bd.restricciones ? 'Evitar: ' + bd.restricciones : ''].filter(Boolean).join(' · ')}</div>` : ''}
+                    ${bd.fechasImportantes || bd.presupuestoAds ? `<div class="col-span-2"><strong class="text-amber-700">Fechas / Pauta Ads:</strong> ${[bd.fechasImportantes, bd.pautaAds, bd.presupuestoAds].filter(Boolean).join(' · ')}</div>` : ''}
+                </div>` : ''}
 
                 ${capHdr('01', 'Embudo de Contenidos (TOFU · MOFU · BOFU)', 'Cómo llevamos a un desconocido hasta agendar por WhatsApp')}
                 <div class="grid grid-cols-3 gap-3 text-[11px]">
@@ -3319,6 +3480,12 @@
                     <div class="border border-slate-200 rounded-xl p-3 bg-slate-50"><strong class="block text-emerald-700">Mensajes WSP</strong><span class="text-[10px] text-slate-500">Citas y consultas</span></div>
                 </div>`;
             } else if (tipo === 'BUYER_PERSONA') {
+                const bd = activeBriefDatos || {};
+                const perfilTxt = bd.clienteIdeal || bd.perfilPublico || `28–50 años, profesional o emprendedor en ${sectores}.`;
+                const dolorTxt = bd.problemaCliente || 'Temor a recibir mala atención, diagnósticos poco claros o gastar dinero sin resultados.';
+                const valoraTxt = bd.queValora || 'Ver al especialista explicando con claridad, instalaciones limpias, reseñas reales y respuesta rápida por WhatsApp.';
+                const canalesTxt = bd.dondeEsta || bd.plataformas || 'TikTok, Instagram, Facebook, Google Maps y recomendaciones por WhatsApp.';
+                const objecTxt = bd.objeciones || 'Precio, disponibilidad de horarios y confianza en el equipo.';
                 body.innerHTML = `
                 <div>
                     <h1 class="font-display font-black text-2xl text-slate-900 leading-tight">Ficha de Buyer Persona (Cliente / Paciente Ideal)</h1>
@@ -3329,47 +3496,63 @@
                     <div class="border border-blue-200 rounded-2xl overflow-hidden">
                         <div class="bg-blue-600 text-white px-4 py-2.5 font-bold">Persona Principal (Quien decide)</div>
                         <div class="p-4 space-y-2">
-                            <p><strong>Perfil:</strong> 28–50 años, profesional o emprendedor en ${sectores}.</p>
-                            <p><strong>Qué busca:</strong> Solución rápida, confiable, clara y sin perder tiempo en colas o procesos confusos.</p>
-                            <p><strong>Dolores / Miedos:</strong> Temor a recibir mala atención, diagnósticos poco claros o gastar dinero sin resultados.</p>
-                            <p><strong>Qué lo convence:</strong> Ver al especialista explicando con claridad, instalaciones limpias, reseñas reales y respuesta rápida por WhatsApp.</p>
+                            <p><strong>Perfil:</strong> ${perfilTxt}${bd.edadGenero ? ' (' + bd.edadGenero + ')' : ''}</p>
+                            <p><strong>Zona / Ubicación:</strong> ${bd.zonaSegmentacion || sectores}</p>
+                            <p><strong>Dolores / Problema:</strong> ${dolorTxt}</p>
+                            <p><strong>Qué lo convence:</strong> ${valoraTxt}</p>
                             <p class="bg-blue-50 p-2.5 rounded-lg italic text-blue-900">“Quiero un lugar serio donde me expliquen bien y me atiendan con respeto.”</p>
                         </div>
                     </div>
                     <div class="border border-purple-200 rounded-2xl overflow-hidden">
-                        <div class="bg-purple-600 text-white px-4 py-2.5 font-bold">Persona Secundaria / Influenciador</div>
+                        <div class="bg-purple-600 text-white px-4 py-2.5 font-bold">Canales, Objeciones & Influenciador</div>
                         <div class="p-4 space-y-2">
-                            <p><strong>Perfil:</strong> Familiar, pareja o empresa que recomienda o coordina la atención/compra.</p>
-                            <p><strong>Qué busca:</strong> Respaldo, buena ubicación, facilidad de pago (Yape/tarjeta) y horarios flexibles.</p>
-                            <p><strong>Canales donde busca:</strong> TikTok, Instagram, Facebook, Google Maps y recomendaciones por WhatsApp.</p>
-                            <p><strong>Objeciones frecuentes:</strong> Precio, disponibilidad de horarios y confianza en el equipo.</p>
-                            <p class="bg-purple-50 p-2.5 rounded-lg italic text-purple-900">“Vi sus videos en TikTok y me dio mucha confianza escribirles.”</p>
+                            <p><strong>Público nuevo / secundario:</strong> ${bd.publicoNuevo || 'Familiar, pareja o empresa que recomienda o coordina la atención/compra.'}</p>
+                            <p><strong>Canales donde busca:</strong> ${canalesTxt}</p>
+                            <p><strong>Objeciones frecuentes:</strong> ${objecTxt}</p>
+                            <p><strong>Qué busca:</strong> Respaldo, buena ubicación, facilidad de pago y horarios flexibles.</p>
+                            <p class="bg-purple-50 p-2.5 rounded-lg italic text-purple-900">“Vi sus videos y me dio mucha confianza escribirles.”</p>
                         </div>
                     </div>
                 </div>`;
             } else if (tipo === 'RODAJE') {
+                const bd = activeBriefDatos || {};
+                const fechaRod = bd.fechaIdeal || bd.horariosGrabacion || '__ / __ / 2026';
+                const locRod = bd.locacion || bd.ciudadDireccion || sectores;
+                const tipoSes = bd.tipoSesion || 'Jornada de Fotos & Video (Reels)';
+                const estiloRod = bd.estiloVisual || bd.tonoVoz || 'Luz natural, encuadres limpios y estética coherente con la marca.';
+                const shotLines = (bd.shotlist || '').split(/\n|,|;/).map(s => s.trim()).filter(Boolean);
+                const shotRows = shotLines.length
+                    ? shotLines.map((ln, idx) => `<tr class="border-b border-slate-200"><td class="p-2.5 text-center font-bold">${String(idx + 1).padStart(2, '0')}</td><td class="p-2.5 font-bold">${ln}</td><td class="p-2.5">${bd.voceros || 'Equipo / Locación principal'}</td><td class="p-2.5">${bd.usosMaterial ? 'Uso: ' + bd.usosMaterial : 'Tomas principales + planos detalle (B-Roll)'}</td></tr>`).join('')
+                    : `<tr class="border-b border-slate-200"><td class="p-2.5 text-center font-bold">01</td><td class="p-2.5 font-bold">Video Educativo #1</td><td class="p-2.5">${bd.voceros || 'Especialista · Consultorio'}</td><td class="p-2.5">Gancho directo a cámara + planos detalle de equipo/atención.</td></tr>
+                        <tr class="border-b border-slate-200"><td class="p-2.5 text-center font-bold">02</td><td class="p-2.5 font-bold">Mitos vs. Realidades</td><td class="p-2.5">${bd.voceros || 'Especialista · Recepción'}</td><td class="p-2.5">Formato dinámico pregunta-respuesta (30–45 seg).</td></tr>
+                        <tr class="border-b border-slate-200"><td class="p-2.5 text-center font-bold">03</td><td class="p-2.5 font-bold">Recorrido / Bienvenida</td><td class="p-2.5">Equipo · Fachada e interior</td><td class="p-2.5">Tomas fluidas mostrando espacios limpios, trato cálido y ubicación.</td></tr>
+                        <tr><td class="p-2.5 text-center font-bold">04</td><td class="p-2.5 font-bold">Video Comercial / Citas</td><td class="p-2.5">${bd.voceros || 'Especialista · Consultorio'}</td><td class="p-2.5">Presentación del servicio estrella + CTA claro a WhatsApp.</td></tr>`;
+
                 body.innerHTML = `
                 <div>
                     <h1 class="font-display font-black text-2xl text-slate-900 leading-tight">Guía de Rodaje & Hoja de Llamado (Call Sheet)</h1>
-                    <p class="text-xs text-slate-600 mt-1.5">Documento operativo para coordinar el día de grabación en <strong>${marca}</strong> y aprovechar cada minuto al máximo sin improvisaciones.</p>
+                    <p class="text-xs text-slate-600 mt-1.5">Documento operativo para coordinar la jornada de producción de <strong>${marca}</strong> (${tipoSes}) y aprovechar cada minuto al máximo sin improvisaciones.</p>
                 </div>
 
                 <div class="grid grid-cols-4 gap-2.5 bg-slate-50 border border-slate-200 rounded-xl p-4 text-[11px]">
-                    <div><span class="block text-[9px] font-bold uppercase text-slate-400">Fecha de Rodaje</span><strong class="text-slate-900">__ / __ / 2026</strong></div>
-                    <div><span class="block text-[9px] font-bold uppercase text-slate-400">Hora de Llegada</span><strong class="text-blue-700">09:30 AM</strong></div>
-                    <div><span class="block text-[9px] font-bold uppercase text-slate-400">Locación</span><strong class="text-slate-900">${sectores}</strong></div>
+                    <div><span class="block text-[9px] font-bold uppercase text-slate-400">Fecha / Horario</span><strong class="text-slate-900">${fechaRod}</strong></div>
+                    <div><span class="block text-[9px] font-bold uppercase text-slate-400">Producción</span><strong class="text-blue-700">${tipoSes}</strong></div>
+                    <div><span class="block text-[9px] font-bold uppercase text-slate-400">Locación</span><strong class="text-slate-900">${locRod}</strong></div>
                     <div><span class="block text-[9px] font-bold uppercase text-slate-400">Responsable</span><strong class="text-slate-900">${facilitador}</strong></div>
                 </div>
 
+                ${bd.estiloVisual || bd.usosMaterial || bd.referenciasFoto || bd.comentariosExtra ? `
+                <div class="grid grid-cols-2 gap-3 bg-blue-50/50 border border-blue-200 rounded-xl p-3.5 text-[11px]">
+                    <div><strong class="text-blue-800 block mb-0.5">Estilo Visual & Luz</strong>${estiloRod}</div>
+                    <div><strong class="text-blue-800 block mb-0.5">Usos del Material</strong>${bd.usosMaterial || 'Redes sociales, web, Google Maps y pauta.'}</div>
+                    ${bd.referenciasFoto ? `<div class="col-span-2"><strong class="text-slate-800">Referencias del cliente:</strong> ${bd.referenciasFoto}</div>` : ''}
+                    ${bd.comentariosExtra ? `<div class="col-span-2"><strong class="text-slate-800">Vestuario / Notas del cliente:</strong> ${bd.comentariosExtra}</div>` : ''}
+                </div>` : ''}
+
                 ${capHdr('01', 'Lista de Videos / Tomas (Shotlist)', 'Orden sugerido de grabación')}
                 <table class="w-full text-[11px] border border-slate-200 rounded-xl overflow-hidden border-collapse">
-                    <thead><tr class="bg-slate-900 text-white"><th class="p-2.5 text-center w-[8%]">#</th><th class="p-2.5 text-left w-[26%]">Video / Tema</th><th class="p-2.5 text-left w-[22%]">Vocero / Locación</th><th class="p-2.5 text-left w-[44%]">Gancho inicial + Tomas de apoyo (B-Roll)</th></tr></thead>
-                    <tbody>
-                        <tr class="border-b border-slate-200"><td class="p-2.5 text-center font-bold">01</td><td class="p-2.5 font-bold">Video Educativo #1</td><td class="p-2.5">Especialista · Consultorio</td><td class="p-2.5">Gancho directo a cámara + planos detalle de equipo/atención.</td></tr>
-                        <tr class="border-b border-slate-200"><td class="p-2.5 text-center font-bold">02</td><td class="p-2.5 font-bold">Mitos vs. Realidades</td><td class="p-2.5">Especialista · Recepción</td><td class="p-2.5">Formato dinámico pregunta-respuesta (30–45 seg).</td></tr>
-                        <tr class="border-b border-slate-200"><td class="p-2.5 text-center font-bold">03</td><td class="p-2.5 font-bold">Recorrido / Bienvenida</td><td class="p-2.5">Equipo · Fachada e interior</td><td class="p-2.5">Tomas fluidas mostrando espacios limpios, trato cálido y ubicación.</td></tr>
-                        <tr><td class="p-2.5 text-center font-bold">04</td><td class="p-2.5 font-bold">Video Comercial / Citas</td><td class="p-2.5">Especialista · Consultorio</td><td class="p-2.5">Presentación del servicio estrella + CTA claro a WhatsApp.</td></tr>
-                    </tbody>
+                    <thead><tr class="bg-slate-900 text-white"><th class="p-2.5 text-center w-[8%]">#</th><th class="p-2.5 text-left w-[30%]">Toma / Producto / Tema</th><th class="p-2.5 text-left w-[24%]">Vocero / Locación</th><th class="p-2.5 text-left w-[38%]">Indicaciones + B-Roll</th></tr></thead>
+                    <tbody>${shotRows}</tbody>
                 </table>
 
                 ${capHdr('02', 'Recomendaciones para el Cliente & Checklist Técnico', 'Preparación previa al rodaje')}
@@ -3378,10 +3561,14 @@
                     <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50"><strong class="text-purple-700 block mb-1">Equipo Técnico MAS Digital</strong>[ ] Cámara / Smartphone 4K + Estabilizador<br>[ ] Micrófonos inalámbricos cargados<br>[ ] Luz LED portátil + Trípode + Guiones impresos</div>
                 </div>`;
             } else if (tipo === 'ONBOARDING') {
+                const bd = activeBriefDatos || {};
+                const respBlock = (pregunta, val, pista) => val
+                    ? `<div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50"><p class="text-[11px] font-bold text-slate-900 mb-1">${pregunta}</p><p class="text-[11px] text-slate-700 whitespace-pre-line">${val}</p></div>`
+                    : campoRellenable(pregunta, pista);
                 body.innerHTML = `
                 <div>
                     <h1 class="font-display font-black text-2xl text-slate-900 leading-tight">Cuestionario de Descubrimiento de Nuevo Cliente</h1>
-                    <p class="text-xs text-slate-600 mt-1.5">Documento rellenable preparado por <strong>MAS Digital</strong> para conocer a profundidad la esencia, clientes y objetivos de <strong>${marca}</strong> antes de diseñar su estrategia.</p>
+                    <p class="text-xs text-slate-600 mt-1.5">Documento preparado por <strong>MAS Digital</strong> para conocer a profundidad la esencia, clientes y objetivos de <strong>${marca}</strong> antes de diseñar su estrategia.</p>
                 </div>
 
                 <div class="grid grid-cols-3 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-4 text-[11px]">
@@ -3392,20 +3579,20 @@
 
                 ${capHdr('01', 'Historia y Propósito', 'Por qué nació tu marca')}
                 <div class="space-y-2.5">
-                    ${campoRellenable('1. ¿Cómo nació tu negocio y qué te motivó a crearlo?', 'Cuéntanos brevemente tu origen y qué vacío encontraste en el mercado.')}
-                    ${campoRellenable('2. ¿Cuál es el problema principal que resuelves a tus clientes?', 'Qué necesidad urgente o deseo atiendes mejor que nadie.')}
+                    ${respBlock('1. ¿Cómo nació tu negocio y qué te motivó a crearlo?', bd.historia, 'Cuéntanos brevemente tu origen y qué vacío encontraste en el mercado.')}
+                    ${respBlock('2. ¿Cuál es el problema principal que resuelves a tus clientes?', bd.proposito || bd.diferencial, 'Qué necesidad urgente o deseo atiendes mejor que nadie.')}
                 </div>
 
                 ${capHdr('02', 'Servicios y Cliente Ideal', 'A quién le hablamos y qué ofrecemos')}
                 <div class="space-y-2.5">
-                    ${campoRellenable('3. ¿Cuáles son tus 3 servicios o productos estrella y su rango de precios?', 'Ordénalos del más importante al menos prioritario.')}
-                    ${campoRellenable('4. Describe a tu cliente ideal (edad, ciudad, ocupación, qué valora más)', 'Qué lo convence de elegirte y qué objeciones suele tener.')}
+                    ${respBlock('3. ¿Cuáles son tus 3 servicios o productos estrella y su rango de precios?', bd.serviciosLista, 'Ordénalos del más importante al menos prioritario.')}
+                    ${respBlock('4. Describe a tu cliente ideal (edad, ciudad, ocupación, qué valora más)', bd.clienteIdeal, 'Qué lo convence de elegirte y qué objeciones suele tener.')}
                 </div>
 
                 ${capHdr('03', 'Estilo Visual y Objetivos', 'Cómo quieres que te perciban')}
                 <div class="space-y-2.5">
-                    ${campoRellenable('5. ¿Qué colores, estilos o marcas de referencia te gustan (y cuáles NO)?', 'Menciona 2 o 3 marcas que admires y por qué.')}
-                    ${campoRellenable('6. ¿Cuál es tu meta principal en los próximos 90 días?', 'Ej. Más citas por WhatsApp, posicionamiento, lanzamiento de nuevo servicio.')}
+                    ${respBlock('5. ¿Qué colores, estilos o marcas de referencia te gustan (y cuáles NO)?', bd.referenciasVisuales || bd.coloresSi, 'Menciona 2 o 3 marcas que admires y por qué.')}
+                    ${respBlock('6. ¿Cuál es tu meta principal en los próximos 90 días?', bd.meta90 || bd.objetivoVisual, 'Ej. Más citas por WhatsApp, posicionamiento, lanzamiento de nuevo servicio.')}
                 </div>`;
             } else if (tipo === 'BRANDBOOK') {
                 const bd = activeBriefDatos || {};
@@ -3528,6 +3715,13 @@
                     </div>
                 </div>`;
             } else if (tipo === 'INVESTIGACION') {
+                const bd = activeBriefDatos || {};
+                const comps = Array.isArray(bd.competidores) && bd.competidores.length ? bd.competidores : null;
+                const compRows = comps
+                    ? comps.map(c => `<tr class="border-b border-slate-200"><td class="p-3 font-bold">${c.nombre || 'Competidor'}</td><td class="p-3">${c.bien || '-'}</td><td class="p-3">${c.falta || '-'}</td><td class="p-3">${c.diferencial || 'Superar con propuesta de valor de ' + marca}</td></tr>`).join('')
+                    : `<tr class="border-b border-slate-200"><td class="p-3 font-bold">Competidor 1</td><td class="p-3">Publica con frecuencia</td><td class="p-3">Diseños genéricos y poca cercanía humana</td><td class="p-3">Destacar con Reels reales y rostro experto</td></tr>
+                        <tr class="border-b border-slate-200"><td class="p-3 font-bold">Competidor 2</td><td class="p-3">Tiene buen alcance local</td><td class="p-3">Tarda en responder WhatsApp</td><td class="p-3">Atención rápida y automatizada con botón directo</td></tr>
+                        <tr><td class="p-3 font-bold">Competidor 3</td><td class="p-3">Precios bajos</td><td class="p-3">No muestra testimonios ni respaldo</td><td class="p-3">Posicionar autoridad y casos de éxito reales</td></tr>`;
                 body.innerHTML = `
                 <div>
                     <h1 class="font-display font-black text-2xl text-slate-900">Brief Creativo & Investigación de Competencia</h1>
@@ -3544,28 +3738,28 @@
                             <th class="p-2.5 text-left w-[30%]">Oportunidad para ${marca}</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr class="border-b border-slate-200"><td class="p-3 font-bold">Competidor 1</td><td class="p-3">Publica con frecuencia</td><td class="p-3">Diseños genéricos y poca cercanía humana</td><td class="p-3">Destacar con Reels reales y rostro experto</td></tr>
-                        <tr class="border-b border-slate-200"><td class="p-3 font-bold">Competidor 2</td><td class="p-3">Tiene buen alcance local</td><td class="p-3">Tarda en responder WhatsApp</td><td class="p-3">Atención rápida y automatizada con botón directo</td></tr>
-                        <tr><td class="p-3 font-bold">Competidor 3</td><td class="p-3">Precios bajos</td><td class="p-3">No muestra testimonios ni respaldo</td><td class="p-3">Posicionar autoridad y casos de éxito reales</td></tr>
-                    </tbody>
+                    <tbody>${compRows}</tbody>
                 </table>
 
                 ${capHdr('02', 'Diagnóstico FODA Rápido', 'Radiografía estratégica de la marca')}
                 <div class="grid grid-cols-2 gap-3 text-[11px]">
-                    <div class="border border-emerald-200 bg-emerald-50/50 rounded-xl p-3.5"><strong class="text-emerald-800 uppercase block mb-1">Fortalezas</strong>• Experiencia real en el rubro.<br>• Calidad de atención y cercanía.</div>
-                    <div class="border border-blue-200 bg-blue-50/50 rounded-xl p-3.5"><strong class="text-blue-800 uppercase block mb-1">Oportunidades</strong>• Crecimiento de Reels y TikTok local.<br>• Búsquedas activas en Google Maps.</div>
+                    <div class="border border-emerald-200 bg-emerald-50/50 rounded-xl p-3.5"><strong class="text-emerald-800 uppercase block mb-1">Fortalezas</strong>${bd.diferencial ? '• ' + bd.diferencial : '• Experiencia real en el rubro.<br>• Calidad de atención y cercanía.'}</div>
+                    <div class="border border-blue-200 bg-blue-50/50 rounded-xl p-3.5"><strong class="text-blue-800 uppercase block mb-1">Oportunidades</strong>${bd.estadoMercado ? '• ' + bd.estadoMercado : '• Crecimiento de Reels y TikTok local.<br>• Búsquedas activas en Google Maps.'}</div>
                     <div class="border border-amber-200 bg-amber-50/50 rounded-xl p-3.5"><strong class="text-amber-800 uppercase block mb-1">Debilidades</strong>• Falta de constancia previa en redes.<br>• Ausencia de línea gráfica unificada.</div>
                     <div class="border border-rose-200 bg-rose-50/50 rounded-xl p-3.5"><strong class="text-rose-800 uppercase block mb-1">Amenazas</strong>• Competencia por precio en redes.<br>• Cambios de algoritmo en plataformas.</div>
                 </div>
 
                 ${capHdr('03', 'Ángulos de Contenido Ganadores', 'Formatos y ganchos recomendados')}
                 <div class="border border-slate-200 rounded-xl p-4 text-xs space-y-2">
+                    ${bd.marcaAdmirada ? `<p><strong>Marca de inspiración:</strong> ${bd.marcaAdmirada}</p>` : ''}
                     <p><strong>1. Reels educativos de 30–45 seg:</strong> Responder preguntas reales que los clientes hacen por WhatsApp.</p>
                     <p><strong>2. Carruseles guardables:</strong> Checklists, pasos claros y comparativas visuales con branding corporativo.</p>
                     <p><strong>3. Campaña de mensajes a WhatsApp:</strong> Anuncio directo al servicio de mayor rotación con segmentación geográfica en ${sectores}.</p>
                 </div>`;
             } else {
+                const bd = activeBriefDatos || {};
+                const accs = Array.isArray(bd.accesosConfirmados) ? bd.accesosConfirmados.join(' ').toLowerCase() : '';
+                const hasAcc = (kw) => accs.includes(kw) ? '[ OK ]' : '[ &nbsp; ]';
                 body.innerHTML = `
                 <div>
                     <h1 class="font-display font-black text-2xl text-slate-900">Checklist de Accesos & Kickoff de Nuevo Cliente</h1>
@@ -3574,14 +3768,14 @@
 
                 ${capHdr('01', 'Accesos y Activos Digitales Requeridos', 'Marcar conforme se entreguen')}
                 <table class="w-full text-xs border border-slate-200 rounded-xl overflow-hidden border-collapse">
-                    <thead><tr class="bg-slate-900 text-white"><th class="p-2.5 text-center w-[10%]">OK</th><th class="p-2.5 text-left w-[30%]">Plataforma / Recurso</th><th class="p-2.5 text-left">Qué necesitamos</th></tr></thead>
+                    <thead><tr class="bg-slate-900 text-white"><th class="p-2.5 text-center w-[12%]">OK</th><th class="p-2.5 text-left w-[30%]">Plataforma / Recurso</th><th class="p-2.5 text-left">Qué necesitamos</th></tr></thead>
                     <tbody>
-                        <tr class="border-b border-slate-200"><td class="p-2.5 text-center font-bold">[ &nbsp; ]</td><td class="p-2.5 font-bold">Facebook / Meta Business</td><td class="p-2.5">Acceso de administrador a la página y cuenta publicitaria.</td></tr>
-                        <tr class="border-b border-slate-200"><td class="p-2.5 text-center font-bold">[ &nbsp; ]</td><td class="p-2.5 font-bold">Instagram Profesional</td><td class="p-2.5">Cuenta vinculada a Facebook o credenciales de acceso.</td></tr>
-                        <tr class="border-b border-slate-200"><td class="p-2.5 text-center font-bold">[ &nbsp; ]</td><td class="p-2.5 font-bold">TikTok Empresa</td><td class="p-2.5">Acceso para publicación y vinculación de botón WhatsApp.</td></tr>
-                        <tr class="border-b border-slate-200"><td class="p-2.5 text-center font-bold">[ &nbsp; ]</td><td class="p-2.5 font-bold">WhatsApp Business</td><td class="p-2.5">Código de vinculación rápida con Meta (Facebook / Instagram).</td></tr>
-                        <tr class="border-b border-slate-200"><td class="p-2.5 text-center font-bold">[ &nbsp; ]</td><td class="p-2.5 font-bold">Google Maps (Perfil)</td><td class="p-2.5">Acceso de gestor para optimizar fotos, horarios y reseñas.</td></tr>
-                        <tr><td class="p-2.5 text-center font-bold">[ &nbsp; ]</td><td class="p-2.5 font-bold">Carpeta de Marca (Drive)</td><td class="p-2.5">Logo en PNG/editable, fotos del local, precios y lista de servicios.</td></tr>
+                        <tr class="border-b border-slate-200"><td class="p-2.5 text-center font-bold text-emerald-700">${hasAcc('facebook')}</td><td class="p-2.5 font-bold">Facebook / Meta Business</td><td class="p-2.5">Acceso de administrador a la página y cuenta publicitaria.</td></tr>
+                        <tr class="border-b border-slate-200"><td class="p-2.5 text-center font-bold text-emerald-700">${hasAcc('instagram')}</td><td class="p-2.5 font-bold">Instagram Profesional</td><td class="p-2.5">Cuenta vinculada a Facebook o credenciales de acceso.</td></tr>
+                        <tr class="border-b border-slate-200"><td class="p-2.5 text-center font-bold text-emerald-700">${hasAcc('tiktok')}</td><td class="p-2.5 font-bold">TikTok Empresa</td><td class="p-2.5">Acceso para publicación y vinculación de botón WhatsApp.</td></tr>
+                        <tr class="border-b border-slate-200"><td class="p-2.5 text-center font-bold text-emerald-700">${hasAcc('whatsapp')}</td><td class="p-2.5 font-bold">WhatsApp Business</td><td class="p-2.5">Código de vinculación rápida con Meta (Facebook / Instagram).</td></tr>
+                        <tr class="border-b border-slate-200"><td class="p-2.5 text-center font-bold text-emerald-700">${hasAcc('maps')}</td><td class="p-2.5 font-bold">Google Maps (Perfil)</td><td class="p-2.5">Acceso de gestor para optimizar fotos, horarios y reseñas.</td></tr>
+                        <tr><td class="p-2.5 text-center font-bold text-emerald-700">${hasAcc('drive')}</td><td class="p-2.5 font-bold">Carpeta de Marca (Drive)</td><td class="p-2.5">${bd.linkDrive ? bd.linkDrive : 'Logo en PNG/editable, fotos del local, precios y lista de servicios.'}</td></tr>
                     </tbody>
                 </table>
 
@@ -3589,15 +3783,15 @@
                 <div class="grid grid-cols-2 gap-3 text-[11px]">
                     <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50">
                         <strong class="text-blue-700 block mb-1">Responsable de Aprobaciones</strong>
-                        Nombre: _________________________<br>
-                        WhatsApp: _______________________<br>
+                        Nombre: ${bd.quienAprueba || '_________________________'}<br>
+                        WhatsApp: ${bd.celular || '_______________________'}<br>
                         Plazo de revisión: 24 horas hábiles.
                     </div>
                     <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50">
                         <strong class="text-purple-700 block mb-1">Horarios y Grabaciones</strong>
-                        Horario de atención: ______________<br>
-                        Días sugeridos para grabar: ________<br>
-                        Dirección del local: _______________
+                        Días sugeridos para grabar: ${bd.horariosGrabacion || '________'}<br>
+                        Dirección del local: ${bd.ciudadDireccion || '_______________'}<br>
+                        ${bd.comentariosExtra ? 'Notas: ' + bd.comentariosExtra : ''}
                     </div>
                 </div>`;
             }
@@ -3611,22 +3805,22 @@
 
             let msg = '';
             if (tipo === 'KICKOFF') {
-                msg = `¡Hola ${c ? (c.responsable || marca) : ''}! 😊✨ Para dejar todo listo y empezar con fuerza en *MAS Digital*, te comparto el checklist rápido de accesos para *${marca}*:\n\n` +
-                    `1️⃣ Página de Facebook / Meta Business\n` +
-                    `2️⃣ Instagram y TikTok\n` +
-                    `3️⃣ Vinculación de WhatsApp Business (te llega un código rápido)\n` +
-                    `4️⃣ Logo en alta calidad y fotos/videos que ya tengas\n` +
-                    `5️⃣ Horarios de atención y dirección exacta\n\n` +
-                    `¡Avísame cuando estés listo y lo dejamos configurado al 100%! 🚀🙌`;
+                msg = `Hola ${c ? (c.responsable || marca) : ''}, para dejar todo listo y empezar en *MAS Digital*, te comparto el checklist rápido de accesos para *${marca}*:\n\n` +
+                    `1. Página de Facebook / Meta Business\n` +
+                    `2. Instagram y TikTok\n` +
+                    `3. Vinculación de WhatsApp Business (te llega un código rápido)\n` +
+                    `4. Logo en alta calidad y fotos/videos que ya tengas\n` +
+                    `5. Horarios de atención y dirección exacta\n\n` +
+                    `Avísame cuando estés listo y lo dejamos configurado al 100%.`;
             } else {
-                msg = `¡Hola ${c ? (c.responsable || marca) : ''}! 😊✨ Para conocer a fondo *${marca}* y preparar tu estrategia y Brand Book en *MAS Digital*, ayúdanos respondiendo estas preguntas rápidas (puedes responder por audio o texto):\n\n` +
-                    `1️⃣ ¿Cómo y por qué nació tu marca?\n` +
-                    `2️⃣ ¿Cuáles son tus 3 servicios/productos principales que más deseas impulsar?\n` +
-                    `3️⃣ ¿Cómo es tu cliente ideal (edad, ciudad, qué busca)?\n` +
-                    `4️⃣ ¿Qué te hace diferente frente a tu competencia?\n` +
-                    `5️⃣ ¿Qué colores o marcas de referencia te gustan?\n` +
-                    `6️⃣ ¿Cuál es tu meta principal en los próximos 90 días?\n\n` +
-                    `¡Con eso armamos tu estrategia al toque! 🚀🙌`;
+                msg = `Hola ${c ? (c.responsable || marca) : ''}, para conocer a fondo *${marca}* y preparar tu estrategia y Brand Book en *MAS Digital*, ayúdanos respondiendo estas preguntas rápidas (puedes responder por audio o texto):\n\n` +
+                    `1. ¿Cómo y por qué nació tu marca?\n` +
+                    `2. ¿Cuáles son tus 3 servicios/productos principales que más deseas impulsar?\n` +
+                    `3. ¿Cómo es tu cliente ideal (edad, ciudad, qué busca)?\n` +
+                    `4. ¿Qué te hace diferente frente a tu competencia?\n` +
+                    `5. ¿Qué colores o marcas de referencia te gustan?\n` +
+                    `6. ¿Cuál es tu meta principal en los próximos 90 días?\n\n` +
+                    `Con eso armamos tu estrategia de inmediato.`;
             }
 
             if (c && c.celular) {
@@ -3739,16 +3933,16 @@
             const marcaTxt = c ? c.empresa : ((document.getElementById('doc-marca')?.value || 'tu marca').trim());
 
             const plantillas = {
-                identidad: `¡Hola${saludo ? ' ' + saludo : ''}! 😊✨ Qué alegría iniciar el proyecto de *${marcaTxt}* con *MAS Digital*.\n\nTe comparto nuestro *Brief Interactivo de Identidad Visual* para conocer a fondo tu marca:\n🔗 ${url}\n\n*¿Cómo completarlo? (Súper fácil):*\n1️⃣ Ingresa al enlace desde tu celular o computadora.\n2️⃣ Avanza paso a paso con tus propias palabras (se guarda tu avance automáticamente).\n3️⃣ Si alguna pregunta no la tienes clara, escribe _"no lo tengo claro"_ y lo vemos juntos.\n4️⃣ Al hacer clic en *Enviar*, se descargará automáticamente tu resumen en PDF.\n\n¡Quedo atento para revisar tus respuestas juntos! 🚀🙌`,
-                video: `¡Hola${saludo ? ' ' + saludo : ''}! 😊✨ Para planificar los videos, guiones y estrategia de comunicación de *${marcaTxt}* en *MAS Digital*, te comparto nuestro *Brief de Contenido & Video*:\n🔗 ${url}\n\n*Pasos para llenarlo (toma 10 min):*\n1️⃣ Abre el enlace desde tu celular o PC.\n2️⃣ Completa los 6 pasos rápidos (objetivos, servicios prioritarios, voceros y horarios de grabación).\n3️⃣ Dale clic en *Enviar Brief* y automáticamente recibirás tu copia estructurada en PDF.\n\n¡Con esto armamos tus primeros guiones y cronograma al toque! 🎬🚀`,
-                redes: `¡Hola${saludo ? ' ' + saludo : ''}! 😊✨ Para organizar la estrategia y el cronograma mensual de redes sociales de *${marcaTxt}* en *MAS Digital*, te envío nuestro *Brief de Gestión de Redes*:\n🔗 ${url}\n\n*Pasos rápidos (8 min):*\n1️⃣ Ingresa al enlace.\n2️⃣ Completa los 4 pasos (redes activas, objetivos del mes, servicios prioritarios y tono de marca).\n3️⃣ Haz clic en *Enviar* y se descargará automáticamente tu copia en PDF.\n\n¡Con esto armamos tu parrilla al instante! 📱🚀`,
-                foto: `¡Hola${saludo ? ' ' + saludo : ''}! 😊✨ Para preparar la jornada de fotos y producción audiovisual de *${marcaTxt}* con *MAS Digital*, te paso nuestro *Brief de Sesión Fotográfica / Producción*:\n🔗 ${url}\n\n*Pasos (5 min):*\n1️⃣ Entra al link.\n2️⃣ Indícanos qué productos, personas o espacios no pueden faltar, el estilo que te gusta y la fecha ideal.\n3️⃣ Envía el formulario y descarga tu copia en PDF.\n\n¡Así llegamos súper organizados al rodaje! 📸🚀`,
-                ads: `¡Hola${saludo ? ' ' + saludo : ''}! 😊✨ Para estructurar y lanzar la campaña de anuncios de *${marcaTxt}* en *MAS Digital*, te comparto nuestro *Brief de Pauta Publicitaria (Ads)*:\n🔗 ${url}\n\n*Pasos rápidos (5 minutos):*\n1️⃣ Ingresa al enlace.\n2️⃣ Completa los 4 pasos sobre tu oferta principal, zona/público y presupuesto.\n3️⃣ Dale clic en *Enviar* y se descargará automáticamente tu resumen en PDF.\n\n¡Con esto configuramos tu campaña enfocada en resultados! 🎯🚀`,
-                web: `¡Hola${saludo ? ' ' + saludo : ''}! 😊✨ Para diseñar la página web / sistema digital de *${marcaTxt}* en *MAS Digital*, te comparto nuestro *Brief Web & Sistema*:\n🔗 ${url}\n\n*Pasos para completarlo (8 min):*\n1️⃣ Entra al enlace.\n2️⃣ Completa los 4 pasos (tipo de web, secciones, referencias y dominio).\n3️⃣ Haz clic en *Enviar* para recibir tu copia en PDF automáticamente.\n\n¡Quedo atento para empezar a diseñar tu propuesta! 💻🚀`,
-                kickoff: `¡Hola${saludo ? ' ' + saludo : ''}! 😊✨ Para dejar todo configurado y arrancar con fuerza el trabajo de *${marcaTxt}* en *MAS Digital*, te envío el *Checklist Interactivo de Accesos & Kickoff*:\n🔗 ${url}\n\n*Pasos rápidos (3 minutos):*\n1️⃣ Ingresa al enlace.\n2️⃣ Marca qué redes y accesos tienes listos (Facebook, Instagram, TikTok, WhatsApp Business, Google Maps y Drive).\n3️⃣ Indícanos quién aprobará las piezas y qué días podemos grabar.\n4️⃣ Envía el formulario y descarga tu copia en PDF.\n\n¡Avísame cualquier duda y lo dejamos listo hoy mismo! 🚀🙌`,
-                onboarding: `¡Hola${saludo ? ' ' + saludo : ''}! 😊✨ Para conocer rápido la esencia de *${marcaTxt}* y preparar tu propuesta en *MAS Digital*, te comparto nuestro *Cuestionario Exprés de Marca*:\n🔗 ${url}\n\n*Pasos (solo 5 minutos):*\n1️⃣ Entra al link.\n2️⃣ Responde los 3 pasos cortos sobre tu historia, servicios estrella y metas.\n3️⃣ Haz clic en *Enviar* para guardar tus respuestas y descargar tu PDF.\n\n¡Nos va a ayudar muchísimo para darte ideas súper acertadas! 🚀🙌`,
-                satisfaccion: `¡Hola${saludo ? ' ' + saludo : ''}! 😊✨ En *MAS Digital* valoramos muchísimo tu opinión. ¿Nos regalas 2 minutos para contarnos cómo ha sido tu experiencia con *${marcaTxt}*?\n🔗 ${url}\n\nSolo califica del 1 al 5 y cuéntanos qué te gustó más o qué podemos mejorar. ¡Mil gracias por confiar en nosotros! 🙌✨`,
-                aprobacion: `¡Hola${saludo ? ' ' + saludo : ''}! 😊✨ Ya tenemos lista la propuesta del *Cronograma de Contenido* de *${marcaTxt}* en *MAS Digital*.\n\nRevísala aquí en tu portal privado:\n🔗 ${url}\n\n*¿Cómo aprobarlo?*\n1️⃣ Ingresa al enlace y revisa cada fecha, tema y copy.\n2️⃣ Dale clic en *Aprobar publicación* o escribe cualquier ajuste en el recuadro.\n3️⃣ Tus respuestas nos llegan al instante para empezar producción.\n\n¡Quedo atento a tu visto bueno! 🚀🙌`
+                identidad: `Hola${saludo ? ' ' + saludo : ''}, qué alegría iniciar el proyecto de *${marcaTxt}* con *MAS Digital*.\n\nTe comparto nuestro *Cuestionario Interactivo de Identidad Visual* para conocer a fondo tu marca:\n${url}\n\n*Cómo completarlo:*\n1. Ingresa al enlace desde tu celular o computadora.\n2. Avanza paso a paso con tus propias palabras (se guarda tu avance automáticamente).\n3. Si alguna pregunta no la tienes clara, escribe "no lo tengo claro" y lo vemos juntos.\n4. Al hacer clic en *Enviar*, se descargará automáticamente tu resumen en PDF.\n\nQuedo atento para revisar tus respuestas juntos.`,
+                video: `Hola${saludo ? ' ' + saludo : ''}, para planificar los videos, guiones y estrategia de comunicación de *${marcaTxt}* en *MAS Digital*, te comparto nuestro *Cuestionario de Contenido y Video*:\n${url}\n\n*Pasos para llenarlo (toma 10 min):*\n1. Abre el enlace desde tu celular o PC.\n2. Completa los 6 pasos rápidos (objetivos, servicios prioritarios, voceros y horarios de grabación).\n3. Dale clic en *Enviar* y automáticamente recibirás tu copia estructurada en PDF.\n\nCon esto armamos tus primeros guiones y cronograma.`,
+                redes: `Hola${saludo ? ' ' + saludo : ''}, para organizar la estrategia y el cronograma mensual de redes sociales de *${marcaTxt}* en *MAS Digital*, te envío nuestro *Cuestionario de Gestión de Redes*:\n${url}\n\n*Pasos rápidos (8 min):*\n1. Ingresa al enlace.\n2. Completa los 4 pasos (redes activas, objetivos del mes, servicios prioritarios y tono de marca).\n3. Haz clic en *Enviar* y se descargará automáticamente tu copia en PDF.\n\nCon esto armamos tu parrilla mensual.`,
+                foto: `Hola${saludo ? ' ' + saludo : ''}, para preparar la jornada de fotos y producción audiovisual de *${marcaTxt}* con *MAS Digital*, te paso nuestro *Cuestionario de Sesión Fotográfica / Producción*:\n${url}\n\n*Pasos (5 min):*\n1. Entra al enlace.\n2. Indícanos qué productos, personas o espacios no pueden faltar, el estilo que te gusta y la fecha ideal.\n3. Envía el formulario y descarga tu copia en PDF.\n\nAsí llegamos bien organizados al rodaje.`,
+                ads: `Hola${saludo ? ' ' + saludo : ''}, para estructurar y lanzar la campaña de anuncios de *${marcaTxt}* en *MAS Digital*, te comparto nuestro *Cuestionario de Pauta Publicitaria (Ads)*:\n${url}\n\n*Pasos rápidos (5 minutos):*\n1. Ingresa al enlace.\n2. Completa los 4 pasos sobre tu oferta principal, zona/público y presupuesto.\n3. Dale clic en *Enviar* y se descargará automáticamente tu resumen en PDF.\n\nCon esto configuramos tu campaña enfocada en resultados.`,
+                web: `Hola${saludo ? ' ' + saludo : ''}, para diseñar la página web / sistema digital de *${marcaTxt}* en *MAS Digital*, te comparto nuestro *Cuestionario Web y Sistema*:\n${url}\n\n*Pasos para completarlo (8 min):*\n1. Entra al enlace.\n2. Completa los 4 pasos (tipo de web, secciones, referencias y dominio).\n3. Haz clic en *Enviar* para recibir tu copia en PDF automáticamente.\n\nQuedo atento para empezar a diseñar tu propuesta.`,
+                kickoff: `Hola${saludo ? ' ' + saludo : ''}, para dejar todo configurado y arrancar el trabajo de *${marcaTxt}* en *MAS Digital*, te envío el *Checklist Interactivo de Accesos y Kickoff*:\n${url}\n\n*Pasos rápidos (3 minutos):*\n1. Ingresa al enlace.\n2. Marca qué redes y accesos tienes listos (Facebook, Instagram, TikTok, WhatsApp Business, Google Maps y Drive).\n3. Indícanos quién aprobará las piezas y qué días podemos grabar.\n4. Envía el formulario y descarga tu copia en PDF.\n\nAvísame cualquier duda y lo dejamos listo hoy mismo.`,
+                onboarding: `Hola${saludo ? ' ' + saludo : ''}, para conocer rápido la esencia de *${marcaTxt}* y preparar tu propuesta en *MAS Digital*, te comparto nuestro *Cuestionario Exprés de Marca*:\n${url}\n\n*Pasos (solo 5 minutos):*\n1. Entra al enlace.\n2. Responde los 3 pasos cortos sobre tu historia, servicios estrella y metas.\n3. Haz clic en *Enviar* para guardar tus respuestas y descargar tu PDF.\n\nEsto nos ayudará a darte propuestas muy acertadas.`,
+                satisfaccion: `Hola${saludo ? ' ' + saludo : ''}, en *MAS Digital* valoramos muchísimo tu opinión. Nos regalas 2 minutos para contarnos cómo ha sido tu experiencia con *${marcaTxt}*?\n${url}\n\nSolo califica del 1 al 5 y cuéntanos qué te gustó más o qué podemos mejorar. Muchas gracias por confiar en nosotros.`,
+                aprobacion: `Hola${saludo ? ' ' + saludo : ''}, ya tenemos lista la propuesta del *Cronograma de Contenido* de *${marcaTxt}* en *MAS Digital*.\n\nRevísala aquí en tu portal privado:\n${url}\n\n*Cómo aprobarlo:*\n1. Ingresa al enlace y revisa cada fecha, tema y copy.\n2. Dale clic en *Aprobar publicación* o escribe cualquier ajuste en el recuadro.\n3. Tus respuestas nos llegan al instante para empezar producción.\n\nQuedo atento a tu visto bueno.`
             };
 
             const msg = plantillas[tipo] || plantillas.video;
@@ -3874,19 +4068,50 @@
             const br = globalBriefs.find(x => String(x.id) === String(idBrief));
             if (!br) return;
             const d = br.datos || {};
-            const cliId = br.idCliente || document.getElementById('bk-cliente')?.value || '';
-            if (cliId) document.getElementById('bk-cliente').value = cliId;
-            if (d.coloresSi) document.getElementById('bk-colores').value = d.coloresSi;
-            if (d.estiloLetra) document.getElementById('bk-tipografia').value = d.estiloLetra;
-            if (d.linkDrive || d.linkMaterial || d.manualMarca) document.getElementById('bk-drive').value = d.linkDrive || d.linkMaterial || d.manualMarca;
-            if (d.tonoVoz) document.getElementById('bk-tono').value = d.tonoVoz;
-            if (d.clienteIdeal) document.getElementById('bk-publico').value = d.clienteIdeal;
-            const notasAuto = [d.restricciones ? 'Evitar: ' + d.restricciones : '', d.adjetivosSi ? 'Adjetivos: ' + d.adjetivosSi : '', d.comentariosExtra || ''].filter(Boolean).join('\n');
-            if (notasAuto) document.getElementById('bk-notas').value = notasAuto;
+            let cliId = br.idCliente || '';
+            if (!cliId && br.marca) {
+                const match = globalCRM.find(c => (c.empresa || '').trim().toLowerCase() === br.marca.trim().toLowerCase());
+                if (match) cliId = match.id;
+            }
+            const selBk = document.getElementById('bk-cliente');
+            if (cliId && selBk && Array.from(selBk.options).some(o => String(o.value) === String(cliId))) {
+                selBk.value = cliId;
+            }
+            cargarBrandKitCliente();
+
+            const setIf = (id, val) => { const el = document.getElementById(id); if (el && val) el.value = val; };
+            setIf('bk-colores', d.coloresSi);
+            setIf('bk-tipografia', d.estiloLetra || d.estiloVisual);
+            setIf('bk-drive', d.linkDrive || d.linkMaterial || d.manualMarca);
+            setIf('bk-tono', d.tonoVoz || d.estiloVisual);
+            setIf('bk-publico', d.clienteIdeal || d.perfilPublico || d.zonaSegmentacion);
+
+            const redesRaw = String(d.redesActuales || '');
+            if (redesRaw) {
+                const igMatch = redesRaw.match(/@[a-zA-Z0-9._]+/);
+                if (igMatch && !document.getElementById('bk-ig').value) document.getElementById('bk-ig').value = igMatch[0];
+            }
+
+            const notasAuto = [
+                d.objetivoVideo ? 'Objetivo Video: ' + d.objetivoVideo : '',
+                d.objetivoRedes ? 'Objetivo Redes: ' + d.objetivoRedes : '',
+                d.serviciosPrioritarios ? 'Servicios Prioritarios: ' + d.serviciosPrioritarios : '',
+                d.shotlist ? 'Shotlist Rodaje: ' + d.shotlist : '',
+                d.usosMaterial ? 'Usos Material: ' + d.usosMaterial : '',
+                d.restricciones ? 'Evitar: ' + d.restricciones : '',
+                d.adjetivosSi ? 'Adjetivos: ' + d.adjetivosSi : '',
+                d.referenciasFoto || d.referenciasVideo || d.referenciasRedes ? 'Referencias: ' + (d.referenciasFoto || d.referenciasVideo || d.referenciasRedes) : '',
+                d.comentariosExtra || ''
+            ].filter(Boolean).join('\n');
+
+            if (notasAuto) {
+                const prevNotas = document.getElementById('bk-notas').value.trim();
+                document.getElementById('bk-notas').value = prevNotas ? (prevNotas + '\n\n' + notasAuto) : notasAuto;
+            }
             renderSwatchesBrandKit();
             cerrarModal('modal-briefs-recibidos');
             switchStudioView('brandkit');
-            toast('Brand Kit prellenado con las respuestas del cliente. Haz clic en Guardar Brand Kit.');
+            toast('Brand Kit actualizado con las respuestas del cliente. Haz clic en Guardar Brand Kit.');
         }
 
         function descargarBriefRecibidoPDF(idBrief) {
@@ -3986,23 +4211,37 @@
             const d = br.datos || {};
             const tipoCod = br.tipoBrief || d.tipoBrief || 'IDENTIDAD_VISUAL';
             activeBriefDatos = d;
-            document.getElementById('doc-marca').value = br.marca || '';
+
+            const selBrief = document.getElementById('doc-brief-select');
+            if (selBrief) selBrief.value = br.id;
+            renderVistaRapidaBriefEtapa2(br);
+
+            let cliMatch = br.idCliente ? globalCRM.find(c => String(c.id) === String(br.idCliente)) : null;
+            if (!cliMatch && br.marca) {
+                cliMatch = globalCRM.find(c => (c.empresa || '').trim().toLowerCase() === br.marca.trim().toLowerCase());
+            }
+            const selCrm = document.getElementById('doc-crm-select');
+            if (selCrm && cliMatch) selCrm.value = cliMatch.id;
+
+            document.getElementById('doc-marca').value = br.marca || (cliMatch ? cliMatch.empresa : '') || '';
             document.getElementById('doc-razon').value = d.razonRuc || br.marca || '';
             document.getElementById('doc-rubro').value = br.rubro || d.rubro || '';
-            document.getElementById('doc-sectores').value = d.ciudadDireccion || d.zonaSegmentacion || '';
+            document.getElementById('doc-sectores').value = d.locacion || d.ciudadDireccion || d.zonaSegmentacion || '';
             document.getElementById('doc-modelo').value = d.tipoPublico || '';
             document.getElementById('doc-tagline').value = d.eslogan || '';
             const mapTipo = {
                 'CONTENIDO_VIDEO': 'BRIEF_VIDEO',
                 'GESTION_REDES': 'ESTRATEGIA',
                 'SESION_FOTO': 'RODAJE',
+                'PAUTA_ADS': 'ESTRATEGIA',
                 'KICKOFF_ACCESOS': 'KICKOFF',
-                'CUESTIONARIO_RAPIDO': 'ONBOARDING'
+                'CUESTIONARIO_RAPIDO': 'ONBOARDING',
+                'SATISFACCION': 'AUDITORIA'
             };
-            setTipoDocEstrategico(mapTipo[tipoCod] || 'BRANDBOOK');
             switchDocEtapa(2);
+            setTipoDocEstrategico(mapTipo[tipoCod] || 'BRANDBOOK');
             cerrarModal('modal-briefs-recibidos');
-            toast('Documento autogenerado con las respuestas reales del cliente');
+            toast('Entregable autogenerado con las respuestas reales de ' + (br.marca || 'tu cliente'));
         }
 
         // =====================================================
