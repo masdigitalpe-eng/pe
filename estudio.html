@@ -789,8 +789,97 @@
                                 </div>
                                 <div>
                                     <label class="block text-[11px] font-semibold text-stone-600 mb-1">Desarrollo / Guion / Escenas</label>
-                                    <textarea id="idea-guion" class="ui-input text-xs h-24" placeholder="Escena 1: Plano medio...\nEscena 2: Explicación clara...\nCTA: Escríbenos por WhatsApp..."></textarea>
+                                    <textarea id="idea-guion" class="ui-input text-xs h-24" placeholder="Escena 1: Plano medio...&#10;Escena 2: Explicación clara...&#10;CTA: Escríbenos por WhatsApp..."></textarea>
                                 </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-stone-600 mb-1">Link de Referencia (Reel / TikTok / Drive)</label>
+                                    <input type="url" id="idea-ref" class="ui-input text-xs" placeholder="https://www.instagram.com/reel/...">
+                                </div>
+                                <button type="button" onclick="guardarIdeaCreativa()" class="w-full py-2.5 grad-sunset text-white font-bold rounded-xl text-xs shadow-xs hover:opacity-95 transition-opacity">Guardar Idea en Banco Creativo</button>
+                            </div>
+                        </div>
+
+                        <!-- Banco de Ideas Guardadas -->
+                        <div class="xl:col-span-7 studio-card p-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-stone-100">
+                                <div>
+                                    <h3 class="font-display font-bold text-sm text-stone-900">Banco de Guiones & Referencias</h3>
+                                    <p class="text-[11px] text-stone-400">Envía cualquier idea directo a tu Parrilla Editorial con 1 clic.</p>
+                                </div>
+                                <select id="ideas-filtro-cli" onchange="renderIdeasCreativas()" class="ui-input text-xs font-semibold w-48">
+                                    <option value="ALL">Todos los clientes</option>
+                                </select>
+                            </div>
+                            <div id="ideas-list" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== VISTA 8: BRAND KIT CLIENTES ==================== -->
+                <div id="sview-brandkit" class="hidden max-w-5xl mx-auto">
+                    <div class="studio-card p-6 md:p-8 relative overflow-hidden">
+                        <div class="h-1.5 w-full grad-sunset absolute top-0 left-0"></div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-stone-100 mt-1">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-stone-900">Brand Kit & Ficha Creativa por Cliente</h3>
+                                <p class="text-xs text-stone-500 mt-0.5">Centraliza paleta de colores clicable, tipografías, carpeta de Drive, redes y tono de voz de cada marca.</p>
+                            </div>
+                            <select id="bk-cliente" onchange="cargarBrandKitCliente()" class="ui-input text-xs font-bold w-full sm:w-64 bg-rose-50/40 border-rose-200"></select>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-600 mb-1.5">Paleta de Colores (códigos HEX separados por coma)</label>
+                                <input type="text" id="bk-colores" oninput="renderSwatchesBrandKit()" class="ui-input font-mono text-xs" placeholder="#E11D48, #F97316, #FBBF24, #18181B">
+                                <div id="bk-swatches" class="flex flex-wrap gap-2 mt-2.5"></div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-600 mb-1.5">Tipografías Oficiales</label>
+                                <input type="text" id="bk-tipografia" class="ui-input text-xs" placeholder="Ej. Montserrat Bold + Inter Regular">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-semibold text-stone-600 mb-1.5">Enlace a Carpeta de Marca (Google Drive / Logos / Fotos)</label>
+                                <div class="flex gap-2">
+                                    <input type="url" id="bk-drive" class="ui-input text-xs flex-1" placeholder="https://drive.google.com/drive/folders/...">
+                                    <button type="button" onclick="const u=document.getElementById('bk-drive').value; if(u) window.open(u,'_blank'); else toast('Agrega un link de Drive primero',true);" class="px-3.5 py-2 bg-[#FAF6F3] hover:bg-orange-50 border border-[#EFE9E5] rounded-xl text-xs font-bold text-stone-700 shrink-0">Abrir ↗</button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-600 mb-1.5">Tono y Voz de la Marca</label>
+                                <textarea id="bk-tono" class="ui-input text-xs h-24" placeholder="Ej. Cercano, cálido, educativo, sin tecnicismos..."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-600 mb-1.5">Público Objetivo & Diferencial</label>
+                                <textarea id="bk-publico" class="ui-input text-xs h-24" placeholder="Ej. Mujeres y hombres de 25 a 55 años en Huancayo..."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-600 mb-1.5">Instagram (@usuario o link)</label>
+                                <input type="text" id="bk-ig" class="ui-input text-xs" placeholder="@marca">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-600 mb-1.5">Facebook (página o link)</label>
+                                <input type="text" id="bk-fb" class="ui-input text-xs" placeholder="facebook.com/marca">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-600 mb-1.5">TikTok (@usuario)</label>
+                                <input type="text" id="bk-tt" class="ui-input text-xs" placeholder="@marca">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-600 mb-1.5">Google Maps / Web</label>
+                                <input type="text" id="bk-maps" class="ui-input text-xs" placeholder="Link de ubicación o sitio web">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-semibold text-stone-600 mb-1.5">Restricciones, Hashtags y Notas Creativas</label>
+                                <textarea id="bk-notas" class="ui-input text-xs h-20" placeholder="Ej. Evitar color rojo chillón, siempre incluir botón WhatsApp..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-stone-100 flex justify-end">
+                            <button type="button" onclick="guardarBrandKitCliente()" class="px-6 py-3 grad-sunset text-white font-bold rounded-xl text-xs shadow-sm hover:opacity-95 transition-opacity">Guardar Brand Kit en Google Sheets</button>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- ==================== VISTA 9: REPORTE MENSUAL PDF (AMPLIADO NIVEL AGENCIA) ==================== -->
                 <div id="sview-reporte" class="hidden max-w-7xl mx-auto">
                     <div class="flex flex-col xl:flex-row gap-6 items-start">
@@ -1040,16 +1129,13 @@
                                 </div>
                             </div>
 
-                    <!-- ETAPA 2: ENTREGABLES CORPORATIVOS PDF (LO QUE TÚ ARMAS A PARTIR DE LAS RESPUESTAS) -->
-                    <div id="doc-etapa-2-wrap" class="hidden flex-col xl:flex-row gap-6 items-start">
-                        <!-- Panel Izquierdo: Selector de Plantilla y Datos del Cliente -->
-                        <div class="w-full xl:w-[370px] studio-card p-6 shrink-0 relative overflow-hidden">
-                            <div class="h-1.5 w-full grad-mas-corp absolute top-0 left-0"></div>
-                            <div class="mt-1 mb-4">
-                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-600">Etapa 2 · Documentos Entregables al Cliente</span>
-                                <h3 class="font-display font-bold text-base text-stone-900 mt-0.5">Armar & Exportar Entregables PDF</h3>
-                                <p class="text-[11px] text-stone-500 mt-0.5">Elige qué documento deseas entregarle a tu cliente con el logo oficial de MAS Digital. Puedes autocompletarlo desde <strong>Respuestas Recibidas</strong>.</p>
-                            </div>
+                            <!-- Recurso 2: Brief Contenido & Video -->
+                            <div class="rounded-2xl border border-purple-200/80 bg-purple-50/30 p-3.5 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-100 text-purple-700">6 Pasos · Video</span>
+                                    <h4 class="font-bold text-xs text-slate-900 mt-2">Brief Contenido & Video</h4>
+                                    <p class="text-[11px] text-slate-500 mt-1">Marcas ya creadas enfocadas en Reels, voceros y grabaciones.</p>
+                                </div>
                                 <div class="flex gap-1 mt-3 pt-2.5 border-t border-purple-100">
                                     <button type="button" onclick="enviarRecursoLinkWsp('video')" class="flex-1 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded-lg">WhatsApp</button>
                                     <button type="button" onclick="copiarRecursoLink('video')" class="px-2 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-[10px] font-bold rounded-lg">Link</button>
@@ -1171,14 +1257,15 @@
                         </div>
                     </div>
 
-                    <div class="flex flex-col xl:flex-row gap-6 items-start">
+                    <!-- ETAPA 2: ENTREGABLES CORPORATIVOS PDF (LO QUE TÚ ARMAS A PARTIR DE LAS RESPUESTAS) -->
+                    <div id="doc-etapa-2-wrap" class="hidden flex-col xl:flex-row gap-6 items-start">
                         <!-- Panel Izquierdo: Selector de Plantilla y Datos del Cliente -->
                         <div class="w-full xl:w-[360px] studio-card p-6 shrink-0 relative overflow-hidden">
                             <div class="h-1.5 w-full grad-mas-corp absolute top-0 left-0"></div>
                             <div class="mt-1 mb-4">
-                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-600">Emisión Corporativa MAS Digital</span>
-                                <h3 class="font-display font-bold text-base text-stone-900 mt-0.5">Instrumentos & Docs de Marca</h3>
-                                <p class="text-[11px] text-stone-500 mt-0.5">9 instrumentos profesionales de agencia (Brief Video, Benchmarking, Auditoría, Estrategia, Buyer Persona, Rodaje y Brand Book) listos para editar y exportar en PDF.</p>
+                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-600">Etapa 2 · Documentos Entregables al Cliente</span>
+                                <h3 class="font-display font-bold text-base text-stone-900 mt-0.5">Armar & Exportar Entregables PDF</h3>
+                                <p class="text-[11px] text-stone-500 mt-0.5">Elige qué documento deseas entregarle a tu cliente con el logo oficial de MAS Digital. Puedes autocompletarlo desde <strong>Respuestas Recibidas</strong>.</p>
                             </div>
 
                             <!-- 9 Instrumentos Profesionales de Agencia -->
@@ -2155,6 +2242,815 @@
                     ${cells}
                 </tr>`;
             }).join('');
+        }
+
+        // =====================================================
+        // CALENDARIO VISUAL MENSUAL
+        // =====================================================
+        function cambiarMesCalendario(delta) {
+            calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + delta, 1);
+            renderCalendarioVisual();
+        }
+        function irHoyCalendario() {
+            calCursor = new Date();
+            renderCalendarioVisual();
+        }
+        function renderCalendarioVisual() {
+            const grid = document.getElementById('cal-grid-body');
+            const titulo = document.getElementById('cal-mes-titulo');
+            if (!grid || !titulo) return;
+
+            const year = calCursor.getFullYear();
+            const month = calCursor.getMonth();
+            titulo.innerText = new Date(year, month, 1).toLocaleDateString('es-PE', { month: 'long', year: 'numeric' });
+
+            const firstDay = new Date(year, month, 1);
+            const startOffset = (firstDay.getDay() + 6) % 7; // Lunes = 0
+            const startDate = new Date(year, month, 1 - startOffset);
+            const hoyStr = dateToYMD(new Date());
+            const cliFiltro = document.getElementById('cal-filtro-cliente')?.value || 'ALL';
+
+            const colorDot = {
+                'PUBLICACION': 'bg-rose-50 text-rose-800 border-rose-200',
+                'GRABACION': 'bg-orange-100 text-orange-900 border-orange-300',
+                'VISITA': 'bg-amber-100 text-amber-900 border-amber-300',
+                'REUNION_CREATIVA': 'bg-stone-100 text-stone-800 border-stone-300'
+            };
+
+            let html = '';
+            for (let i = 0; i < 42; i++) {
+                const d = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i);
+                const ymd = dateToYMD(d);
+                const inMonth = d.getMonth() === month;
+                const isHoy = ymd === hoyStr;
+
+                const dayItems = globalCronograma.filter(it => {
+                    if (it.fechaPub !== ymd) return false;
+                    if (cliFiltro !== 'ALL' && String(it.idCliente) !== String(cliFiltro)) return false;
+                    return true;
+                }).sort((a, b) => normalizarHoraInput(a.horaPub).localeCompare(normalizarHoraInput(b.horaPub)));
+
+                const badges = dayItems.map(it => {
+                    const cls = colorDot[it.tipoActividad || 'PUBLICACION'] || colorDot['PUBLICACION'];
+                    return `<div onclick="event.stopPropagation(); abrirModalActividad('${it.id}')" class="cursor-pointer px-1.5 py-1 rounded-lg border text-[10px] font-bold truncate mb-1 ${cls}" title="${it.tema}">${formatearHoraBonita(it.horaPub)} · ${it.tema}</div>`;
+                }).join('');
+
+                html += `<div onclick="abrirModalActividad(null, 'PUBLICACION', '${ymd}', '18:00')" class="cal-cell cursor-pointer ${inMonth ? '' : 'cal-cell-muted'}">
+                    <div class="flex justify-between items-center mb-1.5">
+                        <span class="text-xs font-extrabold ${isHoy ? 'w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center' : ''}">${d.getDate()}</span>
+                        ${dayItems.length ? `<span class="text-[9px] font-bold text-stone-400">${dayItems.length}</span>` : ''}
+                    </div>
+                    ${badges}
+                </div>`;
+            }
+            grid.innerHTML = html;
+        }
+
+        // =====================================================
+        // PARRILLA EDITORIAL & TABLERO KANBAN
+        // =====================================================
+        function setModoParrilla(modo) {
+            modoVistaParrilla = modo;
+            const bTab = document.getElementById('btn-view-tabla');
+            const bKan = document.getElementById('btn-view-kanban');
+            const wTab = document.getElementById('parrilla-tabla-wrap');
+            const wKan = document.getElementById('parrilla-kanban-wrap');
+            if (modo === 'KANBAN') {
+                if (bKan) bKan.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#18181B] text-white';
+                if (bTab) bTab.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900';
+                wTab?.classList.add('hidden');
+                wKan?.classList.remove('hidden');
+            } else {
+                if (bTab) bTab.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#18181B] text-white';
+                if (bKan) bKan.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900';
+                wKan?.classList.add('hidden');
+                wTab?.classList.remove('hidden');
+            }
+            renderParrillaYKanban();
+        }
+
+        function onFiltroClienteParrilla() {
+            const cliId = document.getElementById('par-cliente')?.value || 'ALL';
+            const selProy = document.getElementById('par-proyecto');
+            if (selProy) {
+                selProy.innerHTML = '<option value="ALL">Todos los proyectos</option>';
+                globalContenido
+                    .filter(p => cliId === 'ALL' || String(p.idCliente) === String(cliId))
+                    .forEach(p => selProy.innerHTML += `<option value="${p.id}">${p.servicio}${p.detalle ? ' - ' + p.detalle : ''}</option>`);
+            }
+            renderParrillaYKanban();
+        }
+
+        function toggleModoPeriodoParrilla() {
+            const modo = document.getElementById('par-modo')?.value || 'MENSUAL';
+            document.getElementById('par-wrap-mes')?.classList.toggle('hidden', modo !== 'MENSUAL');
+            document.getElementById('par-wrap-sem')?.classList.toggle('hidden', modo !== 'SEMANAL');
+            renderParrillaYKanban();
+        }
+
+        function obtenerItemsParrillaFiltrados() {
+            const cliId = document.getElementById('par-cliente')?.value || 'ALL';
+            const proyId = document.getElementById('par-proyecto')?.value || 'ALL';
+            const tipoVal = document.getElementById('par-tipo')?.value || 'ALL';
+            const modo = document.getElementById('par-modo')?.value || 'MENSUAL';
+            const mesVal = document.getElementById('par-mes')?.value || '';
+            const semVal = document.getElementById('par-semana')?.value || '';
+            const estVal = document.getElementById('par-estado')?.value || 'ALL';
+
+            let semIni = null, semFin = null;
+            if (modo === 'SEMANAL' && semVal) {
+                semIni = new Date(semVal + 'T00:00:00');
+                semFin = new Date(semIni);
+                semFin.setDate(semFin.getDate() + 6);
+                semFin.setHours(23, 59, 59, 999);
+            }
+
+            return (globalCronograma || []).filter(it => {
+                if (cliId !== 'ALL' && String(it.idCliente) !== String(cliId)) return false;
+                if (proyId !== 'ALL' && String(it.idProyecto) !== String(proyId)) return false;
+                if (tipoVal !== 'ALL' && (it.tipoActividad || 'PUBLICACION') !== tipoVal) return false;
+                if (estVal !== 'ALL' && it.estado !== estVal) return false;
+                if (modo === 'MENSUAL' && mesVal && !String(it.fechaPub || '').startsWith(mesVal)) return false;
+                if (modo === 'SEMANAL' && semIni && semFin) {
+                    const dIt = new Date(String(it.fechaPub || '').split('T')[0] + 'T12:00:00');
+                    if (isNaN(dIt.getTime()) || dIt < semIni || dIt > semFin) return false;
+                }
+                return true;
+            }).sort((a, b) => (a.fechaPub + ' ' + normalizarHoraInput(a.horaPub)).localeCompare(b.fechaPub + ' ' + normalizarHoraInput(b.horaPub)));
+        }
+
+        function renderParrillaYKanban() {
+            const items = obtenerItemsParrillaFiltrados();
+            const tb = document.getElementById('parrilla-tbody');
+            const kb = document.getElementById('parrilla-kanban-wrap');
+
+            if (tb) {
+                if (!items.length) {
+                    tb.innerHTML = '<tr><td colspan="6" class="p-10 text-center text-stone-400 text-sm">No hay piezas programadas para este período.</td></tr>';
+                } else {
+                    tb.innerHTML = items.map(it => {
+                        const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
+                        const estCls = {
+                            'BORRADOR': 'bg-stone-100 text-stone-700 border-stone-200',
+                            'EN_DISENO': 'bg-orange-50 text-orange-800 border-orange-200',
+                            'EN_REVISION': 'bg-amber-50 text-amber-800 border-amber-200',
+                            'APROBADO': 'bg-rose-50 text-rose-800 border-rose-200',
+                            'PUBLICADO': 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                        }[it.estado] || 'bg-stone-100 text-stone-700 border-stone-200';
+
+                        return `<tr>
+                            <td>
+                                <p class="text-xs font-bold text-stone-900">${formatearFechaBonita(it.fechaPub)}</p>
+                                <p class="text-[11px] text-stone-500">${formatearHoraBonita(it.horaPub)}</p>
+                            </td>
+                            <td>
+                                <p class="text-xs font-bold text-stone-900">${cli ? cli.empresa : 'Sin cliente'}</p>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-100 inline-block mt-1">${it.tipoActividad || 'PUBLICACION'}</span>
+                            </td>
+                            <td>
+                                <p class="text-xs font-semibold text-stone-800">${it.redSocial}</p>
+                                <p class="text-[11px] text-stone-500">${it.formato}</p>
+                            </td>
+                            <td>
+                                <p class="text-xs font-bold text-stone-900">${it.tema}</p>
+                                ${it.copy ? `<p class="text-[11px] text-stone-500 mt-0.5 line-clamp-2">${it.copy}</p>` : ''}
+                                ${it.observacionCliente ? `<p class="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded px-2 py-0.5 mt-1">Cliente: ${it.observacionCliente}</p>` : ''}
+                            </td>
+                            <td class="text-center">
+                                <select onchange="cambiarEstadoItemStudio('${it.id}', this.value)" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg border outline-none cursor-pointer ${estCls}">
+                                    <option value="BORRADOR" ${it.estado==='BORRADOR'?'selected':''}>Borrador</option>
+                                    <option value="EN_DISENO" ${it.estado==='EN_DISENO'?'selected':''}>En Diseño</option>
+                                    <option value="EN_REVISION" ${it.estado==='EN_REVISION'?'selected':''}>En Revisión</option>
+                                    <option value="APROBADO" ${it.estado==='APROBADO'?'selected':''}>Aprobado</option>
+                                    <option value="PUBLICADO" ${it.estado==='PUBLICADO'?'selected':''}>Publicado</option>
+                                </select>
+                            </td>
+                            <td class="text-center">
+                                <div class="flex items-center justify-center gap-1">
+                                    <button onclick="abrirModalActividad('${it.id}')" class="px-2 py-1 text-xs font-bold text-stone-600 hover:text-rose-600 bg-stone-100 hover:bg-rose-50 rounded-lg">Editar</button>
+                                    <button onclick="eliminarItemStudio('${it.id}')" class="px-2 py-1 text-xs font-bold text-stone-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg">✕</button>
+                                </div>
+                            </td>
+                        </tr>`;
+                    }).join('');
+                }
+            }
+
+            if (kb) {
+                const cols = [
+                    { k: 'BORRADOR', t: 'Borrador / Idea', hdr: 'bg-stone-100 text-stone-800' },
+                    { k: 'EN_DISENO', t: 'En Diseño', hdr: 'bg-orange-100 text-orange-900' },
+                    { k: 'EN_REVISION', t: 'Revisión Cliente', hdr: 'bg-amber-100 text-amber-900' },
+                    { k: 'APROBADO', t: 'Aprobado', hdr: 'bg-rose-100 text-rose-900' },
+                    { k: 'PUBLICADO', t: 'Publicado', hdr: 'bg-emerald-100 text-emerald-900' }
+                ];
+                kb.innerHTML = cols.map(col => {
+                    const list = items.filter(x => x.estado === col.k);
+                    return `<div class="studio-card p-3 flex flex-col gap-2.5 min-h-[280px]">
+                        <div class="px-3 py-2 rounded-xl font-bold text-xs flex justify-between items-center ${col.hdr}">
+                            <span>${col.t}</span><span class="px-1.5 py-0.5 rounded bg-white/70 text-[10px]">${list.length}</span>
+                        </div>
+                        <div class="space-y-2 flex-1">
+                            ${list.length ? list.map(it => {
+                                const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
+                                return `<div onclick="abrirModalActividad('${it.id}')" class="cursor-pointer p-3 rounded-xl bg-[#FAF8F6] hover:bg-rose-50/40 border border-[#EFE9E5] transition-colors">
+                                    <div class="flex justify-between text-[10px] font-bold text-stone-500">
+                                        <span>${formatearFechaBonita(it.fechaPub)}</span><span>${it.formato}</span>
+                                    </div>
+                                    <p class="text-xs font-bold text-stone-900 mt-1 leading-snug">${it.tema}</p>
+                                    <p class="text-[10px] text-rose-600 font-semibold mt-1">${cli ? cli.empresa : 'Cliente'} · ${it.redSocial}</p>
+                                </div>`;
+                            }).join('') : '<p class="text-[11px] text-stone-400 text-center py-6">Sin piezas</p>'}
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+        }
+
+        function cambiarEstadoItemStudio(id, estado) {
+            toggleLoader(true, 'Actualizando estado...');
+            fetch(URL_BACKEND, {
+                method: 'POST', redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ accion: 'actualizarEstadoCronograma', payload: { usuario: currentSession.user.usuario, token: currentSession.token, id, estado } })
+            }).then(r => r.json()).then(res => {
+                if (res && res.success) cargarDatosStudio();
+                else { toggleLoader(false); toast('No se pudo actualizar', true); }
+            }).catch(() => { toggleLoader(false); toast('Error de red', true); });
+        }
+
+        function eliminarItemStudio(id) {
+            showConfirm('¿Eliminar esta actividad del cronograma?', () => {
+                toggleLoader(true, 'Eliminando...');
+                fetch(URL_BACKEND, {
+                    method: 'POST', redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ accion: 'eliminarItemCronograma', payload: { usuario: currentSession.user.usuario, token: currentSession.token, id } })
+                }).then(r => r.json()).then(res => {
+                    if (res && res.success) cargarDatosStudio();
+                    else { toggleLoader(false); toast('No se pudo eliminar', true); }
+                }).catch(() => { toggleLoader(false); toast('Error de red', true); });
+            });
+        }
+
+        function copiarLinkAprobacion() {
+            const cliId = document.getElementById('par-cliente')?.value || 'ALL';
+            if (cliId === 'ALL') return toast('Selecciona primero un cliente en el filtro para generar su link de aprobación', true);
+            const modo = document.getElementById('par-modo')?.value || 'MENSUAL';
+            const periodo = modo === 'MENSUAL' ? (document.getElementById('par-mes')?.value || '') : (document.getElementById('par-semana')?.value || '');
+            const url = `${URL_BACKEND}?action=aprobacion&cliente=${encodeURIComponent(cliId)}&modo=${modo}&periodo=${encodeURIComponent(periodo)}`;
+            copiarTextoSeguro(url, 'Link público de aprobación copiado');
+        }
+
+        function enviarCronogramaPorCorreo() {
+            const cliId = document.getElementById('par-cliente')?.value || 'ALL';
+            const cli = globalCRM.find(c => String(c.id) === String(cliId));
+            if (!cli || !cli.email) return toast('Selecciona un cliente del CRM que tenga correo registrado', true);
+            const items = obtenerItemsParrillaFiltrados();
+            if (!items.length) return toast('No hay piezas en el período actual para enviar', true);
+
+            const modo = document.getElementById('par-modo')?.value || 'MENSUAL';
+            const periodo = modo === 'MENSUAL' ? (document.getElementById('par-mes')?.value || '') : (document.getElementById('par-semana')?.value || '');
+            const linkAprobacion = `${URL_BACKEND}?action=aprobacion&cliente=${encodeURIComponent(cli.id)}&modo=${modo}&periodo=${encodeURIComponent(periodo)}`;
+
+            toggleLoader(true, 'Enviando cronograma por correo...');
+            fetch(URL_BACKEND, {
+                method: 'POST', redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    accion: 'enviarCronogramaCorreo',
+                    payload: {
+                        usuario: currentSession.user.usuario,
+                        token: currentSession.token,
+                        datos: {
+                            emailDestino: cli.email,
+                            empresa: cli.empresa,
+                            tituloModo: modo === 'SEMANAL' ? 'Cronograma Semanal' : 'Cronograma Mensual',
+                            periodo: periodo,
+                            linkAprobacion: linkAprobacion,
+                            items: items.map(it => ({ ...it, fechaBonita: formatearFechaBonita(it.fechaPub), horaPub: formatearHoraBonita(it.horaPub) }))
+                        }
+                    }
+                })
+            }).then(r => r.json()).then(res => {
+                toggleLoader(false);
+                if (res && res.success) toast(res.message || 'Cronograma enviado por correo');
+                else toast((res && res.message) || 'No se pudo enviar', true);
+            }).catch(() => { toggleLoader(false); toast('Error de red', true); });
+        }
+
+        async function exportarCronogramaStudioPDF(customItems = null, customCliName = null) {
+            const items = customItems || obtenerItemsParrillaFiltrados();
+            if (!items.length) return toast('No hay piezas para exportar en PDF', true);
+            generarLogoCorporativoCanvas();
+
+            const cliId = document.getElementById('par-cliente')?.value || 'ALL';
+            const cli = globalCRM.find(c => String(c.id) === String(cliId));
+            const modo = document.getElementById('par-modo')?.value || 'MENSUAL';
+            const mesVal = document.getElementById('par-mes')?.value || '';
+
+            document.getElementById('pdf-st-cliente').innerText = customCliName || (cli ? cli.empresa : 'Cronograma General MAS Digital');
+            document.getElementById('pdf-st-badge').innerText = modo === 'SEMANAL' ? 'CRONOGRAMA SEMANAL' : 'CRONOGRAMA MENSUAL';
+            document.getElementById('pdf-st-periodo').innerText = mesVal || new Date().toLocaleDateString('es-PE', { month: 'long', year: 'numeric' });
+            document.getElementById('pdf-st-emitido').innerText = 'Emitido el ' + new Date().toLocaleDateString('es-PE');
+
+            const vids = items.filter(x => /reel|video/i.test(x.formato)).length;
+            document.getElementById('pdf-st-tot').innerText = items.length;
+            document.getElementById('pdf-st-vid').innerText = vids;
+            document.getElementById('pdf-st-graf').innerText = Math.max(0, items.length - vids);
+
+            document.getElementById('pdf-st-tbody').innerHTML = items.map((it, idx) => `
+                <tr style="background:${idx % 2 === 0 ? '#FFFFFF' : '#F8FAFC'};border-bottom:1px solid #E2E8F0;">
+                    <td class="py-3 px-3.5 align-top"><div class="text-xs font-bold">${formatearFechaBonita(it.fechaPub)}</div><div class="text-[10px] text-slate-500">${formatearHoraBonita(it.horaPub)}</div></td>
+                    <td class="py-3 px-3.5 align-top text-[11px] font-semibold text-slate-700">${it.redSocial || ''}</td>
+                    <td class="py-3 px-3.5 align-top"><span style="background:#EFF6FF;color:#1D4ED8;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;">${it.formato || ''}</span></td>
+                    <td class="py-3 px-3.5 align-top"><div class="text-xs font-bold text-slate-900">${it.tema || ''}</div>${it.copy ? `<div class="text-[10px] text-slate-600 mt-1">${it.copy}</div>` : ''}</td>
+                    <td class="py-3 px-3.5 align-top text-center text-[10px] font-bold text-slate-700">${(it.estado || 'BORRADOR').replace('_', ' ')}</td>
+                </tr>`).join('');
+
+            toggleLoader(true, 'Generando Cronograma PDF...');
+            const wrap = document.getElementById('pdf-crono-wrap');
+            const sheet = document.getElementById('pdf-crono-sheet');
+            wrap.style.zIndex = '9998'; wrap.style.opacity = '1';
+            await new Promise(r => setTimeout(r, 200));
+
+            const h = Math.max(700, sheet.scrollHeight + 20);
+            const nom = (customCliName || (cli ? cli.empresa : 'General')).replace(/[^a-z0-9]/gi, '_');
+            html2pdf().set({
+                margin: [0,0,0,0],
+                filename: `Cronograma_${nom}_MASDigital.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+                jsPDF: { unit: 'px', format: [960, h], orientation: h > 960 ? 'portrait' : 'landscape' }
+            }).from(sheet).save().then(() => {
+                wrap.style.opacity = '0'; wrap.style.zIndex = '-9999';
+                toggleLoader(false);
+                toast('Cronograma PDF descargado');
+            }).catch(() => {
+                wrap.style.opacity = '0'; wrap.style.zIndex = '-9999';
+                toggleLoader(false);
+                toast('Error al generar PDF', true);
+            });
+        }
+
+        // =====================================================
+        // GRABACIONES & VISITAS PRESENCIALES
+        // =====================================================
+        function renderGrabaciones() {
+            const grid = document.getElementById('grabaciones-grid');
+            if (!grid) return;
+            const focusCli = document.getElementById('global-cliente-focus')?.value || 'ALL';
+            const lista = globalCronograma.filter(it => {
+                const t = it.tipoActividad || 'PUBLICACION';
+                if (t !== 'GRABACION' && t !== 'VISITA' && t !== 'REUNION_CREATIVA') return false;
+                if (focusCli !== 'ALL' && String(it.idCliente) !== String(focusCli)) return false;
+                return true;
+            }).sort((a, b) => (a.fechaPub + normalizarHoraInput(a.horaPub)).localeCompare(b.fechaPub + normalizarHoraInput(b.horaPub)));
+
+            if (!lista.length) {
+                grid.innerHTML = '<div class="col-span-full studio-card p-10 text-center text-stone-400 text-sm">No hay grabaciones ni visitas agendadas todavía.</div>';
+                return;
+            }
+
+            grid.innerHTML = lista.map(it => {
+                const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
+                const nomCli = cli ? cli.empresa : 'Cliente';
+                const wsp = (cli && cli.celular) ? buildWhatsAppUrl(cli.celular, `¡Hola ${cli.responsable || nomCli}! 😊✨ Te confirmamos nuestra jornada de *${it.tipoActividad === 'VISITA' ? 'Visita Presencial' : 'Grabación de Contenido'}* con *MAS Digital*:\n\n📅 *Fecha:* ${formatearFechaBonita(it.fechaPub)}\n⏰ *Hora:* ${formatearHoraBonita(it.horaPub)}\n📍 *Lugar:* ${it.ubicacion || 'Tu local'}\n🎬 *Agenda:* ${it.tema}\n\n¡Nos vemos con toda la energía! 🚀🙌`) : '';
+                return `<div class="studio-card p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center gap-2 mb-2">
+                            <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-lg ${it.tipoActividad === 'VISITA' ? 'bg-amber-100 text-amber-800' : 'bg-orange-100 text-orange-800'}">${it.tipoActividad}</span>
+                            <span class="text-xs font-bold text-stone-700">${formatearFechaBonita(it.fechaPub)} · ${formatearHoraBonita(it.horaPub)}</span>
+                        </div>
+                        <h4 class="font-bold text-sm text-stone-900">${it.tema}</h4>
+                        <p class="text-xs font-semibold text-rose-600 mt-0.5">${nomCli}</p>
+                        ${it.ubicacion ? `<p class="text-[11px] text-stone-500 mt-1">📍 ${it.ubicacion}</p>` : ''}
+                        ${it.copy ? `<p class="text-[11px] text-stone-600 mt-2 bg-[#FAF8F6] p-2.5 rounded-xl border border-[#EFE9E5] whitespace-pre-line">${it.copy}</p>` : ''}
+                    </div>
+                    <div class="flex items-center gap-2 mt-4 pt-3 border-t border-stone-100">
+                        ${wsp ? `<a href="${wsp}" target="_blank" class="flex-1 text-center py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl">Confirmar por WSP</a>` : ''}
+                        <button onclick="abrirModalActividad('${it.id}')" class="px-3 py-2 bg-[#FAF6F3] hover:bg-orange-50 text-stone-700 border border-[#EFE9E5] text-xs font-bold rounded-xl">Editar</button>
+                        <button onclick="eliminarItemStudio('${it.id}')" class="px-2.5 py-2 text-stone-400 hover:text-rose-600 rounded-xl text-xs font-bold">✕</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // =====================================================
+        // SEGMENTACIÓN DE CLIENTES
+        // =====================================================
+        function enfocarClienteYVer(cliId, vista) {
+            const sel = document.getElementById('global-cliente-focus');
+            if (sel) { sel.value = cliId; aplicarEnfoqueClienteGlobal(); }
+            switchStudioView(vista);
+        }
+
+        function renderSegmentacionClientes() {
+            const grid = document.getElementById('seg-clientes-grid');
+            if (!grid) return;
+            const q = (document.getElementById('seg-buscar')?.value || '').trim().toLowerCase();
+            const fil = document.getElementById('seg-filtro')?.value || 'ALL';
+            const now = new Date();
+            const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+            const lista = globalCRM.filter(c => {
+                if (q && !(c.empresa || '').toLowerCase().includes(q) && !(c.responsable || '').toLowerCase().includes(q)) return false;
+                const tienePlan = globalContenido.some(p => String(p.idCliente) === String(c.id) && p.estado !== 'CANCELADO');
+                const piezasMes = globalCronograma.filter(x => String(x.idCliente) === String(c.id) && String(x.fechaPub || '').startsWith(ym));
+                const pendientes = piezasMes.filter(x => x.estado !== 'PUBLICADO' && x.estado !== 'APROBADO');
+                const tieneBk = globalBrandKits.some(b => String(b.idCliente) === String(c.id));
+
+                if (fil === 'CON_PLAN' && !tienePlan) return false;
+                if (fil === 'CON_PENDIENTES' && pendientes.length === 0) return false;
+                if (fil === 'CON_BRANDKIT' && !tieneBk) return false;
+                if (fil === 'SIN_CONTENIDO' && piezasMes.length > 0) return false;
+                return true;
+            });
+
+            if (!lista.length) {
+                grid.innerHTML = '<div class="col-span-full studio-card p-10 text-center text-stone-400 text-sm">No se encontraron clientes con ese criterio.</div>';
+                return;
+            }
+
+            grid.innerHTML = lista.map(c => {
+                const proys = globalContenido.filter(p => String(p.idCliente) === String(c.id) && p.estado !== 'CANCELADO');
+                const piezasMes = globalCronograma.filter(x => String(x.idCliente) === String(c.id) && String(x.fechaPub || '').startsWith(ym));
+                const tieneBk = globalBrandKits.some(b => String(b.idCliente) === String(c.id));
+                return `<div class="studio-card p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-900">${c.empresa}</h4>
+                                <p class="text-[11px] text-stone-500">${c.responsable || 'Sin responsable'} ${c.celular ? '· ' + c.celular : ''}</p>
+                            </div>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg ${proys.length ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-stone-100 text-stone-500'}">${proys.length ? 'Plan Activo' : 'CRM'}</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center bg-[#FAF8F6] border border-[#EFE9E5] rounded-xl p-2.5 my-3 text-xs">
+                            <div><strong class="block text-stone-900">${piezasMes.length}</strong><span class="text-[9.5px] text-stone-500">Piezas mes</span></div>
+                            <div><strong class="block text-orange-600">${proys.length}</strong><span class="text-[9.5px] text-stone-500">Proyectos</span></div>
+                            <div><strong class="block ${tieneBk ? 'text-emerald-600' : 'text-stone-400'}">${tieneBk ? 'Listo' : 'Falta'}</strong><span class="text-[9.5px] text-stone-500">Brand Kit</span></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-stone-100">
+                        <button onclick="enfocarClienteYVer('${c.id}', 'parrilla')" class="py-1.5 bg-[#18181B] text-white text-[10px] font-bold rounded-lg">Parrilla</button>
+                        <button onclick="enfocarClienteYVer('${c.id}', 'brandkit')" class="py-1.5 bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold rounded-lg">Brand Kit</button>
+                        <button onclick="enfocarClienteYVer('${c.id}', 'documentos')" class="py-1.5 bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-bold rounded-lg">Brief / Docs</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // =====================================================
+        // LABORATORIO DE IDEAS & GUIONES (LOCALSTORAGE)
+        // =====================================================
+        function sugerirHookAleatorio() {
+            const hooks = [
+                'Si te pasa esto, detente 10 segundos y escucha...',
+                'El error #1 que casi todos cometen antes de...',
+                '3 señales claras de que necesitas revisar tu...',
+                'Nadie te explica esto tan claro como aquí:',
+                '¿Mito o realidad? Hoy resolvemos la duda que más nos escriben...'
+            ];
+            const el = document.getElementById('idea-hook');
+            if (el) el.value = hooks[Math.floor(Math.random() * hooks.length)];
+        }
+
+        function guardarIdeaCreativa() {
+            const idea = {
+                id: 'IDEA-' + Date.now(),
+                idCliente: document.getElementById('idea-cliente')?.value || '',
+                formato: document.getElementById('idea-formato')?.value || 'Reel / Video',
+                titulo: (document.getElementById('idea-titulo')?.value || '').trim(),
+                hook: (document.getElementById('idea-hook')?.value || '').trim(),
+                guion: (document.getElementById('idea-guion')?.value || '').trim(),
+                ref: (document.getElementById('idea-ref')?.value || '').trim()
+            };
+            if (!idea.titulo) return toast('Ingresa un título para tu idea', true);
+            globalIdeas.unshift(idea);
+            try { localStorage.setItem('mas_studio_ideas', JSON.stringify(globalIdeas)); } catch (_) {}
+            document.getElementById('idea-titulo').value = '';
+            document.getElementById('idea-hook').value = '';
+            document.getElementById('idea-guion').value = '';
+            document.getElementById('idea-ref').value = '';
+            renderIdeasCreativas();
+            toast('Idea guardada en tu Laboratorio Creativo');
+        }
+
+        function renderIdeasCreativas() {
+            const box = document.getElementById('ideas-list');
+            if (!box) return;
+            const fil = document.getElementById('ideas-filtro-cli')?.value || 'ALL';
+            const lista = globalIdeas.filter(i => fil === 'ALL' || String(i.idCliente) === String(fil));
+            if (!lista.length) {
+                box.innerHTML = '<p class="text-xs text-stone-400 text-center py-8">Aún no has guardado ideas o guiones. Crea tu primera idea a la izquierda.</p>';
+                return;
+            }
+            box.innerHTML = lista.map(i => {
+                const cli = globalCRM.find(c => String(c.id) === String(i.idCliente));
+                return `<div class="p-4 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E5]">
+                    <div class="flex justify-between items-start gap-2">
+                        <div>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-700">${i.formato}</span>
+                            <span class="text-[10px] font-semibold text-stone-500 ml-1.5">${cli ? cli.empresa : 'General'}</span>
+                            <h4 class="font-bold text-sm text-stone-900 mt-1">${i.titulo}</h4>
+                        </div>
+                        <div class="flex gap-1.5 shrink-0">
+                            <button onclick="pasarIdeaACronograma('${i.id}')" class="px-2.5 py-1 bg-[#18181B] text-white text-[10px] font-bold rounded-lg">Pasar a Parrilla →</button>
+                            <button onclick="eliminarIdeaCreativa('${i.id}')" class="px-2 py-1 text-stone-400 hover:text-rose-600 text-xs font-bold">✕</button>
+                        </div>
+                    </div>
+                    ${i.hook ? `<p class="text-xs font-semibold text-orange-700 mt-2">Hook: “${i.hook}”</p>` : ''}
+                    ${i.guion ? `<p class="text-[11px] text-stone-600 mt-1 whitespace-pre-line">${i.guion}</p>` : ''}
+                    ${i.ref ? `<a href="${i.ref}" target="_blank" class="inline-block text-[11px] font-bold text-blue-600 hover:underline mt-1.5">Ver referencia ↗</a>` : ''}
+                </div>`;
+            }).join('');
+        }
+
+        function pasarIdeaACronograma(idIdea) {
+            const i = globalIdeas.find(x => x.id === idIdea);
+            if (!i) return;
+            abrirModalActividad(null, 'PUBLICACION');
+            if (i.idCliente) document.getElementById('act-cliente').value = i.idCliente;
+            document.getElementById('act-formato').value = i.formato || 'Reel / Video';
+            document.getElementById('act-tema').value = i.titulo;
+            document.getElementById('act-copy').value = [i.hook ? 'HOOK: ' + i.hook : '', i.guion, i.ref ? 'REF: ' + i.ref : ''].filter(Boolean).join('\n\n');
+        }
+
+        function eliminarIdeaCreativa(idIdea) {
+            globalIdeas = globalIdeas.filter(x => x.id !== idIdea);
+            try { localStorage.setItem('mas_studio_ideas', JSON.stringify(globalIdeas)); } catch (_) {}
+            renderIdeasCreativas();
+        }
+
+        // =====================================================
+        // BRAND KIT POR CLIENTE (GOOGLE SHEETS)
+        // =====================================================
+        function cargarBrandKitCliente() {
+            const idCli = document.getElementById('bk-cliente')?.value;
+            const bk = globalBrandKits.find(b => String(b.idCliente) === String(idCli)) || {};
+            const r = bk.redes || {};
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+            set('bk-colores', bk.colores);
+            set('bk-tipografia', bk.tipografia);
+            set('bk-drive', bk.driveUrl);
+            set('bk-tono', bk.tono);
+            set('bk-publico', bk.publico);
+            set('bk-ig', r.ig);
+            set('bk-fb', r.fb);
+            set('bk-tt', r.tt);
+            set('bk-maps', r.maps);
+            set('bk-notas', bk.notas);
+            renderSwatchesBrandKit();
+        }
+
+        function renderSwatchesBrandKit() {
+            const box = document.getElementById('bk-swatches');
+            const raw = document.getElementById('bk-colores')?.value || '';
+            if (!box) return;
+            const hexes = raw.split(',').map(s => s.trim()).filter(s => /^#[0-9A-Fa-f]{3,6}$/.test(s));
+            box.innerHTML = hexes.map(h => `
+                <button type="button" onclick="copiarTextoSeguro('${h}', 'Color ${h} copiado')" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-stone-200 bg-white text-[11px] font-mono font-bold text-stone-700 hover:scale-105 transition-transform">
+                    <span class="w-4 h-4 rounded-md border border-black/10" style="background:${h};"></span>${h}
+                </button>`).join('');
+        }
+
+        function guardarBrandKitCliente() {
+            const idCliente = document.getElementById('bk-cliente')?.value;
+            if (!idCliente) return toast('Selecciona un cliente del CRM primero', true);
+            const brandkit = {
+                idCliente,
+                colores: document.getElementById('bk-colores')?.value.trim() || '',
+                tipografia: document.getElementById('bk-tipografia')?.value.trim() || '',
+                driveUrl: document.getElementById('bk-drive')?.value.trim() || '',
+                tono: document.getElementById('bk-tono')?.value.trim() || '',
+                publico: document.getElementById('bk-publico')?.value.trim() || '',
+                redes: {
+                    ig: document.getElementById('bk-ig')?.value.trim() || '',
+                    fb: document.getElementById('bk-fb')?.value.trim() || '',
+                    tt: document.getElementById('bk-tt')?.value.trim() || '',
+                    maps: document.getElementById('bk-maps')?.value.trim() || ''
+                },
+                notas: document.getElementById('bk-notas')?.value.trim() || ''
+            };
+            toggleLoader(true, 'Guardando Brand Kit...');
+            fetch(URL_BACKEND, {
+                method: 'POST', redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ accion: 'guardarBrandKit', payload: { usuario: currentSession.user.usuario, token: currentSession.token, brandkit } })
+            }).then(r => r.json()).then(res => {
+                if (res && res.success) { toast('Brand Kit guardado'); cargarDatosStudio(); }
+                else { toggleLoader(false); toast((res && res.message) || 'No se pudo guardar', true); }
+            }).catch(() => { toggleLoader(false); toast('Error de red', true); });
+        }
+
+        // =====================================================
+        // MODAL ACTIVIDAD (PROGRAMAR / EDITAR)
+        // =====================================================
+        function onCambioTipoAct() {
+            const t = document.getElementById('act-tipo').value;
+            if (t === 'GRABACION') {
+                document.getElementById('act-red').value = 'Presencial / Campo';
+                document.getElementById('act-formato').value = 'Sesión de Grabación';
+            } else if (t === 'VISITA') {
+                document.getElementById('act-red').value = 'Presencial / Campo';
+                document.getElementById('act-formato').value = 'Visita Comercial / Técnica';
+            }
+        }
+
+        function llenarProyectosModalAct() {
+            const cliId = document.getElementById('act-cliente').value;
+            const selP = document.getElementById('act-proyecto');
+            selP.innerHTML = '<option value="">(Sin proyecto específico)</option>';
+            globalContenido.filter(p => !cliId || String(p.idCliente) === String(cliId))
+                .forEach(p => selP.innerHTML += `<option value="${p.id}">${p.servicio}${p.detalle ? ' - ' + p.detalle : ''}</option>`);
+            const cli = globalCRM.find(c => String(c.id) === String(cliId));
+            const ub = document.getElementById('act-ubicacion');
+            if (cli && cli.direccion && ub && !ub.value.trim()) ub.value = cli.direccion;
+        }
+
+        function abrirModalActividad(id = null, tipoInit = 'PUBLICACION', fechaInit = null, horaInit = null) {
+            const selCli = document.getElementById('act-cliente');
+            selCli.innerHTML = '<option value="">Seleccionar cliente...</option>' + globalCRM.map(c => `<option value="${c.id}">${c.empresa}</option>`).join('');
+
+            if (id) {
+                const it = globalCronograma.find(x => String(x.id) === String(id));
+                if (!it) return;
+                document.getElementById('act-id').value = it.id;
+                document.getElementById('act-tipo').value = it.tipoActividad || 'PUBLICACION';
+                selCli.value = it.idCliente;
+                llenarProyectosModalAct();
+                document.getElementById('act-proyecto').value = it.idProyecto || '';
+                document.getElementById('act-ubicacion').value = it.ubicacion || '';
+                document.getElementById('act-fecha').value = it.fechaPub || '';
+                document.getElementById('act-hora').value = normalizarHoraInput(it.horaPub || '18:00');
+                document.getElementById('act-red').value = it.redSocial || 'Instagram / Facebook';
+                document.getElementById('act-formato').value = it.formato || 'Post Gráfico';
+                document.getElementById('act-estado').value = it.estado || 'BORRADOR';
+                document.getElementById('act-tema').value = it.tema || '';
+                document.getElementById('act-copy').value = it.copy || '';
+                document.getElementById('act-calendar').checked = true;
+            } else {
+                const focusCli = document.getElementById('global-cliente-focus')?.value || 'ALL';
+                document.getElementById('act-id').value = '';
+                document.getElementById('act-tipo').value = tipoInit || 'PUBLICACION';
+                selCli.value = focusCli !== 'ALL' ? focusCli : '';
+                document.getElementById('act-ubicacion').value = '';
+                llenarProyectosModalAct();
+                document.getElementById('act-fecha').value = fechaInit || dateToYMD(new Date());
+                document.getElementById('act-hora').value = horaInit || ((tipoInit === 'GRABACION' || tipoInit === 'VISITA') ? '10:00' : '18:00');
+                document.getElementById('act-red').value = 'Instagram / Facebook';
+                document.getElementById('act-formato').value = 'Post Gráfico';
+                document.getElementById('act-estado').value = 'BORRADOR';
+                document.getElementById('act-tema').value = '';
+                document.getElementById('act-copy').value = '';
+                document.getElementById('act-calendar').checked = true;
+                onCambioTipoAct();
+            }
+            const m = document.getElementById('modal-actividad');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+
+        function guardarActividad() {
+            const item = {
+                id: document.getElementById('act-id').value,
+                tipoActividad: document.getElementById('act-tipo').value,
+                idCliente: document.getElementById('act-cliente').value,
+                idProyecto: document.getElementById('act-proyecto').value,
+                ubicacion: document.getElementById('act-ubicacion').value.trim(),
+                fechaPub: document.getElementById('act-fecha').value,
+                horaPub: document.getElementById('act-hora').value,
+                redSocial: document.getElementById('act-red').value,
+                formato: document.getElementById('act-formato').value,
+                estado: document.getElementById('act-estado').value,
+                tema: document.getElementById('act-tema').value.trim(),
+                copy: document.getElementById('act-copy').value.trim(),
+                agendarCalendar: document.getElementById('act-calendar').checked
+            };
+            if (!item.idCliente || !item.fechaPub || !item.tema) return toast('Selecciona cliente, fecha y tema', true);
+
+            toggleLoader(true, 'Guardando actividad...');
+            fetch(URL_BACKEND, {
+                method: 'POST', redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ accion: 'guardarItemCronograma', payload: { usuario: currentSession.user.usuario, token: currentSession.token, item } })
+            }).then(r => r.json()).then(res => {
+                if (res && res.success) { cerrarModal('modal-actividad'); toast(res.message || 'Guardado'); cargarDatosStudio(); }
+                else { toggleLoader(false); toast((res && res.message) || 'Error al guardar', true); }
+            }).catch(() => { toggleLoader(false); toast('Error de red', true); });
+        }
+
+        // =====================================================
+        // IMPORTADOR EXCEL (.xlsx / .csv)
+        // =====================================================
+        function abrirModalExcel() {
+            excelParsedRows = [];
+            document.getElementById('xls-count').innerText = '0';
+            document.getElementById('xls-preview-body').innerHTML = '<tr><td colspan="5" class="p-8 text-center text-stone-400">Selecciona un archivo Excel (.xlsx o .csv) para previsualizar las filas.</td></tr>';
+            const fInp = document.getElementById('xls-file');
+            if (fInp) fInp.value = '';
+            const m = document.getElementById('modal-excel');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+
+        function descargarPlantillaExcel() {
+            const ws = XLSX.utils.aoa_to_sheet([
+                ['Fecha (YYYY-MM-DD)', 'Hora (HH:MM)', 'Tipo (PUBLICACION/GRABACION/VISITA)', 'Red Social', 'Formato', 'Tema', 'Copy / Indicaciones', 'Estado', 'Ubicacion'],
+                ['2026-12-15', '18:00', 'PUBLICACION', 'Instagram / TikTok', 'Reel / Video', '3 consejos clave para clientes', 'Guion breve con CTA a WhatsApp', 'BORRADOR', ''],
+                ['2026-12-17', '10:00', 'GRABACION', 'Presencial / Campo', 'Sesión de Grabación', 'Rodaje mensual en local', 'Grabar 4 Reels y fotos de equipo', 'EN_DISENO', 'Local principal']
+            ]);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Cronograma');
+            XLSX.writeFile(wb, 'Plantilla_Cronograma_MASDigital.xlsx');
+        }
+
+        function leerArchivoExcel(ev) {
+            const file = ev.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+                    const ws = wb.Sheets[wb.SheetNames[0]];
+                    const rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false });
+                    excelParsedRows = [];
+                    for (let i = 1; i < rows.length; i++) {
+                        const r = rows[i];
+                        if (!r || !r.some(Boolean)) continue;
+                        const fechaRaw = String(r[0] || '').trim();
+                        let fechaYmd = fechaRaw;
+                        if (/^\d{2}\/\d{2}\/\d{4}$/.test(fechaRaw)) {
+                            const [dd, mm, yy] = fechaRaw.split('/');
+                            fechaYmd = `${yy}-${mm}-${dd}`;
+                        }
+                        excelParsedRows.push({
+                            fechaPub: fechaYmd,
+                            horaPub: normalizarHoraInput(r[1] || '18:00'),
+                            tipoActividad: String(r[2] || 'PUBLICACION').trim().toUpperCase(),
+                            redSocial: String(r[3] || 'Instagram / Facebook').trim(),
+                            formato: String(r[4] || 'Post Gráfico').trim(),
+                            tema: String(r[5] || 'Sin título').trim(),
+                            copy: String(r[6] || '').trim(),
+                            estado: String(r[7] || 'BORRADOR').trim().toUpperCase(),
+                            ubicacion: String(r[8] || '').trim()
+                        });
+                    }
+                    document.getElementById('xls-count').innerText = excelParsedRows.length;
+                    const tb = document.getElementById('xls-preview-body');
+                    tb.innerHTML = excelParsedRows.length
+                        ? excelParsedRows.map(x => `<tr class="border-b border-stone-200 bg-white"><td class="p-2 font-bold">${x.fechaPub}</td><td class="p-2">${x.horaPub}</td><td class="p-2">${x.tipoActividad}</td><td class="p-2">${x.redSocial} · ${x.formato}</td><td class="p-2"><strong>${x.tema}</strong><br><span class="text-stone-500">${x.copy}</span></td></tr>`).join('')
+                        : '<tr><td colspan="5" class="p-8 text-center text-stone-400">No se detectaron filas válidas.</td></tr>';
+                } catch (err) {
+                    toast('No se pudo leer el archivo Excel', true);
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function exportarExcelPreviewDirectoPDF() {
+            if (!excelParsedRows.length) return toast('Primero sube un archivo Excel con filas válidas', true);
+            const cliId = document.getElementById('xls-cliente')?.value;
+            const cli = globalCRM.find(c => String(c.id) === String(cliId));
+            exportarCronogramaStudioPDF(excelParsedRows, cli ? cli.empresa : 'Importación Excel');
+        }
+
+        function guardarExcelEnSheets() {
+            if (!excelParsedRows.length) return toast('Primero sube un archivo Excel', true);
+            const idCliente = document.getElementById('xls-cliente')?.value;
+            if (!idCliente) return toast('Selecciona a qué cliente asignar el cronograma', true);
+            const agendarCalendar = document.getElementById('xls-calendar')?.checked === true;
+            const items = excelParsedRows.map(x => ({ ...x, idCliente, agendarCalendar }));
+
+            toggleLoader(true, `Importando ${items.length} filas...`);
+            fetch(URL_BACKEND, {
+                method: 'POST', redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ accion: 'guardarLoteCronograma', payload: { usuario: currentSession.user.usuario, token: currentSession.token, items } })
+            }).then(r => r.json()).then(res => {
+                if (res && res.success) { cerrarModal('modal-excel'); toast(res.message || 'Importado'); cargarDatosStudio(); }
+                else { toggleLoader(false); toast((res && res.message) || 'Error al importar', true); }
+            }).catch(() => { toggleLoader(false); toast('Error de red', true); });
+        }
+
+        function exportarReporteMensualPDF() {
+            generarLogoCorporativoCanvas();
+            toggleLoader(true, 'Generando Informe Mensual PDF...');
+            const el = document.getElementById('reporte-pdf-sheet');
+            const idCli = document.getElementById('rep-cliente')?.value;
+            const cli = globalCRM.find(c => String(c.id) === String(idCli));
+            const nom = (cli ? cli.empresa : 'Cliente').replace(/[^a-z0-9]/gi, '_');
+            html2pdf().set({
+                margin: [0,0,0,0],
+                filename: `Reporte_Mensual_${nom}_MASDigital.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+                jsPDF: { unit: 'px', format: [794, Math.max(1123, el.scrollHeight + 20)], orientation: 'portrait' }
+            }).from(el).save().then(() => {
+                toggleLoader(false);
+                toast('Informe Mensual PDF descargado');
+            }).catch(() => {
+                toggleLoader(false);
+                toast('Error al exportar reporte', true);
+            });
         }
 
         // =====================================================
