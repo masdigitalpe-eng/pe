@@ -247,7 +247,7 @@
 
     <script>
         // Backend sincronizado con Panel Administrador MAS Digital
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbwFiWXCVz29qKwIjPgV7lRqI8moG3wz9hAcRrlFjlB6PWMGC-L2P63C-AEjIwqpeD8/exec";
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbw0-6mFHVVKzD_Z-yzaA46haLZE4R6q8XiIVn_NVDZIPfnzYCMZSlOSmxTxqKpzjzyltA/exec";
     </script>
 
     <!-- LOADER GLOBAL -->
@@ -588,35 +588,67 @@
                             <div id="st-res-rodajes" class="space-y-2.5"></div>
                         </div>
                     </div>
+
+                    <!-- Bloques Meta UP en Resumen Studio (estilo editorial limpio) -->
+                    <div class="studio-card p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-stone-100">
+                            <div>
+                                <h3 class="font-display font-bold text-sm text-stone-900">Agenda de Edición · Meta UP</h3>
+                                <p class="text-[11px] text-stone-400 mt-0.5">Sincronizado desde Google Sheets · Haz clic en un bloque para ver el detalle.</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="refrescarMetaUpStudio()" class="px-2.5 py-1.5 bg-[#FAF6F3] hover:bg-orange-50 text-stone-700 border border-[#EFE9E5] rounded-lg text-[11px] font-semibold">Actualizar</button>
+                                <button type="button" onclick="switchStudioView('horarios')" class="text-xs font-bold text-rose-600 hover:underline">Ver en Horarios →</button>
+                            </div>
+                        </div>
+                        <div id="st-res-metaup" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5"></div>
+                    </div>
                 </div>
 
                 <!-- ==================== VISTA 2: HORARIOS SEMANALES (BLOQUES MAÑANA / TARDE / NOCHE) ==================== -->
                 <div id="sview-horarios" class="hidden max-w-7xl mx-auto">
-                    <div class="studio-card p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-2">
-                            <button onclick="cambiarSemanaHorario(-7)" class="p-2 bg-[#FAF6F3] hover:bg-orange-50 rounded-xl text-stone-700 border border-[#EFE9E5]">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
-                            </button>
-                            <div class="px-3 text-center">
-                                <h3 id="hor-semana-titulo" class="font-display font-extrabold text-sm text-stone-900">Semana Actual</h3>
-                                <p id="hor-semana-rango" class="text-[11px] text-stone-500 font-medium">-- al --</p>
+                    <!-- Banner en tiempo real: bloque en curso y minutos restantes para la siguiente etapa -->
+                    <div id="hor-live-banner" class="hidden mb-3.5"></div>
+
+                    <div class="studio-card p-3.5 mb-4 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2.5">
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="cambiarSemanaHorario(-7)" class="p-2 bg-[#FAF6F3] hover:bg-orange-50 rounded-xl text-stone-700 border border-[#EFE9E5]">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                                </button>
+                                <div class="px-2.5 text-center">
+                                    <h3 id="hor-semana-titulo" class="font-display font-extrabold text-sm text-stone-900 leading-tight">Semana Actual</h3>
+                                    <p id="hor-semana-rango" class="text-[10.5px] text-stone-500 font-medium">-- al --</p>
+                                </div>
+                                <button onclick="cambiarSemanaHorario(7)" class="p-2 bg-[#FAF6F3] hover:bg-orange-50 rounded-xl text-stone-700 border border-[#EFE9E5]">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                </button>
+                                <button onclick="irSemanaActualHorario()" class="ml-1 px-2.5 py-1.5 bg-rose-50 text-rose-700 border border-rose-200 rounded-xl text-[11px] font-bold">Esta semana</button>
                             </div>
-                            <button onclick="cambiarSemanaHorario(7)" class="p-2 bg-[#FAF6F3] hover:bg-orange-50 rounded-xl text-stone-700 border border-[#EFE9E5]">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                            </button>
-                            <button onclick="irSemanaActualHorario()" class="ml-1 px-3 py-1.5 bg-rose-50 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold">Esta semana</button>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <select id="hor-filtro-cliente" onchange="renderHorariosSemanales()" class="ui-input text-xs font-semibold w-48 py-2">
+                                    <option value="ALL">Todos los clientes</option>
+                                </select>
+                                <button type="button" onclick="refrescarMetaUpStudio()" title="Sincronizar Google Sheets de Meta UP" class="px-3 py-2 bg-[#FAF6F3] hover:bg-orange-50 text-stone-700 border border-[#EFE9E5] rounded-xl text-xs font-semibold">Sync Meta UP</button>
+                                <a id="hor-mup-sheet-link" href="#" target="_blank" class="hidden px-2.5 py-2 bg-white hover:bg-stone-50 text-stone-600 border border-[#EFE9E5] rounded-xl text-xs font-semibold">Sheets ↗</a>
+                                <button onclick="abrirModalActividad(null, 'GRABACION')" class="px-3 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-xl text-xs font-bold">+ Grabación</button>
+                            </div>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <select id="hor-filtro-cliente" onchange="renderHorariosSemanales()" class="ui-input text-xs font-semibold w-48">
-                                <option value="ALL">Todos los clientes</option>
-                            </select>
-                            <button onclick="abrirModalActividad(null, 'GRABACION')" class="px-3.5 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-xl text-xs font-bold">+ Bloque Grabación</button>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100 text-[10.5px] font-semibold text-stone-500">
+                            <div class="flex flex-wrap items-center gap-3">
+                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-600"></span> Meta UP (Edición)</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-fuchsia-500"></span> Meta UP (Revisión)</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-600"></span> Meet</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-orange-500"></span> Grabación / Visita</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Publicación</span>
+                            </div>
+                            <span id="hor-metaup-sync-info" class="text-[10px] font-semibold text-stone-400"></span>
                         </div>
                     </div>
 
                     <div class="studio-card overflow-hidden">
                         <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse min-w-[920px]">
+                            <table class="w-full text-left border-collapse table-fixed min-w-[960px]">
                                 <thead>
                                     <tr id="hor-thead-row" class="bg-[#18181B] text-white text-center text-xs font-bold"></tr>
                                 </thead>
@@ -640,10 +672,11 @@
                                 <option value="ALL">Todos los clientes</option>
                             </select>
                             <div class="flex items-center gap-2.5 text-[11px] font-semibold text-stone-600">
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span> Meta UP</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Meet</span>
                                 <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Publicación</span>
                                 <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span> Grabación</span>
                                 <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Visita</span>
-                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-stone-700"></span> Planif.</span>
                             </div>
                         </div>
                     </div>
@@ -1627,6 +1660,43 @@
         </div>
     </div>
 
+    <!-- MODAL DETALLE BLOQUE EXTERNO META UP (SOLO LECTURA) -->
+    <div id="modal-metaup-detalle" class="fixed inset-0 bg-stone-950/55 backdrop-blur-[2px] z-[340] hidden items-center justify-center p-4">
+        <div class="bg-white p-6 rounded-2xl w-full max-w-md shadow-2xl modal-enter border border-indigo-200 relative overflow-hidden">
+            <div class="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 absolute top-0 left-0"></div>
+            <div class="flex items-start justify-between gap-2 mt-1 mb-4 pb-3 border-b border-stone-100">
+                <div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-extrabold uppercase">META UP</span>
+                        <span id="mup-det-subcli" class="px-2 py-0.5 rounded-md bg-stone-900 text-white text-[10px] font-extrabold">Marca</span>
+                        <span id="mup-det-resp" class="px-2 py-0.5 rounded-md text-[10px] font-bold border">Responsable</span>
+                    </div>
+                    <h3 id="mup-det-video" class="font-display font-bold text-base text-stone-900 mt-2">Video</h3>
+                </div>
+                <button type="button" onclick="cerrarModal('modal-metaup-detalle')" class="text-stone-400 hover:text-stone-700 p-1 font-bold">✕</button>
+            </div>
+            <div class="space-y-3 text-xs text-stone-700 mb-5">
+                <div class="grid grid-cols-2 gap-2.5 bg-indigo-50/50 border border-indigo-100 rounded-xl p-3">
+                    <div><span class="block text-[9.5px] font-bold uppercase text-stone-400">Fecha</span><strong id="mup-det-fecha" class="text-stone-900">—</strong></div>
+                    <div><span class="block text-[9.5px] font-bold uppercase text-stone-400">Bloque Horario</span><strong id="mup-det-bloque" class="text-indigo-700">—</strong></div>
+                </div>
+                <div class="bg-[#FAF8F6] border border-[#EFE9E5] rounded-xl p-3.5">
+                    <span class="block text-[9.5px] font-bold uppercase text-stone-400 mb-1">Actividad / Etapa</span>
+                    <p id="mup-det-actividad" class="text-xs font-semibold text-stone-800 leading-relaxed whitespace-pre-line">—</p>
+                </div>
+                <div id="mup-det-meta-wrap" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3">
+                    <span class="block text-[9.5px] font-bold uppercase text-amber-700 mb-0.5">Meta mínima del día</span>
+                    <p id="mup-det-meta" class="text-xs font-bold text-amber-950"></p>
+                </div>
+                <p id="mup-det-hoja" class="text-[10.5px] text-stone-400 font-medium"></p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-stone-100">
+                <a id="mup-det-link" href="#" target="_blank" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs">Abrir Google Sheets ↗</a>
+                <button type="button" onclick="cerrarModal('modal-metaup-detalle')" class="px-4 py-2 bg-white border border-stone-200 text-stone-700 font-semibold rounded-xl text-xs">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL IMPORTAR EXCEL (.xlsx / .csv) -->
     <div id="modal-excel" class="fixed inset-0 bg-stone-950/50 backdrop-blur-[2px] z-[350] hidden items-center justify-center p-4">
         <div class="bg-white p-6 rounded-2xl w-full max-w-3xl shadow-2xl modal-enter border border-[#EFE9E5] max-h-[92vh] flex flex-col">
@@ -1835,156 +1905,44 @@
         let globalCronograma = [];
         let globalBrandKits = [];
         let globalBriefs = [];
+        let globalReuniones = [];
+        let globalMetaUp = { success: false, items: [], sheetUrl: '', ultimaSync: '', error: '' };
         let activeBriefDatos = null;
         let globalIdeas = [];
         let dataPromo = { wsp: '51929389268', email: 'hola@masdigital.pe' };
         let logoBase64 = '';
         let confirmCallback = null;
         let masIconSeq = 0;
+        let horLiveInterval = null;
 
         let calCursor = new Date();
         let horarioLunes = obtenerLunesSemana(new Date());
         let modoVistaParrilla = 'TABLA';
         let excelParsedRows = [];
 
-        // =====================================================
-        // EXPORTADOR OFICIAL EN HOJA A4 (210 × 297 mm) CON MEMBRETE EN CADA PÁGINA
-        // =====================================================
-        async function exportarHojaA4ConMembrete_(sheetEl, filename, themeKey = 'vibrante', footerMidText = 'm+ Siempre dar el extra.') {
-            if (typeof html2pdf === 'undefined') {
-                toast('La librería PDF aún está cargando. Intenta nuevamente en unos segundos.', true);
-                return;
-            }
-            const topBars = Array.from(sheetEl.querySelectorAll('[data-pdf-topbar]'));
-            const footers = Array.from(sheetEl.querySelectorAll('[data-pdf-footer]'));
-            const prevMinH = sheetEl.style.minHeight;
-
-            // Ocultamos barra y pie HTML durante el render multi-página para estamparlos exactos en cada hoja A4
-            topBars.forEach(el => { el.dataset.prevDisplay = el.style.display; el.style.display = 'none'; });
-            footers.forEach(el => { el.dataset.prevDisplay = el.style.display; el.style.display = 'none'; });
-            sheetEl.style.minHeight = 'auto';
-
-            const pal = {
-                vibrante: [[37,99,235],[139,92,246],[236,72,153],[249,115,22]],
-                sunset: [[225,29,72],[244,63,94],[249,115,22],[251,191,36]],
-                cyber: [[6,182,212],[37,99,235],[79,70,229],[168,85,247]]
-            }[themeKey] || [[37,99,235],[139,92,246],[236,72,153],[249,115,22]];
-
-            try {
-                await html2pdf().set({
-                    margin: [7, 0, 15, 0], // Top 7mm (para barra superior), Bottom 15mm (para membrete Navy al pie de cada A4)
-                    filename: filename,
-                    image: { type: 'jpeg', quality: 0.98 },
-                    html2canvas: { scale: 2, useCORS: true, scrollY: 0, backgroundColor: '#FFFFFF' },
-                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-                    pagebreak: { mode: ['css', 'legacy'], avoid: ['.pdf-avoid-break', 'tr', '[data-doc-block]'] }
-                }).from(sheetEl).toPdf().get('pdf').then(function(pdf) {
-                    const totalPages = pdf.internal.getNumberOfPages();
-                    const pageW = pdf.internal.pageSize.getWidth();   // 210 mm
-                    const pageH = pdf.internal.pageSize.getHeight();  // 297 mm
-                    const segW = pageW / 4;
-
-                    for (let i = 1; i <= totalPages; i++) {
-                        pdf.setPage(i);
-
-                        // 1. Barra de degradado superior (4 segmentos de marca en la parte superior de cada A4)
-                        pal.forEach((rgb, idx) => {
-                            pdf.setFillColor(rgb[0], rgb[1], rgb[2]);
-                            pdf.rect(idx * segW, 0, segW + 0.3, 2.6, 'F');
-                        });
-
-                        // 2. Membrete inferior Navy (#0F172A) siempre pegado al pie de cada hoja A4
-                        const footH = 11.5;
-                        const footY = pageH - footH;
-                        pdf.setFillColor(15, 23, 42);
-                        pdf.rect(0, footY, pageW, footH, 'F');
-
-                        pdf.setFont('helvetica', 'bold');
-                        pdf.setFontSize(8.5);
-                        pdf.setTextColor(255, 255, 255);
-                        pdf.text('MAS Digital Perú', 14, footY + 7.2);
-
-                        pdf.setFont('helvetica', 'normal');
-                        pdf.setTextColor(148, 163, 184);
-                        pdf.text('·  bit.ly/masdigitalpe', 42, footY + 7.2);
-
-                        const midClean = String(footerMidText || 'm+ Siempre dar el extra.').slice(0, 48);
-                        pdf.text(midClean, pageW / 2, footY + 7.2, { align: 'center' });
-
-                        pdf.setFont('helvetica', 'bold');
-                        pdf.setTextColor(255, 255, 255);
-                        pdf.text(`+51 929 389 268   |   ${String(i).padStart(2, '0')}/${String(totalPages).padStart(2, '0')}`, pageW - 14, footY + 7.2, { align: 'right' });
-                    }
-                }).save();
-            } finally {
-                topBars.forEach(el => { el.style.display = el.dataset.prevDisplay || ''; });
-                footers.forEach(el => { el.style.display = el.dataset.prevDisplay || ''; });
-                sheetEl.style.minHeight = prevMinH;
-            }
-        }
-
-        // =====================================================
-        // SISTEMA DE ICONOGRAFÍA OFICIAL MAS DIGITAL v5 (PÁG. 14-15)
-        // Trazo grueso redondeado + relleno translúcido 15% + signo (+) flotante
-        // =====================================================
-        function getThemeConfig(theme) {
-            const t = (theme || document.getElementById('doc-tema-actual')?.value || 'vibrante').toLowerCase();
-            if (t === 'sunset') {
-                return {
-                    key: 'sunset', gradClass: 'grad-mas-sunset',
-                    c1: '#E11D48', c2: '#F43F5E', c3: '#F97316', c4: '#FBBF24',
-                    softBg: '#FFF1F2', softBorder: '#FECDD3', textAccent: '#E11D48',
-                    divSub: 'Content Studio · Creatividad, Video & RRSS'
-                };
-            }
-            if (t === 'cyber') {
-                return {
-                    key: 'cyber', gradClass: 'grad-mas-cyber',
-                    c1: '#06B6D4', c2: '#2563EB', c3: '#4F46E5', c4: '#A855F7',
-                    softBg: '#ECFEFF', softBorder: '#A5F3FC', textAccent: '#2563EB',
-                    divSub: 'Tech & Software · Arquitectura & Operaciones'
-                };
-            }
-            return {
-                key: 'vibrante', gradClass: 'grad-mas-vibrante',
-                c1: '#2563EB', c2: '#8B5CF6', c3: '#EC4899', c4: '#F97316',
-                softBg: '#F4F6FE', softBorder: '#DBEAFE', textAccent: '#2563EB',
-                divSub: 'Agencia Digital · Estrategia & Identidad de Marca'
-            };
-        }
-
-        function masIconSvg(kind, theme = null, size = 30) {
-            const cfg = getThemeConfig(theme);
-            const gid = 'mg' + (++masIconSeq);
-            const shapes = {
-                rocket: `<path d="M16 5c4 2.5 6 7 6 12l-4 3h-4l-4-3c0-5 2-9.5 6-12z" fill="url(#${gid})" fill-opacity="0.16" stroke="url(#${gid})" stroke-width="2.4"/><circle cx="16" cy="13.5" r="2" fill="url(#${gid})"/><path d="M10 17l-3 3v3l4-2m11-4l3 3v3l-4-2" stroke="url(#${gid})" stroke-width="2.3"/>`,
-                video: `<rect x="4.5" y="9" width="18" height="14" rx="4" fill="url(#${gid})" fill-opacity="0.16" stroke="url(#${gid})" stroke-width="2.4"/><polygon points="11.5,13 17,16 11.5,19" fill="url(#${gid})"/><line x1="9" y1="26.5" x2="18" y2="26.5" stroke="url(#${gid})" stroke-width="2.4"/>`,
-                camera: `<path d="M5 12.5a3 3 0 013-3h2l1.6-2h5l1.6 2h1.8a3 3 0 013 3v9a3 3 0 01-3 3H8a3 3 0 01-3-3v-9z" fill="url(#${gid})" fill-opacity="0.16" stroke="url(#${gid})" stroke-width="2.4"/><circle cx="14" cy="17" r="3.5" stroke="url(#${gid})" stroke-width="2.4"/>`,
-                chat: `<path d="M5.5 10.5a3.5 3.5 0 013.5-3.5h10a3.5 3.5 0 013.5 3.5v7.5a3.5 3.5 0 01-3.5 3.5h-6.5l-4.5 3.5v-3.5H9a3.5 3.5 0 01-3.5-3.5v-7.5z" fill="url(#${gid})" fill-opacity="0.16" stroke="url(#${gid})" stroke-width="2.4"/><path d="M11 12.5h6M11 16h4" stroke="url(#${gid})" stroke-width="2.3"/>`,
-                target: `<circle cx="14" cy="17" r="8.5" fill="url(#${gid})" fill-opacity="0.15" stroke="url(#${gid})" stroke-width="2.4"/><circle cx="14" cy="17" r="4" stroke="url(#${gid})" stroke-width="2.3"/><circle cx="14" cy="17" r="1.4" fill="url(#${gid})"/>`,
-                chart: `<rect x="5" y="17" width="4" height="8" rx="1.5" fill="url(#${gid})" fill-opacity="0.22" stroke="url(#${gid})" stroke-width="2.2"/><rect x="12" y="12.5" width="4" height="12.5" rx="1.5" fill="url(#${gid})" fill-opacity="0.22" stroke="url(#${gid})" stroke-width="2.2"/><rect x="19" y="9" width="4" height="16" rx="1.5" fill="url(#${gid})" fill-opacity="0.22" stroke="url(#${gid})" stroke-width="2.2"/>`,
-                shield: `<path d="M14 6.5l8 3v6.5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V9.5l8-3z" fill="url(#${gid})" fill-opacity="0.16" stroke="url(#${gid})" stroke-width="2.4"/><path d="M10.8 16.5l2.2 2.2 4.5-4.5" stroke="url(#${gid})" stroke-width="2.4"/>`,
-                book: `<path d="M5.5 9.5a2.5 2.5 0 012.5-2.5h5v17H8a2.5 2.5 0 01-2.5-2.5v-12zM13 7h5a2.5 2.5 0 012.5 2.5v12A2.5 2.5 0 0118 24h-5V7z" fill="url(#${gid})" fill-opacity="0.15" stroke="url(#${gid})" stroke-width="2.3"/>`,
-                check: `<rect x="5.5" y="8.5" width="16.5" height="16.5" rx="4.5" fill="url(#${gid})" fill-opacity="0.16" stroke="url(#${gid})" stroke-width="2.4"/><path d="M10 16.8l2.8 2.8 5.2-5.4" stroke="url(#${gid})" stroke-width="2.5"/>`,
-                spark: `<path d="M14 6.5l2.3 6.2 6.2 2.3-6.2 2.3L14 23.5l-2.3-6.2-6.2-2.3 6.2-2.3L14 6.5z" fill="url(#${gid})" fill-opacity="0.18" stroke="url(#${gid})" stroke-width="2.3"/>`
-            };
-            const body = shapes[kind] || shapes.spark;
-            return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;">
-                <defs>
-                    <linearGradient id="${gid}" x1="0" y1="0" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="${cfg.c1}"/>
-                        <stop offset="50%" stop-color="${cfg.c2}"/>
-                        <stop offset="100%" stop-color="${cfg.c3}"/>
-                    </linearGradient>
-                    <linearGradient id="${gid}p" x1="23" y1="2" x2="30" y2="9" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="${cfg.c3}"/>
-                        <stop offset="100%" stop-color="${cfg.c4}"/>
-                    </linearGradient>
-                </defs>
-                ${body}
-                <path d="M26.5 3.2v5.2M23.9 5.8h5.2" stroke="url(#${gid}p)" stroke-width="2.6"/>
-            </svg>`;
-        }
+        // Emojis Unicode puros (100% compatibles con WhatsApp móvil, Web y Escritorio)
+        const EM = {
+            hola: String.fromCodePoint(0x1F44B),
+            sonrisa: String.fromCodePoint(0x1F60A),
+            fecha: String.fromCodePoint(0x1F4C5),
+            hora: String.fromCodePoint(0x23F0),
+            lugar: String.fromCodePoint(0x1F4CD),
+            claqueta: String.fromCodePoint(0x1F3AC),
+            cohete: String.fromCodePoint(0x1F680),
+            manos: String.fromCodePoint(0x1F64C),
+            nota: String.fromCodePoint(0x1F4DD),
+            idea: String.fromCodePoint(0x1F4A1),
+            lista: String.fromCodePoint(0x1F4CB),
+            link: String.fromCodePoint(0x1F517),
+            check: String.fromCodePoint(0x2705),
+            flecha: String.fromCodePoint(0x1F449),
+            brillo: String.fromCodePoint(0x2728),
+            celular: String.fromCodePoint(0x1F4F1),
+            camara: String.fromCodePoint(0x1F4F8),
+            diana: String.fromCodePoint(0x1F3AF),
+            laptop: String.fromCodePoint(0x1F4BB),
+            estrella: String.fromCodePoint(0x2B50)
+        };
 
         // =====================================================
         // UTILIDADES BASE
@@ -2021,7 +1979,6 @@
             m.classList.add('hidden'); m.classList.remove('flex');
         }
 
-        // Toggle sidebar tanto en móvil como colapsable en escritorio
         function toggleSidebar() {
             const s = document.getElementById('studio-sidebar');
             const o = document.getElementById('sidebar-overlay');
@@ -2040,31 +1997,6 @@
             return d;
         }
 
-        // Emojis Unicode puros (generados por codepoint para que WhatsApp móvil, Web y Escritorio los reconozcan siempre)
-        const EM = {
-            hola: String.fromCodePoint(0x1F44B),
-            sonrisa: String.fromCodePoint(0x1F60A),
-            brillo: String.fromCodePoint(0x2728),
-            cohete: String.fromCodePoint(0x1F680),
-            manos: String.fromCodePoint(0x1F64C),
-            link: String.fromCodePoint(0x1F517),
-            check: String.fromCodePoint(0x2705),
-            fecha: String.fromCodePoint(0x1F4C5),
-            hora: String.fromCodePoint(0x23F0),
-            lugar: String.fromCodePoint(0x1F4CD),
-            claqueta: String.fromCodePoint(0x1F3AC),
-            camara: String.fromCodePoint(0x1F4F8),
-            celular: String.fromCodePoint(0x1F4F1),
-            diana: String.fromCodePoint(0x1F3AF),
-            laptop: String.fromCodePoint(0x1F4BB),
-            lista: String.fromCodePoint(0x1F4CB),
-            estrella: String.fromCodePoint(0x2B50),
-            nota: String.fromCodePoint(0x1F4DD),
-            idea: String.fromCodePoint(0x1F4A1),
-            flecha: String.fromCodePoint(0x1F449)
-        };
-
-        // api.whatsapp.com/send evita el bug de redirección de wa.me que daña emojis en WhatsApp Desktop/Web
         function buildWhatsAppUrl(phone, text) {
             const num = formatWspPhone(phone);
             return num ? `https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(text || '')}` : '';
@@ -2141,7 +2073,7 @@
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         }
 
-        // Genera el isotipo M+ CORPORATIVO ORIGINAL de MAS Digital (#2563EB -> #8B5CF6 -> #EC4899 -> #F97316) para todos los PDFs emitidos a clientes
+        // Genera el isotipo M+ CORPORATIVO ORIGINAL de MAS Digital para todos los PDFs emitidos a clientes
         function generarLogoCorporativoCanvas() {
             try {
                 const c = document.createElement('canvas');
@@ -2172,6 +2104,123 @@
                     if (img) img.src = logoBase64;
                 });
             } catch (e) {}
+        }
+
+        // Paletas oficiales del Manual de Marca MAS Digital v5
+        function getThemeConfig(themeKey) {
+            const key = themeKey || document.getElementById('doc-tema-actual')?.value || 'vibrante';
+            const map = {
+                vibrante: {
+                    key: 'vibrante',
+                    gradClass: 'grad-mas-vibrante',
+                    softBg: '#F4F6FE',
+                    textAccent: '#2563EB',
+                    c1: '#2563EB', c2: '#8B5CF6', c3: '#EC4899', c4: '#F97316',
+                    divSub: 'Agencia Digital · Estrategia & Identidad',
+                    pdfColors: [[37,99,235],[139,92,246],[236,72,153],[249,115,22]]
+                },
+                sunset: {
+                    key: 'sunset',
+                    gradClass: 'grad-mas-sunset',
+                    softBg: '#FFF5F5',
+                    textAccent: '#E11D48',
+                    c1: '#E11D48', c2: '#F43F5E', c3: '#F97316', c4: '#FBBF24',
+                    divSub: 'Content Studio · Producción Audiovisual & RRSS',
+                    pdfColors: [[225,29,72],[244,63,94],[249,115,22],[251,191,36]]
+                },
+                cyber: {
+                    key: 'cyber',
+                    gradClass: 'grad-mas-cyber',
+                    softBg: '#F0F9FF',
+                    textAccent: '#0284C7',
+                    c1: '#06B6D4', c2: '#2563EB', c3: '#4F46E5', c4: '#A855F7',
+                    divSub: 'Tech & Software · Sistemas & Plataformas',
+                    pdfColors: [[6,182,212],[37,99,235],[79,70,229],[168,85,247]]
+                }
+            };
+            return map[key] || map.vibrante;
+        }
+
+        // Iconografía oficial SVG Manual v5 (trazo grueso redondeado + signo + flotante)
+        function masIconSvg(kind = 'spark', themeKey = 'vibrante', size = 26) {
+            const cfg = getThemeConfig(themeKey);
+            const gid = 'mig-' + (++masIconSeq);
+            const paths = {
+                rocket: `<path d="M44 76 L44 46 C44 26 56 16 56 16 C56 16 68 26 68 46 L68 76 Z" fill="url(#${gid})" fill-opacity="0.16" stroke="url(#${gid})" stroke-width="6.5" stroke-linejoin="round"/><circle cx="56" cy="46" r="6" fill="url(#${gid})"/><path d="M44 62 L32 72 L32 82 L44 76 M68 62 L80 72 L80 82 L68 76" stroke="url(#${gid})" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+                video: `<rect x="16" y="28" width="54" height="44" rx="12" fill="url(#${gid})" fill-opacity="0.16" stroke="url(#${gid})" stroke-width="6.5"/><polygon points="38,41 38,59 53,50" fill="url(#${gid})"/><line x1="28" y1="82" x2="58" y2="82" stroke="url(#${gid})" stroke-width="6.5" stroke-linecap="round"/>`,
+                camera: `<rect x="16" y="30" width="58" height="46" rx="12" fill="url(#${gid})" fill-opacity="0.16" stroke="url(#${gid})" stroke-width="6.5"/><circle cx="45" cy="53" r="12" fill="none" stroke="url(#${gid})" stroke-width="6.5"/><path d="M32 30 L37 22 L53 22 L58 30" fill="none" stroke="url(#${gid})" stroke-width="6.5" stroke-linejoin="round"/>`,
+                chat: `<path d="M18 30 C18 22 24 18 32 18 L60 18 C68 18 74 22 74 30 L74 56 C74 64 68 68 60 68 L40 68 L24 80 L24 68 C20 66 18 62 18 56 Z" fill="url(#${gid})" fill-opacity="0.16" stroke="url(#${gid})" stroke-width="6.5" stroke-linejoin="round"/><line x1="34" y1="38" x2="58" y2="38" stroke="url(#${gid})" stroke-width="6" stroke-linecap="round"/><line x1="34" y1="51" x2="50" y2="51" stroke="url(#${gid})" stroke-width="6" stroke-linecap="round"/>`,
+                chart: `<rect x="18" y="54" width="14" height="26" rx="5" fill="url(#${gid})" fill-opacity="0.18" stroke="url(#${gid})" stroke-width="6"/><rect x="38" y="38" width="14" height="42" rx="5" fill="url(#${gid})" fill-opacity="0.18" stroke="url(#${gid})" stroke-width="6"/><rect x="58" y="24" width="14" height="56" rx="5" fill="url(#${gid})" fill-opacity="0.18" stroke="url(#${gid})" stroke-width="6"/>`,
+                target: `<circle cx="46" cy="52" r="26" fill="url(#${gid})" fill-opacity="0.14" stroke="url(#${gid})" stroke-width="6.5"/><circle cx="46" cy="52" r="12" fill="none" stroke="url(#${gid})" stroke-width="6.5"/><circle cx="46" cy="52" r="4" fill="url(#${gid})"/>`,
+                shield: `<path d="M46 18 L72 28 L72 52 C72 68 58 78 46 84 C34 78 20 68 20 52 L20 28 Z" fill="url(#${gid})" fill-opacity="0.16" stroke="url(#${gid})" stroke-width="6.5" stroke-linejoin="round"/><path d="M35 51 L43 59 L58 43" fill="none" stroke="url(#${gid})" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+                check: `<circle cx="46" cy="52" r="26" fill="url(#${gid})" fill-opacity="0.16" stroke="url(#${gid})" stroke-width="6.5"/><path d="M34 52 L43 61 L60 43" fill="none" stroke="url(#${gid})" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+                book: `<path d="M18 26 C18 22 22 20 28 20 L46 20 L46 76 L26 76 C21 76 18 73 18 69 Z" fill="url(#${gid})" fill-opacity="0.16" stroke="url(#${gid})" stroke-width="6.5" stroke-linejoin="round"/><path d="M74 26 C74 22 70 20 64 20 L46 20 L46 76 L66 76 C71 76 74 73 74 69 Z" fill="url(#${gid})" fill-opacity="0.10" stroke="url(#${gid})" stroke-width="6.5" stroke-linejoin="round"/>`,
+                spark: `<path d="M46 20 L53 43 L74 50 L53 57 L46 80 L39 57 L18 50 L39 43 Z" fill="url(#${gid})" fill-opacity="0.16" stroke="url(#${gid})" stroke-width="6.5" stroke-linejoin="round"/>`
+            };
+            const shape = paths[kind] || paths.spark;
+            return `<svg width="${size}" height="${size}" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+                <defs>
+                    <linearGradient id="${gid}" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="${cfg.c1}"/>
+                        <stop offset="55%" stop-color="${cfg.c3}"/>
+                        <stop offset="100%" stop-color="${cfg.c4}"/>
+                    </linearGradient>
+                </defs>
+                ${shape}
+                <path d="M81 11 L81 23 M75 17 L87 17" stroke="${cfg.c4}" stroke-width="6" stroke-linecap="round"/>
+            </svg>`;
+        }
+
+        // Exportador A4 estándar (210x297mm) con barra degradada superior y pie oscuro MAS Digital Perú en cada hoja
+        async function exportarHojaA4ConMembrete_(sheetEl, filename, themeKey = 'vibrante', midFooter = 'm+ Siempre dar el extra.') {
+            if (typeof html2pdf === 'undefined') {
+                toast('Librería PDF cargando, intenta nuevamente en unos segundos', true);
+                return;
+            }
+            const cfg = getThemeConfig(themeKey);
+            const topBars = Array.from(sheetEl.querySelectorAll('[data-pdf-topbar]'));
+            const footers = Array.from(sheetEl.querySelectorAll('[data-pdf-footer]'));
+            const prevMinH = sheetEl.style.minHeight;
+            topBars.forEach(el => { el.dataset.prev = el.style.display; el.style.display = 'none'; });
+            footers.forEach(el => { el.dataset.prev = el.style.display; el.style.display = 'none'; });
+            sheetEl.style.minHeight = 'auto';
+
+            try {
+                await html2pdf().set({
+                    margin: [7, 0, 15, 0],
+                    filename: filename,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, useCORS: true, scrollY: 0, backgroundColor: '#FFFFFF' },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                    pagebreak: { mode: ['css', 'legacy'], avoid: ['.pdf-avoid-break', 'tr'] }
+                }).from(sheetEl).toPdf().get('pdf').then(pdf => {
+                    const totalPages = pdf.internal.getNumberOfPages();
+                    const pageW = pdf.internal.pageSize.getWidth();
+                    const pageH = pdf.internal.pageSize.getHeight();
+                    const segW = pageW / 4;
+                    for (let i = 1; i <= totalPages; i++) {
+                        pdf.setPage(i);
+                        cfg.pdfColors.forEach((rgb, idx) => {
+                            pdf.setFillColor(rgb[0], rgb[1], rgb[2]);
+                            pdf.rect(idx * segW, 0, segW + 0.3, 2.6, 'F');
+                        });
+                        const footY = pageH - 11.5;
+                        pdf.setFillColor(15, 23, 42);
+                        pdf.rect(0, footY, pageW, 11.5, 'F');
+                        pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8.5); pdf.setTextColor(255, 255, 255);
+                        pdf.text('MAS Digital Perú', 14, footY + 7.2);
+                        pdf.setFont('helvetica', 'normal'); pdf.setTextColor(148, 163, 184);
+                        pdf.text('·  bit.ly/masdigitalpe', 42, footY + 7.2);
+                        pdf.text(String(midFooter).slice(0, 44), pageW / 2, footY + 7.2, { align: 'center' });
+                        pdf.setFont('helvetica', 'bold'); pdf.setTextColor(255, 255, 255);
+                        pdf.text(`+51 929 389 268   |   ${String(i).padStart(2,'0')}/${String(totalPages).padStart(2,'0')}`, pageW - 14, footY + 7.2, { align: 'right' });
+                    }
+                }).save();
+            } finally {
+                topBars.forEach(el => { el.style.display = el.dataset.prev || ''; });
+                footers.forEach(el => { el.style.display = el.dataset.prev || ''; });
+                sheetEl.style.minHeight = prevMinH;
+            }
         }
 
         // =====================================================
@@ -2272,7 +2321,7 @@
             else if (view === 'grabaciones') renderGrabaciones();
             else if (view === 'clientes') renderSegmentacionClientes();
             else if (view === 'creativo') renderIdeasCreativas();
-            else if (view === 'documentos') { generarLogoCorporativoCanvas(); renderDocEstrategico(); }
+            else if (view === 'documentos') { generarLogoCorporativoCanvas(); renderExpedienteClienteDocs(); renderDocEstrategico(); }
             else if (view === 'reporte') { generarLogoCorporativoCanvas(); renderVistaPreviaReporte(); }
         }
 
@@ -2290,6 +2339,7 @@
                 cargarBrandKitCliente();
                 seleccionarClienteDocEstrategico();
                 actualizarResumenHubCliente();
+                renderExpedienteClienteDocs();
             }
             onFiltroClienteParrilla();
             renderResumenStudio();
@@ -2329,6 +2379,10 @@
                 globalCronograma = Array.isArray(res.cronograma) ? res.cronograma : [];
                 globalBrandKits = Array.isArray(res.brandkits) ? res.brandkits : [];
                 globalBriefs = Array.isArray(res.briefs) ? res.briefs : [];
+                globalReuniones = Array.isArray(res.reuniones) ? res.reuniones : [];
+                globalMetaUp = (res.metaUp && typeof res.metaUp === 'object')
+                    ? res.metaUp
+                    : { success: false, items: [], sheetUrl: '', ultimaSync: '', error: '' };
                 if (res.promo) dataPromo = res.promo;
 
                 const brBadge = document.getElementById('briefs-count-badge');
@@ -2338,6 +2392,7 @@
                 llenarSelectBriefsEtapa2();
                 renderExpedienteClienteDocs();
                 renderResumenStudio();
+                renderResumenMetaUpStudio();
                 renderHorariosSemanales();
                 renderCalendarioVisual();
                 onFiltroClienteParrilla();
@@ -2361,7 +2416,11 @@
                 const el = document.getElementById(id);
                 if (!el) return;
                 const prev = el.value || 'ALL';
+                const extraMetaUp = (id === 'global-cliente-focus' || id === 'hor-filtro-cliente' || id === 'cal-filtro-cliente')
+                    ? '<option value="META_UP">Meta UP</option>'
+                    : '';
                 el.innerHTML = '<option value="ALL">Todos los clientes</option>' +
+                    extraMetaUp +
                     globalCRM.map(c => `<option value="${c.id}">${c.empresa}</option>`).join('');
                 el.value = Array.from(el.options).some(o => o.value === prev) ? prev : 'ALL';
             });
@@ -2419,7 +2478,6 @@
             const barra = document.getElementById('st-kpi-barra');
             if (barra) barra.style.width = `${pctListos}%`;
 
-            // Embudo de Producción por etapa
             const boxEmb = document.getElementById('st-embudo-estados');
             if (boxEmb) {
                 const etapas = [
@@ -2438,12 +2496,11 @@
                 }).join('');
             }
 
-            // Atención prioritaria: briefs pendientes + clientes con proyecto sin piezas este mes
             const boxAten = document.getElementById('st-res-atencion');
             if (boxAten) {
                 const alertas = [];
                 if (briefsPend > 0) {
-                    alertas.push(`<div onclick="abrirModalBriefsRecibidos()" class="cursor-pointer flex items-center justify-between p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-xs"><span class="font-bold text-blue-900">📋 ${briefsPend} respuesta${briefsPend === 1 ? '' : 's'} de cuestionario sin revisar</span><span class="text-[10px] font-extrabold text-blue-700">Ver →</span></div>`);
+                    alertas.push(`<div onclick="abrirModalBriefsRecibidos()" class="cursor-pointer flex items-center justify-between p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-xs"><span class="font-bold text-blue-900">${briefsPend} respuesta${briefsPend === 1 ? '' : 's'} de cuestionario sin revisar</span><span class="text-[10px] font-extrabold text-blue-700">Ver →</span></div>`);
                 }
                 const sinContenido = globalCRM.filter(c => {
                     const tienePlan = globalContenido.some(p => String(p.idCliente) === String(c.id) && p.estado !== 'CANCELADO');
@@ -2451,7 +2508,7 @@
                     return tienePlan && !tieneMes;
                 });
                 sinContenido.slice(0, 3).forEach(c => {
-                    alertas.push(`<div onclick="enfocarClienteYVer('${c.id}', 'parrilla')" class="cursor-pointer flex items-center justify-between p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs"><span class="font-bold text-amber-900 truncate">⚠️ ${c.empresa} sin piezas este mes</span><span class="text-[10px] font-extrabold text-amber-700 shrink-0 ml-2">Crear →</span></div>`);
+                    alertas.push(`<div onclick="enfocarClienteYVer('${c.id}', 'parrilla')" class="cursor-pointer flex items-center justify-between p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs"><span class="font-bold text-amber-900 truncate">${c.empresa} sin piezas este mes</span><span class="text-[10px] font-extrabold text-amber-700 shrink-0 ml-2">Crear →</span></div>`);
                 });
                 boxAten.innerHTML = alertas.length
                     ? alertas.join('')
@@ -2522,71 +2579,431 @@
             renderHorariosSemanales();
         }
 
+        function horaAMinutos_(hStr) {
+            const norm = normalizarHoraInput(hStr || '09:00');
+            const [h, m] = norm.split(':').map(n => parseInt(n, 10));
+            return (isNaN(h) ? 9 : h) * 60 + (isNaN(m) ? 0 : m);
+        }
+
+        function minutosAHora_(totalMin) {
+            const clamped = Math.max(0, Math.min(23 * 60 + 59, totalMin));
+            const h = Math.floor(clamped / 60);
+            const m = clamped % 60;
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+        }
+
+        function obtenerEventosUnificadosDia_(ymd, cliFiltro = 'ALL') {
+            const list = [];
+            const incluirMAS = cliFiltro !== 'META_UP';
+            const incluirMetaUp = cliFiltro === 'ALL' || cliFiltro === 'META_UP';
+
+            // 1. Actividades propias de MAS Content Studio (Cronograma)
+            if (incluirMAS) {
+                (globalCronograma || []).forEach(it => {
+                    if (it.fechaPub !== ymd) return;
+                    if (cliFiltro !== 'ALL' && String(it.idCliente) !== String(cliFiltro)) return;
+                    const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
+                    const ini = normalizarHoraInput(it.horaPub || '18:00');
+                    const tipo = it.tipoActividad || 'PUBLICACION';
+                    const dur = (tipo === 'GRABACION' || tipo === 'VISITA') ? 90 : 30;
+                    const startMin = horaAMinutos_(ini);
+                    const endMin = startMin + dur;
+                    list.push({
+                        source: 'MAS',
+                        id: it.id,
+                        fecha: ymd,
+                        startMin,
+                        endMin,
+                        horaInicio: ini,
+                        horaFin: minutosAHora_(endMin),
+                        bloqueLabel: ini,
+                        tipoTag: tipo,
+                        titulo: it.tema || 'Sin título',
+                        subtitulo: cli ? cli.empresa : 'Cliente MAS',
+                        detalle: it.ubicacion || it.formato || '',
+                        raw: it
+                    });
+                });
+
+                // 2. Reuniones Google Meet programadas (para evitar cruces de horario)
+                (globalReuniones || []).forEach(r => {
+                    if (r.estado !== 'PROGRAMADA' || r.fechaReunion !== ymd) return;
+                    if (cliFiltro !== 'ALL') {
+                        const cli = globalCRM.find(c => String(c.id) === String(cliFiltro));
+                        const nomEmp = (cli?.empresa || '').toLowerCase();
+                        const nomReu = ((r.titulo || '') + ' ' + (r.clienteNombre || '')).toLowerCase();
+                        if (nomEmp && !nomReu.includes(nomEmp)) return;
+                    }
+                    const ini = normalizarHoraInput(r.horaReunion || '10:00');
+                    const dur = parseInt(r.duracionMin, 10) || 45;
+                    const startMin = horaAMinutos_(ini);
+                    const endMin = startMin + dur;
+                    list.push({
+                        source: 'MEET',
+                        id: r.id,
+                        fecha: ymd,
+                        startMin,
+                        endMin,
+                        horaInicio: ini,
+                        horaFin: minutosAHora_(endMin),
+                        bloqueLabel: `${ini}-${minutosAHora_(endMin)}`,
+                        tipoTag: 'MEET',
+                        titulo: r.titulo || 'Reunión Meet',
+                        subtitulo: r.clienteNombre || 'Google Meet',
+                        detalle: r.linkMeet || '',
+                        raw: r
+                    });
+                });
+            }
+
+            // 3. Cronograma de Meta UP (integrado como un cliente más)
+            if (incluirMetaUp) {
+                const mupItems = (globalMetaUp && Array.isArray(globalMetaUp.items)) ? globalMetaUp.items : [];
+                mupItems.forEach(it => {
+                    if (it.fecha !== ymd) return;
+                    const ini = normalizarHoraInput(it.horaInicio || '09:00');
+                    const startMin = horaAMinutos_(ini);
+                    let endMin = it.horaFin ? horaAMinutos_(it.horaFin) : (startMin + 60);
+                    if (endMin <= startMin) endMin = startMin + 45;
+                    list.push({
+                        source: 'META_UP',
+                        id: it.id,
+                        fecha: ymd,
+                        startMin,
+                        endMin,
+                        horaInicio: ini,
+                        horaFin: minutosAHora_(endMin),
+                        bloqueLabel: it.bloque || `${ini}-${minutosAHora_(endMin)}`,
+                        tipoTag: it.responsable === 'Valeria' ? 'VALERIA' : 'MICHAEL',
+                        responsable: it.responsable || 'Michael',
+                        titulo: it.video || it.actividad || 'Edición Meta UP',
+                        subtitulo: it.subCliente || 'Meta UP',
+                        detalle: it.actividad || '',
+                        metaDia: it.metaDia || '',
+                        raw: it
+                    });
+                });
+            }
+
+            // Detectar cruces entre bloques de distinto origen (Meta UP Michael vs MAS Digital/Meet)
+            list.forEach((a, idxA) => {
+                a.hayCruce = false;
+                if (a.source === 'META_UP' && a.responsable === 'Valeria') return;
+                for (let idxB = 0; idxB < list.length; idxB++) {
+                    if (idxA === idxB) continue;
+                    const b = list[idxB];
+                    if (b.source === 'META_UP' && b.responsable === 'Valeria') continue;
+                    const distintoGrupo = (a.source === 'META_UP') !== (b.source === 'META_UP');
+                    if (distintoGrupo && a.startMin < b.endMin && b.startMin < a.endMin) {
+                        a.hayCruce = true;
+                        break;
+                    }
+                }
+            });
+
+            return list.sort((a, b) => a.startMin - b.startMin);
+        }
+
+        function renderBannerTiempoRealHorario_() {
+            const box = document.getElementById('hor-live-banner');
+            if (!box) return;
+            const now = new Date();
+            const hoyYmd = dateToYMD(now);
+            const nowMin = now.getHours() * 60 + now.getMinutes();
+
+            const cliFiltro = document.getElementById('hor-filtro-cliente')?.value || 'ALL';
+            const hoyEventos = obtenerEventosUnificadosDia_(hoyYmd, cliFiltro);
+
+            if (!hoyEventos.length) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            const enCurso = hoyEventos.filter(ev => nowMin >= ev.startMin && nowMin < ev.endMin);
+            const siguiente = hoyEventos.find(ev => ev.startMin > nowMin);
+            const crucesHoy = hoyEventos.filter(ev => ev.hayCruce);
+
+            if (enCurso.length > 0) {
+                const act = enCurso.find(e => e.source === 'META_UP' && e.responsable === 'Michael') || enCurso[0];
+                const faltan = Math.max(1, act.endMin - nowMin);
+                const hrs = Math.floor(faltan / 60);
+                const mins = faltan % 60;
+                const tiempoTxt = hrs > 0 ? `${hrs}h ${mins}m` : `${mins} min`;
+                const nextTxt = siguiente
+                    ? `Siguiente (${siguiente.bloqueLabel}): <strong>${siguiente.subtitulo}</strong> · ${siguiente.detalle || siguiente.titulo}`
+                    : 'Último bloque del día.';
+
+                box.innerHTML = `
+                <div class="rounded-2xl px-4 py-3 bg-[#18181B] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div class="flex items-start gap-2.5 min-w-0">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse mt-1 shrink-0"></span>
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">En curso · ${act.bloqueLabel}</span>
+                                <span class="text-[11px] font-bold text-amber-300">Faltan ${tiempoTxt} para la siguiente etapa</span>
+                                ${crucesHoy.length ? '<span class="text-[9.5px] font-extrabold px-1.5 py-0.5 rounded bg-rose-600 text-white">⚠ CRUCE</span>' : ''}
+                            </div>
+                            <p class="text-xs font-bold text-white mt-0.5 truncate">${act.subtitulo} · ${act.titulo}${act.detalle && act.detalle !== act.titulo ? ' — ' + act.detalle : ''}</p>
+                            <p class="text-[10.5px] text-stone-400 truncate">${nextTxt}</p>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="font-display text-xl font-black text-emerald-400 leading-none">${tiempoTxt}</span>
+                        <span class="block text-[9px] uppercase tracking-wider text-stone-400">restantes</span>
+                    </div>
+                </div>`;
+                box.classList.remove('hidden');
+            } else if (siguiente) {
+                const faltan = Math.max(1, siguiente.startMin - nowMin);
+                const hrs = Math.floor(faltan / 60);
+                const mins = faltan % 60;
+                const tiempoTxt = hrs > 0 ? `${hrs}h ${mins}m` : `${mins} min`;
+                box.innerHTML = `
+                <div class="rounded-2xl px-4 py-2.5 bg-white border border-[#EFE9E5] flex flex-wrap items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[10px] font-bold uppercase text-rose-600">Próximo hoy (${siguiente.bloqueLabel})</span>
+                            <span class="text-[11px] font-bold text-stone-700">Empieza en ${tiempoTxt}</span>
+                            ${crucesHoy.length ? '<span class="text-[9.5px] font-extrabold px-1.5 py-0.5 rounded bg-rose-600 text-white">⚠ CRUCE</span>' : ''}
+                        </div>
+                        <p class="text-xs font-semibold text-stone-800 truncate">${siguiente.subtitulo} · ${siguiente.titulo}${siguiente.detalle && siguiente.detalle !== siguiente.titulo ? ' — ' + siguiente.detalle : ''}</p>
+                    </div>
+                    <span class="text-[11px] font-bold text-stone-500 shrink-0">${hoyEventos.length} bloque${hoyEventos.length === 1 ? '' : 's'} hoy</span>
+                </div>`;
+                box.classList.remove('hidden');
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        function renderResumenMetaUpStudio() {
+            const box = document.getElementById('st-res-metaup');
+            if (!box) return;
+            if (!globalMetaUp || !globalMetaUp.success) {
+                box.innerHTML = `<div class="col-span-full rounded-xl bg-stone-50 border border-stone-200 p-3 text-xs text-stone-600">
+                    No se pudo leer la hoja de Meta UP. ${(globalMetaUp && globalMetaUp.error) || 'Verifica permisos en Apps Script.'}
+                </div>`;
+                return;
+            }
+            const items = Array.isArray(globalMetaUp.items) ? globalMetaUp.items : [];
+            const prox = items
+                .map(it => ({ ...it, diff: calcularDiasRestantes(it.fecha) }))
+                .filter(it => it.diff !== null && it.diff >= 0)
+                .sort((a, b) => (a.fecha + ' ' + a.horaInicio).localeCompare(b.fecha + ' ' + b.horaInicio));
+            const mostrar = prox.length ? prox.slice(0, 6) : items.slice(-6).reverse().map(it => ({ ...it, diff: calcularDiasRestantes(it.fecha) }));
+            if (!mostrar.length) {
+                box.innerHTML = '<p class="col-span-full text-xs text-stone-400 text-center py-4">No hay actividades programadas para Meta UP.</p>';
+                return;
+            }
+            box.innerHTML = mostrar.map(it => {
+                const pf = obtenerPartesFechaCorta(it.fecha);
+                const cuando = it.diff === 0 ? 'Hoy' : (it.diff === 1 ? 'Mañana' : (it.diff > 1 ? `En ${it.diff}d` : formatearFechaBonita(it.fecha)));
+                return `<div onclick="abrirModalDetalleMetaUp('${it.id}')" class="cursor-pointer flex items-center gap-3 p-3 rounded-xl bg-[#FAF8F6] hover:bg-stone-100/80 border border-[#EFE9E5] transition-colors">
+                    <div class="w-10 h-10 rounded-xl bg-white border border-stone-200 flex flex-col items-center justify-center shrink-0">
+                        <span class="text-xs font-black text-stone-900 leading-none">${pf.dia}</span>
+                        <span class="text-[8.5px] font-bold text-stone-400 uppercase mt-0.5">${pf.mes}</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-stone-900 truncate">${it.subCliente || 'Meta UP'}</span>
+                            <span class="text-[10px] font-semibold ${it.diff === 0 ? 'text-rose-600' : 'text-stone-500'} shrink-0">${it.bloque || it.horaInicio} · ${cuando}</span>
+                        </div>
+                        <p class="text-[11px] text-stone-600 truncate mt-0.5">${it.video || it.actividad || ''}</p>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function abrirModalDetalleMetaUp(idMup) {
+            const it = (globalMetaUp && Array.isArray(globalMetaUp.items))
+                ? globalMetaUp.items.find(x => String(x.id) === String(idMup))
+                : null;
+            if (!it) return;
+            const isVal = it.responsable === 'Valeria';
+            document.getElementById('mup-det-subcli').innerText = it.subCliente || 'Meta UP';
+            const respEl = document.getElementById('mup-det-resp');
+            respEl.innerText = it.responsable || 'Michael';
+            respEl.className = isVal
+                ? 'px-2 py-0.5 rounded-md text-[10px] font-bold border bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200'
+                : 'px-2 py-0.5 rounded-md text-[10px] font-bold border bg-indigo-100 text-indigo-800 border-indigo-200';
+            document.getElementById('mup-det-video').innerText = it.video || 'Actividad de Edición';
+            document.getElementById('mup-det-fecha').innerText = `${formatearFechaBonita(it.fecha)}${it.dia ? ' (' + it.dia + ')' : ''}`;
+            document.getElementById('mup-det-bloque').innerText = it.bloque || it.horaInicio || '—';
+            document.getElementById('mup-det-actividad').innerText = it.actividad || '—';
+            const metaWrap = document.getElementById('mup-det-meta-wrap');
+            if (it.metaDia) {
+                document.getElementById('mup-det-meta').innerText = it.metaDia;
+                metaWrap.classList.remove('hidden');
+            } else {
+                metaWrap.classList.add('hidden');
+            }
+            document.getElementById('mup-det-hoja').innerText = `Hoja origen: ${it.hoja || 'Google Sheets'} · Solo lectura`;
+            const lnk = document.getElementById('mup-det-link');
+            if (lnk) {
+                lnk.href = (globalMetaUp && globalMetaUp.sheetUrl) || '#';
+                lnk.classList.toggle('hidden', !(globalMetaUp && globalMetaUp.sheetUrl));
+            }
+            const m = document.getElementById('modal-metaup-detalle');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+
+        function refrescarMetaUpStudio() {
+            if (!currentSession || !currentSession.user) return;
+            toggleLoader(true, 'Sincronizando cronograma externo Meta UP...');
+            fetch(URL_BACKEND, {
+                method: 'POST', redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    accion: 'obtenerCronogramaMetaUp',
+                    payload: { usuario: currentSession.user.usuario, token: currentSession.token }
+                })
+            }).then(r => r.json()).then(res => {
+                toggleLoader(false);
+                if (res) {
+                    globalMetaUp = res;
+                    renderResumenMetaUpStudio();
+                    renderHorariosSemanales();
+                    renderCalendarioVisual();
+                    if (res.success) toast(`Meta UP sincronizado (${(res.items || []).length} bloques)`);
+                    else toast(res.error || 'No se pudo leer el archivo Meta UP', true);
+                }
+            }).catch(() => {
+                toggleLoader(false);
+                toast('Error de conexión al sincronizar Meta UP', true);
+            });
+        }
+
         function renderHorariosSemanales() {
             const thead = document.getElementById('hor-thead-row');
             const tbody = document.getElementById('hor-tbody');
             if (!thead || !tbody) return;
 
+            const lnkSheet = document.getElementById('hor-mup-sheet-link');
+            if (lnkSheet) {
+                if (globalMetaUp && globalMetaUp.sheetUrl) {
+                    lnkSheet.href = globalMetaUp.sheetUrl;
+                    lnkSheet.classList.remove('hidden');
+                } else {
+                    lnkSheet.classList.add('hidden');
+                }
+            }
+            const syncInfo = document.getElementById('hor-metaup-sync-info');
+            if (syncInfo) {
+                syncInfo.innerText = (globalMetaUp && globalMetaUp.success && globalMetaUp.ultimaSync)
+                    ? `Meta UP · Sync ${globalMetaUp.ultimaSync}`
+                    : '';
+            }
+
+            renderBannerTiempoRealHorario_();
+
             const diasNombres = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
             const fechas = Array.from({ length: 7 }, (_, i) => new Date(horarioLunes.getFullYear(), horarioLunes.getMonth(), horarioLunes.getDate() + i));
-            const hoyStr = dateToYMD(new Date());
+            const now = new Date();
+            const hoyStr = dateToYMD(now);
+            const nowMin = now.getHours() * 60 + now.getMinutes();
+
             document.getElementById('hor-semana-titulo').innerText = `Semana del ${fechas[0].getDate()} de ${fechas[0].toLocaleDateString('es-PE', { month: 'long' })}`;
             document.getElementById('hor-semana-rango').innerText = `${formatearFechaBonita(dateToYMD(fechas[0]))} al ${formatearFechaBonita(dateToYMD(fechas[6]))}`;
 
-            thead.innerHTML = `<th class="p-3 w-[110px] text-left bg-stone-950">Bloque</th>` + fechas.map((d, i) => {
+            const cliFiltro = document.getElementById('hor-filtro-cliente')?.value || 'ALL';
+
+            // Precalcular eventos unificados por día de la semana
+            const mapDia = {};
+            fechas.forEach(d => {
+                const ymd = dateToYMD(d);
+                mapDia[ymd] = obtenerEventosUnificadosDia_(ymd, cliFiltro);
+            });
+
+            thead.innerHTML = `<th class="py-2.5 px-2 w-[78px] text-left bg-stone-950 text-[10px] uppercase tracking-wider">Franja</th>` + fechas.map((d, i) => {
                 const ymd = dateToYMD(d);
                 const isHoy = ymd === hoyStr;
-                return `<th class="p-3 border-l border-stone-800 ${isHoy ? 'bg-rose-600 text-white' : ''}">
-                    <div class="text-[10px] uppercase opacity-80">${diasNombres[i]}</div>
-                    <div class="text-sm font-black mt-0.5">${String(d.getDate()).padStart(2, '0')}</div>
+                const countDia = (mapDia[ymd] || []).length;
+                return `<th class="py-2 px-1.5 border-l border-stone-800 ${isHoy ? 'bg-rose-600 text-white' : ''}">
+                    <div class="flex items-center justify-center gap-1">
+                        <span class="text-[10px] uppercase opacity-80">${diasNombres[i]}</span>
+                        <span class="text-xs font-black">${String(d.getDate()).padStart(2, '0')}</span>
+                    </div>
+                    <div class="text-[9px] font-medium ${isHoy ? 'text-rose-100' : 'text-stone-400'} mt-0.5">${countDia ? `${countDia} bloq.` : 'Libre'}</div>
                 </th>`;
             }).join('');
 
-            const cliFiltro = document.getElementById('hor-filtro-cliente')?.value || 'ALL';
             const bloques = [
-                { id: 'MANANA', label: 'Mañana', rango: '07:00 – 12:59', defaultHora: '10:00', minH: 0, maxH: 12, bg: 'bg-amber-50/40' },
-                { id: 'TARDE', label: 'Tarde', rango: '13:00 – 17:59', defaultHora: '15:00', minH: 13, maxH: 17, bg: 'bg-orange-50/30' },
-                { id: 'NOCHE', label: 'Noche', rango: '18:00 – 23:59', defaultHora: '19:00', minH: 18, maxH: 23, bg: 'bg-rose-50/30' }
+                { id: 'MANANA', label: 'Mañana', rango: '07–12h', defaultHora: '10:00', minH: 0, maxH: 12, bg: 'bg-amber-50/25' },
+                { id: 'TARDE', label: 'Tarde', rango: '13–17h', defaultHora: '15:00', minH: 13, maxH: 17, bg: 'bg-orange-50/20' },
+                { id: 'NOCHE', label: 'Noche', rango: '18–23h', defaultHora: '19:00', minH: 18, maxH: 23, bg: 'bg-rose-50/20' }
             ];
             const tipoStyle = {
-                'PUBLICACION': 'bg-rose-50 text-rose-800 border-rose-200',
-                'GRABACION': 'bg-orange-100 text-orange-900 border-orange-300',
-                'VISITA': 'bg-amber-100 text-amber-900 border-amber-300',
-                'REUNION_CREATIVA': 'bg-stone-100 text-stone-800 border-stone-300'
+                'PUBLICACION': { box: 'bg-rose-50/90 border-rose-200 text-rose-950', dot: 'bg-rose-500', lbl: 'Pub' },
+                'GRABACION': { box: 'bg-orange-50 border-orange-300 text-orange-950', dot: 'bg-orange-500', lbl: 'Grab' },
+                'VISITA': { box: 'bg-amber-50 border-amber-300 text-amber-950', dot: 'bg-amber-500', lbl: 'Visita' },
+                'REUNION_CREATIVA': { box: 'bg-stone-100 border-stone-300 text-stone-900', dot: 'bg-stone-600', lbl: 'Plan' }
             };
 
             tbody.innerHTML = bloques.map(bl => {
                 const cells = fechas.map(d => {
                     const ymd = dateToYMD(d);
-                    const items = globalCronograma.filter(it => {
-                        if (it.fechaPub !== ymd) return false;
-                        if (cliFiltro !== 'ALL' && String(it.idCliente) !== String(cliFiltro)) return false;
-                        const hh = parseInt(normalizarHoraInput(it.horaPub).split(':')[0], 10);
+                    const items = (mapDia[ymd] || []).filter(ev => {
+                        const hh = Math.floor(ev.startMin / 60);
                         return hh >= bl.minH && hh <= bl.maxH;
-                    }).sort((a, b) => normalizarHoraInput(a.horaPub).localeCompare(normalizarHoraInput(b.horaPub)));
+                    });
 
-                    const cards = items.map(it => {
-                        const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
-                        const cls = tipoStyle[it.tipoActividad || 'PUBLICACION'] || tipoStyle['PUBLICACION'];
-                        return `<div onclick="event.stopPropagation(); abrirModalActividad('${it.id}')" class="cursor-pointer p-2 rounded-xl border ${cls} mb-1.5 text-left hover:shadow-xs transition-shadow">
-                            <div class="flex justify-between items-center text-[9.5px] font-extrabold">
-                                <span>${formatearHoraBonita(it.horaPub)}</span>
-                                <span class="uppercase opacity-75">${(it.tipoActividad || 'PUB').slice(0,4)}</span>
+                    // Tarjetas compactas y específicas (hora + marca/tipo + pieza + acción corta en 1 línea; clic para ver todo)
+                    const cards = items.map(ev => {
+                        const isLive = (ymd === hoyStr && nowMin >= ev.startMin && nowMin < ev.endMin);
+                        const faltanMin = isLive ? Math.max(1, ev.endMin - nowMin) : 0;
+                        const statusPill = ev.hayCruce
+                            ? `<span class="px-1 rounded bg-rose-600 text-white text-[8px] font-black shrink-0">CRUCE</span>`
+                            : (isLive ? `<span class="px-1 rounded bg-emerald-600 text-white text-[8px] font-black shrink-0">${faltanMin}m</span>` : '');
+
+                        if (ev.source === 'META_UP') {
+                            const isVal = ev.responsable === 'Valeria';
+                            const boxCls = isVal
+                                ? 'bg-fuchsia-50/80 border-fuchsia-200 text-fuchsia-950'
+                                : 'bg-indigo-50/80 border-indigo-200 text-indigo-950';
+                            const dotCls = isVal ? 'bg-fuchsia-500' : 'bg-indigo-600';
+                            const pieza = ev.raw.video || 'Edición';
+                            const accion = ev.detalle || (isVal ? 'Revisión' : 'Edición');
+                            return `<div onclick="event.stopPropagation(); abrirModalDetalleMetaUp('${ev.id}')" title="${ev.bloqueLabel} · ${ev.subtitulo} (${ev.responsable}) · ${pieza} — ${accion}" class="cursor-pointer px-2 py-1.5 rounded-lg border ${boxCls} ${isLive ? 'ring-2 ring-emerald-500' : ''} mb-1 text-left hover:shadow-xs transition-shadow">
+                                <div class="flex items-center justify-between gap-1 text-[9px] leading-none">
+                                    <span class="font-extrabold flex items-center gap-1 min-w-0 truncate"><span class="w-1.5 h-1.5 rounded-full ${dotCls} shrink-0"></span>${ev.bloqueLabel}</span>
+                                    ${statusPill || `<span class="font-bold opacity-75 truncate max-w-[54px]">${ev.subtitulo}</span>`}
+                                </div>
+                                <p class="text-[10.5px] font-bold leading-tight truncate mt-1">${pieza}</p>
+                                <p class="text-[9.5px] opacity-75 leading-tight truncate mt-0.5">${isVal ? 'Rev: ' : ''}${accion}</p>
+                            </div>`;
+                        }
+
+                        if (ev.source === 'MEET') {
+                            return `<div onclick="event.stopPropagation(); ${ev.detalle ? `window.open('${ev.detalle}','_blank')` : ''}" title="${ev.bloqueLabel} · Meet: ${ev.titulo} (${ev.subtitulo})" class="cursor-pointer px-2 py-1.5 rounded-lg border bg-blue-50/90 border-blue-200 text-blue-950 ${isLive ? 'ring-2 ring-emerald-500' : ''} mb-1 text-left hover:shadow-xs transition-shadow">
+                                <div class="flex items-center justify-between gap-1 text-[9px] leading-none">
+                                    <span class="font-extrabold flex items-center gap-1 truncate"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0"></span>${ev.bloqueLabel}</span>
+                                    ${statusPill || '<span class="font-bold text-blue-700 shrink-0">Meet</span>'}
+                                </div>
+                                <p class="text-[10.5px] font-bold leading-tight truncate mt-1">${ev.titulo}</p>
+                                <p class="text-[9.5px] opacity-75 leading-tight truncate mt-0.5">${ev.subtitulo}</p>
+                            </div>`;
+                        }
+
+                        const st = tipoStyle[ev.tipoTag || 'PUBLICACION'] || tipoStyle['PUBLICACION'];
+                        return `<div onclick="event.stopPropagation(); abrirModalActividad('${ev.id}')" title="${ev.bloqueLabel} · ${ev.subtitulo} · ${ev.titulo}" class="cursor-pointer px-2 py-1.5 rounded-lg border ${st.box} ${isLive ? 'ring-2 ring-emerald-500' : ''} mb-1 text-left hover:shadow-xs transition-shadow">
+                            <div class="flex items-center justify-between gap-1 text-[9px] leading-none">
+                                <span class="font-extrabold flex items-center gap-1 truncate"><span class="w-1.5 h-1.5 rounded-full ${st.dot} shrink-0"></span>${ev.bloqueLabel}</span>
+                                ${statusPill || `<span class="font-bold opacity-75 shrink-0">${st.lbl}</span>`}
                             </div>
-                            <p class="text-[11px] font-bold leading-snug mt-0.5 line-clamp-2">${it.tema}</p>
-                            <p class="text-[9.5px] opacity-80 truncate mt-0.5">${cli ? cli.empresa : 'Cliente'}</p>
+                            <p class="text-[10.5px] font-bold leading-tight truncate mt-1">${ev.titulo}</p>
+                            <p class="text-[9.5px] opacity-75 leading-tight truncate mt-0.5">${ev.subtitulo}${ev.detalle ? ' · ' + ev.detalle : ''}</p>
                         </div>`;
                     }).join('');
 
-                    return `<td onclick="abrirModalActividad(null, 'PUBLICACION', '${ymd}', '${bl.defaultHora}')" class="align-top p-2 border-l border-b border-[#EFE9E5] min-h-[110px] hover:bg-rose-50/40 cursor-pointer transition-colors">
-                        ${cards || '<div class="h-16 flex items-center justify-center text-[10px] text-stone-300 hover:text-rose-400 font-semibold">+ Agendar</div>'}
+                    return `<td onclick="abrirModalActividad(null, 'PUBLICACION', '${ymd}', '${bl.defaultHora}')" class="align-top p-1.5 border-l border-b border-[#EFE9E5] hover:bg-rose-50/35 cursor-pointer transition-colors">
+                        ${cards || '<div class="h-12 flex items-center justify-center text-[10px] text-stone-300 hover:text-rose-400 font-semibold">+</div>'}
                     </td>`;
                 }).join('');
 
                 return `<tr class="${bl.bg}">
-                    <td class="p-3 border-b border-[#EFE9E5] align-top bg-white">
-                        <p class="font-display font-extrabold text-xs text-stone-900">${bl.label}</p>
-                        <p class="text-[10px] text-stone-400 font-medium mt-0.5">${bl.rango}</p>
+                    <td class="p-2 border-b border-[#EFE9E5] align-top bg-white">
+                        <p class="font-display font-extrabold text-[11px] text-stone-900">${bl.label}</p>
+                        <p class="text-[9.5px] text-stone-400 font-medium mt-0.5">${bl.rango}</p>
                     </td>
                     ${cells}
                 </tr>`;
@@ -2633,21 +3050,25 @@
                 const inMonth = d.getMonth() === month;
                 const isHoy = ymd === hoyStr;
 
-                const dayItems = globalCronograma.filter(it => {
-                    if (it.fechaPub !== ymd) return false;
-                    if (cliFiltro !== 'ALL' && String(it.idCliente) !== String(cliFiltro)) return false;
-                    return true;
-                }).sort((a, b) => normalizarHoraInput(a.horaPub).localeCompare(normalizarHoraInput(b.horaPub)));
+                const dayEvents = obtenerEventosUnificadosDia_(ymd, cliFiltro);
 
-                const badges = dayItems.map(it => {
-                    const cls = colorDot[it.tipoActividad || 'PUBLICACION'] || colorDot['PUBLICACION'];
-                    return `<div onclick="event.stopPropagation(); abrirModalActividad('${it.id}')" class="cursor-pointer px-1.5 py-1 rounded-lg border text-[10px] font-bold truncate mb-1 ${cls}" title="${it.tema}">${formatearHoraBonita(it.horaPub)} · ${it.tema}</div>`;
+                const badges = dayEvents.map(ev => {
+                    if (ev.source === 'META_UP') {
+                        const isVal = ev.responsable === 'Valeria';
+                        const cls = isVal ? 'bg-fuchsia-50 text-fuchsia-900 border-fuchsia-200' : 'bg-indigo-50 text-indigo-900 border-indigo-200';
+                        return `<div onclick="event.stopPropagation(); abrirModalDetalleMetaUp('${ev.id}')" class="cursor-pointer px-1.5 py-0.5 rounded-md border text-[9.5px] font-bold truncate mb-1 ${cls}" title="${ev.bloqueLabel} · ${ev.subtitulo}: ${ev.titulo} — ${ev.detalle}">${ev.horaInicio} · ${ev.subtitulo}: ${ev.titulo}</div>`;
+                    }
+                    if (ev.source === 'MEET') {
+                        return `<div onclick="event.stopPropagation(); ${ev.detalle ? `window.open('${ev.detalle}','_blank')` : ''}" class="cursor-pointer px-1.5 py-0.5 rounded-md border text-[9.5px] font-bold truncate mb-1 bg-blue-50 text-blue-900 border-blue-200" title="${ev.titulo}">${ev.horaInicio} · Meet: ${ev.titulo}</div>`;
+                    }
+                    const cls = colorDot[ev.tipoTag || 'PUBLICACION'] || colorDot['PUBLICACION'];
+                    return `<div onclick="event.stopPropagation(); abrirModalActividad('${ev.id}')" class="cursor-pointer px-1.5 py-0.5 rounded-md border text-[9.5px] font-bold truncate mb-1 ${cls}" title="${ev.titulo}">${ev.horaInicio} · ${ev.titulo}</div>`;
                 }).join('');
 
                 html += `<div onclick="abrirModalActividad(null, 'PUBLICACION', '${ymd}', '18:00')" class="cal-cell cursor-pointer ${inMonth ? '' : 'cal-cell-muted'}">
                     <div class="flex justify-between items-center mb-1.5">
                         <span class="text-xs font-extrabold ${isHoy ? 'w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center' : ''}">${d.getDate()}</span>
-                        ${dayItems.length ? `<span class="text-[9px] font-bold text-stone-400">${dayItems.length}</span>` : ''}
+                        ${dayEvents.length ? `<span class="text-[9px] font-bold text-stone-400">${dayEvents.length}</span>` : ''}
                     </div>
                     ${badges}
                 </div>`;
@@ -4893,6 +5314,14 @@
             } catch (e) {}
 
             initPWA_Studio();
+
+            // Actualiza el contador de tiempo restante cada 30 segundos
+            if (horLiveInterval) clearInterval(horLiveInterval);
+            horLiveInterval = setInterval(() => {
+                if (currentSession && !document.getElementById('sview-horarios')?.classList.contains('hidden')) {
+                    renderBannerTiempoRealHorario_();
+                }
+            }, 30000);
         });
 
         // =====================================================
