@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MAS Digital — Panel Administrador</title>
-    <meta name="theme-color" content="#0F172A">
+    <meta name="theme-color" content="#FFFFFF">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="MAS Admin">
     <link id="pwa-apple-icon" rel="apple-touch-icon" href="">
     <link id="pwa-favicon" rel="icon" type="image/png" href="">
@@ -69,6 +69,16 @@
         @keyframes modalFadeIn {
             from { transform: translateY(6px) scale(0.985); opacity: 0; }
             to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        /* Barra lateral ocultable en laptop / PC */
+        @media (min-width: 768px) {
+            #admin-sidebar {
+                transition: margin-left 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            #admin-sidebar.md-collapsed {
+                margin-left: -16rem;
+            }
         }
 
         /* Notificaciones Toast */
@@ -163,6 +173,52 @@
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
         }
 
+        /* --- HORARIO SEMANAL GENERAL (EJECUTIVO, NO GENÉRICO) --- */
+        .schedule-scroll-wrap {
+            width: 100%;
+            overflow-x: auto;
+            background: #FFFFFF;
+        }
+        .schedule-grid-min {
+            min-width: 920px;
+        }
+        .schedule-hour-slot {
+            height: 56px;
+            border-bottom: 1px solid #F1F5F9;
+            position: relative;
+        }
+        .schedule-hour-slot:hover {
+            background-color: rgba(248, 250, 252, 0.85);
+        }
+        .schedule-hour-slot .slot-add-hint {
+            opacity: 0;
+            transition: opacity 0.12s ease;
+        }
+        .schedule-hour-slot:hover .slot-add-hint {
+            opacity: 1;
+        }
+        .schedule-block-card {
+            position: absolute;
+            border-radius: 7px;
+            border-width: 1px;
+            border-left-width: 3px;
+            padding: 4px 7px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: box-shadow 0.14s ease, transform 0.12s ease;
+            z-index: 15;
+            font-variant-numeric: tabular-nums;
+        }
+        .schedule-block-card:hover {
+            z-index: 25;
+            box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.14);
+            transform: translateY(-1px);
+        }
+        .schedule-block-active {
+            box-shadow: 0 0 0 1.5px #0F172A, 0 6px 16px -4px rgba(15, 23, 42, 0.18);
+            z-index: 22;
+        }
+
         /* --- FORMATOS DE DOCUMENTO POLÍTICAS A4 --- */
         .a4-page {
             width: 210mm;
@@ -225,8 +281,8 @@
     <div id="toast-container"></div>
 
     <script>
-        // URL DEL BACKEND DE GOOGLE APPS SCRIPT
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbxJKUv9_M_6hrL6fx2oMSrsWHg-smGfoeqOg9Pkmd_nwDHWx2H7kelg7OqGDAOHEhoxrw/exec";
+        // URL DEL BACKEND DE GOOGLE APPS SCRIPT (Pega aquí tu enlace completo terminado en ...AEjIwqpeD8/exec)
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbw0-6mFHVVKzD_Z-yzaA46haLZE4R6q8XiIVn_NVDZIPfnzYCMZSlOSmxTxqKpzjzyltA/exec";
     </script>
 
     <!-- LOADER GLOBAL -->
@@ -341,7 +397,10 @@
                     <span class="font-display font-[900] text-lg text-white tracking-tighter">MAS</span>
                     <span class="font-display font-[600] text-lg text-slate-200 tracking-tighter ml-1">Digital</span>
                 </div>
-                <button onclick="toggleSidebar()" class="md:hidden ml-auto text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+                <button onclick="toggleSidebar()" title="Ocultar barra lateral" class="ml-auto text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition-colors">
+                    <svg class="w-4 h-4 hidden md:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path></svg>
+                    <svg class="w-5 h-5 md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
             </div>
 
             <nav class="flex-1 overflow-y-auto py-5 px-3 space-y-0.5">
@@ -361,7 +420,6 @@
                 <button onclick="switchView('leads')" id="nav-leads" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg> Bandeja Leads</button>
                 <button onclick="switchView('suscripciones')" id="nav-suscripciones" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg> Suscripciones SaaS</button>
                 <button onclick="switchView('contenido')" id="nav-contenido" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> Proyectos Contenido</button>
-                <button onclick="switchView('cronograma')" id="nav-cronograma" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> Cronograma Contenido</button>
                 <button onclick="switchView('reuniones')" id="nav-reuniones" class="w-full text-left px-3 py-2.5 rounded-lg font-medium text-[13px] hover:bg-slate-800/60 hover:text-slate-100 flex items-center gap-3 transition-colors text-slate-400"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg> Reuniones Meet</button>
 
                 <p class="text-[10px] font-semibold uppercase tracking-widest mb-2 px-3 mt-6 text-slate-500">Comercial & Finanzas</p>
@@ -394,7 +452,7 @@
 
             <header class="h-16 bg-white border-b border-slate-200/90 flex items-center px-4 md:px-8 shrink-0 z-30 justify-between w-full">
                 <div class="flex items-center gap-3">
-                    <button class="md:hidden text-slate-600 hover:text-slate-900 p-2 bg-slate-100 rounded-lg" onclick="toggleSidebar()">
+                    <button id="btn-toggle-sidebar" title="Mostrar u ocultar menú lateral" class="text-slate-600 hover:text-slate-900 p-2 bg-slate-100 hover:bg-slate-200/70 border border-slate-200/80 rounded-lg transition-colors" onclick="toggleSidebar()">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                     </button>
                     <h2 id="header-title" class="text-lg md:text-xl font-bold text-slate-900 tracking-tight">Inicio / Resumen</h2>
@@ -413,14 +471,18 @@
 
             <div class="flex-1 overflow-y-auto p-4 md:p-8 relative z-0 w-full" id="main-content">
 
-                <!-- VISTA INICIO: DASHBOARD OPERATIVO -->
+                <!-- VISTA INICIO: DASHBOARD OPERATIVO + HORARIO SEMANAL GENERAL -->
                 <div id="view-inicio" class="max-w-7xl mx-auto">
                     <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-6 gap-4">
                         <div>
                             <h3 class="text-lg font-bold text-slate-900">Resumen Operativo del Mes</h3>
-                            <p class="text-slate-500 text-xs md:text-sm">Indicadores clave de recurrencia, cobranza, proyectos y seguimiento comercial.</p>
+                            <p class="text-slate-500 text-xs md:text-sm">Indicadores clave de recurrencia, cobranza, horario general y seguimiento comercial.</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2.5">
+                            <button onclick="abrirModalCronograma(null, 'VISITA_SISTEMA')" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl font-semibold text-xs md:text-sm transition-colors shadow-xs flex items-center gap-2">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
+                                Agendar en Horario
+                            </button>
                             <button onclick="abrirModalProrrateo()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl font-semibold text-xs md:text-sm transition-colors shadow-xs flex items-center gap-2">
                                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
                                 Calculadora Prorrateo
@@ -472,6 +534,75 @@
                         <a href="estudio.html" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition-colors shrink-0">Abrir Content Studio ↗</a>
                     </div>
 
+                    <!-- ==================== HORARIO SEMANAL GENERAL UNIFICADO ==================== -->
+                    <div class="bg-white border border-slate-200 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.03)] mb-6 overflow-hidden">
+                        <!-- Barra de Estado en Tiempo Real (Etapa Actual y Minutos Restantes) -->
+                        <div id="horario-live-bar" class="px-5 py-3.5 bg-slate-900 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-800">
+                            <div class="flex items-start sm:items-center gap-3 min-w-0">
+                                <span id="horario-live-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 mt-1 sm:mt-0"></span>
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span id="horario-live-tag" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">HORARIO DE HOY</span>
+                                        <span id="horario-live-clock" class="text-xs font-mono font-semibold text-slate-300 tabular-nums">--:--</span>
+                                    </div>
+                                    <p id="horario-live-current" class="text-xs sm:text-sm font-bold text-white truncate mt-0.5">Verificando bloques programados...</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 lg:text-right shrink-0">
+                                <div id="horario-live-countdown-box" class="px-3.5 py-2 rounded-xl bg-slate-800/90 border border-slate-700">
+                                    <p id="horario-live-countdown" class="text-xs font-extrabold text-amber-300 tracking-tight tabular-nums">Sin bloque activo ahora</p>
+                                    <p id="horario-live-next" class="text-[11px] text-slate-300 mt-0.5 max-w-xs truncate">Puedes hacer clic en cualquier hora libre para agendar.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Barra de Controles de Semana y Filtros de Origen (Sin filtros de responsables) -->
+                        <div class="px-5 py-4 border-b border-slate-200 bg-slate-50/60 flex flex-col xl:flex-row xl:items-center justify-between gap-3.5">
+                            <div>
+                                <div class="flex items-center gap-2.5 flex-wrap">
+                                    <h4 class="font-bold text-sm md:text-base text-slate-900">Horario Semanal General</h4>
+                                    <span id="horario-week-summary" class="text-[11px] font-semibold text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md tabular-nums">0 bloques · 0h ocupadas</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">Tiempo ocupado unificado: Meta UP, Content Studio, visitas a empresas/sistemas y reuniones Meet.</p>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <!-- Selector de Categoría (Sin filtro de responsables) -->
+                                <div class="flex flex-wrap items-center gap-1 bg-white border border-slate-200 rounded-xl p-1">
+                                    <button type="button" onclick="setFiltroCategoriaHorario('ALL')" id="hcat-ALL" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white transition-colors">Todo</button>
+                                    <button type="button" onclick="setFiltroCategoriaHorario('META_UP')" id="hcat-META_UP" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-600"></span>Meta UP</button>
+                                    <button type="button" onclick="setFiltroCategoriaHorario('STUDIO')" id="hcat-STUDIO" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-600"></span>Studio</button>
+                                    <button type="button" onclick="setFiltroCategoriaHorario('GRABACION')" id="hcat-GRABACION" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-orange-500"></span>Grabaciones</button>
+                                    <button type="button" onclick="setFiltroCategoriaHorario('VISITA')" id="hcat-VISITA" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-teal-600"></span>Visitas / Sistemas</button>
+                                    <button type="button" onclick="setFiltroCategoriaHorario('MEET')" id="hcat-MEET" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-600"></span>Meet</button>
+                                </div>
+
+                                <!-- Navegación Semanal -->
+                                <div class="flex items-center bg-white border border-slate-200 rounded-xl overflow-hidden">
+                                    <button type="button" onclick="cambiarSemanaHorario(-1)" title="Semana anterior" class="px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 text-xs font-bold border-r border-slate-200 transition-colors">←</button>
+                                    <button type="button" onclick="cambiarSemanaHorario(0)" class="px-2.5 py-1.5 text-slate-700 hover:bg-slate-100 text-[11px] font-bold border-r border-slate-200 transition-colors">Hoy</button>
+                                    <span id="horario-week-label" class="px-3 py-1.5 text-[11px] font-bold text-slate-800 tabular-nums whitespace-nowrap">--</span>
+                                    <button type="button" onclick="cambiarSemanaHorario(1)" title="Semana siguiente" class="px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 text-xs font-bold border-l border-slate-200 transition-colors">→</button>
+                                </div>
+
+                                <button type="button" onclick="abrirModalCronograma()" class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl transition-colors flex items-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.3"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
+                                    Nuevo Bloque
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Grilla Semanal de Horas (Lunes a Domingo) -->
+                        <div class="schedule-scroll-wrap">
+                            <div class="schedule-grid-min">
+                                <!-- Cabecera de Días -->
+                                <div id="horario-days-header" class="grid border-b border-slate-200 bg-slate-50/90" style="grid-template-columns: 64px repeat(7, minmax(0, 1fr));"></div>
+                                <!-- Cuerpo de Horas y Bloques -->
+                                <div id="horario-grid-body" class="grid relative bg-white" style="grid-template-columns: 64px repeat(7, minmax(0, 1fr));"></div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Listas Rápidas de Acción -->
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
                         <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
@@ -499,7 +630,7 @@
                                     <h4 class="font-bold text-sm text-slate-900">Días de Publicación (7 días)</h4>
                                     <p class="text-[11px] text-slate-400">Contenido programado para publicar</p>
                                 </div>
-                                <button onclick="switchView('cronograma')" class="text-xs font-semibold text-blue-600 hover:underline">Cronograma</button>
+                                <button onclick="abrirModalCronograma(null, 'PUBLICACION')" class="text-xs font-semibold text-blue-600 hover:underline">+ Agendar</button>
                             </div>
                             <div id="dash-list-publicar" class="space-y-2.5"></div>
                         </div>
@@ -612,116 +743,6 @@
                         <button onclick="abrirModalContenido()" class="w-full md:w-auto bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-sm flex items-center justify-center gap-2 shrink-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path d="M12 4v16m8-8H4"></path></svg> Nuevo Proyecto</button>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="contenido-grid"></div>
-                </div>
-
-                <!-- VISTA 2.6: CRONOGRAMA DE CONTENIDO (PARRILLA SEMANAL / MENSUAL + PDF) -->
-                <div id="view-cronograma" class="hidden max-w-7xl mx-auto">
-                    <div class="flex flex-col lg:flex-row justify-between lg:items-center mb-6 gap-4">
-                        <div>
-                            <p class="text-slate-500 text-xs md:text-sm">Planifica fechas de publicación, formatos y copys por cliente, y exporta la parrilla oficial en PDF.</p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <button onclick="abrirModalCronograma()" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-sm flex items-center gap-2">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path d="M12 4v16m8-8H4"></path></svg>
-                                Nueva Publicación
-                            </button>
-                            <button onclick="exportarCronogramaPDF()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-sm flex items-center gap-2">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                                Exportar PDF
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Barra de Filtros del Cronograma -->
-                    <div class="bg-white border border-slate-200 rounded-2xl p-4 md:p-5 mb-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 items-end">
-                            <div>
-                                <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Cliente (CRM)</label>
-                                <select id="cro-filtro-cliente" onchange="onCambioFiltroClienteCrono()" class="ui-input text-xs font-semibold">
-                                    <option value="ALL">Todos los clientes</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Proyecto / Plan</label>
-                                <select id="cro-filtro-proyecto" onchange="renderCronograma()" class="ui-input text-xs font-medium">
-                                    <option value="ALL">Todos los proyectos</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Actividad</label>
-                                <select id="cro-filtro-tipo" onchange="renderCronograma()" class="ui-input text-xs font-semibold">
-                                    <option value="ALL">Todas las actividades</option>
-                                    <option value="PUBLICACION">Publicaciones</option>
-                                    <option value="GRABACION">Grabaciones / Rodaje</option>
-                                    <option value="VISITA">Visitas al Cliente</option>
-                                    <option value="REUNION_CREATIVA">Planificación</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Tipo de Vista</label>
-                                <select id="cro-filtro-modo" onchange="toggleModoCronograma()" class="ui-input text-xs font-semibold">
-                                    <option value="MENSUAL">Cronograma Mensual</option>
-                                    <option value="SEMANAL">Cronograma Semanal</option>
-                                </select>
-                            </div>
-                            <div id="cro-wrap-mensual">
-                                <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Mes y Año</label>
-                                <input type="month" id="cro-filtro-mes" onchange="renderCronograma()" class="ui-input text-xs font-semibold">
-                            </div>
-                            <div id="cro-wrap-semanal" class="hidden">
-                                <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Semana desde (7 días)</label>
-                                <input type="date" id="cro-filtro-semana" onchange="renderCronograma()" class="ui-input text-xs font-semibold">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Estado</label>
-                                <select id="cro-filtro-estado" onchange="renderCronograma()" class="ui-input text-xs font-medium">
-                                    <option value="ALL">Todos los estados</option>
-                                    <option value="BORRADOR">Borrador</option>
-                                    <option value="EN_DISENO">En Diseño</option>
-                                    <option value="EN_REVISION">En Revisión</option>
-                                    <option value="APROBADO">Aprobado</option>
-                                    <option value="PUBLICADO">Publicado</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- KPIs del Cronograma -->
-                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                        <div class="bg-white border border-slate-200 p-4 rounded-xl">
-                            <p class="text-xs font-medium text-slate-500">Total Contenidos</p>
-                            <p class="text-2xl font-bold text-slate-900 mt-1" id="cro-kpi-total">0</p>
-                        </div>
-                        <div class="bg-white border border-slate-200 p-4 rounded-xl">
-                            <p class="text-xs font-medium text-slate-500">Posts / Carruseles</p>
-                            <p class="text-2xl font-bold text-blue-600 mt-1" id="cro-kpi-posts">0</p>
-                        </div>
-                        <div class="bg-white border border-slate-200 p-4 rounded-xl">
-                            <p class="text-xs font-medium text-slate-500">Reels / Videos</p>
-                            <p class="text-2xl font-bold text-purple-600 mt-1" id="cro-kpi-reels">0</p>
-                        </div>
-                        <div class="bg-white border border-slate-200 p-4 rounded-xl">
-                            <p class="text-xs font-medium text-slate-500">Aprobados / Publicados</p>
-                            <p class="text-2xl font-bold text-emerald-600 mt-1" id="cro-kpi-listos">0</p>
-                        </div>
-                    </div>
-
-                    <!-- Tabla de Parrilla de Contenido -->
-                    <div class="modern-table-container">
-                        <table class="modern-table">
-                            <thead>
-                                <tr>
-                                    <th class="w-[14%]">Fecha & Hora</th>
-                                    <th class="w-[18%]">Cliente & Red</th>
-                                    <th class="w-[12%]">Formato</th>
-                                    <th class="w-[32%]">Tema & Copy / Indicaciones</th>
-                                    <th class="w-[14%] text-center">Estado</th>
-                                    <th class="w-[10%] text-center">Acciones</th>
-                                </tr>
-                            </thead>
-                            <tbody id="cronograma-body"></tbody>
-                        </table>
-                    </div>
                 </div>
 
                 <!-- VISTA 2.7: REUNIONES GOOGLE MEET -->
@@ -1518,6 +1539,55 @@
         </main>
     </div>
 
+    <!-- MODAL DETALLE COMPLETO DE BLOQUE DEL HORARIO SEMANAL -->
+    <div id="modal-detalle-bloque" class="fixed inset-0 bg-slate-900/55 backdrop-blur-[2px] z-[380] hidden items-center justify-center p-4">
+        <div class="bg-white p-6 md:p-7 rounded-2xl w-full max-w-lg shadow-2xl modal-enter border border-slate-200 relative max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3 mb-4 pb-3.5 border-b border-slate-100">
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span id="mdet-badge-cat" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded border">STUDIO</span>
+                        <span id="mdet-badge-estado" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-700">PROGRAMADO</span>
+                    </div>
+                    <h3 id="mdet-titulo" class="font-bold text-lg text-slate-900 leading-snug">Actividad</h3>
+                    <p id="mdet-cliente" class="text-xs font-semibold text-blue-700 mt-0.5">Cliente</p>
+                </div>
+                <button onclick="cerrarModal('modal-detalle-bloque')" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg bg-slate-50 border border-slate-200 shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Estado de Tiempo Real del Bloque -->
+            <div id="mdet-live-alert" class="hidden mb-4 px-3.5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold flex items-center justify-between gap-2">
+                <span id="mdet-live-txt">En curso</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-xs">
+                <div>
+                    <span class="text-[10px] font-semibold text-slate-400 uppercase block">Fecha</span>
+                    <strong id="mdet-fecha" class="text-slate-900 tabular-nums">—</strong>
+                </div>
+                <div>
+                    <span class="text-[10px] font-semibold text-slate-400 uppercase block">Horario</span>
+                    <strong id="mdet-horario" class="text-slate-900 tabular-nums">—</strong>
+                </div>
+                <div>
+                    <span class="text-[10px] font-semibold text-slate-400 uppercase block">Duración</span>
+                    <strong id="mdet-duracion" class="text-slate-900 tabular-nums">—</strong>
+                </div>
+            </div>
+
+            <div id="mdet-extra-meta" class="space-y-2.5 mb-5 text-xs text-slate-700"></div>
+
+            <div id="mdet-notas-wrap" class="hidden mb-5">
+                <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Detalle / Indicaciones / Copy</p>
+                <div id="mdet-notas" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed whitespace-pre-line"></div>
+            </div>
+
+            <div id="mdet-actions" class="flex flex-wrap items-center justify-between gap-2 pt-3.5 border-t border-slate-100"></div>
+        </div>
+    </div>
+
     <!-- MODAL CRM / FICHA CLIENTE -->
     <div id="modal-crm" class="fixed inset-0 bg-slate-900/55 backdrop-blur-[2px] z-[300] hidden items-center justify-center p-4">
         <div class="bg-white p-6 md:p-7 rounded-2xl w-full max-w-lg shadow-2xl modal-enter border border-slate-200 relative max-h-[90vh] overflow-y-auto">
@@ -1766,25 +1836,28 @@
         </div>
     </div>
 
-    <!-- MODAL ITEM DE CRONOGRAMA DE CONTENIDO -->
-    <div id="modal-cronograma" class="fixed inset-0 bg-slate-900/55 backdrop-blur-[2px] z-[300] hidden items-center justify-center p-4">
+    <!-- MODAL PROGRAMAR ACTIVIDAD / BLOQUE DE HORARIO GENERAL -->
+    <div id="modal-cronograma" class="fixed inset-0 bg-slate-900/55 backdrop-blur-[2px] z-[390] hidden items-center justify-center p-4">
         <div class="bg-white p-6 md:p-7 rounded-2xl w-full max-w-lg shadow-2xl modal-enter border border-slate-200 relative max-h-[90vh] overflow-y-auto">
-            <h3 class="font-bold text-lg text-slate-900">Programar Actividad de Contenido</h3>
-            <p class="text-xs text-slate-500 mt-0.5 mb-5 pb-4 border-b border-slate-100">Registra publicaciones, días de grabación o visitas al cliente y sincronízalos con tu Google Calendar.</p>
+            <h3 class="font-bold text-lg text-slate-900">Programar Bloque en Horario General</h3>
+            <p class="text-xs text-slate-500 mt-0.5 mb-5 pb-4 border-b border-slate-100">Registra bloques de Meta UP, actividades de Content Studio, grabaciones, visitas de sistemas/empresas o publicaciones y sincronízalos con tu Google Calendar.</p>
             <input type="hidden" id="mcro-id">
             <div class="space-y-4 mb-6">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Tipo de Actividad</label>
                         <select id="mcro-tipo" onchange="onCambioTipoCronoModal()" class="ui-input font-semibold">
-                            <option value="PUBLICACION">Publicación en Redes</option>
+                            <option value="VISITA_SISTEMA">Visita Empresa / Sistema SaaS</option>
+                            <option value="STUDIO">Producción Content Studio (Video/Diseño)</option>
+                            <option value="META_UP">Bloque Meta UP (Externo)</option>
                             <option value="GRABACION">Día de Grabación / Rodaje</option>
                             <option value="VISITA">Visita Presencial al Cliente</option>
+                            <option value="PUBLICACION">Publicación en Redes</option>
                             <option value="REUNION_CREATIVA">Planificación Creativa</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Cliente (CRM)</label>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Cliente / Cuenta</label>
                         <select id="mcro-cliente" onchange="llenarProyectosModalCrono()" class="ui-input font-medium"></select>
                     </div>
                 </div>
@@ -1795,23 +1868,29 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Ubicación / Dirección (Para Visita o Grabación)</label>
-                        <input type="text" id="mcro-ubicacion" class="ui-input text-xs" placeholder="Ej. Local del cliente / Consultorio">
+                        <input type="text" id="mcro-ubicacion" class="ui-input text-xs" placeholder="Ej. Empresa del cliente / Consultorio / Oficina">
                     </div>
                 </div>
-                <div class="grid grid-cols-2 gap-3.5">
+                <div class="grid grid-cols-3 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Fecha Programada</label>
-                        <input type="date" id="mcro-fecha" class="ui-input font-medium">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Fecha</label>
+                        <input type="date" id="mcro-fecha" class="ui-input font-medium text-xs">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Hora</label>
-                        <input type="time" id="mcro-hora" class="ui-input" value="18:00">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Hora Inicio</label>
+                        <input type="time" id="mcro-hora" onchange="ajustarHoraFinSugerida()" class="ui-input text-xs" value="10:00">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Hora Fin</label>
+                        <input type="time" id="mcro-hora-fin" class="ui-input text-xs" value="11:00">
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Red Social</label>
-                        <select id="mcro-red" class="ui-input font-medium">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Canal / Área</label>
+                        <select id="mcro-red" class="ui-input font-medium text-xs">
+                            <option value="Presencial / Campo">Presencial / Campo</option>
+                            <option value="Producción Interna">Producción Interna</option>
                             <option value="Instagram / Facebook">Instagram / Facebook</option>
                             <option value="Instagram">Instagram</option>
                             <option value="Facebook">Facebook</option>
@@ -1819,15 +1898,15 @@
                             <option value="Instagram / TikTok">Instagram / TikTok</option>
                             <option value="Google Maps">Google Maps</option>
                             <option value="LinkedIn">LinkedIn</option>
-                            <option value="Presencial / Campo">Presencial / Campo</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Formato</label>
-                        <select id="mcro-formato" class="ui-input font-medium">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Formato / Etapa</label>
+                        <select id="mcro-formato" class="ui-input font-medium text-xs">
+                            <option value="Visita Sistema / Demo">Visita Sistema / Demo</option>
+                            <option value="Reel / Video">Reel / Video</option>
                             <option value="Post Gráfico">Post Gráfico</option>
                             <option value="Carrusel">Carrusel</option>
-                            <option value="Reel / Video">Reel / Video</option>
                             <option value="Historia (Story)">Historia (Story)</option>
                             <option value="Portada / Banner">Portada / Banner</option>
                             <option value="Sesión de Grabación">Sesión de Grabación</option>
@@ -1836,34 +1915,34 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Estado</label>
-                        <select id="mcro-estado" class="ui-input font-semibold">
-                            <option value="BORRADOR">Borrador</option>
-                            <option value="EN_DISENO">En Diseño</option>
+                        <select id="mcro-estado" class="ui-input font-semibold text-xs">
+                            <option value="BORRADOR">Programado / Pendiente</option>
+                            <option value="EN_DISENO">En Ejecución</option>
                             <option value="EN_REVISION">En Revisión</option>
                             <option value="APROBADO">Aprobado</option>
-                            <option value="PUBLICADO">Publicado</option>
+                            <option value="PUBLICADO">Completado</option>
                         </select>
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Tema / Título</label>
-                    <input type="text" id="mcro-tema" class="ui-input font-semibold" placeholder="Ej. Grabación de 4 Reels en consultorio / Post preventivo">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Tema / Actividad</label>
+                    <input type="text" id="mcro-tema" class="ui-input font-semibold" placeholder="Ej. Visita implementación sistema POS / Edición video Reel">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Copy / Guion / Indicaciones</label>
-                    <textarea id="mcro-copy" class="ui-input h-20" placeholder="Escribe el enfoque del texto, lista de tomas o notas de la visita..."></textarea>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Notas / Indicaciones / Copy</label>
+                    <textarea id="mcro-copy" class="ui-input h-20" placeholder="Detalla requerimientos del sistema, objetivos de la visita, guion o notas..."></textarea>
                 </div>
                 <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5">
                     <label class="flex items-center gap-2.5 text-xs font-semibold text-blue-900 cursor-pointer">
                         <input type="checkbox" id="mcro-agendar-calendar" checked class="w-4 h-4 rounded text-blue-600">
                         Sincronizar con mi Google Calendar (con recordatorios automáticos)
                     </label>
-                    <p class="text-[11px] text-blue-700/80 mt-1">Para grabaciones y visitas crea alerta 1 día antes y 1 hora antes; para publicaciones avisa 30 min antes.</p>
+                    <p class="text-[11px] text-blue-700/80 mt-1">Bloquea este horario en tu Google Calendar para evitar cruces con otras citas o visitas.</p>
                 </div>
             </div>
             <div class="flex justify-end gap-2.5 pt-3 border-t border-slate-100">
                 <button onclick="cerrarModal('modal-cronograma')" class="px-4 py-2.5 bg-white hover:bg-slate-50 border border-slate-200 transition-colors text-slate-700 font-semibold rounded-xl text-sm">Cancelar</button>
-                <button id="btn-save-cro" onclick="guardarItemCronograma()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 transition-colors text-white font-semibold rounded-xl text-sm shadow-xs">Guardar en Cronograma</button>
+                <button id="btn-save-cro" onclick="guardarItemCronograma()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 transition-colors text-white font-semibold rounded-xl text-sm shadow-xs">Guardar en Horario</button>
             </div>
         </div>
     </div>
@@ -2085,87 +2164,14 @@
         </div>
     </div>
 
-    <!-- PDF TEMPLATE CRONOGRAMA DE CONTENIDO (CORPORATIVO CON LOGO Y COLORES DE MARCA) -->
-    <div id="pdf-cronograma-wrapper" class="fixed top-0 left-0 w-[960px] bg-white text-slate-900 font-sans z-[-9999] opacity-0 pointer-events-none">
-        <div id="pdf-cronograma-content" class="w-[960px] p-9 bg-white relative flex flex-col justify-between" style="box-sizing: border-box;">
-            <!-- Barra degradada superior -->
-            <div class="w-full h-2.5 rounded-full mb-6" style="background: linear-gradient(90deg, #2563EB 0%, #7C3AED 45%, #DB2777 80%, #EA580C 100%);"></div>
-
-            <!-- Cabecera Corporativa -->
-            <div class="flex justify-between items-center border-b border-slate-200 pb-5 mb-6">
-                <div class="flex items-center gap-3.5">
-                    <img id="pdf-crono-logo-img" src="" width="82" height="44" alt="MAS Digital Logo" style="display: block; width: 82px; height: 44px; object-fit: contain;">
-                    <div>
-                        <div class="flex items-baseline leading-none">
-                            <span style="font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 24px; color: #0f172a; letter-spacing: -1px;">MAS</span>
-                            <span style="font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; color: #0f172a; letter-spacing: -1px; margin-left: 4px;">Digital</span>
-                            <span style="display: inline-block; width: 6px; height: 6px; background-color: #EA580C; border-radius: 50%; margin-left: 3px;"></span>
-                        </div>
-                        <p class="text-[10px] text-slate-500 font-semibold uppercase tracking-widest mt-1">Content Studio · Planificación Estratégica</p>
-                    </div>
-                </div>
-                <div class="text-right">
-                    <span id="pdf-crono-badge-tipo" class="bg-slate-900 text-white px-3.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-widest inline-block mb-1">CRONOGRAMA MENSUAL</span>
-                    <p class="text-xs font-bold text-blue-600" id="pdf-crono-periodo">Diciembre 2026</p>
-                </div>
-            </div>
-
-            <!-- Tarjeta Resumen Cliente y Métricas -->
-            <div class="grid grid-cols-12 gap-4 mb-6">
-                <div class="col-span-7 bg-slate-50 border border-slate-200 rounded-xl p-4">
-                    <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">Cliente / Marca</p>
-                    <h2 class="text-lg font-extrabold text-slate-900" id="pdf-crono-cliente">Todos los clientes</h2>
-                    <p class="text-xs text-slate-500 font-medium mt-0.5" id="pdf-crono-proyecto">Plan de Gestión de Contenido Digital</p>
-                </div>
-                <div class="col-span-5 grid grid-cols-3 gap-2.5">
-                    <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-3 text-center flex flex-col justify-center">
-                        <p class="text-lg font-black text-blue-700 leading-none" id="pdf-crono-stat-total">0</p>
-                        <p class="text-[9px] font-bold text-blue-900/70 uppercase mt-1">Total Piezas</p>
-                    </div>
-                    <div class="bg-purple-50/70 border border-purple-100 rounded-xl p-3 text-center flex flex-col justify-center">
-                        <p class="text-lg font-black text-purple-700 leading-none" id="pdf-crono-stat-posts">0</p>
-                        <p class="text-[9px] font-bold text-purple-900/70 uppercase mt-1">Gráficos</p>
-                    </div>
-                    <div class="bg-pink-50/70 border border-pink-100 rounded-xl p-3 text-center flex flex-col justify-center">
-                        <p class="text-lg font-black text-pink-700 leading-none" id="pdf-crono-stat-reels">0</p>
-                        <p class="text-[9px] font-bold text-pink-900/70 uppercase mt-1">Videos/Reels</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tabla del Cronograma -->
-            <div class="border border-slate-200 rounded-xl overflow-hidden mb-6">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr style="background-color: #0F172A; color: #FFFFFF;">
-                            <th class="py-3 px-3.5 text-[10px] font-bold uppercase tracking-wider w-[14%]">Fecha / Hora</th>
-                            <th class="py-3 px-3.5 text-[10px] font-bold uppercase tracking-wider w-[16%]">Red Social</th>
-                            <th class="py-3 px-3.5 text-[10px] font-bold uppercase tracking-wider w-[13%]">Formato</th>
-                            <th class="py-3 px-3.5 text-[10px] font-bold uppercase tracking-wider w-[44%]">Tema y Enfoque / Copy</th>
-                            <th class="py-3 px-3.5 text-[10px] font-bold uppercase tracking-wider w-[13%] text-center">Estado</th>
-                        </tr>
-                    </thead>
-                    <tbody id="pdf-crono-tbody"></tbody>
-                </table>
-            </div>
-
-            <!-- Footer Corporativo -->
-            <div class="border-t border-slate-200 pt-3.5 flex justify-between items-center text-[10px] text-slate-500 font-semibold">
-                <span>MAS Digital Perú · bit.ly/masdigitalpe</span>
-                <span id="pdf-crono-fecha-gen">Emitido el 05/12/2026</span>
-                <span id="pdf-crono-contacto">+51 929 389 268</span>
-            </div>
-        </div>
-    </div>
-
     <!-- MODAL INSTALACIÓN APP PWA (CELULAR, TABLET Y LAPTOP) -->
     <div id="modal-pwa-install" class="fixed inset-0 bg-slate-900/55 backdrop-blur-[2px] z-[9998] hidden items-center justify-center p-4">
         <div class="bg-white p-6 rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 modal-enter">
             <div class="flex items-center gap-3.5 mb-4 pb-3 border-b border-slate-100">
-                <img id="pwa-modal-icon" src="" alt="MAS Admin" class="w-12 h-12 rounded-xl shadow-xs border border-slate-200">
+                <img id="pwa-modal-icon" src="" alt="MAS Admin" class="w-12 h-12 rounded-xl shadow-xs border border-slate-200 bg-white">
                 <div>
                     <h3 class="font-display font-extrabold text-base text-slate-900">Instalar MAS Admin</h3>
-                    <p class="text-xs text-slate-500">Ábrelo como app con el logo oficial m+ en tu pantalla de inicio.</p>
+                    <p class="text-xs text-slate-500">Ábrelo como app con el logo oficial m+ sobre fondo blanco en tu pantalla de inicio.</p>
                 </div>
             </div>
             <div class="space-y-3 text-xs text-slate-600 mb-5">
@@ -2203,8 +2209,15 @@
         let globalServicios = [];
         let globalReuniones = [];
         let globalCronograma = [];
+        let globalExtrasHorario = [];
         let globalBriefs = [];
         let dataPromo = { activa: false, nombre: '', descuento: 0, wsp: '51929389268', email: 'hola@masdigital.pe', fb: '', ig: '' };
+
+        // Estado del Horario Semanal General en Inicio
+        let horarioWeekOffset = 0;
+        let horarioCategoriaFiltro = 'ALL';
+        let horarioBloquesMap = {};
+        let horarioLiveTimer = null;
 
         // Estado temporal de la imagen de firma para el Cotizador PDF y Logo PNG global para correos
         let firmaBase64Cotizacion = "";
@@ -2260,13 +2273,18 @@
             const side = document.getElementById('admin-sidebar');
             const ov = document.getElementById('sidebar-overlay');
             if (!side) return;
-            const isClosed = side.classList.contains('-translate-x-full');
-            if (isClosed) {
-                side.classList.remove('-translate-x-full');
-                if (ov) ov.classList.remove('hidden');
+            if (window.innerWidth >= 768) {
+                const collapsed = side.classList.toggle('md-collapsed');
+                try { localStorage.setItem('mas_admin_sidebar_collapsed', collapsed ? '1' : '0'); } catch (_) {}
             } else {
-                side.classList.add('-translate-x-full');
-                if (ov) ov.classList.add('hidden');
+                const isClosed = side.classList.contains('-translate-x-full');
+                if (isClosed) {
+                    side.classList.remove('-translate-x-full');
+                    if (ov) ov.classList.remove('hidden');
+                } else {
+                    side.classList.add('-translate-x-full');
+                    if (ov) ov.classList.add('hidden');
+                }
             }
         }
 
@@ -2299,9 +2317,45 @@
             document.body.removeChild(ta);
         }
 
+        function escapeHtmlSafe(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatearFechaISO(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function normalizarFechaISO(val) {
+            if (!val) return '';
+            const raw = String(val).trim();
+            if (/^\d{4}-\d{2}-\d{2}/.test(raw)) {
+                return raw.slice(0, 10);
+            }
+            if (/^\d{1,2}\/\d{1,2}\/\d{4}/.test(raw)) {
+                const parts = raw.split(' ')[0].split('/');
+                const d = String(parseInt(parts[0], 10)).padStart(2, '0');
+                const m = String(parseInt(parts[1], 10)).padStart(2, '0');
+                const y = parts[2];
+                return `${y}-${m}-${d}`;
+            }
+            const parsed = new Date(raw);
+            if (!isNaN(parsed.getTime())) {
+                return formatearFechaISO(parsed);
+            }
+            return '';
+        }
+
         function formatearFechaBonita(fechaStr) {
             if (!fechaStr) return '—';
-            const clean = String(fechaStr).trim().split('T')[0];
+            const clean = normalizarFechaISO(fechaStr) || String(fechaStr).trim().split('T')[0];
             if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
                 const [y, m, d] = clean.split('-');
                 return `${d}/${m}/${y}`;
@@ -2312,12 +2366,40 @@
         function normalizarHoraInput(horaVal) {
             if (!horaVal) return '10:00';
             const str = String(horaVal).trim();
+            if (/^\d{4}-\d{2}-\d{2}T/.test(str)) {
+                const d = new Date(str);
+                if (!isNaN(d.getTime())) {
+                    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+                }
+            }
+            const ampmMatch = str.match(/(\d{1,2}):(\d{2})\s*(AM|PM|a\.?\s*m\.?|p\.?\s*m\.?)/i);
+            if (ampmMatch) {
+                let hh = parseInt(ampmMatch[1], 10);
+                const mm = ampmMatch[2];
+                const isPm = /p/i.test(ampmMatch[3]);
+                if (isPm && hh < 12) hh += 12;
+                if (!isPm && hh === 12) hh = 0;
+                return `${String(hh).padStart(2, '0')}:${mm}`;
+            }
             const m = str.match(/(\d{1,2}):(\d{2})/);
             if (m) {
-                const hh = String(parseInt(m[1], 10)).padStart(2, '0');
-                return `${hh}:${m[2]}`;
+                const hh = Math.min(23, Math.max(0, parseInt(m[1], 10)));
+                return `${String(hh).padStart(2, '0')}:${m[2]}`;
             }
             return '10:00';
+        }
+
+        function minutosDesdeHHMM(hhmm) {
+            const norm = normalizarHoraInput(hhmm);
+            const [h, m] = norm.split(':').map(n => parseInt(n, 10));
+            return (isNaN(h) ? 10 : h) * 60 + (isNaN(m) ? 0 : m);
+        }
+
+        function hhmmDesdeMinutos(totalMin) {
+            const clamped = Math.max(0, Math.min(23 * 60 + 59, Math.round(totalMin)));
+            const h = Math.floor(clamped / 60);
+            const m = clamped % 60;
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
         }
 
         function formatearHoraBonita(horaVal) {
@@ -2334,7 +2416,7 @@
 
         function obtenerPartesFechaCorta(fechaStr) {
             const meses = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
-            const clean = String(fechaStr || '').trim().split('T')[0];
+            const clean = normalizarFechaISO(fechaStr);
             if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
                 const [y, m, d] = clean.split('-');
                 return { dia: d, mes: meses[parseInt(m, 10) - 1] || 'MES' };
@@ -2344,7 +2426,7 @@
 
         function calcularDiasRestantesFecha(fechaStr) {
             if (!fechaStr) return null;
-            const clean = String(fechaStr).trim().split('T')[0];
+            const clean = normalizarFechaISO(fechaStr);
             if (!/^\d{4}-\d{2}-\d{2}$/.test(clean)) return null;
             const [y, m, d] = clean.split('-').map(n => parseInt(n, 10));
             const target = new Date(y, m - 1, d);
@@ -2386,7 +2468,7 @@
                 ctx.beginPath(); ctx.moveTo(229, 13.2); ctx.lineTo(229, 53.2); ctx.moveTo(209, 33.2); ctx.lineTo(249, 33.2); ctx.stroke();
 
                 logoBase64Global = canvas.toDataURL('image/png');
-                ['pdf-logo-img', 'pdf-crono-logo-img', 'con-logo-img'].forEach(id => {
+                ['pdf-logo-img', 'con-logo-img'].forEach(id => {
                     const img = document.getElementById(id);
                     if (img) img.src = logoBase64Global;
                 });
@@ -2493,6 +2575,10 @@
 
         function logout() {
             currentSession = null;
+            if (horarioLiveTimer) {
+                clearInterval(horarioLiveTimer);
+                horarioLiveTimer = null;
+            }
             try { localStorage.removeItem('mas_admin_session'); } catch (_) {}
             document.getElementById('dashboard')?.classList.add('hidden');
             document.getElementById('auth-box')?.classList.remove('hidden');
@@ -2520,6 +2606,12 @@
                 });
             }
 
+            try {
+                if (window.innerWidth >= 768 && localStorage.getItem('mas_admin_sidebar_collapsed') === '1') {
+                    document.getElementById('admin-sidebar')?.classList.add('md-collapsed');
+                }
+            } catch (_) {}
+
             const isSuper = rol === 'SuperAdmin';
             document.getElementById('menu-superadmin')?.classList.toggle('hidden', !isSuper);
             document.getElementById('filtro-sus-vendedor-container')?.classList.toggle('hidden', !isSuper);
@@ -2527,13 +2619,14 @@
 
             setTxTipo('Ingreso');
             inicializarLogoPNGParaPDF();
+            iniciarTemporizadorHorarioEnVivo();
             switchView('inicio');
             cargarDataGlobal();
         }
 
         function switchView(view) {
             const views = [
-                'inicio', 'crm', 'leads', 'suscripciones', 'contenido', 'cronograma',
+                'inicio', 'crm', 'leads', 'suscripciones', 'contenido',
                 'reuniones', 'cotizador', 'contratos', 'politicas', 'finanzas',
                 'productos', 'servicios', 'promo'
             ];
@@ -2543,7 +2636,6 @@
                 leads: 'Bandeja Leads',
                 suscripciones: 'Suscripciones SaaS',
                 contenido: 'Proyectos de Contenido',
-                cronograma: 'Cronograma de Contenido',
                 reuniones: 'Reuniones Google Meet',
                 cotizador: 'Cotizador PDF',
                 contratos: 'Contratos PDF',
@@ -2582,7 +2674,35 @@
             else if (view === 'politicas') renderizarLogosPoliticas();
             else if (view === 'contratos') inicializarVistaContratos();
             else if (view === 'reuniones') inicializarVistaReuniones();
-            else if (view === 'cronograma') inicializarVistaCronograma();
+        }
+
+        function recolectarFuentesExtraHorario(res) {
+            const lista = [];
+            const keys = [
+                { key: 'horario', tag: 'STUDIO' },
+                { key: 'horarioStudio', tag: 'STUDIO' },
+                { key: 'bloques', tag: 'STUDIO' },
+                { key: 'agenda', tag: 'STUDIO' },
+                { key: 'tareasStudio', tag: 'STUDIO' },
+                { key: 'actividadesStudio', tag: 'STUDIO' },
+                { key: 'cronogramaStudio', tag: 'STUDIO' },
+                { key: 'produccion', tag: 'STUDIO' },
+                { key: 'metaup', tag: 'META_UP' },
+                { key: 'metaUp', tag: 'META_UP' },
+                { key: 'externos', tag: 'META_UP' },
+                { key: 'visitas', tag: 'VISITA' },
+                { key: 'visitasSistemas', tag: 'VISITA' }
+            ];
+            keys.forEach(({ key, tag }) => {
+                if (res && Array.isArray(res[key])) {
+                    res[key].forEach(raw => {
+                        if (raw && typeof raw === 'object') {
+                            lista.push({ ...raw, __sourceTag: tag, __sourceKey: key });
+                        }
+                    });
+                }
+            });
+            return lista;
         }
 
         function cargarDataGlobal() {
@@ -2620,6 +2740,7 @@
                 globalServicios = (res.catalogo && Array.isArray(res.catalogo.servicios)) ? res.catalogo.servicios : [];
                 globalReuniones = Array.isArray(res.reuniones) ? res.reuniones : [];
                 globalCronograma = Array.isArray(res.cronograma) ? res.cronograma : [];
+                globalExtrasHorario = recolectarFuentesExtraHorario(res);
                 globalBriefs = Array.isArray(res.briefs) ? res.briefs : [];
                 if (res.promo) dataPromo = res.promo;
 
@@ -2635,7 +2756,6 @@
                 renderPromo();
                 llenarSelectsCotizadorYPoliticas();
                 inicializarVistaReuniones();
-                inicializarVistaCronograma();
                 inicializarVistaContratos();
                 renderDashboardInicio();
             })
@@ -2644,6 +2764,683 @@
                 console.error(err);
                 toast('Error al sincronizar datos con el servidor', true);
             });
+        }
+
+        // =====================================================
+        // MÓDULO: HORARIO SEMANAL GENERAL + INDICADOR EN VIVO
+        // =====================================================
+        function obtenerLunesDeSemana(offsetSemanas = 0) {
+            const now = new Date();
+            const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const day = base.getDay();
+            const diffToMonday = day === 0 ? -6 : 1 - day;
+            base.setDate(base.getDate() + diffToMonday + (offsetSemanas * 7));
+            return base;
+        }
+
+        function resolverIndiceDiaSemana(val) {
+            if (val === undefined || val === null || val === '') return -1;
+            const s = String(val).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const map = {
+                'lunes': 0, 'lun': 0, 'monday': 0,
+                'martes': 1, 'mar': 1, 'tuesday': 1,
+                'miercoles': 2, 'mie': 2, 'mier': 2, 'wednesday': 2,
+                'jueves': 3, 'jue': 3, 'thursday': 3,
+                'viernes': 4, 'vie': 4, 'friday': 4,
+                'sabado': 5, 'sab': 5, 'saturday': 5,
+                'domingo': 6, 'dom': 6, 'sunday': 6
+            };
+            if (map[s] !== undefined) return map[s];
+            return -1;
+        }
+
+        function extraerRangoHorarioItem(rawHoraInicio, rawHoraFin, rawDuracion, rawTexto, tipoDefault) {
+            let startStr = normalizarHoraInput(rawHoraInicio || '10:00');
+            let endStr = '';
+
+            // 1. Si el propio campo de hora viene como rango "10:00 - 11:30"
+            const rangeInHora = String(rawHoraInicio || '').match(/(\d{1,2}:\d{2})\s*[-–a]\s*(\d{1,2}:\d{2})/i);
+            if (rangeInHora) {
+                startStr = normalizarHoraInput(rangeInHora[1]);
+                endStr = normalizarHoraInput(rangeInHora[2]);
+            }
+
+            // 2. Si viene horaFin explícita del backend
+            if (!endStr && rawHoraFin) {
+                endStr = normalizarHoraInput(rawHoraFin);
+            }
+
+            // 3. Si en copy/notas viene etiqueta [Horario: 10:00 - 11:30] o [10:00-11:30]
+            if (!endStr && rawTexto) {
+                const mTag = String(rawTexto).match(/\[(?:Horario:\s*)?(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})\]/i);
+                if (mTag) {
+                    endStr = normalizarHoraInput(mTag[2]);
+                }
+            }
+
+            const startMin = minutosDesdeHHMM(startStr);
+            let endMin = endStr ? minutosDesdeHHMM(endStr) : 0;
+
+            if (!endMin || endMin <= startMin) {
+                let dur = parseInt(rawDuracion, 10);
+                if (!dur || isNaN(dur) || dur <= 0) {
+                    const defaults = {
+                        'MEET': 45,
+                        'GRABACION': 90,
+                        'VISITA_SISTEMA': 60,
+                        'VISITA': 60,
+                        'META_UP': 60,
+                        'STUDIO': 60,
+                        'REUNION_CREATIVA': 60,
+                        'PUBLICACION': 30
+                    };
+                    dur = defaults[tipoDefault] || 60;
+                }
+                endMin = Math.min(23 * 60 + 59, startMin + dur);
+            }
+
+            return {
+                startMin,
+                endMin,
+                horaInicio: hhmmDesdeMinutos(startMin),
+                horaFin: hhmmDesdeMinutos(endMin),
+                duracionMin: Math.max(15, endMin - startMin)
+            };
+        }
+
+        function limpiarEtiquetaHorarioDeTexto(texto) {
+            return String(texto || '').replace(/\s*\[(?:Horario:\s*)?\d{1,2}:\d{2}\s*[-–]\s*\d{1,2}:\d{2}\]\s*/gi, ' ').trim();
+        }
+
+        function resolverEstiloCategoriaHorario(cat) {
+            const estilos = {
+                'META_UP': {
+                    label: 'META UP',
+                    cardCls: 'bg-indigo-50/95 border-indigo-200 border-l-indigo-600 text-indigo-950',
+                    pillCls: 'bg-indigo-100 text-indigo-800 border-indigo-200'
+                },
+                'VISITA': {
+                    label: 'VISITA / SISTEMA',
+                    cardCls: 'bg-teal-50/95 border-teal-200 border-l-teal-600 text-teal-950',
+                    pillCls: 'bg-teal-100 text-teal-800 border-teal-200'
+                },
+                'GRABACION': {
+                    label: 'GRABACIÓN',
+                    cardCls: 'bg-orange-50/95 border-orange-200 border-l-orange-500 text-orange-950',
+                    pillCls: 'bg-orange-100 text-orange-800 border-orange-200'
+                },
+                'MEET': {
+                    label: 'MEET',
+                    cardCls: 'bg-purple-50/95 border-purple-200 border-l-purple-600 text-purple-950',
+                    pillCls: 'bg-purple-100 text-purple-800 border-purple-200'
+                },
+                'STUDIO': {
+                    label: 'STUDIO',
+                    cardCls: 'bg-blue-50/95 border-blue-200 border-l-blue-600 text-blue-950',
+                    pillCls: 'bg-blue-100 text-blue-800 border-blue-200'
+                }
+            };
+            return estilos[cat] || estilos['STUDIO'];
+        }
+
+        function construirBloquesHorarioSemana(lunesDate) {
+            const diasSemanaISO = [];
+            for (let i = 0; i < 7; i++) {
+                const d = new Date(lunesDate.getFullYear(), lunesDate.getMonth(), lunesDate.getDate() + i);
+                diasSemanaISO.push(formatearFechaISO(d));
+            }
+            const setDiasSemana = new Set(diasSemanaISO);
+            const seenKeys = new Set();
+            const bloques = [];
+
+            // 1. Actividades de Cronograma / Studio / Visitas / Meta UP
+            (globalCronograma || []).forEach(it => {
+                if (!it) return;
+                let fechaISO = normalizarFechaISO(it.fechaPub || it.fecha);
+                if (!fechaISO) {
+                    const idxDia = resolverIndiceDiaSemana(it.diaSemana || it.dia);
+                    if (idxDia >= 0) fechaISO = diasSemanaISO[idxDia];
+                }
+                if (!fechaISO || !setDiasSemana.has(fechaISO)) return;
+
+                const tipoRaw = String(it.tipoActividad || 'PUBLICACION').toUpperCase();
+                const idCliStr = String(it.idCliente || '').trim();
+                const cliCrm = globalCRM.find(c => String(c.id) === idCliStr);
+
+                let clienteNombre = cliCrm ? cliCrm.empresa : (it.clienteNombre || it.cliente || it.empresa || it.marca || '');
+                let esMetaUp = false;
+                if (idCliStr.toUpperCase() === 'META_UP' || tipoRaw === 'META_UP' || /meta\s*up/i.test(clienteNombre) || /meta\s*up/i.test(idCliStr)) {
+                    clienteNombre = 'Meta UP';
+                    esMetaUp = true;
+                } else if (idCliStr.toUpperCase() === 'MAS_DIGITAL') {
+                    clienteNombre = 'MAS Digital';
+                } else if (!clienteNombre) {
+                    clienteNombre = 'MAS Digital';
+                }
+
+                let categoria = 'STUDIO';
+                if (esMetaUp) categoria = 'META_UP';
+                else if (tipoRaw === 'VISITA_SISTEMA' || tipoRaw === 'VISITA' || /visita|sistema/i.test(it.formato || '')) categoria = 'VISITA';
+                else if (tipoRaw === 'GRABACION' || /grabaci|rodaje/i.test(it.formato || '')) categoria = 'GRABACION';
+
+                const rango = extraerRangoHorarioItem(it.horaPub || it.horaInicio || it.hora, it.horaFin, it.duracionMin, it.copy, esMetaUp ? 'META_UP' : tipoRaw);
+                const uid = `CRO_${it.id || (fechaISO + '_' + rango.horaInicio + '_' + (it.tema || ''))}`;
+                seenKeys.add(String(it.id || uid));
+
+                bloques.push({
+                    uid,
+                    origen: 'CRONOGRAMA',
+                    rawId: it.id,
+                    fechaISO,
+                    startMin: rango.startMin,
+                    endMin: rango.endMin,
+                    horaInicio: rango.horaInicio,
+                    horaFin: rango.horaFin,
+                    duracionMin: rango.duracionMin,
+                    categoria,
+                    tipoActividad: tipoRaw,
+                    cliente: clienteNombre,
+                    clienteCelular: cliCrm ? cliCrm.celular : (it.clienteCelular || ''),
+                    titulo: it.tema || it.titulo || it.formato || 'Actividad programada',
+                    subtitulo: [it.formato, it.redSocial].filter(Boolean).join(' · '),
+                    ubicacion: it.ubicacion || (cliCrm && (categoria === 'VISITA' || categoria === 'GRABACION') ? cliCrm.direccion : '') || '',
+                    notas: limpiarEtiquetaHorarioDeTexto(it.copy || it.notas || ''),
+                    estado: it.estado || 'BORRADOR',
+                    linkMeet: ''
+                });
+            });
+
+            // 2. Reuniones Google Meet (No canceladas)
+            (globalReuniones || []).forEach(r => {
+                if (!r || r.estado === 'CANCELADA') return;
+                const fechaISO = normalizarFechaISO(r.fechaReunion);
+                if (!fechaISO || !setDiasSemana.has(fechaISO)) return;
+
+                const esMetaUp = /meta\s*up/i.test(r.clienteNombre || '') || /meta\s*up/i.test(r.titulo || '');
+                const rango = extraerRangoHorarioItem(r.horaReunion, r.horaFin, r.duracionMin || 45, r.notas, 'MEET');
+                const uid = `REU_${r.id}`;
+                seenKeys.add(String(r.id || uid));
+
+                bloques.push({
+                    uid,
+                    origen: 'REUNION',
+                    rawId: r.id,
+                    fechaISO,
+                    startMin: rango.startMin,
+                    endMin: rango.endMin,
+                    horaInicio: rango.horaInicio,
+                    horaFin: rango.horaFin,
+                    duracionMin: rango.duracionMin,
+                    categoria: esMetaUp ? 'META_UP' : 'MEET',
+                    tipoActividad: 'MEET',
+                    cliente: esMetaUp ? 'Meta UP' : (r.clienteNombre || 'Invitado'),
+                    clienteCelular: r.clienteCelular || '',
+                    clienteEmail: r.clienteEmail || '',
+                    titulo: r.titulo || 'Reunión Google Meet',
+                    subtitulo: 'Videollamada Google Meet',
+                    ubicacion: 'Google Meet',
+                    notas: r.notas || '',
+                    estado: r.estado || 'PROGRAMADA',
+                    linkMeet: r.linkMeet || ''
+                });
+            });
+
+            // 3. Bloques extra enviados por Content Studio / Meta UP / Visitas desde el Backend (Sin filtro de responsables)
+            (globalExtrasHorario || []).forEach((ex, idx) => {
+                const rawId = ex.id || ex.idTarea || ex.idBloque || `EXT_${idx}`;
+                if (seenKeys.has(String(rawId))) return;
+
+                let fechaISO = normalizarFechaISO(ex.fecha || ex.fechaPub || ex.fechaActividad || ex.fechaInicio);
+                if (!fechaISO) {
+                    const idxDia = resolverIndiceDiaSemana(ex.diaSemana || ex.dia);
+                    if (idxDia >= 0) fechaISO = diasSemanaISO[idxDia];
+                }
+                if (!fechaISO || !setDiasSemana.has(fechaISO)) return;
+
+                let cliNombre = ex.clienteNombre || ex.cliente || ex.empresa || ex.marca || ex.cuenta || '';
+                const cliCrm = ex.idCliente ? globalCRM.find(c => String(c.id) === String(ex.idCliente)) : null;
+                if (!cliNombre && cliCrm) cliNombre = cliCrm.empresa;
+
+                const esMetaUp = ex.__sourceTag === 'META_UP' || !!ex.esMetaUp || /meta\s*up/i.test(cliNombre) || /meta\s*up/i.test(ex.origen || '');
+                if (esMetaUp && (!cliNombre || /meta\s*up/i.test(cliNombre))) {
+                    cliNombre = 'Meta UP';
+                }
+                if (!cliNombre) cliNombre = 'Content Studio';
+
+                let categoria = ex.__sourceTag || 'STUDIO';
+                const tipoTxt = String(ex.tipo || ex.tipoActividad || ex.etapa || ex.categoria || '').toUpperCase();
+                if (esMetaUp) categoria = 'META_UP';
+                else if (/VISITA|SISTEMA/.test(tipoTxt)) categoria = 'VISITA';
+                else if (/GRABACI|RODAJE/.test(tipoTxt)) categoria = 'GRABACION';
+                else if (/MEET|REUNION/.test(tipoTxt) && ex.linkMeet) categoria = 'MEET';
+
+                const rango = extraerRangoHorarioItem(
+                    ex.horaInicio || ex.hora || ex.horaPub,
+                    ex.horaFin || ex.fin,
+                    ex.duracionMin || ex.duracion,
+                    ex.descripcion || ex.notas || ex.detalle,
+                    categoria
+                );
+
+                const uid = `EXT_${rawId}_${fechaISO}_${rango.horaInicio}`;
+                seenKeys.add(String(rawId));
+
+                bloques.push({
+                    uid,
+                    origen: 'EXTRA',
+                    rawId,
+                    fechaISO,
+                    startMin: rango.startMin,
+                    endMin: rango.endMin,
+                    horaInicio: rango.horaInicio,
+                    horaFin: rango.horaFin,
+                    duracionMin: rango.duracionMin,
+                    categoria,
+                    tipoActividad: tipoTxt || categoria,
+                    cliente: cliNombre,
+                    clienteCelular: cliCrm ? cliCrm.celular : (ex.celular || ''),
+                    titulo: ex.titulo || ex.tema || ex.actividad || ex.tarea || ex.etapa || 'Bloque ocupado',
+                    subtitulo: [ex.etapa || ex.formato, ex.redSocial || ex.area].filter(Boolean).join(' · '),
+                    ubicacion: ex.ubicacion || ex.lugar || '',
+                    notas: limpiarEtiquetaHorarioDeTexto(ex.notas || ex.descripcion || ex.copy || ex.detalle || ''),
+                    estado: ex.estado || 'PROGRAMADO',
+                    linkMeet: ex.linkMeet || ''
+                });
+            });
+
+            return bloques.sort((a, b) => (a.fechaISO.localeCompare(b.fechaISO)) || (a.startMin - b.startMin) || (a.endMin - b.endMin));
+        }
+
+        function calcularColumnasSolapadasDia(bloquesDia) {
+            const sorted = [...bloquesDia].sort((a, b) => (a.startMin - b.startMin) || ((b.endMin - b.startMin) - (a.endMin - a.startMin)));
+            const clusters = [];
+            let clusterActual = [];
+            let clusterMaxEnd = -1;
+
+            sorted.forEach(b => {
+                if (clusterActual.length === 0 || b.startMin < clusterMaxEnd) {
+                    clusterActual.push(b);
+                    clusterMaxEnd = Math.max(clusterMaxEnd, b.endMin);
+                } else {
+                    clusters.push(clusterActual);
+                    clusterActual = [b];
+                    clusterMaxEnd = b.endMin;
+                }
+            });
+            if (clusterActual.length > 0) clusters.push(clusterActual);
+
+            clusters.forEach(cluster => {
+                const colsEnd = [];
+                cluster.forEach(b => {
+                    let placedCol = -1;
+                    for (let c = 0; c < colsEnd.length; c++) {
+                        if (colsEnd[c] <= b.startMin) {
+                            placedCol = c;
+                            colsEnd[c] = b.endMin;
+                            break;
+                        }
+                    }
+                    if (placedCol === -1) {
+                        placedCol = colsEnd.length;
+                        colsEnd.push(b.endMin);
+                    }
+                    b.__col = placedCol;
+                });
+                const totalCols = Math.max(1, colsEnd.length);
+                cluster.forEach(b => { b.__totalCols = totalCols; });
+            });
+
+            return sorted;
+        }
+
+        function cambiarSemanaHorario(delta) {
+            if (delta === 0) horarioWeekOffset = 0;
+            else horarioWeekOffset += delta;
+            renderHorarioSemanalGeneral();
+        }
+
+        function setFiltroCategoriaHorario(cat) {
+            horarioCategoriaFiltro = cat || 'ALL';
+            const cats = ['ALL', 'META_UP', 'STUDIO', 'GRABACION', 'VISITA', 'MEET'];
+            cats.forEach(c => {
+                const btn = document.getElementById('hcat-' + c);
+                if (!btn) return;
+                if (c === horarioCategoriaFiltro) {
+                    btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white transition-colors flex items-center gap-1.5';
+                } else {
+                    btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1.5';
+                }
+            });
+            renderHorarioSemanalGeneral();
+        }
+
+        function renderHorarioSemanalGeneral() {
+            const headerEl = document.getElementById('horario-days-header');
+            const bodyEl = document.getElementById('horario-grid-body');
+            if (!headerEl || !bodyEl) return;
+
+            const lunes = obtenerLunesDeSemana(horarioWeekOffset);
+            const domingo = new Date(lunes.getFullYear(), lunes.getMonth(), lunes.getDate() + 6);
+            const mesesCortos = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+            const nombresDias = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'];
+
+            const lblSemana = document.getElementById('horario-week-label');
+            if (lblSemana) {
+                const txtIni = `${String(lunes.getDate()).padStart(2, '0')} ${mesesCortos[lunes.getMonth()]}`;
+                const txtFin = `${String(domingo.getDate()).padStart(2, '0')} ${mesesCortos[domingo.getMonth()]} ${domingo.getFullYear()}`;
+                lblSemana.innerText = `${txtIni} – ${txtFin}`;
+            }
+
+            const todosBloquesSemana = construirBloquesHorarioSemana(lunes);
+            const bloquesFiltrados = horarioCategoriaFiltro === 'ALL'
+                ? todosBloquesSemana
+                : todosBloquesSemana.filter(b => b.categoria === horarioCategoriaFiltro);
+
+            horarioBloquesMap = {};
+            todosBloquesSemana.forEach(b => { horarioBloquesMap[b.uid] = b; });
+
+            const totalMinSemana = bloquesFiltrados.reduce((acc, b) => acc + (b.duracionMin || 0), 0);
+            const horasSemanaTxt = (totalMinSemana / 60).toFixed(totalMinSemana % 60 === 0 ? 0 : 1);
+            const sumEl = document.getElementById('horario-week-summary');
+            if (sumEl) {
+                sumEl.innerText = `${bloquesFiltrados.length} bloque${bloquesFiltrados.length === 1 ? '' : 's'} · ${horasSemanaTxt}h ocupadas`;
+            }
+
+            // Rango dinámico de horas (por defecto 08:00 a 20:00, ampliable si hay eventos fuera de ese rango)
+            let startHour = 8;
+            let endHour = 20;
+            bloquesFiltrados.forEach(b => {
+                startHour = Math.min(startHour, Math.floor(b.startMin / 60));
+                endHour = Math.max(endHour, Math.min(23, Math.ceil(b.endMin / 60)));
+            });
+            startHour = Math.max(5, startHour);
+            endHour = Math.max(startHour + 6, Math.min(23, endHour));
+            const totalHours = endHour - startHour + 1;
+            const hourPx = 56;
+
+            const hoyISO = formatearFechaISO(new Date());
+            const now = new Date();
+            const nowMin = now.getHours() * 60 + now.getMinutes();
+
+            // Renderizar cabecera de 7 días
+            let headHtml = `<div class="py-3 px-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider text-center border-r border-slate-200 flex items-center justify-center">Hora</div>`;
+            const diasInfo = [];
+
+            for (let i = 0; i < 7; i++) {
+                const d = new Date(lunes.getFullYear(), lunes.getMonth(), lunes.getDate() + i);
+                const iso = formatearFechaISO(d);
+                const esHoy = iso === hoyISO;
+                const bloquesDelDia = bloquesFiltrados.filter(b => b.fechaISO === iso);
+                const minOcupadosDia = bloquesDelDia.reduce((acc, b) => acc + (b.duracionMin || 0), 0);
+                const hrsTxt = minOcupadosDia > 0
+                    ? `${(minOcupadosDia / 60).toFixed(minOcupadosDia % 60 === 0 ? 0 : 1)}h ocup.`
+                    : 'Libre';
+
+                diasInfo.push({ iso, esHoy, bloques: calcularColumnasSolapadasDia(bloquesDelDia) });
+
+                headHtml += `
+                <div class="py-2.5 px-2.5 border-r last:border-r-0 border-slate-200 flex items-center justify-between gap-1.5 ${esHoy ? 'bg-blue-50/60' : ''}">
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center tabular-nums ${esHoy ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-700'}">${String(d.getDate()).padStart(2, '0')}</span>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wider ${esHoy ? 'text-blue-700' : 'text-slate-500'}">${nombresDias[i]}</p>
+                            <p class="text-[10px] font-medium ${minOcupadosDia > 0 ? 'text-slate-700 font-semibold' : 'text-slate-400'} tabular-nums">${hrsTxt}</p>
+                        </div>
+                    </div>
+                    ${esHoy ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-blue-600 text-white">Hoy</span>' : ''}
+                </div>`;
+            }
+            headerEl.innerHTML = headHtml;
+
+            // Columna izquierda de etiquetas de horas
+            let leftHoursHtml = '<div class="border-r border-slate-200 bg-slate-50/40">';
+            for (let h = startHour; h <= endHour; h++) {
+                const lbl = `${String(h).padStart(2, '0')}:00`;
+                leftHoursHtml += `<div class="h-[56px] border-b border-slate-100 px-2 pt-1.5 text-right text-[11px] font-mono font-semibold text-slate-400 tabular-nums select-none">${lbl}</div>`;
+            }
+            leftHoursHtml += '</div>';
+
+            // 7 columnas de días con sus celdas clicables y bloques compactos posicionados
+            let colsHtml = '';
+            diasInfo.forEach(dia => {
+                let slotsHtml = '';
+                for (let h = startHour; h <= endHour; h++) {
+                    const hhStr = `${String(h).padStart(2, '0')}:00`;
+                    slotsHtml += `
+                    <div onclick="abrirModalCronograma(null, 'VISITA_SISTEMA', '${dia.iso}', '${hhStr}')" title="Clic para agendar el ${formatearFechaBonita(dia.iso)} a las ${hhStr}" class="schedule-hour-slot cursor-pointer flex items-center justify-center">
+                        <span class="slot-add-hint text-[10px] font-semibold text-slate-400 select-none">+ ${hhStr}</span>
+                    </div>`;
+                }
+
+                // Línea de hora actual si es hoy
+                let nowLineHtml = '';
+                if (dia.esHoy && nowMin >= startHour * 60 && nowMin <= (endHour + 1) * 60) {
+                    const topNowPx = ((nowMin - startHour * 60) / 60) * hourPx;
+                    nowLineHtml = `
+                    <div class="absolute left-0 right-0 z-20 pointer-events-none flex items-center" style="top: ${topNowPx}px;">
+                        <span class="w-2 h-2 rounded-full bg-rose-600 -ml-1"></span>
+                        <div class="h-[1.5px] w-full bg-rose-500"></div>
+                    </div>`;
+                }
+
+                // Bloques compactos del día
+                let blocksHtml = '';
+                dia.bloques.forEach(b => {
+                    const st = resolverEstiloCategoriaHorario(b.categoria);
+                    const topPx = Math.max(0, ((b.startMin - startHour * 60) / 60) * hourPx) + 1;
+                    const rawHeightPx = ((b.endMin - b.startMin) / 60) * hourPx - 3;
+                    const heightPx = Math.max(38, rawHeightPx);
+                    const widthPct = 100 / (b.__totalCols || 1);
+                    const leftPct = (b.__col || 0) * widthPct;
+                    const esActivoAhora = dia.esHoy && nowMin >= b.startMin && nowMin < b.endMin;
+                    const completado = b.estado === 'PUBLICADO' || b.estado === 'REALIZADA';
+
+                    blocksHtml += `
+                    <div onclick="event.stopPropagation(); abrirDetalleBloqueHorario('${b.uid}')"
+                         class="schedule-block-card ${st.cardCls} ${esActivoAhora ? 'schedule-block-active' : ''} ${completado ? 'opacity-70' : ''}"
+                         style="top: ${topPx}px; height: ${heightPx}px; left: calc(${leftPct}% + 2px); width: calc(${widthPct}% - 4px);"
+                         title="${escapeHtmlSafe(b.horaInicio + '–' + b.horaFin + ' · ' + b.cliente + ': ' + b.titulo)}">
+                        <div class="flex items-center justify-between gap-1 leading-none">
+                            <span class="text-[10px] font-extrabold tracking-tight">${b.horaInicio}–${b.horaFin}</span>
+                            <span class="text-[8.5px] font-bold uppercase tracking-wider opacity-80 truncate">${esActivoAhora ? 'EN CURSO' : st.label}</span>
+                        </div>
+                        <p class="text-[11px] font-bold text-slate-900 truncate leading-tight mt-0.5">${escapeHtmlSafe(b.cliente)}</p>
+                        ${heightPx >= 50 ? `<p class="text-[10px] font-medium opacity-85 truncate leading-tight">${escapeHtmlSafe(b.titulo)}</p>` : ''}
+                    </div>`;
+                });
+
+                colsHtml += `
+                <div class="relative border-r last:border-r-0 border-slate-200 ${dia.esHoy ? 'bg-blue-50/20' : ''}" style="height: ${totalHours * hourPx}px;">
+                    ${slotsHtml}
+                    ${nowLineHtml}
+                    ${blocksHtml}
+                </div>`;
+            });
+
+            bodyEl.innerHTML = leftHoursHtml + colsHtml;
+            actualizarIndicadorTiempoRealHorario();
+        }
+
+        function iniciarTemporizadorHorarioEnVivo() {
+            if (horarioLiveTimer) clearInterval(horarioLiveTimer);
+            horarioLiveTimer = setInterval(() => {
+                actualizarIndicadorTiempoRealHorario();
+            }, 15000);
+        }
+
+        function actualizarIndicadorTiempoRealHorario() {
+            const clockEl = document.getElementById('horario-live-clock');
+            const tagEl = document.getElementById('horario-live-tag');
+            const dotEl = document.getElementById('horario-live-dot');
+            const curEl = document.getElementById('horario-live-current');
+            const cdEl = document.getElementById('horario-live-countdown');
+            const nextEl = document.getElementById('horario-live-next');
+            if (!curEl || !cdEl || !nextEl) return;
+
+            const now = new Date();
+            const hoyISO = formatearFechaISO(now);
+            const nowMin = now.getHours() * 60 + now.getMinutes();
+            const hhNow = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            if (clockEl) clockEl.innerText = formatearHoraBonita(hhNow);
+
+            const lunesActual = obtenerLunesDeSemana(0);
+            const bloquesSemanaActual = construirBloquesHorarioSemana(lunesActual);
+            const bloquesHoy = bloquesSemanaActual
+                .filter(b => b.fechaISO === hoyISO && b.estado !== 'CANCELADA')
+                .sort((a, b) => (a.startMin - b.startMin) || (a.endMin - b.endMin));
+
+            const activosAhora = bloquesHoy.filter(b => nowMin >= b.startMin && nowMin < b.endMin);
+            const siguientesHoy = bloquesHoy.filter(b => b.startMin > nowMin);
+
+            if (activosAhora.length > 0) {
+                // Elegir el bloque activo cuyo cierre está más próximo para avisar el cambio de etapa
+                activosAhora.sort((a, b) => a.endMin - b.endMin);
+                const actual = activosAhora[0];
+                const faltanMin = Math.max(1, actual.endMin - nowMin);
+                const siguienteEtapa = bloquesHoy.find(b => b.uid !== actual.uid && b.startMin >= actual.startMin && b.startMin >= nowMin) || siguientesHoy[0] || null;
+
+                if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0 mt-1 sm:mt-0';
+                if (tagEl) {
+                    tagEl.innerText = `EN CURSO · ${actual.horaInicio} – ${actual.horaFin}`;
+                    tagEl.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+                }
+                curEl.innerText = `${actual.cliente} — ${actual.titulo}`;
+                cdEl.innerText = `Faltan ${faltanMin} min para pasar a la siguiente etapa`;
+                cdEl.className = 'text-xs sm:text-[13px] font-extrabold text-amber-300 tracking-tight tabular-nums';
+
+                if (siguienteEtapa) {
+                    nextEl.innerText = `Siguiente (${siguienteEtapa.horaInicio}): ${siguienteEtapa.cliente} — ${siguienteEtapa.titulo}`;
+                } else {
+                    nextEl.innerText = 'Siguiente etapa: Cierre de bloques ocupados de hoy';
+                }
+            } else if (siguientesHoy.length > 0) {
+                const prox = siguientesHoy[0];
+                const faltanInicio = Math.max(1, prox.startMin - nowMin);
+                const tiempoTxt = faltanInicio < 60
+                    ? `${faltanInicio} min`
+                    : `${Math.floor(faltanInicio / 60)}h ${faltanInicio % 60 > 0 ? (faltanInicio % 60) + 'm' : ''}`.trim();
+
+                if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-blue-400 shrink-0 mt-1 sm:mt-0';
+                if (tagEl) {
+                    tagEl.innerText = 'DISPONIBLE AHORA';
+                    tagEl.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-200 border border-blue-400/30';
+                }
+                curEl.innerText = `Próximo bloque hoy (${prox.horaInicio} – ${prox.horaFin}): ${prox.cliente} — ${prox.titulo}`;
+                cdEl.innerText = `Inicia en ${tiempoTxt}`;
+                cdEl.className = 'text-xs font-extrabold text-sky-300 tracking-tight tabular-nums';
+                nextEl.innerText = `${bloquesHoy.length} bloque${bloquesHoy.length === 1 ? '' : 's'} programado${bloquesHoy.length === 1 ? '' : 's'} en tu agenda de hoy`;
+            } else {
+                if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0 mt-1 sm:mt-0';
+                if (tagEl) {
+                    tagEl.innerText = 'AGENDA DEL DÍA';
+                    tagEl.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700';
+                }
+                curEl.innerText = bloquesHoy.length > 0
+                    ? `Completaste los ${bloquesHoy.length} bloques programados de hoy`
+                    : 'Sin bloques ocupados en este momento para hoy';
+                cdEl.innerText = 'Horario disponible';
+                cdEl.className = 'text-xs font-bold text-slate-200 tracking-tight';
+                nextEl.innerText = 'Haz clic en cualquier casilla del horario para reservar tiempo.';
+            }
+        }
+
+        function abrirDetalleBloqueHorario(uid) {
+            const b = horarioBloquesMap[uid];
+            if (!b) return;
+            const st = resolverEstiloCategoriaHorario(b.categoria);
+
+            const badgeCat = document.getElementById('mdet-badge-cat');
+            badgeCat.innerText = st.label;
+            badgeCat.className = `text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded border ${st.pillCls}`;
+
+            const estLabels = {
+                'BORRADOR': 'Programado',
+                'EN_DISENO': 'En Ejecución',
+                'EN_REVISION': 'En Revisión',
+                'APROBADO': 'Aprobado',
+                'PUBLICADO': 'Completado',
+                'PROGRAMADA': 'Programada',
+                'REALIZADA': 'Realizada'
+            };
+            document.getElementById('mdet-badge-estado').innerText = estLabels[b.estado] || b.estado || 'Programado';
+            document.getElementById('mdet-titulo').innerText = b.titulo;
+            document.getElementById('mdet-cliente').innerText = b.cliente;
+            document.getElementById('mdet-fecha').innerText = formatearFechaBonita(b.fechaISO);
+            document.getElementById('mdet-horario').innerText = `${formatearHoraBonita(b.horaInicio)} – ${formatearHoraBonita(b.horaFin)}`;
+            document.getElementById('mdet-duracion').innerText = `${b.duracionMin} min`;
+
+            // Alerta en vivo si el bloque está ocurriendo ahora mismo
+            const now = new Date();
+            const hoyISO = formatearFechaISO(now);
+            const nowMin = now.getHours() * 60 + now.getMinutes();
+            const liveBox = document.getElementById('mdet-live-alert');
+            const liveTxt = document.getElementById('mdet-live-txt');
+            if (b.fechaISO === hoyISO && nowMin >= b.startMin && nowMin < b.endMin) {
+                const rest = Math.max(1, b.endMin - nowMin);
+                liveTxt.innerText = `Bloque en curso: Faltan ${rest} min para pasar a la siguiente etapa`;
+                liveBox.classList.remove('hidden');
+            } else {
+                liveBox.classList.add('hidden');
+            }
+
+            // Metadatos adicionales (Formato/Canal, Ubicación, Link Meet)
+            const metaBox = document.getElementById('mdet-extra-meta');
+            let metaHtml = '';
+            if (b.subtitulo) {
+                metaHtml += `<div class="flex justify-between gap-3 py-1.5 border-b border-slate-100"><span class="text-slate-400 font-medium">Etapa / Formato</span><strong class="text-slate-800 text-right">${escapeHtmlSafe(b.subtitulo)}</strong></div>`;
+            }
+            if (b.ubicacion) {
+                metaHtml += `<div class="flex justify-between gap-3 py-1.5 border-b border-slate-100"><span class="text-slate-400 font-medium">Ubicación / Lugar</span><strong class="text-slate-800 text-right">${escapeHtmlSafe(b.ubicacion)}</strong></div>`;
+            }
+            if (b.linkMeet) {
+                metaHtml += `<div class="flex justify-between items-center gap-3 py-1.5 border-b border-slate-100"><span class="text-slate-400 font-medium">Sala Meet</span><a href="${escapeHtmlSafe(b.linkMeet)}" target="_blank" class="text-blue-600 font-bold hover:underline truncate max-w-[260px]">${escapeHtmlSafe(b.linkMeet)}</a></div>`;
+            }
+            metaBox.innerHTML = metaHtml;
+
+            // Notas / Copy
+            const notasWrap = document.getElementById('mdet-notas-wrap');
+            const notasEl = document.getElementById('mdet-notas');
+            if (b.notas) {
+                notasEl.innerText = b.notas;
+                notasWrap.classList.remove('hidden');
+            } else {
+                notasWrap.classList.add('hidden');
+            }
+
+            // Botones de acción según origen
+            const actBox = document.getElementById('mdet-actions');
+            const wspUrl = b.clienteCelular
+                ? buildWhatsAppUrl(b.clienteCelular, `¡Hola! Te saludamos de *MAS Digital* respecto a nuestra actividad programada: *${b.titulo}* (${formatearFechaBonita(b.fechaISO)} · ${formatearHoraBonita(b.horaInicio)}).`)
+                : '';
+
+            let leftBtns = '';
+            let rightBtns = '';
+
+            if (b.linkMeet) {
+                leftBtns += `<a href="${escapeHtmlSafe(b.linkMeet)}" target="_blank" class="px-3.5 py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-xl transition-colors">Entrar a Meet ↗</a>`;
+            }
+            if (wspUrl) {
+                leftBtns += `<a href="${wspUrl}" target="_blank" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-colors">WhatsApp</a>`;
+            }
+
+            if (b.origen === 'CRONOGRAMA' && b.rawId) {
+                if (b.estado !== 'PUBLICADO') {
+                    rightBtns += `<button onclick="cerrarModal('modal-detalle-bloque'); cambiarEstadoCronograma('${b.rawId}', 'PUBLICADO')" class="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold rounded-xl transition-colors">Marcar Completado</button>`;
+                }
+                rightBtns += `<button onclick="cerrarModal('modal-detalle-bloque'); abrirModalCronograma('${b.rawId}')" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl transition-colors">Editar</button>`;
+                rightBtns += `<button onclick="cerrarModal('modal-detalle-bloque'); eliminarItemCronograma('${b.rawId}')" class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold rounded-xl transition-colors">Eliminar</button>`;
+            } else if (b.origen === 'REUNION' && b.rawId) {
+                rightBtns += `<button onclick="cerrarModal('modal-detalle-bloque'); switchView('reuniones')" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl transition-colors">Gestionar en Meet</button>`;
+                rightBtns += `<button onclick="cerrarModal('modal-detalle-bloque'); eliminarReunion('${b.rawId}')" class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold rounded-xl transition-colors">Eliminar</button>`;
+            } else {
+                rightBtns += `<a href="estudio.html" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl transition-colors">Ver en Content Studio ↗</a>`;
+            }
+
+            actBox.innerHTML = `<div class="flex flex-wrap gap-2">${leftBtns}</div><div class="flex flex-wrap gap-2 ml-auto">${rightBtns}</div>`;
+
+            const modal = document.getElementById('modal-detalle-bloque');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
         function renderDashboardInicio() {
@@ -2707,6 +3504,9 @@
                 }
             }
 
+            // Renderizar Horario Semanal General Unificado
+            renderHorarioSemanalGeneral();
+
             // Lista Suscripciones por Vencer
             const boxVencer = document.getElementById('dash-list-vencer');
             if (boxVencer) {
@@ -2769,7 +3569,7 @@
                 const tipo = it.tipoActividad || 'PUBLICACION';
                 if (tipo === 'PUBLICACION' && diff <= 7 && it.estado !== 'PUBLICADO') {
                     proxPubs.push({ ...it, diff });
-                } else if ((tipo === 'GRABACION' || tipo === 'VISITA' || tipo === 'REUNION_CREATIVA') && diff <= 14) {
+                } else if ((tipo === 'GRABACION' || tipo === 'VISITA' || tipo === 'VISITA_SISTEMA' || tipo === 'REUNION_CREATIVA') && diff <= 14) {
                     proxGrabs.push({ ...it, diff });
                 }
             });
@@ -2780,6 +3580,7 @@
                     ? '<p class="text-xs text-slate-400 py-6 text-center">Sin publicaciones pendientes en los próximos 7 días.</p>'
                     : proxPubs.slice(0, 5).map(it => {
                         const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
+                        const cliNom = String(it.idCliente) === 'META_UP' ? 'Meta UP' : (cli ? cli.empresa : 'Cliente');
                         const pf = obtenerPartesFechaCorta(it.fechaPub);
                         const cuando = it.diff === 0 ? 'Hoy' : (it.diff === 1 ? 'Mañana' : `En ${it.diff}d`);
                         return `
@@ -2794,7 +3595,7 @@
                                     <span class="text-[10px] font-semibold text-slate-500 shrink-0">${formatearHoraBonita(it.horaPub)} · ${cuando}</span>
                                 </div>
                                 <p class="text-xs font-bold text-slate-900 truncate">${it.tema}</p>
-                                <p class="text-[11px] text-slate-500 truncate mt-0.5">${cli ? cli.empresa : 'Cliente'} · ${it.formato}</p>
+                                <p class="text-[11px] text-slate-500 truncate mt-0.5">${cliNom} · ${it.formato}</p>
                             </div>
                         </div>`;
                     }).join('');
@@ -2805,12 +3606,14 @@
                 const tipoLabel = {
                     'GRABACION': { txt: 'Grabación', cls: 'bg-orange-100 text-orange-800 border-orange-200' },
                     'VISITA': { txt: 'Visita', cls: 'bg-teal-100 text-teal-800 border-teal-200' },
+                    'VISITA_SISTEMA': { txt: 'Visita Sistema', cls: 'bg-teal-100 text-teal-800 border-teal-200' },
                     'REUNION_CREATIVA': { txt: 'Planificación', cls: 'bg-purple-100 text-purple-800 border-purple-200' }
                 };
                 boxGrab.innerHTML = proxGrabs.length === 0
                     ? '<p class="text-xs text-slate-400 py-6 text-center">Sin grabaciones ni visitas agendadas en los próximos 14 días.</p>'
                     : proxGrabs.slice(0, 5).map(it => {
                         const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
+                        const cliNom = String(it.idCliente) === 'META_UP' ? 'Meta UP' : (String(it.idCliente) === 'MAS_DIGITAL' ? 'MAS Digital' : (cli ? cli.empresa : 'Cliente'));
                         const pf = obtenerPartesFechaCorta(it.fechaPub);
                         const tl = tipoLabel[it.tipoActividad] || tipoLabel['GRABACION'];
                         const cuando = it.diff === 0 ? 'Hoy' : (it.diff === 1 ? 'Mañana' : `En ${it.diff}d`);
@@ -2826,7 +3629,7 @@
                                     <span class="text-[10px] font-semibold text-slate-600 shrink-0">${formatearHoraBonita(it.horaPub)} · ${cuando}</span>
                                 </div>
                                 <p class="text-xs font-bold text-slate-900 truncate">${it.tema}</p>
-                                <p class="text-[11px] text-slate-600 truncate mt-0.5">${cli ? cli.empresa : 'Cliente'}${it.ubicacion ? ' · ' + it.ubicacion : ''}</p>
+                                <p class="text-[11px] text-slate-600 truncate mt-0.5">${cliNom}${it.ubicacion ? ' · ' + it.ubicacion : ''}</p>
                             </div>
                             <button onclick="abrirModalCronograma('${it.id}')" class="text-[10px] font-bold text-orange-700 hover:underline shrink-0 self-center">Ver</button>
                         </div>`;
@@ -4299,7 +5102,7 @@
         // =====================================================
         function calcularTiempoRestanteReunion(fechaStr, horaStr) {
             if (!fechaStr) return { diffMin: null, badge: 'Sin fecha', badgeCls: 'bg-slate-100 text-slate-600' };
-            const fClean = String(fechaStr).split('T')[0];
+            const fClean = normalizarFechaISO(fechaStr);
             const hClean = normalizarHoraInput(horaStr);
             const target = new Date(`${fClean}T${hClean}:00`);
             if (isNaN(target.getTime())) return { diffMin: null, badge: 'Programada', badgeCls: 'bg-slate-100 text-slate-600' };
@@ -4855,193 +5658,50 @@
         }
 
         // =====================================================
-        // MÓDULO: CRONOGRAMA DE CONTENIDO (SEMANAL / MENSUAL + PDF)
+        // GESTIÓN DE BLOQUES Y ACTIVIDADES DEL HORARIO GENERAL
         // =====================================================
-        function inicializarVistaCronograma() {
-            const selCli = document.getElementById('cro-filtro-cliente');
-            const prevCli = selCli ? selCli.value : 'ALL';
-            if (selCli) {
-                selCli.innerHTML = '<option value="ALL">Todos los clientes</option>';
-                globalCRM.forEach(c => {
-                    selCli.innerHTML += `<option value="${c.id}">${c.empresa}</option>`;
-                });
-                if (prevCli) selCli.value = prevCli;
+        function ajustarHoraFinSugerida() {
+            const hIni = document.getElementById('mcro-hora')?.value || '10:00';
+            const hFinEl = document.getElementById('mcro-hora-fin');
+            if (!hFinEl) return;
+            const tipo = document.getElementById('mcro-tipo')?.value || 'VISITA_SISTEMA';
+            const durSugerida = tipo === 'GRABACION' ? 90 : (tipo === 'PUBLICACION' ? 30 : 60);
+            const iniMin = minutosDesdeHHMM(hIni);
+            const curFinMin = minutosDesdeHHMM(hFinEl.value || '11:00');
+            if (curFinMin <= iniMin) {
+                hFinEl.value = hhmmDesdeMinutos(iniMin + durSugerida);
             }
-
-            const mesInp = document.getElementById('cro-filtro-mes');
-            if (mesInp && !mesInp.value) {
-                const now = new Date();
-                mesInp.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-            }
-
-            const semInp = document.getElementById('cro-filtro-semana');
-            if (semInp && !semInp.value) {
-                const now = new Date();
-                const day = now.getDay();
-                const diffToMonday = now.getDate() - day + (day === 0 ? -6 : 1);
-                const monday = new Date(now.setDate(diffToMonday));
-                semInp.value = monday.toISOString().split('T')[0];
-            }
-
-            llenarFiltroProyectosCrono();
-            renderCronograma();
-        }
-
-        function onCambioFiltroClienteCrono() {
-            llenarFiltroProyectosCrono();
-            renderCronograma();
-        }
-
-        function llenarFiltroProyectosCrono() {
-            const cliId = document.getElementById('cro-filtro-cliente').value;
-            const selProy = document.getElementById('cro-filtro-proyecto');
-            if (!selProy) return;
-            selProy.innerHTML = '<option value="ALL">Todos los proyectos</option>';
-            globalContenido
-                .filter(p => cliId === 'ALL' || String(p.idCliente) === String(cliId))
-                .forEach(p => {
-                    selProy.innerHTML += `<option value="${p.id}">${p.servicio}${p.detalle ? ' - ' + p.detalle : ''}</option>`;
-                });
-        }
-
-        function toggleModoCronograma() {
-            const modo = document.getElementById('cro-filtro-modo').value;
-            document.getElementById('cro-wrap-mensual').classList.toggle('hidden', modo !== 'MENSUAL');
-            document.getElementById('cro-wrap-semanal').classList.toggle('hidden', modo !== 'SEMANAL');
-            renderCronograma();
-        }
-
-        function obtenerCronogramaFiltrado() {
-            const cliId = document.getElementById('cro-filtro-cliente').value;
-            const proyId = document.getElementById('cro-filtro-proyecto').value;
-            const tipoVal = document.getElementById('cro-filtro-tipo')?.value || 'ALL';
-            const modo = document.getElementById('cro-filtro-modo').value;
-            const mesVal = document.getElementById('cro-filtro-mes').value;
-            const semVal = document.getElementById('cro-filtro-semana').value;
-            const estVal = document.getElementById('cro-filtro-estado').value;
-
-            let semInicio = null, semFin = null;
-            if (modo === 'SEMANAL' && semVal) {
-                semInicio = new Date(semVal + 'T00:00:00');
-                semFin = new Date(semInicio);
-                semFin.setDate(semFin.getDate() + 6);
-                semFin.setHours(23, 59, 59, 999);
-            }
-
-            return (globalCronograma || [])
-                .filter(item => {
-                    if (cliId !== 'ALL' && String(item.idCliente) !== String(cliId)) return false;
-                    if (proyId !== 'ALL' && String(item.idProyecto) !== String(proyId)) return false;
-                    if (tipoVal !== 'ALL' && (item.tipoActividad || 'PUBLICACION') !== tipoVal) return false;
-                    if (estVal !== 'ALL' && item.estado !== estVal) return false;
-                    if (modo === 'MENSUAL' && mesVal) {
-                        if (!item.fechaPub || !String(item.fechaPub).startsWith(mesVal)) return false;
-                    } else if (modo === 'SEMANAL' && semInicio && semFin) {
-                        if (!item.fechaPub) return false;
-                        const dItem = new Date(String(item.fechaPub).split('T')[0] + 'T12:00:00');
-                        if (dItem < semInicio || dItem > semFin) return false;
-                    }
-                    return true;
-                })
-                .sort((a, b) => {
-                    const da = `${a.fechaPub || ''} ${a.horaPub || ''}`;
-                    const db = `${b.fechaPub || ''} ${b.horaPub || ''}`;
-                    return da.localeCompare(db);
-                });
-        }
-
-        function renderCronograma() {
-            const tb = document.getElementById('cronograma-body');
-            if (!tb) return;
-            const items = obtenerCronogramaFiltrado();
-
-            const total = items.length;
-            const posts = items.filter(x => /post|carrusel|portada|historia/i.test(x.formato)).length;
-            const reels = items.filter(x => /reel|video|grabación/i.test(x.formato)).length;
-            const listos = items.filter(x => x.estado === 'APROBADO' || x.estado === 'PUBLICADO').length;
-
-            document.getElementById('cro-kpi-total').innerText = total;
-            document.getElementById('cro-kpi-posts').innerText = posts;
-            document.getElementById('cro-kpi-reels').innerText = reels;
-            document.getElementById('cro-kpi-listos').innerText = listos;
-
-            tb.innerHTML = '';
-            if (items.length === 0) {
-                tb.innerHTML = '<tr><td colspan="6" class="p-10 text-center text-slate-400 text-sm">No hay actividades programadas para este período o filtro.</td></tr>';
-                return;
-            }
-
-            const tipoBadgeMap = {
-                'PUBLICACION': { txt: 'Publicación', cls: 'bg-blue-50 text-blue-700 border-blue-200' },
-                'GRABACION': { txt: 'Grabación', cls: 'bg-orange-50 text-orange-700 border-orange-200' },
-                'VISITA': { txt: 'Visita', cls: 'bg-teal-50 text-teal-700 border-teal-200' },
-                'REUNION_CREATIVA': { txt: 'Planificación', cls: 'bg-purple-50 text-purple-700 border-purple-200' }
-            };
-
-            items.forEach(item => {
-                const cli = globalCRM.find(c => String(c.id) === String(item.idCliente));
-                const nombreCli = cli ? cli.empresa : 'Sin cliente';
-                const tInfo = tipoBadgeMap[item.tipoActividad || 'PUBLICACION'] || tipoBadgeMap['PUBLICACION'];
-                const estBadge = {
-                    'BORRADOR': 'bg-slate-100 text-slate-600 border-slate-200',
-                    'EN_DISENO': 'bg-blue-50 text-blue-700 border-blue-200',
-                    'EN_REVISION': 'bg-amber-50 text-amber-700 border-amber-200',
-                    'APROBADO': 'bg-purple-50 text-purple-700 border-purple-200',
-                    'PUBLICADO': 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                }[item.estado] || 'bg-slate-100 text-slate-600 border-slate-200';
-
-                tb.innerHTML += `
-                <tr>
-                    <td>
-                        <p class="text-xs font-bold text-slate-900">${formatearFechaBonita(item.fechaPub)}</p>
-                        <p class="text-[11px] text-slate-500 font-medium mt-0.5">${formatearHoraBonita(item.horaPub)}</p>
-                        ${item.calendarEventId ? `<span class="inline-block mt-1 text-[9px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">En Calendar</span>` : ''}
-                    </td>
-                    <td>
-                        <p class="text-xs font-bold text-slate-800">${nombreCli}</p>
-                        <div class="flex flex-wrap gap-1 mt-1">
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${tInfo.cls}">${tInfo.txt}</span>
-                            <span class="text-[10px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded">${item.redSocial}</span>
-                        </div>
-                    </td>
-                    <td>
-                        <span class="text-xs font-semibold text-purple-700 bg-purple-50 border border-purple-100 px-2.5 py-1 rounded-md inline-block">${item.formato}</span>
-                    </td>
-                    <td>
-                        <p class="text-xs font-bold text-slate-900">${item.tema}</p>
-                        ${item.ubicacion ? `<p class="text-[10px] font-semibold text-teal-700 mt-0.5">Lugar: ${item.ubicacion}</p>` : ''}
-                        ${item.copy ? `<p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2">${item.copy}</p>` : ''}
-                    </td>
-                    <td class="text-center">
-                        <select onchange="cambiarEstadoCronograma('${item.id}', this.value)" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border outline-none cursor-pointer ${estBadge}">
-                            <option value="BORRADOR" ${item.estado==='BORRADOR'?'selected':''}>Borrador</option>
-                            <option value="EN_DISENO" ${item.estado==='EN_DISENO'?'selected':''}>En Diseño</option>
-                            <option value="EN_REVISION" ${item.estado==='EN_REVISION'?'selected':''}>En Revisión</option>
-                            <option value="APROBADO" ${item.estado==='APROBADO'?'selected':''}>Aprobado</option>
-                            <option value="PUBLICADO" ${item.estado==='PUBLICADO'?'selected':''}>Publicado</option>
-                        </select>
-                    </td>
-                    <td class="text-center">
-                        <div class="flex items-center justify-center gap-1">
-                            <button onclick="abrirModalCronograma('${item.id}')" title="Editar" class="text-slate-500 hover:text-blue-600 hover:bg-blue-50 p-1.5 rounded-lg transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>
-                            <button onclick="eliminarItemCronograma('${item.id}')" title="Eliminar" class="text-slate-400 hover:text-rose-600 hover:bg-rose-50 p-1.5 rounded-lg transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
-                        </div>
-                    </td>
-                </tr>`;
-            });
         }
 
         function onCambioTipoCronoModal() {
             const tipo = document.getElementById('mcro-tipo').value;
             const red = document.getElementById('mcro-red');
             const fmt = document.getElementById('mcro-formato');
-            if (tipo === 'GRABACION') {
+            const cliSel = document.getElementById('mcro-cliente');
+            if (tipo === 'VISITA_SISTEMA') {
+                if (red) red.value = 'Presencial / Campo';
+                if (fmt) fmt.value = 'Visita Sistema / Demo';
+            } else if (tipo === 'STUDIO') {
+                if (red) red.value = 'Producción Interna';
+                if (fmt) fmt.value = 'Reel / Video';
+            } else if (tipo === 'META_UP') {
+                if (red) red.value = 'Producción Interna';
+                if (cliSel) {
+                    const metaCrm = globalCRM.find(c => /^meta\s*up$/i.test((c.empresa || '').trim()));
+                    cliSel.value = metaCrm ? metaCrm.id : 'META_UP';
+                    llenarProyectosModalCrono();
+                }
+            } else if (tipo === 'GRABACION') {
                 if (red) red.value = 'Presencial / Campo';
                 if (fmt) fmt.value = 'Sesión de Grabación';
             } else if (tipo === 'VISITA') {
                 if (red) red.value = 'Presencial / Campo';
                 if (fmt) fmt.value = 'Visita Comercial / Técnica';
+            } else if (tipo === 'PUBLICACION') {
+                if (red) red.value = 'Instagram / Facebook';
+                if (fmt) fmt.value = 'Post Gráfico';
             }
+            ajustarHoraFinSugerida();
         }
 
         function llenarProyectosModalCrono() {
@@ -5060,44 +5720,56 @@
             }
         }
 
-        function abrirModalCronograma(id, tipoInicial = null) {
+        function abrirModalCronograma(id, tipoInicial = null, fechaPre = null, horaPre = null) {
             const selCli = document.getElementById('mcro-cliente');
-            selCli.innerHTML = '<option value="">Seleccione Cliente CRM...</option>';
+            selCli.innerHTML = '<option value="">Seleccione Cliente / Cuenta...</option>';
+
+            const tieneMetaUpEnCRM = globalCRM.some(c => /^meta\s*up$/i.test((c.empresa || '').trim()));
+            if (!tieneMetaUpEnCRM) {
+                selCli.innerHTML += '<option value="META_UP">Meta UP</option>';
+            }
+            selCli.innerHTML += '<option value="MAS_DIGITAL">MAS Digital (Interno / Sistemas)</option>';
             globalCRM.forEach(c => selCli.innerHTML += `<option value="${c.id}">${c.empresa}</option>`);
 
             if (id) {
                 const item = globalCronograma.find(x => String(x.id) === String(id));
                 if (!item) return;
+                const rango = extraerRangoHorarioItem(item.horaPub, item.horaFin, item.duracionMin, item.copy, item.tipoActividad || 'STUDIO');
                 document.getElementById('mcro-id').value = item.id;
                 document.getElementById('mcro-tipo').value = item.tipoActividad || 'PUBLICACION';
-                selCli.value = item.idCliente;
+                selCli.value = item.idCliente || '';
                 llenarProyectosModalCrono();
                 document.getElementById('mcro-proyecto').value = item.idProyecto || '';
                 document.getElementById('mcro-ubicacion').value = item.ubicacion || '';
-                document.getElementById('mcro-fecha').value = item.fechaPub || '';
-                document.getElementById('mcro-hora').value = normalizarHoraInput(item.horaPub || '18:00');
-                document.getElementById('mcro-red').value = item.redSocial || 'Instagram / Facebook';
-                document.getElementById('mcro-formato').value = item.formato || 'Post Gráfico';
+                document.getElementById('mcro-fecha').value = normalizarFechaISO(item.fechaPub) || '';
+                document.getElementById('mcro-hora').value = rango.horaInicio;
+                document.getElementById('mcro-hora-fin').value = rango.horaFin;
+                document.getElementById('mcro-red').value = item.redSocial || 'Presencial / Campo';
+                document.getElementById('mcro-formato').value = item.formato || 'Visita Sistema / Demo';
                 document.getElementById('mcro-estado').value = item.estado || 'BORRADOR';
                 document.getElementById('mcro-tema').value = item.tema || '';
-                document.getElementById('mcro-copy').value = item.copy || '';
+                document.getElementById('mcro-copy').value = limpiarEtiquetaHorarioDeTexto(item.copy || '');
                 document.getElementById('mcro-agendar-calendar').checked = true;
             } else {
-                const filtroCli = document.getElementById('cro-filtro-cliente')?.value || 'ALL';
+                const tDef = tipoInicial || 'VISITA_SISTEMA';
+                const hIniDef = horaPre ? normalizarHoraInput(horaPre) : (tDef === 'PUBLICACION' ? '18:00' : '10:00');
+                const durDef = tDef === 'GRABACION' ? 90 : (tDef === 'PUBLICACION' ? 30 : 60);
+                const hFinDef = hhmmDesdeMinutos(minutosDesdeHHMM(hIniDef) + durDef);
+
                 document.getElementById('mcro-id').value = '';
-                document.getElementById('mcro-tipo').value = tipoInicial || 'PUBLICACION';
-                selCli.value = (filtroCli && filtroCli !== 'ALL') ? filtroCli : '';
+                document.getElementById('mcro-tipo').value = tDef;
+                selCli.value = '';
                 document.getElementById('mcro-ubicacion').value = '';
                 llenarProyectosModalCrono();
-                document.getElementById('mcro-fecha').value = new Date().toISOString().split('T')[0];
-                document.getElementById('mcro-hora').value = (tipoInicial === 'GRABACION' || tipoInicial === 'VISITA') ? '10:00' : '18:00';
-                document.getElementById('mcro-red').value = 'Instagram / Facebook';
-                document.getElementById('mcro-formato').value = 'Post Gráfico';
+                document.getElementById('mcro-fecha').value = fechaPre || formatearFechaISO(new Date());
+                document.getElementById('mcro-hora').value = hIniDef;
+                document.getElementById('mcro-hora-fin').value = hFinDef;
                 document.getElementById('mcro-estado').value = 'BORRADOR';
                 document.getElementById('mcro-tema').value = '';
                 document.getElementById('mcro-copy').value = '';
                 document.getElementById('mcro-agendar-calendar').checked = true;
-                if (tipoInicial) onCambioTipoCronoModal();
+                onCambioTipoCronoModal();
+                document.getElementById('mcro-hora-fin').value = hFinDef;
             }
             const modal = document.getElementById('modal-cronograma');
             modal.classList.remove('hidden');
@@ -5105,6 +5777,19 @@
         }
 
         function guardarItemCronograma() {
+            const horaInicio = normalizarHoraInput(document.getElementById('mcro-hora').value || '10:00');
+            let horaFin = normalizarHoraInput(document.getElementById('mcro-hora-fin')?.value || '11:00');
+            const minIni = minutosDesdeHHMM(horaInicio);
+            let minFin = minutosDesdeHHMM(horaFin);
+            if (minFin <= minIni) {
+                minFin = Math.min(23 * 60 + 59, minIni + 60);
+                horaFin = hhmmDesdeMinutos(minFin);
+            }
+            const duracionMin = Math.max(15, minFin - minIni);
+
+            const copyLimpio = limpiarEtiquetaHorarioDeTexto(document.getElementById('mcro-copy').value.trim());
+            const copyConRango = `[Horario: ${horaInicio} - ${horaFin}]${copyLimpio ? ' ' + copyLimpio : ''}`;
+
             const item = {
                 id: document.getElementById('mcro-id').value,
                 tipoActividad: document.getElementById('mcro-tipo').value,
@@ -5112,25 +5797,27 @@
                 idProyecto: document.getElementById('mcro-proyecto').value,
                 ubicacion: document.getElementById('mcro-ubicacion').value.trim(),
                 fechaPub: document.getElementById('mcro-fecha').value,
-                horaPub: document.getElementById('mcro-hora').value,
+                horaPub: horaInicio,
+                horaFin: horaFin,
+                duracionMin: duracionMin,
                 redSocial: document.getElementById('mcro-red').value,
                 formato: document.getElementById('mcro-formato').value,
                 estado: document.getElementById('mcro-estado').value,
                 tema: document.getElementById('mcro-tema').value.trim(),
-                copy: document.getElementById('mcro-copy').value.trim(),
+                copy: copyConRango,
                 agendarCalendar: document.getElementById('mcro-agendar-calendar').checked
             };
             if (!item.idCliente || !item.fechaPub || !item.tema) {
-                return toast("Selecciona cliente, fecha y tema", true);
+                return toast("Selecciona cliente/cuenta, fecha y tema", true);
             }
-            toggleLoader(true, item.agendarCalendar ? "Guardando y agendando en Google Calendar..." : "Guardando actividad...");
+            toggleLoader(true, item.agendarCalendar ? "Guardando en Horario y agendando en Google Calendar..." : "Guardando bloque en Horario...");
             fetch(URL_BACKEND, {
                 method: 'POST',
                 body: JSON.stringify({ accion: 'guardarItemCronograma', payload: { usuario: currentSession.user.usuario, token: currentSession.token, item } })
             }).then(r => r.json()).then(res => {
                 if (res.success) {
                     cerrarModal('modal-cronograma');
-                    toast(res.message || "Actividad guardada");
+                    toast(res.message || "Bloque guardado en tu horario");
                     cargarDataGlobal();
                 } else {
                     toggleLoader(false);
@@ -5151,7 +5838,7 @@
         }
 
         function eliminarItemCronograma(id) {
-            showConfirm("¿Eliminar esta publicación del cronograma?", () => {
+            showConfirm("¿Eliminar este bloque del horario general?", () => {
                 toggleLoader(true);
                 fetch(URL_BACKEND, {
                     method: 'POST',
@@ -5160,116 +5847,6 @@
                     if (res.success) cargarDataGlobal();
                     else { toggleLoader(false); toast(res.message || "No se pudo eliminar", true); }
                 }).catch(() => { toggleLoader(false); toast("Error de red", true); });
-            });
-        }
-
-        async function exportarCronogramaPDF() {
-            const items = obtenerCronogramaFiltrado();
-            if (items.length === 0) {
-                return toast("No hay publicaciones en la vista actual para exportar", true);
-            }
-
-            inicializarLogoPNGParaPDF();
-
-            const cliId = document.getElementById('cro-filtro-cliente').value;
-            const proyId = document.getElementById('cro-filtro-proyecto').value;
-            const modo = document.getElementById('cro-filtro-modo').value;
-            const mesVal = document.getElementById('cro-filtro-mes').value;
-            const semVal = document.getElementById('cro-filtro-semana').value;
-
-            const cli = globalCRM.find(c => String(c.id) === String(cliId));
-            const proy = globalContenido.find(p => String(p.id) === String(proyId));
-
-            document.getElementById('pdf-crono-cliente').innerText = cli ? cli.empresa : 'Cronograma General de Agencia';
-            document.getElementById('pdf-crono-proyecto').innerText = proy ? `${proy.servicio} · ${proy.detalle || ''}` : 'Planificación Estratégica de Contenido Digital';
-            document.getElementById('pdf-crono-badge-tipo').innerText = modo === 'SEMANAL' ? 'CRONOGRAMA SEMANAL' : 'CRONOGRAMA MENSUAL';
-
-            let periodoTxt = '';
-            if (modo === 'MENSUAL' && mesVal) {
-                const [y, m] = mesVal.split('-');
-                const mesesLargos = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-                periodoTxt = `${mesesLargos[parseInt(m, 10) - 1]} ${y}`;
-            } else if (modo === 'SEMANAL' && semVal) {
-                const d1 = new Date(semVal + 'T00:00:00');
-                const d2 = new Date(d1);
-                d2.setDate(d2.getDate() + 6);
-                periodoTxt = `Del ${formatearFechaBonita(semVal)} al ${formatearFechaBonita(d2.toISOString().split('T')[0])}`;
-            }
-            document.getElementById('pdf-crono-periodo').innerText = periodoTxt;
-
-            const posts = items.filter(x => /post|carrusel|portada|historia/i.test(x.formato)).length;
-            const reels = items.filter(x => /reel|video/i.test(x.formato)).length;
-            document.getElementById('pdf-crono-stat-total').innerText = items.length;
-            document.getElementById('pdf-crono-stat-posts').innerText = posts;
-            document.getElementById('pdf-crono-stat-reels').innerText = reels;
-
-            document.getElementById('pdf-crono-fecha-gen').innerText = 'Emitido el ' + new Date().toLocaleDateString('es-ES');
-            document.getElementById('pdf-crono-contacto').innerText = '+' + (dataPromo.wsp || '51929389268');
-
-            const tbody = document.getElementById('pdf-crono-tbody');
-            tbody.innerHTML = '';
-            const estadoLabel = {
-                'BORRADOR': { txt: 'Borrador', bg: '#F1F5F9', color: '#475569' },
-                'EN_DISENO': { txt: 'En Diseño', bg: '#EFF6FF', color: '#1D4ED8' },
-                'EN_REVISION': { txt: 'En Revisión', bg: '#FFFBEB', color: '#B45309' },
-                'APROBADO': { txt: 'Aprobado', bg: '#F5F3FF', color: '#6D28D9' },
-                'PUBLICADO': { txt: 'Publicado', bg: '#ECFDF5', color: '#047857' }
-            };
-
-            items.forEach((it, idx) => {
-                const st = estadoLabel[it.estado] || estadoLabel['BORRADOR'];
-                const rowBg = idx % 2 === 0 ? '#FFFFFF' : '#F8FAFC';
-                tbody.innerHTML += `
-                <tr style="background-color: ${rowBg}; border-bottom: 1px solid #E2E8F0;">
-                    <td class="py-3 px-3.5 align-top">
-                        <div class="text-xs font-bold text-slate-900">${formatearFechaBonita(it.fechaPub)}</div>
-                        <div class="text-[10px] text-slate-500 font-semibold mt-0.5">${formatearHoraBonita(it.horaPub)}</div>
-                    </td>
-                    <td class="py-3 px-3.5 align-top">
-                        <span class="text-[11px] font-semibold text-slate-700">${it.redSocial}</span>
-                    </td>
-                    <td class="py-3 px-3.5 align-top">
-                        <span style="background-color:#F5F3FF;color:#6D28D9;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700;display:inline-block;">${it.formato}</span>
-                    </td>
-                    <td class="py-3 px-3.5 align-top">
-                        <div class="text-xs font-bold text-slate-900">${it.tema}</div>
-                        ${it.copy ? `<div class="text-[10px] text-slate-600 mt-1 leading-relaxed">${it.copy}</div>` : ''}
-                    </td>
-                    <td class="py-3 px-3.5 align-top text-center">
-                        <span style="background-color:${st.bg};color:${st.color};padding:3px 9px;border-radius:999px;font-size:10px;font-weight:700;display:inline-block;">${st.txt}</span>
-                    </td>
-                </tr>`;
-            });
-
-            toggleLoader(true, "Generando Cronograma PDF...");
-            const wrapper = document.getElementById('pdf-cronograma-wrapper');
-            const element = document.getElementById('pdf-cronograma-content');
-
-            wrapper.style.zIndex = '9998';
-            wrapper.style.opacity = '1';
-            await new Promise(r => setTimeout(r, 250));
-
-            const pdfHeightPx = Math.max(700, element.scrollHeight + 20);
-            const nombreLimpio = (cli ? cli.empresa : 'General').replace(/[^a-z0-9]/gi, '_');
-
-            const opt = {
-                margin: [0, 0, 0, 0],
-                filename: `Cronograma_${modo}_${nombreLimpio}.pdf`,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true, logging: false, scrollY: 0 },
-                jsPDF: { unit: 'px', format: [960, pdfHeightPx], orientation: pdfHeightPx > 960 ? 'portrait' : 'landscape' }
-            };
-
-            html2pdf().set(opt).from(element).save().then(() => {
-                wrapper.style.opacity = '0';
-                wrapper.style.zIndex = '-9999';
-                toggleLoader(false);
-                toast("Cronograma PDF descargado con éxito");
-            }).catch(() => {
-                wrapper.style.opacity = '0';
-                wrapper.style.zIndex = '-9999';
-                toggleLoader(false);
-                toast("Error al exportar el cronograma", true);
             });
         }
 
@@ -5306,7 +5883,7 @@
         });
 
         // =====================================================
-        // SOPORTE PWA: ÍCONO OFICIAL m+ VIBRANTE E INSTALACIÓN
+        // SOPORTE PWA: ÍCONO OFICIAL m+ CON FONDO BLANCO E INSTALACIÓN
         // =====================================================
         let deferredInstallPrompt = null;
         window.addEventListener('beforeinstallprompt', (e) => {
@@ -5344,13 +5921,17 @@
                 const c = document.createElement('canvas');
                 c.width = 512; c.height = 512;
                 const ctx = c.getContext('2d');
-                ctx.fillStyle = '#0F172A';
+
+                // Fondo blanco limpio para ícono de app y pantalla de arranque PWA
+                ctx.fillStyle = '#FFFFFF';
                 ctx.fillRect(0, 0, 512, 512);
 
                 ctx.save();
                 ctx.translate(72, 148);
                 ctx.scale(1.34, 1.34);
-                ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.globalCompositeOperation = 'multiply';
 
                 const g1 = ctx.createLinearGradient(0, 0, 140, 140);
                 g1.addColorStop(0, '#2563EB'); g1.addColorStop(1, '#8B5CF6');
@@ -5362,6 +5943,7 @@
                 ctx.strokeStyle = g2; ctx.lineWidth = 32;
                 ctx.beginPath(); ctx.moveTo(100, 110); ctx.lineTo(100, 65); ctx.arc(134, 65, 34, Math.PI, 0, false); ctx.lineTo(168, 110); ctx.stroke();
 
+                ctx.globalCompositeOperation = 'source-over';
                 const g3 = ctx.createLinearGradient(200, 10, 260, 70);
                 g3.addColorStop(0, '#EC4899'); g3.addColorStop(1, '#F97316');
                 ctx.strokeStyle = g3; ctx.lineWidth = 24;
@@ -5381,8 +5963,8 @@
                     short_name: 'MAS Admin',
                     start_url: window.location.href,
                     display: 'standalone',
-                    background_color: '#0F172A',
-                    theme_color: '#0F172A',
+                    background_color: '#FFFFFF',
+                    theme_color: '#FFFFFF',
                     icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
                 };
                 const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
