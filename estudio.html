@@ -4,13 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MAS Digital — Content Studio</title>
-    <meta name="theme-color" content="#E11D48">
+    <meta name="theme-color" content="#FFFFFF">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="MAS Studio">
-    <link id="pwa-apple-icon" rel="apple-touch-icon" href="">
-    <link id="pwa-favicon" rel="icon" type="image/png" href="">
-    <link id="pwa-manifest" rel="manifest" href="">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -250,7 +247,7 @@
 
     <script>
         // Backend sincronizado con Panel Administrador MAS Digital
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbxJKUv9_M_6hrL6fx2oMSrsWHg-smGfoeqOg9Pkmd_nwDHWx2H7kelg7OqGDAOHEhoxrw/exec";
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbwFiWXCVz29qKwIjPgV7lRqI8moG3wz9hAcRrlFjlB6PWMGC-L2P63C-AEjIwqpeD8/exec";
     </script>
 
     <!-- LOADER GLOBAL -->
@@ -1854,6 +1851,10 @@
         // EXPORTADOR OFICIAL EN HOJA A4 (210 × 297 mm) CON MEMBRETE EN CADA PÁGINA
         // =====================================================
         async function exportarHojaA4ConMembrete_(sheetEl, filename, themeKey = 'vibrante', footerMidText = 'm+ Siempre dar el extra.') {
+            if (typeof html2pdf === 'undefined') {
+                toast('La librería PDF aún está cargando. Intenta nuevamente en unos segundos.', true);
+                return;
+            }
             const topBars = Array.from(sheetEl.querySelectorAll('[data-pdf-topbar]'));
             const footers = Array.from(sheetEl.querySelectorAll('[data-pdf-footer]'));
             const prevMinH = sheetEl.style.minHeight;
@@ -3394,6 +3395,7 @@
         }
 
         function descargarPlantillaExcel() {
+            if (typeof XLSX === 'undefined') return toast('Librería Excel no disponible en este momento.', true);
             const ws = XLSX.utils.aoa_to_sheet([
                 ['Fecha (YYYY-MM-DD)', 'Hora (HH:MM)', 'Tipo (PUBLICACION/GRABACION/VISITA)', 'Red Social', 'Formato', 'Tema', 'Copy / Indicaciones', 'Estado', 'Ubicacion'],
                 ['2026-12-15', '18:00', 'PUBLICACION', 'Instagram / TikTok', 'Reel / Video', '3 consejos clave para clientes', 'Guion breve con CTA a WhatsApp', 'BORRADOR', ''],
@@ -3405,6 +3407,7 @@
         }
 
         function leerArchivoExcel(ev) {
+            if (typeof XLSX === 'undefined') return toast('Librería Excel no disponible en este momento.', true);
             const file = ev.target.files[0];
             if (!file) return;
             const reader = new FileReader();
@@ -4486,7 +4489,10 @@
                 return `${URL_BACKEND}?${params.toString()}`;
             }
 
-            const baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1) + 'brief.html';
+            const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+            const baseUrl = isHttp
+                ? window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1) + 'brief.html'
+                : 'brief.html';
             const params = new URLSearchParams();
             params.set('tipo', tipo || 'video');
             if (c) {
@@ -4864,12 +4870,16 @@
         // =====================================================
         window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('form-login')?.addEventListener('submit', loginStudio);
-            document.getElementById('btn-confirm-cancel').onclick = () => cerrarModal('confirm-modal');
-            document.getElementById('btn-confirm-ok').onclick = () => {
-                cerrarModal('confirm-modal');
-                if (typeof confirmCallback === 'function') confirmCallback();
-                confirmCallback = null;
-            };
+            const btnCancel = document.getElementById('btn-confirm-cancel');
+            if (btnCancel) btnCancel.onclick = () => cerrarModal('confirm-modal');
+            const btnOk = document.getElementById('btn-confirm-ok');
+            if (btnOk) {
+                btnOk.onclick = () => {
+                    cerrarModal('confirm-modal');
+                    if (typeof confirmCallback === 'function') confirmCallback();
+                    confirmCallback = null;
+                };
+            }
 
             try {
                 const saved = localStorage.getItem('mas_admin_session');
@@ -4886,7 +4896,7 @@
         });
 
         // =====================================================
-        // SOPORTE PWA: ÍCONO OFICIAL m+ SUNSET E INSTALACIÓN
+        // SOPORTE PWA: ÍCONO OFICIAL m+ SUNSET (FONDO BLANCO) E INSTALACIÓN
         // =====================================================
         let deferredInstallPrompt = null;
         window.addEventListener('beforeinstallprompt', (e) => {
@@ -4914,6 +4924,18 @@
             }
         }
 
+        function setOrCreateHeadLink_(id, rel, href, type) {
+            let link = document.getElementById(id);
+            if (!link) {
+                link = document.createElement('link');
+                link.id = id;
+                link.rel = rel;
+                if (type) link.type = type;
+                document.head.appendChild(link);
+            }
+            link.href = href;
+        }
+
         function initPWA_Studio() {
             try {
                 const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -4924,13 +4946,15 @@
                 const c = document.createElement('canvas');
                 c.width = 512; c.height = 512;
                 const ctx = c.getContext('2d');
-                ctx.fillStyle = '#18181B';
+                // Fondo blanco limpio para ícono de app y pantalla de inicio
+                ctx.fillStyle = '#FFFFFF';
                 ctx.fillRect(0, 0, 512, 512);
 
                 ctx.save();
                 ctx.translate(72, 148);
                 ctx.scale(1.34, 1.34);
                 ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+                ctx.globalCompositeOperation = 'multiply';
 
                 const g1 = ctx.createLinearGradient(0, 0, 140, 140);
                 g1.addColorStop(0, '#E11D48'); g1.addColorStop(1, '#F43F5E');
@@ -4942,6 +4966,7 @@
                 ctx.strokeStyle = g2; ctx.lineWidth = 32;
                 ctx.beginPath(); ctx.moveTo(100, 110); ctx.lineTo(100, 65); ctx.arc(134, 65, 34, Math.PI, 0, false); ctx.lineTo(168, 110); ctx.stroke();
 
+                ctx.globalCompositeOperation = 'source-over';
                 const g3 = ctx.createLinearGradient(200, 10, 260, 70);
                 g3.addColorStop(0, '#F97316'); g3.addColorStop(1, '#FBBF24');
                 ctx.strokeStyle = g3; ctx.lineWidth = 24;
@@ -4949,25 +4974,25 @@
                 ctx.restore();
 
                 const iconUrl = c.toDataURL('image/png');
-                const appleIcon = document.getElementById('pwa-apple-icon');
-                const favIcon = document.getElementById('pwa-favicon');
+                setOrCreateHeadLink_('pwa-apple-icon', 'apple-touch-icon', iconUrl);
+                setOrCreateHeadLink_('pwa-favicon', 'icon', iconUrl, 'image/png');
                 const modIcon = document.getElementById('pwa-modal-icon');
-                if (appleIcon) appleIcon.href = iconUrl;
-                if (favIcon) favIcon.href = iconUrl;
                 if (modIcon) modIcon.src = iconUrl;
 
-                const manifest = {
-                    name: 'MAS Digital — Content Studio',
-                    short_name: 'MAS Studio',
-                    start_url: window.location.href,
-                    display: 'standalone',
-                    background_color: '#18181B',
-                    theme_color: '#E11D48',
-                    icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
-                };
-                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-                const manLink = document.getElementById('pwa-manifest');
-                if (manLink) manLink.href = URL.createObjectURL(blob);
+                // Inyectar manifest solo bajo http/https para evitar errores de parseo en vista previa sandbox
+                if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                    const manifest = {
+                        name: 'MAS Digital — Content Studio',
+                        short_name: 'MAS Studio',
+                        start_url: window.location.href,
+                        display: 'standalone',
+                        background_color: '#FFFFFF',
+                        theme_color: '#FFFFFF',
+                        icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
+                    };
+                    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                    setOrCreateHeadLink_('pwa-manifest', 'manifest', URL.createObjectURL(blob));
+                }
             } catch (e) {}
         }
     </script>
