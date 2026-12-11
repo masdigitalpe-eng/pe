@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MAS Digital — Content Studio</title>
+    <meta name="theme-color" content="#E11D48">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MAS Studio">
+    <link id="pwa-apple-icon" rel="apple-touch-icon" href="">
+    <link id="pwa-favicon" rel="icon" type="image/png" href="">
+    <link id="pwa-manifest" rel="manifest" href="">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -440,6 +447,10 @@
                             <option value="ALL">Todos los clientes</option>
                         </select>
                     </div>
+                    <button id="btn-instalar-pwa" onclick="instalarAppPWA()" title="Instalar en celular, tablet o laptop" class="px-3 py-2 bg-stone-900 hover:bg-rose-600 text-white rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 shadow-xs">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        <span class="hidden sm:inline">App</span>
+                    </button>
                     <button onclick="abrirModalExcel()" class="px-3 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
                         <span class="hidden sm:inline">Excel</span>
@@ -1786,6 +1797,36 @@
                 <span><strong class="text-white font-display font-black">MAS Digital Perú</strong> · bit.ly/masdigitalpe</span>
                 <span id="pdf-st-emitido"></span>
                 <span class="text-white font-bold">+51 929 389 268</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL INSTALACIÓN APP PWA (CELULAR, TABLET Y LAPTOP) -->
+    <div id="modal-pwa-install" class="fixed inset-0 bg-stone-950/55 backdrop-blur-[2px] z-[9998] hidden items-center justify-center p-4">
+        <div class="bg-white p-6 rounded-2xl max-w-md w-full shadow-2xl border border-[#EFE9E5] modal-enter">
+            <div class="flex items-center gap-3.5 mb-4 pb-3 border-b border-stone-100">
+                <img id="pwa-modal-icon" src="" alt="MAS Studio" class="w-12 h-12 rounded-xl shadow-xs border border-stone-200">
+                <div>
+                    <h3 class="font-display font-extrabold text-base text-stone-900">Instalar MAS Studio</h3>
+                    <p class="text-xs text-stone-500">Ábrelo como app con el logo oficial m+ Sunset en tu pantalla de inicio.</p>
+                </div>
+            </div>
+            <div class="space-y-3 text-xs text-stone-600 mb-5">
+                <div class="p-3 rounded-xl bg-[#FAF8F6] border border-[#EFE9E5]">
+                    <p class="font-bold text-stone-900 mb-1">Android (Chrome / Edge / Samsung)</p>
+                    <p>Toca el menú <strong>(⋮)</strong> arriba a la derecha → <strong>"Agregar a la pantalla principal"</strong> o <strong>"Instalar aplicación"</strong>.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[#FAF8F6] border border-[#EFE9E5]">
+                    <p class="font-bold text-stone-900 mb-1">iPhone / iPad (Safari)</p>
+                    <p>Toca el botón <strong>Compartir</strong> (cuadrado con flecha hacia arriba) → <strong>"Agregar a inicio"</strong> → <strong>Agregar</strong>.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[#FAF8F6] border border-[#EFE9E5]">
+                    <p class="font-bold text-stone-900 mb-1">Laptop / PC (Chrome / Edge)</p>
+                    <p>Haz clic en el ícono de <strong>Instalar</strong> en la barra de direcciones o en menú <strong>(⋮) → Guardar y compartir → Instalar página como app</strong>.</p>
+                </div>
+            </div>
+            <div class="flex justify-end">
+                <button onclick="cerrarModal('modal-pwa-install')" class="px-5 py-2.5 grad-sunset text-white font-bold rounded-xl text-xs">Entendido</button>
             </div>
         </div>
     </div>
@@ -4840,7 +4881,95 @@
                     }
                 }
             } catch (e) {}
+
+            initPWA_Studio();
         });
+
+        // =====================================================
+        // SOPORTE PWA: ÍCONO OFICIAL m+ SUNSET E INSTALACIÓN
+        // =====================================================
+        let deferredInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const btn = document.getElementById('btn-instalar-pwa');
+            if (btn) btn.classList.remove('hidden');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            document.getElementById('btn-instalar-pwa')?.classList.add('hidden');
+            toast('MAS Content Studio instalado correctamente');
+        });
+
+        function instalarAppPWA() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                deferredInstallPrompt.userChoice.then(() => {
+                    deferredInstallPrompt = null;
+                });
+            } else {
+                const m = document.getElementById('modal-pwa-install');
+                if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+            }
+        }
+
+        function initPWA_Studio() {
+            try {
+                const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+                if (isStandalone) {
+                    document.getElementById('btn-instalar-pwa')?.classList.add('hidden');
+                }
+
+                const c = document.createElement('canvas');
+                c.width = 512; c.height = 512;
+                const ctx = c.getContext('2d');
+                ctx.fillStyle = '#18181B';
+                ctx.fillRect(0, 0, 512, 512);
+
+                ctx.save();
+                ctx.translate(72, 148);
+                ctx.scale(1.34, 1.34);
+                ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+
+                const g1 = ctx.createLinearGradient(0, 0, 140, 140);
+                g1.addColorStop(0, '#E11D48'); g1.addColorStop(1, '#F43F5E');
+                ctx.strokeStyle = g1; ctx.lineWidth = 32;
+                ctx.beginPath(); ctx.moveTo(32, 110); ctx.lineTo(32, 65); ctx.arc(66, 65, 34, Math.PI, 0, false); ctx.lineTo(100, 110); ctx.stroke();
+
+                const g2 = ctx.createLinearGradient(100, 0, 200, 140);
+                g2.addColorStop(0, '#F43F5E'); g2.addColorStop(1, '#F97316');
+                ctx.strokeStyle = g2; ctx.lineWidth = 32;
+                ctx.beginPath(); ctx.moveTo(100, 110); ctx.lineTo(100, 65); ctx.arc(134, 65, 34, Math.PI, 0, false); ctx.lineTo(168, 110); ctx.stroke();
+
+                const g3 = ctx.createLinearGradient(200, 10, 260, 70);
+                g3.addColorStop(0, '#F97316'); g3.addColorStop(1, '#FBBF24');
+                ctx.strokeStyle = g3; ctx.lineWidth = 24;
+                ctx.beginPath(); ctx.moveTo(229, 13.2); ctx.lineTo(229, 53.2); ctx.moveTo(209, 33.2); ctx.lineTo(249, 33.2); ctx.stroke();
+                ctx.restore();
+
+                const iconUrl = c.toDataURL('image/png');
+                const appleIcon = document.getElementById('pwa-apple-icon');
+                const favIcon = document.getElementById('pwa-favicon');
+                const modIcon = document.getElementById('pwa-modal-icon');
+                if (appleIcon) appleIcon.href = iconUrl;
+                if (favIcon) favIcon.href = iconUrl;
+                if (modIcon) modIcon.src = iconUrl;
+
+                const manifest = {
+                    name: 'MAS Digital — Content Studio',
+                    short_name: 'MAS Studio',
+                    start_url: window.location.href,
+                    display: 'standalone',
+                    background_color: '#18181B',
+                    theme_color: '#E11D48',
+                    icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const manLink = document.getElementById('pwa-manifest');
+                if (manLink) manLink.href = URL.createObjectURL(blob);
+            } catch (e) {}
+        }
     </script>
 </body>
 </html>
