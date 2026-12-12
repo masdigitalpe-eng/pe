@@ -312,7 +312,7 @@
             </div>
             <button type="submit" class="w-full grad-sunset text-white font-bold py-3 rounded-xl text-sm shadow-md hover:opacity-95 transition-opacity">Ingresar a Content Studio</button>
             <div class="text-center pt-1">
-                <a href="index.html" class="text-xs font-semibold text-stone-500 hover:text-rose-600 transition-colors">← Volver al Panel Administrador</a>
+                <a href="admin.html" class="text-xs font-semibold text-stone-500 hover:text-rose-600 transition-colors">← Volver al Panel Administrador</a>
             </div>
         </form>
     </div>
@@ -356,7 +356,7 @@
             </div>
 
             <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
-                <a href="index.html" class="w-full mb-4 px-3 py-2 rounded-xl font-semibold text-xs bg-[#FAF6F3] hover:bg-orange-50 text-stone-700 border border-[#EFE9E5] flex items-center justify-between transition-colors">
+                <a href="admin.html" class="w-full mb-4 px-3 py-2 rounded-xl font-semibold text-xs bg-[#FAF6F3] hover:bg-orange-50 text-stone-700 border border-[#EFE9E5] flex items-center justify-between transition-colors">
                     <span class="flex items-center gap-2">
                         <svg class="w-3.5 h-3.5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
                         Panel Admin
@@ -605,79 +605,75 @@
                     </div>
                 </div>
 
-                <!-- ==================== VISTA 2: HORARIOS SEMANALES (BLOQUES MAÑANA / TARDE / NOCHE) ==================== -->
-                <div id="sview-horarios" class="hidden max-w-7xl mx-auto">
-                    <!-- Banner en tiempo real: bloque en curso y minutos restantes para la siguiente etapa -->
-                    <div id="hor-live-banner" class="hidden mb-3.5"></div>
+                <!-- ==================== VISTA 2: HORARIOS SEMANALES (ESCALA HORARIA REAL 07:00 AM - 11:00 PM) ==================== -->
+                <div id="sview-horarios" class="hidden max-w-7xl mx-auto space-y-4">
+                    <div id="hor-live-banner" class="hidden"></div>
 
-                    <div class="studio-card p-3.5 mb-4 space-y-2.5">
-                        <div class="flex flex-wrap items-center justify-between gap-2.5">
-                            <div class="flex items-center gap-1.5">
-                                <button onclick="cambiarSemanaHorario(-7)" class="p-2 bg-[#FAF6F3] hover:bg-orange-50 rounded-xl text-stone-700 border border-[#EFE9E5]">
+                    <div class="studio-card p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="cambiarSemanaHorario(-7)" class="p-2 bg-[#FAF6F3] hover:bg-orange-50 rounded-xl text-stone-700 border border-[#EFE9E5]">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                                 </button>
-                                <div class="px-2.5 text-center">
+                                <div class="px-2 text-center">
                                     <h3 id="hor-semana-titulo" class="font-display font-extrabold text-sm text-stone-900 leading-tight">Semana Actual</h3>
-                                    <p id="hor-semana-rango" class="text-[10.5px] text-stone-500 font-medium">-- al --</p>
+                                    <p id="hor-semana-rango" class="text-[11px] text-stone-500 font-medium">-- al --</p>
                                 </div>
-                                <button onclick="cambiarSemanaHorario(7)" class="p-2 bg-[#FAF6F3] hover:bg-orange-50 rounded-xl text-stone-700 border border-[#EFE9E5]">
+                                <button type="button" onclick="cambiarSemanaHorario(7)" class="p-2 bg-[#FAF6F3] hover:bg-orange-50 rounded-xl text-stone-700 border border-[#EFE9E5]">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                                 </button>
-                                <button onclick="irSemanaActualHorario()" class="ml-1 px-2.5 py-1.5 bg-rose-50 text-rose-700 border border-rose-200 rounded-xl text-[11px] font-bold">Esta semana</button>
+                                <button type="button" onclick="irSemanaActualHorario()" class="ml-1 px-3 py-1.5 bg-rose-50 text-rose-700 border border-rose-200 rounded-full text-xs font-bold">Esta semana</button>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
-                                <select id="hor-filtro-cliente" onchange="renderHorariosSemanales()" class="ui-input text-xs font-semibold w-48 py-2">
+                                <select id="hor-filtro-cliente" onchange="renderHorariosSemanales()" class="ui-input text-xs font-semibold w-44 py-2">
                                     <option value="ALL">Todos los clientes</option>
                                 </select>
-                                <button type="button" onclick="refrescarMetaUpStudio()" title="Sincronizar Google Sheets de Meta UP" class="px-3 py-2 bg-[#FAF6F3] hover:bg-orange-50 text-stone-700 border border-[#EFE9E5] rounded-xl text-xs font-semibold">Sync Meta UP</button>
-                                <a id="hor-mup-sheet-link" href="#" target="_blank" class="hidden px-2.5 py-2 bg-white hover:bg-stone-50 text-stone-600 border border-[#EFE9E5] rounded-xl text-xs font-semibold">Sheets ↗</a>
-                                <button onclick="abrirModalActividad(null, 'GRABACION')" class="px-3 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-xl text-xs font-bold">+ Grabación</button>
+                                <button type="button" onclick="refrescarMetaUpStudio()" title="Sincronizar Google Sheets de Meta UP" class="px-3.5 py-2 bg-[#FAF6F3] hover:bg-orange-50 text-stone-700 border border-[#EFE9E5] rounded-full text-xs font-semibold">Sync Meta UP</button>
+                                <a id="hor-mup-sheet-link" href="#" target="_blank" class="hidden px-3 py-2 bg-white hover:bg-stone-50 text-stone-600 border border-[#EFE9E5] rounded-full text-xs font-semibold">Sheets ↗</a>
+                                <button type="button" onclick="switchStudioView('calendario')" class="px-3.5 py-2 bg-white hover:bg-[#FAF6F3] text-stone-800 border border-[#EFE9E5] rounded-full text-xs font-semibold">Calendario</button>
+                                <button type="button" onclick="abrirModalActividad(null, 'GRABACION')" class="px-4 py-2 grad-sunset hover:opacity-95 text-white rounded-full text-xs font-bold">+ Agendar</button>
                             </div>
                         </div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100 text-[10.5px] font-semibold text-stone-500">
-                            <div class="flex flex-wrap items-center gap-3">
-                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-600"></span> Meta UP (Edición)</span>
-                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-fuchsia-500"></span> Meta UP (Revisión)</span>
-                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-600"></span> Meet</span>
-                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-orange-500"></span> Grabación / Visita</span>
-                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Publicación</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-stone-100 text-[10.5px] font-semibold text-stone-500">
+                            <div class="flex flex-wrap items-center gap-3.5">
+                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#4F46E5]"></span> Meta UP</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#2563EB]"></span> Reunión Meet</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#06B6D4]"></span> Visita Empresa</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#F97316]"></span> Grabación Studio</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#E11D48]"></span> Publicación Studio</span>
                             </div>
-                            <span id="hor-metaup-sync-info" class="text-[10px] font-semibold text-stone-400"></span>
+                            <div class="flex items-center gap-2.5">
+                                <span id="hor-cruces-pill" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10.5px] font-bold"></span>
+                                <span id="hor-metaup-sync-info" class="text-[10px] font-semibold text-stone-400"></span>
+                            </div>
                         </div>
                     </div>
 
+                    <!-- Escala Horaria Real 07:00 AM - 11:00 PM -->
                     <div class="studio-card overflow-hidden">
                         <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse table-fixed min-w-[960px]">
-                                <thead>
-                                    <tr id="hor-thead-row" class="bg-[#18181B] text-white text-center text-xs font-bold"></tr>
-                                </thead>
-                                <tbody id="hor-tbody"></tbody>
-                            </table>
+                            <div class="min-w-[980px]">
+                                <div id="hor-thead-row" class="grid bg-[#18181B] text-white text-center text-xs font-bold" style="grid-template-columns: 74px repeat(7, minmax(0, 1fr));"></div>
+                                <div id="hor-timeline-body" class="relative select-none bg-white"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- ==================== VISTA 3: CALENDARIO VISUAL MENSUAL ==================== -->
-                <div id="sview-calendario" class="hidden max-w-7xl mx-auto">
-                    <div class="studio-card p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div id="sview-calendario" class="hidden max-w-7xl mx-auto space-y-4">
+                    <div class="studio-card p-4 flex flex-wrap items-center justify-between gap-3">
                         <div class="flex items-center gap-2">
-                            <button onclick="cambiarMesCalendario(-1)" class="p-2 bg-[#FAF6F3] hover:bg-orange-50 rounded-xl text-stone-700 border border-[#EFE9E5]"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></button>
-                            <h3 id="cal-mes-titulo" class="font-display font-extrabold text-base text-stone-900 min-w-[175px] text-center capitalize">Diciembre 2026</h3>
-                            <button onclick="cambiarMesCalendario(1)" class="p-2 bg-[#FAF6F3] hover:bg-orange-50 rounded-xl text-stone-700 border border-[#EFE9E5]"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>
-                            <button onclick="irHoyCalendario()" class="ml-2 px-3 py-1.5 bg-rose-50 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold">Hoy</button>
+                            <button type="button" onclick="cambiarMesCalendario(-1)" class="p-2 bg-[#FAF6F3] hover:bg-orange-50 rounded-xl text-stone-700 border border-[#EFE9E5]"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></button>
+                            <h3 id="cal-mes-titulo" class="font-display font-extrabold text-base text-stone-900 min-w-[180px] text-center capitalize">Diciembre 2026</h3>
+                            <button type="button" onclick="cambiarMesCalendario(1)" class="p-2 bg-[#FAF6F3] hover:bg-orange-50 rounded-xl text-stone-700 border border-[#EFE9E5]"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>
+                            <button type="button" onclick="irHoyCalendario()" class="ml-1 px-3 py-1.5 bg-rose-50 text-rose-700 border border-rose-200 rounded-full text-xs font-bold">Hoy</button>
                         </div>
-                        <div class="flex flex-wrap items-center gap-3">
-                            <select id="cal-filtro-cliente" onchange="renderCalendarioVisual()" class="ui-input text-xs font-semibold w-48">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <select id="cal-filtro-cliente" onchange="renderCalendarioVisual()" class="ui-input text-xs font-semibold w-48 py-2">
                                 <option value="ALL">Todos los clientes</option>
                             </select>
-                            <div class="flex items-center gap-2.5 text-[11px] font-semibold text-stone-600">
-                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span> Meta UP</span>
-                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Meet</span>
-                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Publicación</span>
-                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span> Grabación</span>
-                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Visita</span>
-                            </div>
+                            <button type="button" onclick="abrirModalActividad(null, 'PUBLICACION')" class="px-4 py-2 grad-sunset text-white rounded-full text-xs font-bold">+ Agendar</button>
                         </div>
                     </div>
 
@@ -1017,14 +1013,14 @@
                                 <div>
                                     <label class="block text-[11px] font-semibold text-stone-600 mb-1">Principales Logros & Aprendizajes</label>
                                     <textarea id="rep-logros" oninput="renderVistaPreviaReporte()" class="ui-input text-xs h-20">• Incremento sostenido de consultas directas por WhatsApp (+42%).
-• Los Reels educativos con rostro experto generaron 3.2x más alcance orgánico que los posts estáticos.
-• Optimización de biografía, botón de contacto y respuestas rápidas en WhatsApp Business.</textarea>
+- Los Reels educativos con rostro experto generaron 3.2x más alcance orgánico que los posts estáticos.
+- Optimización de biografía, botón de contacto y respuestas rápidas en WhatsApp Business.</textarea>
                                 </div>
                                 <div>
                                     <label class="block text-[11px] font-semibold text-stone-600 mb-1">Plan Estratégico del Próximo Mes</label>
                                     <textarea id="rep-plan" oninput="renderVistaPreviaReporte()" class="ui-input text-xs h-20">• Grabar 4 nuevos Reels respondiendo objeciones reales de clientes.
-• Escalar campaña de mensajes a WhatsApp en horarios de mayor respuesta.
-• Implementar serie de casos reales / testimonios para acelerar cierres.</textarea>
+- Escalar campaña de mensajes a WhatsApp en horarios de mayor respuesta.
+- Implementar serie de casos reales / testimonios para acelerar cierres.</textarea>
                                 </div>
 
                                 <button onclick="exportarReporteMensualPDF()" class="w-full py-3 bg-[#0F172A] hover:bg-slate-800 text-white font-bold rounded-xl text-sm shadow-xs transition-colors">Descargar Informe Ejecutivo A4 (PDF)</button>
@@ -1660,40 +1656,40 @@
         </div>
     </div>
 
-    <!-- MODAL DETALLE BLOQUE EXTERNO META UP (SOLO LECTURA) -->
-    <div id="modal-metaup-detalle" class="fixed inset-0 bg-stone-950/55 backdrop-blur-[2px] z-[340] hidden items-center justify-center p-4">
-        <div class="bg-white p-6 rounded-2xl w-full max-w-md shadow-2xl modal-enter border border-indigo-200 relative overflow-hidden">
-            <div class="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 absolute top-0 left-0"></div>
+    <!-- MODAL DETALLE DE BLOQUE UNIFICADO (HORARIO SEMANAL Y CALENDARIO STUDIO) -->
+    <div id="modal-detalle-bloque-studio" class="fixed inset-0 bg-stone-950/55 backdrop-blur-[2px] z-[340] hidden items-center justify-center p-4">
+        <div class="bg-white p-6 rounded-2xl w-full max-w-md shadow-2xl modal-enter border border-[#EFE9E5] relative overflow-hidden">
+            <div class="h-1.5 w-full grad-sunset absolute top-0 left-0"></div>
             <div class="flex items-start justify-between gap-2 mt-1 mb-4 pb-3 border-b border-stone-100">
                 <div>
                     <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-extrabold uppercase">META UP</span>
-                        <span id="mup-det-subcli" class="px-2 py-0.5 rounded-md bg-stone-900 text-white text-[10px] font-extrabold">Marca</span>
-                        <span id="mup-det-resp" class="px-2 py-0.5 rounded-md text-[10px] font-bold border">Responsable</span>
+                        <span id="st-det-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-rose-50 text-rose-700 border border-rose-200">Actividad</span>
+                        <span id="st-det-cruce-badge" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800 border border-rose-300">Cruce de horario</span>
                     </div>
-                    <h3 id="mup-det-video" class="font-display font-bold text-base text-stone-900 mt-2">Video</h3>
+                    <h3 id="st-det-titulo" class="font-display font-bold text-base text-stone-900 mt-2">Título de actividad</h3>
+                    <p id="st-det-cliente" class="text-xs font-semibold text-stone-500 mt-0.5">Cliente</p>
                 </div>
-                <button type="button" onclick="cerrarModal('modal-metaup-detalle')" class="text-stone-400 hover:text-stone-700 p-1 font-bold">✕</button>
+                <button type="button" onclick="cerrarModal('modal-detalle-bloque-studio')" class="text-stone-400 hover:text-stone-700 p-1 font-bold">✕</button>
             </div>
-            <div class="space-y-3 text-xs text-stone-700 mb-5">
-                <div class="grid grid-cols-2 gap-2.5 bg-indigo-50/50 border border-indigo-100 rounded-xl p-3">
-                    <div><span class="block text-[9.5px] font-bold uppercase text-stone-400">Fecha</span><strong id="mup-det-fecha" class="text-stone-900">—</strong></div>
-                    <div><span class="block text-[9.5px] font-bold uppercase text-stone-400">Bloque Horario</span><strong id="mup-det-bloque" class="text-indigo-700">—</strong></div>
+            <div class="space-y-3 text-xs text-stone-600 mb-5">
+                <div class="grid grid-cols-2 gap-2.5 bg-[#FAF8F6] border border-[#EFE9E5] rounded-xl p-3">
+                    <div><span class="block text-[9.5px] font-bold uppercase text-stone-400">Fecha</span><strong id="st-det-fecha" class="text-stone-900">—</strong></div>
+                    <div><span class="block text-[9.5px] font-bold uppercase text-stone-400">Horario</span><strong id="st-det-hora" class="text-rose-600">—</strong></div>
                 </div>
-                <div class="bg-[#FAF8F6] border border-[#EFE9E5] rounded-xl p-3.5">
-                    <span class="block text-[9.5px] font-bold uppercase text-stone-400 mb-1">Actividad / Etapa</span>
-                    <p id="mup-det-actividad" class="text-xs font-semibold text-stone-800 leading-relaxed whitespace-pre-line">—</p>
+                <div id="st-det-ubicacion-wrap" class="hidden bg-stone-50 border border-stone-200 rounded-xl p-3">
+                    <span class="block text-[9.5px] font-bold uppercase text-stone-400 mb-0.5">Ubicación / Responsable</span>
+                    <p id="st-det-ubicacion" class="text-xs font-semibold text-stone-900"></p>
                 </div>
-                <div id="mup-det-meta-wrap" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3">
-                    <span class="block text-[9.5px] font-bold uppercase text-amber-700 mb-0.5">Meta mínima del día</span>
-                    <p id="mup-det-meta" class="text-xs font-bold text-amber-950"></p>
+                <div id="st-det-cruce-wrap" class="hidden bg-rose-50 border border-rose-200 rounded-xl p-3">
+                    <span class="block text-[9.5px] font-bold uppercase text-rose-700 mb-0.5">Se superpone con:</span>
+                    <p id="st-det-cruce-txt" class="text-xs font-semibold text-rose-900 whitespace-pre-line"></p>
                 </div>
-                <p id="mup-det-hoja" class="text-[10.5px] text-stone-400 font-medium"></p>
+                <div id="st-det-notas-wrap" class="hidden bg-stone-50 border border-stone-200 rounded-xl p-3">
+                    <span class="block text-[9.5px] font-bold uppercase text-stone-400 mb-0.5">Detalle / Indicaciones</span>
+                    <p id="st-det-notas" class="text-xs text-stone-600 whitespace-pre-line leading-relaxed"></p>
+                </div>
             </div>
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-stone-100">
-                <a id="mup-det-link" href="#" target="_blank" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs">Abrir Google Sheets ↗</a>
-                <button type="button" onclick="cerrarModal('modal-metaup-detalle')" class="px-4 py-2 bg-white border border-stone-200 text-stone-700 font-semibold rounded-xl text-xs">Cerrar</button>
-            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stone-100" id="st-det-acciones"></div>
         </div>
     </div>
 
@@ -1917,6 +1913,7 @@
 
         let calCursor = new Date();
         let horarioLunes = obtenerLunesSemana(new Date());
+        let studioHorarioEventosCache = [];
         let modoVistaParrilla = 'TABLA';
         let excelParsedRows = [];
 
@@ -2289,7 +2286,7 @@
         function switchStudioView(view) {
             const views = ['resumen', 'horarios', 'calendario', 'parrilla', 'grabaciones', 'clientes', 'creativo', 'brandkit', 'documentos', 'reporte'];
             const titles = {
-                resumen: 'Resumen Content Studio',
+                resumen: 'Resumen Studio',
                 horarios: 'Horarios Semanales & Bloques',
                 calendario: 'Calendario Visual Editorial',
                 parrilla: 'Parrilla & Tablero Kanban',
@@ -2597,37 +2594,52 @@
             const incluirMAS = cliFiltro !== 'META_UP';
             const incluirMetaUp = cliFiltro === 'ALL' || cliFiltro === 'META_UP';
 
-            // 1. Actividades propias de MAS Content Studio (Cronograma)
+            // 1. Actividades propias de MAS Content Studio (Cronograma + Visitas)
             if (incluirMAS) {
                 (globalCronograma || []).forEach(it => {
-                    if (it.fechaPub !== ymd) return;
+                    const f = String(it.fechaPub || '').trim().split('T')[0];
+                    if (f !== ymd) return;
                     if (cliFiltro !== 'ALL' && String(it.idCliente) !== String(cliFiltro)) return;
+
                     const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
                     const ini = normalizarHoraInput(it.horaPub || '18:00');
                     const tipo = it.tipoActividad || 'PUBLICACION';
-                    const dur = (tipo === 'GRABACION' || tipo === 'VISITA') ? 90 : 30;
+                    const durMin = (tipo === 'GRABACION' || tipo === 'VISITA') ? 90 : (tipo === 'REUNION_CREATIVA' ? 60 : 30);
                     const startMin = horaAMinutos_(ini);
-                    const endMin = startMin + dur;
+                    const endMin = startMin + durMin;
+
+                    let categoria = 'studio';
+                    let etiqueta = 'Publicación';
+                    if (tipo === 'VISITA') { categoria = 'visita'; etiqueta = 'Visita'; }
+                    else if (tipo === 'GRABACION') { categoria = 'grabacion'; etiqueta = 'Grabación'; }
+                    else if (tipo === 'REUNION_CREATIVA') { categoria = 'plan'; etiqueta = 'Planificación'; }
+
                     list.push({
+                        uid: `CRO-${it.id}`,
                         source: 'MAS',
-                        id: it.id,
-                        fecha: ymd,
+                        rawId: it.id,
+                        categoria,
+                        etiqueta,
+                        fecha: f,
                         startMin,
                         endMin,
-                        horaInicio: ini,
-                        horaFin: minutosAHora_(endMin),
-                        bloqueLabel: ini,
-                        tipoTag: tipo,
+                        bloqueLabel: `${ini}-${minutosAHora_(endMin)}`,
+                        durMin,
                         titulo: it.tema || 'Sin título',
-                        subtitulo: cli ? cli.empresa : 'Cliente MAS',
-                        detalle: it.ubicacion || it.formato || '',
+                        cliente: cli ? cli.empresa : 'Cliente MAS',
+                        ubicacion: it.ubicacion || '',
+                        notas: [it.redSocial, it.formato, it.copy].filter(Boolean).join(' · '),
+                        celular: cli ? (cli.celular || '') : '',
+                        linkMeet: '',
                         raw: it
                     });
                 });
 
-                // 2. Reuniones Google Meet programadas (para evitar cruces de horario)
+                // 2. Reuniones Google Meet programadas
                 (globalReuniones || []).forEach(r => {
-                    if (r.estado !== 'PROGRAMADA' || r.fechaReunion !== ymd) return;
+                    if (r.estado === 'CANCELADA') return;
+                    const f = String(r.fechaReunion || '').trim().split('T')[0];
+                    if (f !== ymd) return;
                     if (cliFiltro !== 'ALL') {
                         const cli = globalCRM.find(c => String(c.id) === String(cliFiltro));
                         const nomEmp = (cli?.empresa || '').toLowerCase();
@@ -2635,68 +2647,83 @@
                         if (nomEmp && !nomReu.includes(nomEmp)) return;
                     }
                     const ini = normalizarHoraInput(r.horaReunion || '10:00');
-                    const dur = parseInt(r.duracionMin, 10) || 45;
+                    const durMin = parseInt(r.duracionMin, 10) || 45;
                     const startMin = horaAMinutos_(ini);
-                    const endMin = startMin + dur;
+                    const endMin = startMin + durMin;
+
                     list.push({
+                        uid: `REU-${r.id}`,
                         source: 'MEET',
-                        id: r.id,
-                        fecha: ymd,
+                        rawId: r.id,
+                        categoria: 'meet',
+                        etiqueta: 'Meet',
+                        fecha: f,
                         startMin,
                         endMin,
-                        horaInicio: ini,
-                        horaFin: minutosAHora_(endMin),
                         bloqueLabel: `${ini}-${minutosAHora_(endMin)}`,
-                        tipoTag: 'MEET',
+                        durMin,
                         titulo: r.titulo || 'Reunión Meet',
-                        subtitulo: r.clienteNombre || 'Google Meet',
-                        detalle: r.linkMeet || '',
+                        cliente: r.clienteNombre || 'Google Meet',
+                        ubicacion: 'Google Meet (Virtual)',
+                        notas: r.notas || '',
+                        celular: r.clienteCelular || '',
+                        linkMeet: r.linkMeet || '',
                         raw: r
                     });
                 });
             }
 
-            // 3. Cronograma de Meta UP (integrado como un cliente más)
+            // 3. Cronograma externo Meta UP (integrado como un cliente más, omitiendo Valeria)
             if (incluirMetaUp) {
                 const mupItems = (globalMetaUp && Array.isArray(globalMetaUp.items)) ? globalMetaUp.items : [];
-                mupItems.forEach(it => {
-                    if (it.fecha !== ymd) return;
+                mupItems.forEach((it, idx) => {
+                    if (!it || !it.fecha) return;
+                    const resp = String(it.responsable || 'Michael').trim();
+                    if (/valeria/i.test(resp)) return;
+
+                    const f = String(it.fecha).trim().split('T')[0];
+                    if (f !== ymd) return;
+
                     const ini = normalizarHoraInput(it.horaInicio || '09:00');
                     const startMin = horaAMinutos_(ini);
                     let endMin = it.horaFin ? horaAMinutos_(it.horaFin) : (startMin + 60);
                     if (endMin <= startMin) endMin = startMin + 45;
+                    const durMin = endMin - startMin;
+
                     list.push({
+                        uid: `MUP-${it.id || idx}`,
                         source: 'META_UP',
-                        id: it.id,
-                        fecha: ymd,
+                        rawId: it.id || idx,
+                        responsable: resp,
+                        categoria: 'metaup',
+                        etiqueta: 'Meta UP',
+                        fecha: f,
                         startMin,
                         endMin,
-                        horaInicio: ini,
-                        horaFin: minutosAHora_(endMin),
-                        bloqueLabel: it.bloque || `${ini}-${minutosAHora_(endMin)}`,
-                        tipoTag: it.responsable === 'Valeria' ? 'VALERIA' : 'MICHAEL',
-                        responsable: it.responsable || 'Michael',
+                        bloqueLabel: (it.bloque && String(it.bloque).trim()) ? String(it.bloque).trim() : `${ini}-${minutosAHora_(endMin)}`,
+                        durMin,
                         titulo: it.video || it.actividad || 'Edición Meta UP',
-                        subtitulo: it.subCliente || 'Meta UP',
-                        detalle: it.actividad || '',
-                        metaDia: it.metaDia || '',
+                        cliente: `Meta UP · ${it.subCliente || 'Marca'}`,
+                        ubicacion: `${resp} · ${it.hoja || 'Google Sheets'}`,
+                        notas: [it.actividad, it.metaDia ? `Meta del día: ${it.metaDia}` : ''].filter(Boolean).join('\n'),
+                        celular: '',
+                        linkMeet: (globalMetaUp && globalMetaUp.sheetUrl) ? globalMetaUp.sheetUrl : '',
                         raw: it
                     });
                 });
             }
 
-            // Detectar cruces entre bloques de distinto origen (Meta UP Michael vs MAS Digital/Meet)
+            // Detectar cruces reales (> 1 min) entre tus bloques del día
             list.forEach((a, idxA) => {
                 a.hayCruce = false;
-                if (a.source === 'META_UP' && a.responsable === 'Valeria') return;
+                a.cruceCon = [];
                 for (let idxB = 0; idxB < list.length; idxB++) {
                     if (idxA === idxB) continue;
                     const b = list[idxB];
-                    if (b.source === 'META_UP' && b.responsable === 'Valeria') continue;
-                    const distintoGrupo = (a.source === 'META_UP') !== (b.source === 'META_UP');
-                    if (distintoGrupo && a.startMin < b.endMin && b.startMin < a.endMin) {
+                    const overlapMin = Math.min(a.endMin, b.endMin) - Math.max(a.startMin, b.startMin);
+                    if (overlapMin > 1) {
                         a.hayCruce = true;
-                        break;
+                        a.cruceCon.push(`${b.bloqueLabel} · ${b.titulo} (${b.cliente}) [${overlapMin} min]`);
                     }
                 }
             });
@@ -2713,43 +2740,45 @@
 
             const cliFiltro = document.getElementById('hor-filtro-cliente')?.value || 'ALL';
             const hoyEventos = obtenerEventosUnificadosDia_(hoyYmd, cliFiltro);
+            const pendientesHoy = hoyEventos.filter(ev => ev.endMin > nowMin);
 
-            if (!hoyEventos.length) {
+            if (!pendientesHoy.length) {
                 box.classList.add('hidden');
                 return;
             }
 
-            const enCurso = hoyEventos.filter(ev => nowMin >= ev.startMin && nowMin < ev.endMin);
-            const siguiente = hoyEventos.find(ev => ev.startMin > nowMin);
-            const crucesHoy = hoyEventos.filter(ev => ev.hayCruce);
+            const enCurso = pendientesHoy.filter(ev => nowMin >= ev.startMin && nowMin < ev.endMin);
+            const siguiente = pendientesHoy.find(ev => ev.startMin > nowMin);
+            const crucesHoy = pendientesHoy.filter(ev => ev.hayCruce);
 
             if (enCurso.length > 0) {
-                const act = enCurso.find(e => e.source === 'META_UP' && e.responsable === 'Michael') || enCurso[0];
+                const act = enCurso.find(e => e.source === 'META_UP') || enCurso[0];
                 const faltan = Math.max(1, act.endMin - nowMin);
                 const hrs = Math.floor(faltan / 60);
                 const mins = faltan % 60;
                 const tiempoTxt = hrs > 0 ? `${hrs}h ${mins}m` : `${mins} min`;
                 const nextTxt = siguiente
-                    ? `Siguiente (${siguiente.bloqueLabel}): <strong>${siguiente.subtitulo}</strong> · ${siguiente.detalle || siguiente.titulo}`
-                    : 'Último bloque del día.';
+                    ? `Siguiente (${siguiente.bloqueLabel}): <strong>${siguiente.cliente}</strong> · ${siguiente.titulo}`
+                    : 'Último bloque programado del día.';
 
                 box.innerHTML = `
-                <div class="rounded-2xl px-4 py-3 bg-[#18181B] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                    <div class="flex items-start gap-2.5 min-w-0">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse mt-1 shrink-0"></span>
+                <div class="rounded-2xl px-5 py-3.5 bg-[#18181B] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative overflow-hidden">
+                    <div class="h-1 w-full grad-sunset absolute top-0 left-0"></div>
+                    <div class="flex items-start gap-3 min-w-0 mt-0.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse mt-1 shrink-0"></span>
                         <div class="min-w-0">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">En curso · ${act.bloqueLabel}</span>
-                                <span class="text-[11px] font-bold text-amber-300">Faltan ${tiempoTxt} para la siguiente etapa</span>
-                                ${crucesHoy.length ? '<span class="text-[9.5px] font-extrabold px-1.5 py-0.5 rounded bg-rose-600 text-white">⚠ CRUCE</span>' : ''}
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">En curso · ${act.bloqueLabel}</span>
+                                <span class="text-xs font-bold text-orange-300">Faltan ${tiempoTxt} para pasar a la siguiente etapa</span>
+                                ${crucesHoy.length ? `<span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/40 text-[10px] font-bold">${crucesHoy.length} cruce hoy</span>` : ''}
                             </div>
-                            <p class="text-xs font-bold text-white mt-0.5 truncate">${act.subtitulo} · ${act.titulo}${act.detalle && act.detalle !== act.titulo ? ' — ' + act.detalle : ''}</p>
-                            <p class="text-[10.5px] text-stone-400 truncate">${nextTxt}</p>
+                            <p class="text-xs md:text-sm font-bold text-white mt-0.5 truncate">${act.cliente} · ${act.titulo}</p>
+                            <p class="text-[11px] text-stone-400 truncate mt-0.5">${nextTxt}</p>
                         </div>
                     </div>
                     <div class="text-right shrink-0">
-                        <span class="font-display text-xl font-black text-emerald-400 leading-none">${tiempoTxt}</span>
-                        <span class="block text-[9px] uppercase tracking-wider text-stone-400">restantes</span>
+                        <span class="font-display text-2xl font-black text-amber-400 leading-none">${tiempoTxt}</span>
+                        <span class="block text-[9.5px] uppercase tracking-wider text-stone-400 font-bold mt-0.5">para siguiente etapa</span>
                     </div>
                 </div>`;
                 box.classList.remove('hidden');
@@ -2759,16 +2788,16 @@
                 const mins = faltan % 60;
                 const tiempoTxt = hrs > 0 ? `${hrs}h ${mins}m` : `${mins} min`;
                 box.innerHTML = `
-                <div class="rounded-2xl px-4 py-2.5 bg-white border border-[#EFE9E5] flex flex-wrap items-center justify-between gap-2">
+                <div class="rounded-2xl px-5 py-3 bg-white border border-[#EFE9E5] flex flex-wrap items-center justify-between gap-2.5">
                     <div class="min-w-0">
                         <div class="flex items-center gap-2 flex-wrap">
-                            <span class="text-[10px] font-bold uppercase text-rose-600">Próximo hoy (${siguiente.bloqueLabel})</span>
-                            <span class="text-[11px] font-bold text-stone-700">Empieza en ${tiempoTxt}</span>
-                            ${crucesHoy.length ? '<span class="text-[9.5px] font-extrabold px-1.5 py-0.5 rounded bg-rose-600 text-white">⚠ CRUCE</span>' : ''}
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600">Próximo bloque hoy (${siguiente.bloqueLabel})</span>
+                            <span class="text-xs font-bold text-stone-900">Inicia en ${tiempoTxt}</span>
+                            ${crucesHoy.length ? `<span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">${crucesHoy.length} cruce hoy</span>` : ''}
                         </div>
-                        <p class="text-xs font-semibold text-stone-800 truncate">${siguiente.subtitulo} · ${siguiente.titulo}${siguiente.detalle && siguiente.detalle !== siguiente.titulo ? ' — ' + siguiente.detalle : ''}</p>
+                        <p class="text-xs font-semibold text-stone-600 truncate mt-0.5">${siguiente.cliente} · ${siguiente.titulo}</p>
                     </div>
-                    <span class="text-[11px] font-bold text-stone-500 shrink-0">${hoyEventos.length} bloque${hoyEventos.length === 1 ? '' : 's'} hoy</span>
+                    <span class="text-[11px] font-bold text-stone-500 shrink-0">${pendientesHoy.length} pendiente${pendientesHoy.length === 1 ? '' : 's'} hoy</span>
                 </div>`;
                 box.classList.remove('hidden');
             } else {
@@ -2875,8 +2904,8 @@
 
         function renderHorariosSemanales() {
             const thead = document.getElementById('hor-thead-row');
-            const tbody = document.getElementById('hor-tbody');
-            if (!thead || !tbody) return;
+            const timeline = document.getElementById('hor-timeline-body');
+            if (!thead || !timeline) return;
 
             const lnkSheet = document.getElementById('hor-mup-sheet-link');
             if (lnkSheet) {
@@ -2906,112 +2935,195 @@
             document.getElementById('hor-semana-rango').innerText = `${formatearFechaBonita(dateToYMD(fechas[0]))} al ${formatearFechaBonita(dateToYMD(fechas[6]))}`;
 
             const cliFiltro = document.getElementById('hor-filtro-cliente')?.value || 'ALL';
+            studioHorarioEventosCache = [];
 
-            // Precalcular eventos unificados por día de la semana
             const mapDia = {};
+            let totalCrucesSemana = 0;
             fechas.forEach(d => {
                 const ymd = dateToYMD(d);
-                mapDia[ymd] = obtenerEventosUnificadosDia_(ymd, cliFiltro);
+                const evs = obtenerEventosUnificadosDia_(ymd, cliFiltro);
+                mapDia[ymd] = evs;
+                studioHorarioEventosCache.push(...evs);
+                totalCrucesSemana += evs.filter(e => e.hayCruce).length;
             });
 
-            thead.innerHTML = `<th class="py-2.5 px-2 w-[78px] text-left bg-stone-950 text-[10px] uppercase tracking-wider">Franja</th>` + fechas.map((d, i) => {
+            const crucesPill = document.getElementById('hor-cruces-pill');
+            if (crucesPill) {
+                if (totalCrucesSemana > 0) {
+                    crucesPill.innerText = `${totalCrucesSemana} superposición${totalCrucesSemana === 1 ? '' : 'es'} en la semana`;
+                    crucesPill.classList.remove('hidden');
+                } else {
+                    crucesPill.classList.add('hidden');
+                }
+            }
+
+            thead.innerHTML = `<div class="py-2.5 px-2 text-left bg-stone-950 text-[10px] uppercase tracking-wider flex items-center justify-center">Hora</div>` + fechas.map((d, i) => {
                 const ymd = dateToYMD(d);
                 const isHoy = ymd === hoyStr;
                 const countDia = (mapDia[ymd] || []).length;
-                return `<th class="py-2 px-1.5 border-l border-stone-800 ${isHoy ? 'bg-rose-600 text-white' : ''}">
+                return `<div class="py-2 px-1.5 border-l border-stone-800 ${isHoy ? 'bg-[#E11D48] text-white' : ''}">
                     <div class="flex items-center justify-center gap-1">
                         <span class="text-[10px] uppercase opacity-80">${diasNombres[i]}</span>
                         <span class="text-xs font-black">${String(d.getDate()).padStart(2, '0')}</span>
                     </div>
-                    <div class="text-[9px] font-medium ${isHoy ? 'text-rose-100' : 'text-stone-400'} mt-0.5">${countDia ? `${countDia} bloq.` : 'Libre'}</div>
-                </th>`;
+                    <div class="text-[9.5px] font-medium ${isHoy ? 'text-rose-100' : 'text-stone-400'} mt-0.5">${countDia ? `${countDia} bloq.` : 'Libre'}</div>
+                </div>`;
             }).join('');
 
-            const bloques = [
-                { id: 'MANANA', label: 'Mañana', rango: '07–12h', defaultHora: '10:00', minH: 0, maxH: 12, bg: 'bg-amber-50/25' },
-                { id: 'TARDE', label: 'Tarde', rango: '13–17h', defaultHora: '15:00', minH: 13, maxH: 17, bg: 'bg-orange-50/20' },
-                { id: 'NOCHE', label: 'Noche', rango: '18–23h', defaultHora: '19:00', minH: 18, maxH: 23, bg: 'bg-rose-50/20' }
-            ];
-            const tipoStyle = {
-                'PUBLICACION': { box: 'bg-rose-50/90 border-rose-200 text-rose-950', dot: 'bg-rose-500', lbl: 'Pub' },
-                'GRABACION': { box: 'bg-orange-50 border-orange-300 text-orange-950', dot: 'bg-orange-500', lbl: 'Grab' },
-                'VISITA': { box: 'bg-amber-50 border-amber-300 text-amber-950', dot: 'bg-amber-500', lbl: 'Visita' },
-                'REUNION_CREATIVA': { box: 'bg-stone-100 border-stone-300 text-stone-900', dot: 'bg-stone-600', lbl: 'Plan' }
+            const START_HOUR = 7;
+            const END_HOUR = 23;
+            const START_MIN = START_HOUR * 60;
+            const END_MIN = END_HOUR * 60;
+            const HOUR_HEIGHT = 82;
+            const TOTAL_HEIGHT = (END_HOUR - START_HOUR) * HOUR_HEIGHT;
+
+            const catStyles = {
+                metaup: { box: 'bg-indigo-50/95 border-indigo-300 text-indigo-950', dot: 'bg-[#4F46E5]' },
+                meet: { box: 'bg-blue-50/95 border-blue-300 text-blue-950', dot: 'bg-[#2563EB]' },
+                visita: { box: 'bg-cyan-50/95 border-cyan-300 text-cyan-950', dot: 'bg-[#06B6D4]' },
+                grabacion: { box: 'bg-orange-50/95 border-orange-300 text-orange-950', dot: 'bg-[#F97316]' },
+                studio: { box: 'bg-rose-50/95 border-rose-300 text-rose-950', dot: 'bg-[#E11D48]' },
+                plan: { box: 'bg-stone-100/95 border-stone-300 text-stone-900', dot: 'bg-stone-600' }
             };
 
-            tbody.innerHTML = bloques.map(bl => {
-                const cells = fechas.map(d => {
-                    const ymd = dateToYMD(d);
-                    const items = (mapDia[ymd] || []).filter(ev => {
-                        const hh = Math.floor(ev.startMin / 60);
-                        return hh >= bl.minH && hh <= bl.maxH;
+            let hoursColHtml = `<div class="relative bg-[#FAF8F6] border-r border-[#EFE9E5]" style="height:${TOTAL_HEIGHT}px;">`;
+            for (let h = START_HOUR; h < END_HOUR; h++) {
+                const topPx = (h - START_HOUR) * HOUR_HEIGHT;
+                const ampm = h >= 12 ? 'PM' : 'AM';
+                const h12 = h % 12 === 0 ? 12 : h % 12;
+                hoursColHtml += `
+                <div class="absolute left-0 right-0 border-b border-[#EFE9E5] px-1.5 pt-1 text-right" style="top:${topPx}px;height:${HOUR_HEIGHT}px;">
+                    <span class="text-[10px] font-extrabold text-stone-600 block leading-none">${String(h12).padStart(2, '0')}:00</span>
+                    <span class="text-[8.5px] font-bold text-stone-400">${ampm}</span>
+                </div>`;
+            }
+            hoursColHtml += `</div>`;
+
+            const dayColsHtml = fechas.map(d => {
+                const ymd = dateToYMD(d);
+                const isHoy = ymd === hoyStr;
+                const items = (mapDia[ymd] || []).filter(ev => ev.endMin > START_MIN && ev.startMin < END_MIN);
+
+                let gridLinesHtml = '';
+                for (let h = START_HOUR; h < END_HOUR; h++) {
+                    const topPx = (h - START_HOUR) * HOUR_HEIGHT;
+                    const hStr = `${String(h).padStart(2, '0')}:00`;
+                    const halfPx = topPx + (HOUR_HEIGHT / 2);
+                    gridLinesHtml += `
+                    <div onclick="abrirModalActividad(null, 'PUBLICACION', '${ymd}', '${hStr}')" title="Clic para agendar a las ${hStr}" class="group absolute left-0 right-0 border-b border-stone-200/80 hover:bg-rose-50/55 cursor-pointer transition-colors" style="top:${topPx}px;height:${HOUR_HEIGHT}px;">
+                        <span class="hidden group-hover:inline-block text-[9px] font-bold text-rose-600 px-1.5 py-0.5">+ ${hStr} libre</span>
+                    </div>
+                    <div class="absolute left-0 right-0 border-b border-dashed border-stone-100 pointer-events-none" style="top:${halfPx}px;height:1px;"></div>`;
+                }
+
+                let nowLineHtml = '';
+                if (isHoy && nowMin >= START_MIN && nowMin <= END_MIN) {
+                    const nowTop = ((nowMin - START_MIN) / 60) * HOUR_HEIGHT;
+                    nowLineHtml = `
+                    <div class="absolute left-0 right-0 z-30 pointer-events-none flex items-center" style="top:${nowTop}px;">
+                        <span class="w-2 h-2 rounded-full bg-rose-600 -ml-1 shrink-0"></span>
+                        <div class="h-[2px] w-full bg-rose-600"></div>
+                    </div>`;
+                }
+
+                const sorted = [...items].sort((a, b) => a.startMin - b.startMin || b.endMin - a.endMin);
+                const clusters = [];
+                sorted.forEach(ev => {
+                    let placed = false;
+                    for (const cl of clusters) {
+                        if (ev.startMin < cl.maxEnd - 1) {
+                            cl.events.push(ev);
+                            cl.maxEnd = Math.max(cl.maxEnd, ev.endMin);
+                            placed = true;
+                            break;
+                        }
+                    }
+                    if (!placed) clusters.push({ events: [ev], maxEnd: ev.endMin });
+                });
+
+                const layoutItems = [];
+                clusters.forEach(cl => {
+                    const cols = [];
+                    cl.events.forEach(ev => {
+                        let colIdx = cols.findIndex(lastEnd => ev.startMin >= lastEnd - 1);
+                        if (colIdx === -1) {
+                            colIdx = cols.length;
+                            cols.push(ev.endMin);
+                        } else {
+                            cols[colIdx] = ev.endMin;
+                        }
+                        ev._col = colIdx;
                     });
+                    const totalCols = Math.max(1, cols.length);
+                    cl.events.forEach(ev => {
+                        ev._totalCols = totalCols;
+                        layoutItems.push(ev);
+                    });
+                });
 
-                    // Tarjetas compactas y específicas (hora + marca/tipo + pieza + acción corta en 1 línea; clic para ver todo)
-                    const cards = items.map(ev => {
-                        const isLive = (ymd === hoyStr && nowMin >= ev.startMin && nowMin < ev.endMin);
-                        const faltanMin = isLive ? Math.max(1, ev.endMin - nowMin) : 0;
-                        const statusPill = ev.hayCruce
-                            ? `<span class="px-1 rounded bg-rose-600 text-white text-[8px] font-black shrink-0">CRUCE</span>`
-                            : (isLive ? `<span class="px-1 rounded bg-emerald-600 text-white text-[8px] font-black shrink-0">${faltanMin}m</span>` : '');
+                const prevBottomByCol = {};
+                const cardsHtml = layoutItems.map(ev => {
+                    const col = ev._col || 0;
+                    const totalCols = ev._totalCols || 1;
+                    const clampedStart = Math.max(START_MIN, ev.startMin);
+                    const clampedEnd = Math.min(END_MIN, ev.endMin);
 
-                        if (ev.source === 'META_UP') {
-                            const isVal = ev.responsable === 'Valeria';
-                            const boxCls = isVal
-                                ? 'bg-fuchsia-50/80 border-fuchsia-200 text-fuchsia-950'
-                                : 'bg-indigo-50/80 border-indigo-200 text-indigo-950';
-                            const dotCls = isVal ? 'bg-fuchsia-500' : 'bg-indigo-600';
-                            const pieza = ev.raw.video || 'Edición';
-                            const accion = ev.detalle || (isVal ? 'Revisión' : 'Edición');
-                            return `<div onclick="event.stopPropagation(); abrirModalDetalleMetaUp('${ev.id}')" title="${ev.bloqueLabel} · ${ev.subtitulo} (${ev.responsable}) · ${pieza} — ${accion}" class="cursor-pointer px-2 py-1.5 rounded-lg border ${boxCls} ${isLive ? 'ring-2 ring-emerald-500' : ''} mb-1 text-left hover:shadow-xs transition-shadow">
-                                <div class="flex items-center justify-between gap-1 text-[9px] leading-none">
-                                    <span class="font-extrabold flex items-center gap-1 min-w-0 truncate"><span class="w-1.5 h-1.5 rounded-full ${dotCls} shrink-0"></span>${ev.bloqueLabel}</span>
-                                    ${statusPill || `<span class="font-bold opacity-75 truncate max-w-[54px]">${ev.subtitulo}</span>`}
-                                </div>
-                                <p class="text-[10.5px] font-bold leading-tight truncate mt-1">${pieza}</p>
-                                <p class="text-[9.5px] opacity-75 leading-tight truncate mt-0.5">${isVal ? 'Rev: ' : ''}${accion}</p>
-                            </div>`;
-                        }
+                    let topPx = ((clampedStart - START_MIN) / 60) * HOUR_HEIGHT + 1;
+                    const prevBot = prevBottomByCol[col] || 0;
+                    if (topPx < prevBot + 2) topPx = prevBot + 2;
 
-                        if (ev.source === 'MEET') {
-                            return `<div onclick="event.stopPropagation(); ${ev.detalle ? `window.open('${ev.detalle}','_blank')` : ''}" title="${ev.bloqueLabel} · Meet: ${ev.titulo} (${ev.subtitulo})" class="cursor-pointer px-2 py-1.5 rounded-lg border bg-blue-50/90 border-blue-200 text-blue-950 ${isLive ? 'ring-2 ring-emerald-500' : ''} mb-1 text-left hover:shadow-xs transition-shadow">
-                                <div class="flex items-center justify-between gap-1 text-[9px] leading-none">
-                                    <span class="font-extrabold flex items-center gap-1 truncate"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0"></span>${ev.bloqueLabel}</span>
-                                    ${statusPill || '<span class="font-bold text-blue-700 shrink-0">Meet</span>'}
-                                </div>
-                                <p class="text-[10.5px] font-bold leading-tight truncate mt-1">${ev.titulo}</p>
-                                <p class="text-[9.5px] opacity-75 leading-tight truncate mt-0.5">${ev.subtitulo}</p>
-                            </div>`;
-                        }
+                    const rawHeight = ((clampedEnd - clampedStart) / 60) * HOUR_HEIGHT - 3;
+                    const heightPx = Math.max(26, rawHeight);
+                    prevBottomByCol[col] = topPx + heightPx;
 
-                        const st = tipoStyle[ev.tipoTag || 'PUBLICACION'] || tipoStyle['PUBLICACION'];
-                        return `<div onclick="event.stopPropagation(); abrirModalActividad('${ev.id}')" title="${ev.bloqueLabel} · ${ev.subtitulo} · ${ev.titulo}" class="cursor-pointer px-2 py-1.5 rounded-lg border ${st.box} ${isLive ? 'ring-2 ring-emerald-500' : ''} mb-1 text-left hover:shadow-xs transition-shadow">
-                            <div class="flex items-center justify-between gap-1 text-[9px] leading-none">
-                                <span class="font-extrabold flex items-center gap-1 truncate"><span class="w-1.5 h-1.5 rounded-full ${st.dot} shrink-0"></span>${ev.bloqueLabel}</span>
-                                ${statusPill || `<span class="font-bold opacity-75 shrink-0">${st.lbl}</span>`}
-                            </div>
-                            <p class="text-[10.5px] font-bold leading-tight truncate mt-1">${ev.titulo}</p>
-                            <p class="text-[9.5px] opacity-75 leading-tight truncate mt-0.5">${ev.subtitulo}${ev.detalle ? ' · ' + ev.detalle : ''}</p>
+                    const widthPct = 100 / totalCols;
+                    const leftPct = col * widthPct;
+
+                    const isLive = (isHoy && nowMin >= ev.startMin && nowMin < ev.endMin);
+                    const faltanMin = isLive ? Math.max(1, ev.endMin - nowMin) : 0;
+                    const st = catStyles[ev.categoria] || catStyles.studio;
+                    const cardCls = ev.hayCruce ? 'bg-rose-50 border-rose-400 text-rose-950' : st.box;
+                    const isCompact = heightPx < 44;
+
+                    const badgeRight = ev.hayCruce
+                        ? `<span class="px-1 rounded bg-rose-600 text-white text-[8px] font-black shrink-0">Cruce</span>`
+                        : (isLive ? `<span class="px-1 rounded bg-[#18181B] text-amber-400 text-[8px] font-black shrink-0">${faltanMin}m</span>` : `<span class="font-bold opacity-75 shrink-0">${ev.etiqueta}</span>`);
+
+                    if (isCompact) {
+                        return `
+                        <div onclick="event.stopPropagation(); abrirDetalleBloqueStudio('${ev.uid}')" title="${ev.bloqueLabel} · ${ev.titulo} (${ev.cliente})" style="top:${topPx}px;height:${heightPx}px;left:calc(${leftPct}% + 2px);width:calc(${widthPct}% - 4px);" class="absolute z-10 cursor-pointer px-2 py-1 rounded-lg border ${cardCls} ${isLive ? 'ring-2 ring-rose-500' : ''} shadow-2xs hover:z-20 hover:shadow-md transition-all overflow-hidden flex items-center justify-between gap-1 text-left">
+                            <span class="text-[9.5px] font-extrabold truncate flex items-center gap-1 min-w-0">
+                                <span class="w-1.5 h-1.5 rounded-full ${ev.hayCruce ? 'bg-rose-600' : st.dot} shrink-0"></span>
+                                <span>${ev.bloqueLabel.split('-')[0]}</span>
+                                <span class="font-bold truncate">· ${ev.titulo}</span>
+                            </span>
+                            ${badgeRight}
                         </div>`;
-                    }).join('');
+                    }
 
-                    return `<td onclick="abrirModalActividad(null, 'PUBLICACION', '${ymd}', '${bl.defaultHora}')" class="align-top p-1.5 border-l border-b border-[#EFE9E5] hover:bg-rose-50/35 cursor-pointer transition-colors">
-                        ${cards || '<div class="h-12 flex items-center justify-center text-[10px] text-stone-300 hover:text-rose-400 font-semibold">+</div>'}
-                    </td>`;
+                    return `
+                    <div onclick="event.stopPropagation(); abrirDetalleBloqueStudio('${ev.uid}')" title="${ev.bloqueLabel} · ${ev.titulo} (${ev.cliente})" style="top:${topPx}px;height:${heightPx}px;left:calc(${leftPct}% + 2px);width:calc(${widthPct}% - 4px);" class="absolute z-10 cursor-pointer px-2 py-1.5 rounded-xl border ${cardCls} ${isLive ? 'ring-2 ring-rose-500' : ''} shadow-2xs hover:z-20 hover:shadow-md transition-all overflow-hidden flex flex-col justify-start text-left">
+                        <div class="flex items-center justify-between gap-1 text-[9px] leading-none">
+                            <span class="font-extrabold flex items-center gap-1 truncate"><span class="w-1.5 h-1.5 rounded-full ${ev.hayCruce ? 'bg-rose-600' : st.dot} shrink-0"></span>${ev.bloqueLabel}</span>
+                            ${badgeRight}
+                        </div>
+                        <p class="text-[10.5px] font-bold leading-tight truncate mt-1">${ev.titulo}</p>
+                        ${heightPx >= 62 ? `<p class="text-[9.5px] opacity-80 leading-tight truncate mt-0.5">${ev.cliente}</p>` : ''}
+                    </div>`;
                 }).join('');
 
-                return `<tr class="${bl.bg}">
-                    <td class="p-2 border-b border-[#EFE9E5] align-top bg-white">
-                        <p class="font-display font-extrabold text-[11px] text-stone-900">${bl.label}</p>
-                        <p class="text-[9.5px] text-stone-400 font-medium mt-0.5">${bl.rango}</p>
-                    </td>
-                    ${cells}
-                </tr>`;
+                return `<div class="relative border-l border-[#EFE9E5] ${isHoy ? 'bg-rose-50/15' : ''}" style="height:${TOTAL_HEIGHT}px;">
+                    ${gridLinesHtml}
+                    ${nowLineHtml}
+                    ${cardsHtml}
+                </div>`;
             }).join('');
+
+            timeline.innerHTML = `<div class="grid" style="grid-template-columns: 74px repeat(7, minmax(0, 1fr));">${hoursColHtml}${dayColsHtml}</div>`;
         }
 
         // =====================================================
-        // CALENDARIO VISUAL MENSUAL
+        // CALENDARIO VISUAL MENSUAL (SINCRONIZADO CON HORARIO)
         // =====================================================
         function cambiarMesCalendario(delta) {
             calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + delta, 1);
@@ -3036,11 +3148,15 @@
             const hoyStr = dateToYMD(new Date());
             const cliFiltro = document.getElementById('cal-filtro-cliente')?.value || 'ALL';
 
-            const colorDot = {
-                'PUBLICACION': 'bg-rose-50 text-rose-800 border-rose-200',
-                'GRABACION': 'bg-orange-100 text-orange-900 border-orange-300',
-                'VISITA': 'bg-amber-100 text-amber-900 border-amber-300',
-                'REUNION_CREATIVA': 'bg-stone-100 text-stone-800 border-stone-300'
+            studioHorarioEventosCache = [];
+
+            const pillCls = {
+                metaup: 'bg-indigo-50 text-indigo-900 border-indigo-200',
+                meet: 'bg-blue-50 text-blue-900 border-blue-200',
+                visita: 'bg-cyan-50 text-cyan-900 border-cyan-200',
+                grabacion: 'bg-orange-50 text-orange-900 border-orange-200',
+                studio: 'bg-rose-50 text-rose-900 border-rose-200',
+                plan: 'bg-stone-100 text-stone-800 border-stone-300'
             };
 
             let html = '';
@@ -3051,29 +3167,103 @@
                 const isHoy = ymd === hoyStr;
 
                 const dayEvents = obtenerEventosUnificadosDia_(ymd, cliFiltro);
+                studioHorarioEventosCache.push(...dayEvents);
 
-                const badges = dayEvents.map(ev => {
-                    if (ev.source === 'META_UP') {
-                        const isVal = ev.responsable === 'Valeria';
-                        const cls = isVal ? 'bg-fuchsia-50 text-fuchsia-900 border-fuchsia-200' : 'bg-indigo-50 text-indigo-900 border-indigo-200';
-                        return `<div onclick="event.stopPropagation(); abrirModalDetalleMetaUp('${ev.id}')" class="cursor-pointer px-1.5 py-0.5 rounded-md border text-[9.5px] font-bold truncate mb-1 ${cls}" title="${ev.bloqueLabel} · ${ev.subtitulo}: ${ev.titulo} — ${ev.detalle}">${ev.horaInicio} · ${ev.subtitulo}: ${ev.titulo}</div>`;
-                    }
-                    if (ev.source === 'MEET') {
-                        return `<div onclick="event.stopPropagation(); ${ev.detalle ? `window.open('${ev.detalle}','_blank')` : ''}" class="cursor-pointer px-1.5 py-0.5 rounded-md border text-[9.5px] font-bold truncate mb-1 bg-blue-50 text-blue-900 border-blue-200" title="${ev.titulo}">${ev.horaInicio} · Meet: ${ev.titulo}</div>`;
-                    }
-                    const cls = colorDot[ev.tipoTag || 'PUBLICACION'] || colorDot['PUBLICACION'];
-                    return `<div onclick="event.stopPropagation(); abrirModalActividad('${ev.id}')" class="cursor-pointer px-1.5 py-0.5 rounded-md border text-[9.5px] font-bold truncate mb-1 ${cls}" title="${ev.titulo}">${ev.horaInicio} · ${ev.titulo}</div>`;
+                const badges = dayEvents.slice(0, 4).map(ev => {
+                    const cls = ev.hayCruce ? 'bg-rose-50 text-rose-900 border-rose-300' : (pillCls[ev.categoria] || pillCls.studio);
+                    return `<div onclick="event.stopPropagation(); abrirDetalleBloqueStudio('${ev.uid}')" class="cursor-pointer px-1.5 py-0.5 rounded-md border text-[9.5px] font-bold truncate mb-1 ${cls}" title="${ev.bloqueLabel} · ${ev.titulo}">${ev.bloqueLabel.split('-')[0]} · ${ev.titulo}</div>`;
                 }).join('');
+
+                const extra = dayEvents.length > 4 ? `<div class="text-[9px] font-extrabold text-rose-600">+${dayEvents.length - 4} más</div>` : '';
 
                 html += `<div onclick="abrirModalActividad(null, 'PUBLICACION', '${ymd}', '18:00')" class="cal-cell cursor-pointer ${inMonth ? '' : 'cal-cell-muted'}">
                     <div class="flex justify-between items-center mb-1.5">
                         <span class="text-xs font-extrabold ${isHoy ? 'w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center' : ''}">${d.getDate()}</span>
                         ${dayEvents.length ? `<span class="text-[9px] font-bold text-stone-400">${dayEvents.length}</span>` : ''}
                     </div>
-                    ${badges}
+                    ${badges}${extra}
                 </div>`;
             }
             grid.innerHTML = html;
+        }
+
+        function abrirDetalleBloqueStudio(uid) {
+            let ev = (studioHorarioEventosCache || []).find(x => String(x.uid) === String(uid));
+            if (!ev) {
+                const todayList = obtenerEventosUnificadosDia_(dateToYMD(new Date()), 'ALL');
+                ev = todayList.find(x => String(x.uid) === String(uid));
+            }
+            if (!ev) return;
+
+            const badgeMap = {
+                metaup: { txt: 'Meta UP', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+                meet: { txt: 'Reunión Google Meet', cls: 'bg-blue-50 text-blue-700 border-blue-200' },
+                visita: { txt: 'Visita Presencial', cls: 'bg-cyan-50 text-cyan-800 border-cyan-200' },
+                grabacion: { txt: 'Grabación Studio', cls: 'bg-orange-50 text-orange-700 border-orange-200' },
+                studio: { txt: 'Publicación Studio', cls: 'bg-rose-50 text-rose-700 border-rose-200' },
+                plan: { txt: 'Planificación / Revisión', cls: 'bg-stone-100 text-stone-700 border-stone-300' }
+            };
+            const b = badgeMap[ev.categoria] || badgeMap.studio;
+            const badgeEl = document.getElementById('st-det-badge');
+            badgeEl.innerText = b.txt;
+            badgeEl.className = `px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase border ${b.cls}`;
+
+            const cruceBadge = document.getElementById('st-det-cruce-badge');
+            const cruceWrap = document.getElementById('st-det-cruce-wrap');
+            if (ev.hayCruce) {
+                cruceBadge.classList.remove('hidden');
+                cruceWrap.classList.remove('hidden');
+                document.getElementById('st-det-cruce-txt').innerText = ev.cruceCon.join('\n');
+            } else {
+                cruceBadge.classList.add('hidden');
+                cruceWrap.classList.add('hidden');
+            }
+
+            document.getElementById('st-det-titulo').innerText = ev.titulo;
+            document.getElementById('st-det-cliente').innerText = ev.cliente;
+            document.getElementById('st-det-fecha').innerText = formatearFechaBonita(ev.fecha);
+
+            const partesHora = String(ev.bloqueLabel || '').split('-');
+            const iniBonita = partesHora[0] ? formatearHoraBonita(partesHora[0]) : formatearHoraBonita(minutosAHora_(ev.startMin));
+            const finBonita = partesHora[1] ? formatearHoraBonita(partesHora[1]) : formatearHoraBonita(minutosAHora_(ev.endMin));
+            const durTxt = ev.durMin ? ` (${ev.durMin} min)` : '';
+            document.getElementById('st-det-hora').innerText = `${iniBonita} – ${finBonita}${durTxt}`;
+
+            const ubWrap = document.getElementById('st-det-ubicacion-wrap');
+            if (ev.ubicacion) {
+                document.getElementById('st-det-ubicacion').innerText = ev.ubicacion;
+                ubWrap.classList.remove('hidden');
+            } else {
+                ubWrap.classList.add('hidden');
+            }
+
+            const notasWrap = document.getElementById('st-det-notas-wrap');
+            if (ev.notas) {
+                document.getElementById('st-det-notas').innerText = ev.notas;
+                notasWrap.classList.remove('hidden');
+            } else {
+                notasWrap.classList.add('hidden');
+            }
+
+            const accBox = document.getElementById('st-det-acciones');
+            let accHtml = '';
+            if (ev.linkMeet) {
+                const lblLink = ev.source === 'META_UP' ? 'Abrir Google Sheets ↗' : 'Unirse a Google Meet ↗';
+                accHtml += `<a href="${ev.linkMeet}" target="_blank" class="px-4 py-2 bg-[#E11D48] hover:bg-rose-700 text-white text-xs font-bold rounded-full">${lblLink}</a>`;
+            }
+            if (ev.celular) {
+                const wsp = buildWhatsAppUrl(ev.celular, `¡Hola! 😊 Te confirmamos nuestra actividad: *${ev.titulo}* el *${formatearFechaBonita(ev.fecha)}* (${ev.bloqueLabel}). ¡Nos vemos! 🙌`);
+                accHtml += `<a href="${wsp}" target="_blank" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-full">WhatsApp</a>`;
+            }
+            if (ev.source === 'MAS') {
+                accHtml += `<button type="button" onclick="cerrarModal('modal-detalle-bloque-studio'); abrirModalActividad('${ev.rawId}')" class="px-3.5 py-2 bg-[#FAF6F3] hover:bg-orange-50 text-stone-800 border border-[#EFE9E5] text-xs font-bold rounded-full">Editar</button>`;
+                accHtml += `<button type="button" onclick="cerrarModal('modal-detalle-bloque-studio'); eliminarItemStudio('${ev.rawId}')" class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold rounded-full">Eliminar</button>`;
+            }
+            accHtml += `<button type="button" onclick="cerrarModal('modal-detalle-bloque-studio')" class="ml-auto px-4 py-2 bg-white border border-stone-200 text-stone-700 text-xs font-semibold rounded-full">Cerrar</button>`;
+            accBox.innerHTML = accHtml;
+
+            const m = document.getElementById('modal-detalle-bloque-studio');
+            m.classList.remove('hidden'); m.classList.add('flex');
         }
 
         // =====================================================
@@ -3756,7 +3946,7 @@
                 const focusCli = document.getElementById('global-cliente-focus')?.value || 'ALL';
                 document.getElementById('act-id').value = '';
                 document.getElementById('act-tipo').value = tipoInit || 'PUBLICACION';
-                selCli.value = focusCli !== 'ALL' ? focusCli : '';
+                selCli.value = (focusCli !== 'ALL' && focusCli !== 'META_UP') ? focusCli : '';
                 document.getElementById('act-ubicacion').value = '';
                 llenarProyectosModalAct();
                 document.getElementById('act-fecha').value = fechaInit || dateToYMD(new Date());
@@ -4100,7 +4290,6 @@
                 }).join('');
             }
 
-            // Actualizar lista de entregables recomendados en Etapa 2 SOLO según lo que este cliente respondió
             if (recBox) {
                 const recomendados = [];
                 const seen = new Set();
@@ -4160,7 +4349,6 @@
             if (!side || !btn) return;
             const collapsed = side.classList.toggle('hidden');
             btn.innerHTML = collapsed ? '<span>⇄ Mostrar panel</span>' : '<span>⇄ Ampliar espacio</span>';
-            // También colapsa el sidebar principal en escritorio para dar máximo espacio
             if (window.innerWidth >= 1024) {
                 document.body.classList.toggle('sidebar-collapsed', collapsed);
             }
@@ -4320,7 +4508,6 @@
                     b.className = 'p-2 rounded-xl border text-left transition-all bg-white border-[#EFE9E5] text-stone-700 hover:bg-stone-50' + extra;
                 }
             });
-            // Auto-asignar paleta oficial según división del Manual de Marca v5
             const autoTheme = {
                 'BRIEF_VIDEO': 'sunset', 'RODAJE': 'sunset', 'ESTRATEGIA': 'sunset', 'AUDITORIA': 'sunset',
                 'KICKOFF': 'cyber',
@@ -4380,7 +4567,6 @@
             const divSub = document.getElementById('doc-division-sub');
             if (divSub) divSub.innerText = cfg.divSub;
 
-            // Cabecera de sección editorial inspirada en Manual de Marca MAS Digital v5 (SIN bordes gruesos laterales de IA)
             const capHdr = (num, titulo, sub, iconKind = 'spark') => `
                 <div class="pt-2 pb-2.5 border-b border-slate-200 flex items-end justify-between gap-4 pdf-avoid-break">
                     <div class="flex items-center gap-3">
@@ -4395,7 +4581,6 @@
                     <div class="h-1 w-11 rounded-full ${cfg.gradClass} shrink-0 mb-1"></div>
                 </div>`;
 
-            // Portadilla editorial limpia estilo Manual de Marca v5
             const docHero = (eyebrow, titulo, descripcion, iconKind = 'rocket') => `
                 <div class="pb-6 border-b border-slate-200 flex items-start justify-between gap-5 pdf-avoid-break">
                     <div class="flex-1 min-w-0">
@@ -5287,7 +5472,7 @@
         }
 
         // =====================================================
-        // INICIO AUTOMÁTICO (SESIÓN COMPARTIDA CON index.html)
+        // INICIO AUTOMÁTICO (SESIÓN COMPARTIDA CON admin.html)
         // =====================================================
         window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('form-login')?.addEventListener('submit', loginStudio);
