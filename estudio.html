@@ -4282,6 +4282,7 @@
                             <p class="text-xs text-stone-700 mt-2 line-clamp-2 leading-relaxed">${String(resumenTxt).slice(0, 160)}</p>
                         </div>
                         <div class="flex flex-wrap gap-1.5 pt-2 border-t border-emerald-100">
+                            <button type="button" onclick="confirmarRecepcionBriefWsp('${br.id}')" class="py-2 px-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded-xl transition-colors">Confirmar WSP</button>
                             <button type="button" onclick="cargarBriefEnBrandBook('${br.id}')" class="flex-1 py-2 px-3 bg-[#0F172A] hover:bg-slate-800 text-white text-[11px] font-extrabold rounded-xl transition-colors">${meta.mainDocLabel}</button>
                             <button type="button" onclick="descargarBriefRecibidoPDF('${br.id}')" class="py-2 px-2.5 bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-bold rounded-xl">PDF</button>
                             <button type="button" onclick="aplicarBriefABrandKit('${br.id}')" class="py-2 px-2.5 bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold rounded-xl">Brand Kit</button>
@@ -5330,6 +5331,7 @@
                             <p class="text-xs text-stone-500">${br.responsable || '—'} · ${br.celular || ''} · ${br.fecha}</p>
                         </div>
                         <div class="flex flex-wrap gap-1.5">
+                            <button onclick="confirmarRecepcionBriefWsp('${br.id}')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl">Confirmar WSP</button>
                             <button onclick="descargarBriefRecibidoPDF('${br.id}')" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl">Exportar PDF</button>
                             <button onclick="aplicarBriefABrandKit('${br.id}')" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold rounded-xl">Pasar a Brand Kit</button>
                             <button onclick="cargarBriefEnBrandBook('${br.id}')" class="px-3 py-1.5 bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold rounded-xl">Autogenerar Doc →</button>
@@ -5355,6 +5357,35 @@
                     toast('Estado actualizado');
                 }
             }).catch(() => {});
+        }
+
+        function confirmarRecepcionBriefWsp(idBrief) {
+            const br = (globalBriefs || []).find(x => String(x.id) === String(idBrief));
+            if (!br) return;
+            const d = br.datos || {};
+            const cli = globalCRM.find(c =>
+                (br.idCliente && String(c.id) === String(br.idCliente)) ||
+                (br.marca && (c.empresa || '').trim().toLowerCase() === br.marca.trim().toLowerCase())
+            );
+            const cel = br.celular || d.celular || (cli ? cli.celular : '');
+            const nombre = br.responsable || d.responsable || (cli ? cli.responsable : '') || br.marca || 'hola';
+            const marca = br.marca || (cli ? cli.empresa : 'tu marca');
+            const tipoCod = br.tipoBrief || d.tipoBrief || 'IDENTIDAD_VISUAL';
+            const meta = BRIEF_META_MAP[tipoCod] || { txt: 'cuestionario' };
+
+            const msg = `${EM.hola} ¡Hola *${nombre}*! ${EM.sonrisa}${EM.brillo} ¡Muchas gracias por completar el cuestionario de *${meta.txt}* para *${marca}*! ${EM.manos}\n\n` +
+                `Te confirmamos que ya recibimos todas tus respuestas correctamente ${EM.check}. Nuestro equipo ya está revisando cada detalle para trabajar en una propuesta a medida para ustedes ${EM.cohete}${EM.idea}.\n\n` +
+                `Apenas la tengamos lista, te escribimos por aquí para presentártela. ¡Un abrazo de parte de todo el equipo de *MAS Digital*!`;
+
+            if ((br.estado || 'PENDIENTE') === 'PENDIENTE') {
+                cambiarEstadoBrief(br.id, 'REVISADO');
+            }
+
+            if (cel) {
+                window.open(buildWhatsAppUrl(cel, msg), '_blank');
+            } else {
+                copiarTextoSeguro(msg, 'El cliente no tiene celular guardado: mensaje copiado para pegar en WhatsApp');
+            }
         }
 
         function eliminarBriefRecibido(id) {
