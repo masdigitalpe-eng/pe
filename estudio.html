@@ -391,6 +391,10 @@
                     <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
                     Entregas & Checklist
                 </button>
+                <button onclick="switchStudioView('contratos')" id="snav-contratos" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all">
+                    <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Contratos
+                </button>
                 <button onclick="switchStudioView('clientes')" id="snav-clientes" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all">
                     <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                     Segmentación Clientes
@@ -485,6 +489,9 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- Pendientes del día (entregas, cuestionarios, contratos y cobros) -->
+                    <div id="st-pendientes"></div>
 
                     <!-- KPIs Editoriales (Diseño Sunset con métricas de contexto) -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -798,12 +805,12 @@
                         <div>
                             <h3 class="font-display font-bold text-base text-stone-900">Segmentación & Cartera Creativa de Clientes</h3>
                             <p class="text-xs text-stone-500">Segmenta tus cuentas por estado de producción, nivel de prioridad y avance mensual de entregables.</p>
+                            <p id="seg-nota" class="text-[10.5px] font-bold text-rose-600 mt-1"></p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <input type="text" id="seg-buscar" oninput="renderSegmentacionClientes()" class="ui-input text-xs w-48" placeholder="Buscar cliente o rubro...">
                             <select id="seg-filtro" onchange="renderSegmentacionClientes()" class="ui-input text-xs font-semibold w-44">
-                                <option value="ALL">Todos los clientes</option>
-                                <option value="CON_PLAN">Con Proyecto Studio</option>
+                                <option value="ALL">Todos con servicio activo</option>
                                 <option value="CON_PENDIENTES">Con piezas pendientes</option>
                                 <option value="CON_BRANDKIT">Con Brand Kit listo</option>
                                 <option value="SIN_CONTENIDO">Sin piezas este mes</option>
@@ -947,6 +954,9 @@
 
                 <!-- ==================== VISTA 11: ENTREGAS & CHECKLIST POR SERVICIO (se genera con renderEntregasStudio) ==================== -->
                 <div id="sview-entregas" class="hidden max-w-[1440px] mx-auto space-y-4"></div>
+
+                <!-- ==================== VISTA 12: CONTRATOS (se genera con renderContratosStudio) ==================== -->
+                <div id="sview-contratos" class="hidden max-w-[1440px] mx-auto space-y-4"></div>
 
                 <!-- ==================== VISTA 9: REPORTE MENSUAL PDF (AMPLIADO NIVEL AGENCIA) ==================== -->
                 <div id="sview-reporte" class="hidden max-w-7xl mx-auto">
@@ -1787,7 +1797,7 @@
     <!-- PLANTILLA OCULTA PDF DOCUMENTO A4 (PARA GUIONES Y RESPUESTAS DESDE CUALQUIER PESTAÑA) -->
     <div id="pdf-offscreen-doc-wrap" class="fixed top-0 left-0 w-[794px] bg-white text-slate-900 z-[-9999] opacity-0 pointer-events-none">
         <div id="pdf-offscreen-doc-sheet" class="w-[794px] bg-white text-slate-900 overflow-hidden" style="box-sizing:border-box;">
-            <div class="px-11 pt-8 pb-5 border-b border-slate-200 bg-mas-editorial-grid">
+            <div data-pdf-header class="px-11 pt-8 pb-5 border-b border-slate-200 bg-mas-editorial-grid">
                 <div class="flex justify-between items-center gap-4">
                     <div class="flex items-center gap-3.5">
                         <img id="pdf-off-logo" src="" width="76" height="40" alt="MAS Digital Logo" style="display:block;width:76px;height:40px;object-fit:contain;">
@@ -2176,7 +2186,30 @@
         }
 
         // Exportador A4 estándar (210x297mm) con barra degradada superior y pie oscuro MAS Digital Perú en cada hoja
-        async function exportarHojaA4ConMembrete_(sheetEl, filename, themeKey = 'vibrante', midFooter = 'm+ Siempre dar el extra.') {
+        // Cabecera membretada de MAS Digital (misma en PDF y en la vista previa del contrato)
+        function membreteHtml_(opts) {
+            opts = opts || {};
+            if (!logoBase64) generarLogoCorporativoCanvas();
+            const esc = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+            return `<div style="width:794px;height:80px;box-sizing:border-box;padding:14px 46px 0;background:#FFFFFF;font-family:'Montserrat',sans-serif;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;height:52px;">
+                    <div style="display:flex;align-items:center;gap:11px;">
+                        ${logoBase64 ? `<img src="${logoBase64}" style="height:40px;width:auto;display:block;">` : ''}
+                        <div style="line-height:1;">
+                            <div style="font-weight:900;font-size:21px;color:#0F172A;letter-spacing:-0.02em;">MAS Digital<span style="color:#F97316;">.</span></div>
+                            <div style="font-weight:700;font-size:8.5px;color:#94A3B8;letter-spacing:0.16em;text-transform:uppercase;margin-top:5px;">${esc(opts.sub || 'Agencia Digital · Huancayo, Perú')}</div>
+                        </div>
+                    </div>
+                    <div style="text-align:right;line-height:1;">
+                        <div style="display:inline-block;padding:5px 11px;border-radius:999px;background:#FFF1F2;color:#E11D48;font-weight:900;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;">${esc(opts.badge || '')}</div>
+                        <div style="font-weight:700;font-size:9.5px;color:#64748B;margin-top:6px;">${esc(opts.meta || '')}</div>
+                    </div>
+                </div>
+                <div style="display:flex;height:3px;margin-top:9px;border-radius:99px;overflow:hidden;"><div style="flex:3;background:#E2E8F0;"></div><div style="width:90px;background:linear-gradient(90deg,#E11D48,#F97316);"></div></div>
+            </div>`;
+        }
+
+        async function exportarHojaA4ConMembrete_(sheetEl, filename, themeKey = 'vibrante', midFooter = 'm+ Siempre dar el extra.', opts = null) {
             if (typeof html2pdf === 'undefined') {
                 toast('Librería PDF cargando, intenta nuevamente en unos segundos', true);
                 return;
@@ -2185,14 +2218,34 @@
             if (!logoBase64) generarLogoCorporativoCanvas();
             const topBars = Array.from(sheetEl.querySelectorAll('[data-pdf-topbar]'));
             const footers = Array.from(sheetEl.querySelectorAll('[data-pdf-footer]'));
+            const membrete = !!(opts && opts.membrete);
+            const headers = membrete ? Array.from(sheetEl.querySelectorAll('[data-pdf-header]')) : [];
+            headers.forEach(el => { el.dataset.prev = el.style.display; el.style.display = 'none'; });
             const prevMinH = sheetEl.style.minHeight;
             topBars.forEach(el => { el.dataset.prev = el.style.display; el.style.display = 'none'; });
             footers.forEach(el => { el.dataset.prev = el.style.display; el.style.display = 'none'; });
             sheetEl.style.minHeight = 'auto';
 
+            // Membrete de marca (logo + Montserrat) renderizado una vez y estampado en cada hoja
+            let membreteImg = null;
+            if (membrete) {
+                try {
+                    const hd = document.createElement('div');
+                    hd.innerHTML = membreteHtml_(opts);
+                    const el = hd.firstElementChild;
+                    const holder = document.createElement('div');
+                    holder.style.cssText = 'position:fixed;left:-10000px;top:0;';
+                    holder.appendChild(el); document.body.appendChild(holder);
+                    try {
+                        const cv = await html2pdf().set({ html2canvas: { scale: 3, useCORS: true, scrollY: 0, backgroundColor: '#FFFFFF' } }).from(el).toCanvas().get('canvas');
+                        membreteImg = { src: cv.toDataURL('image/png'), ratio: cv.height / cv.width };
+                    } finally { holder.remove(); }
+                } catch (_) { membreteImg = null; }
+            }
+
             try {
                 await html2pdf().set({
-                    margin: [7, 0, 15, 0],
+                    margin: [membrete ? 25 : 7, 0, 15, 0],
                     filename: filename,
                     image: { type: 'jpeg', quality: 0.98 },
                     html2canvas: { scale: 2, useCORS: true, scrollY: 0, backgroundColor: '#FFFFFF' },
@@ -2209,6 +2262,21 @@
                             pdf.setFillColor(rgb[0], rgb[1], rgb[2]);
                             pdf.rect(idx * segW, 0, segW + 0.3, 2.6, 'F');
                         });
+                        if (membrete && membreteImg) {
+                            pdf.addImage(membreteImg.src, 'PNG', 0, 2.6, pageW, Math.min(21.5, pageW * membreteImg.ratio));
+                        } else if (membrete) {
+                            try { if (logoBase64) pdf.addImage(logoBase64, 'PNG', 12, 6.5, 19, 10.2); } catch (_) {}
+                            pdf.setFont('helvetica', 'bold'); pdf.setFontSize(13); pdf.setTextColor(15, 23, 42);
+                            pdf.text('MAS Digital', 34, 12.4);
+                            pdf.setFillColor(249, 115, 22); pdf.circle(34 + pdf.getTextWidth('MAS Digital') + 1.3, 11.6, 0.7, 'F');
+                            pdf.setFont('helvetica', 'normal'); pdf.setFontSize(6.6); pdf.setTextColor(148, 163, 184);
+                            pdf.text(String(opts.sub || 'Agencia Digital · Huancayo, Perú').toUpperCase().slice(0, 64), 34, 16.2);
+                            pdf.setFont('helvetica', 'bold'); pdf.setFontSize(7.4); pdf.setTextColor(225, 29, 72);
+                            pdf.text(String(opts.badge || '').toUpperCase().slice(0, 48), pageW - 14, 11.6, { align: 'right' });
+                            pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7.4); pdf.setTextColor(100, 116, 139);
+                            pdf.text(String(opts.meta || '').slice(0, 60), pageW - 14, 15.6, { align: 'right' });
+                            pdf.setDrawColor(226, 232, 240); pdf.setLineWidth(0.3); pdf.line(12, 20.5, pageW - 12, 20.5);
+                        }
                         const footY = pageH - 11.5;
                         pdf.setFillColor(15, 23, 42);
                         pdf.rect(0, footY, pageW, 11.5, 'F');
@@ -2225,6 +2293,7 @@
             } finally {
                 topBars.forEach(el => { el.style.display = el.dataset.prev || ''; });
                 footers.forEach(el => { el.style.display = el.dataset.prev || ''; });
+                headers.forEach(el => { el.style.display = el.dataset.prev || ''; });
                 sheetEl.style.minHeight = prevMinH;
             }
         }
@@ -2293,9 +2362,10 @@
         }
 
         function switchStudioView(view) {
-            const views = ['resumen', 'horarios', 'calendario', 'parrilla', 'grabaciones', 'clientes', 'creativo', 'brandkit', 'documentos', 'reporte', 'entregas'];
+            const views = ['resumen', 'horarios', 'calendario', 'parrilla', 'grabaciones', 'clientes', 'creativo', 'brandkit', 'documentos', 'reporte', 'entregas', 'contratos'];
             const titles = {
                 entregas: 'Entregas & Checklist por Servicio',
+                contratos: 'Contratos de Servicio',
                 resumen: 'Resumen Studio',
                 horarios: 'Horarios Semanales & Bloques',
                 calendario: 'Calendario Visual Editorial',
@@ -2331,6 +2401,7 @@
             else if (view === 'documentos') { generarLogoCorporativoCanvas(); renderExpedienteClienteDocs(); renderDocEstrategico(); }
             else if (view === 'reporte') { generarLogoCorporativoCanvas(); renderVistaPreviaReporte(); }
             else if (view === 'entregas') { generarLogoCorporativoCanvas(); renderEntregasStudio(); }
+            else if (view === 'contratos') { generarLogoCorporativoCanvas(); renderContratosStudio(); }
         }
 
         function aplicarEnfoqueClienteGlobal() {
@@ -2383,7 +2454,11 @@
                 }
 
                 globalCRM = Array.isArray(res.crm) ? res.crm : [];
-                globalContenido = Array.isArray(res.contenido) ? res.contenido : [];
+                // Solo proyectos de Content Studio (los de Web & Sistemas son de MAS Tech)
+                const rawCon = Array.isArray(res.contenido) ? res.contenido : (Array.isArray(res.proyectos) ? res.proyectos : (Array.isArray(res.proyectosContenido) ? res.proyectosContenido : []));
+                window._contenidoRaw = rawCon;
+                window._diagDash = { claves: Object.keys(res || {}), crm: Array.isArray(res.crm) ? res.crm.length : null, contenido: rawCon.length, brandkits: Array.isArray(res.brandkits) ? res.brandkits.length : null, fecha: new Date() };
+                globalContenido = rawCon.filter(p => typeof entProyStudio !== 'function' || entProyStudio(p));
                 window.globalFinanzasStudio = (res.finanzas && Array.isArray(res.finanzas.transacciones)) ? res.finanzas.transacciones : [];
                 globalCronograma = Array.isArray(res.cronograma) ? res.cronograma : [];
                 globalBrandKits = Array.isArray(res.brandkits) ? res.brandkits : [];
@@ -3620,9 +3695,15 @@
             const now = new Date();
             const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 
-            const lista = globalCRM.filter(c => {
+            // Solo clientes con un servicio activo en Content Studio (proyecto del Admin vigente o entrega en curso)
+            const activo = c => globalContenido.some(p => String(p.idCliente) === String(c.id) && !/CANCEL|ANUL|FINAL|COMPLET|ENTREG|CERRAD|TERMIN/i.test(p.estado || ''))
+                || (globalEntregas || []).some(e => String(e.idCliente) === String(c.id) && e.estado !== 'ENTREGADO');
+            const activos = globalCRM.filter(activo);
+            const nota = document.getElementById('seg-nota');
+            if (nota) nota.innerText = `${activos.length} cliente${activos.length === 1 ? '' : 's'} con servicio activo · ${Math.max(0, globalCRM.length - activos.length)} del CRM sin servicio no se muestran`;
+            const lista = activos.filter(c => {
                 if (q && !(c.empresa || '').toLowerCase().includes(q) && !(c.responsable || '').toLowerCase().includes(q)) return false;
-                const tienePlan = globalContenido.some(p => String(p.idCliente) === String(c.id) && p.estado !== 'CANCELADO');
+                const tienePlan = true;
                 const piezasMes = globalCronograma.filter(x => String(x.idCliente) === String(c.id) && String(x.fechaPub || '').startsWith(ym));
                 const pendientes = piezasMes.filter(x => x.estado !== 'PUBLICADO' && x.estado !== 'APROBADO');
                 const tieneBk = globalBrandKits.some(b => String(b.idCliente) === String(c.id));
@@ -3635,7 +3716,7 @@
             });
 
             if (!lista.length) {
-                grid.innerHTML = '<div class="col-span-full studio-card p-10 text-center text-stone-400 text-sm">No se encontraron clientes con ese criterio.</div>';
+                grid.innerHTML = `<div class="col-span-full studio-card p-10 text-center text-stone-400 text-sm">${activos.length ? 'No se encontraron clientes con ese criterio.' : 'Aún no hay clientes con un servicio activo. Regístrale un servicio desde el Admin (CRM → + Servicio).'}</div>`;
                 return;
             }
 
@@ -3763,7 +3844,7 @@
             copiarTextoSeguro(formatearTextoGuion(i, cli), 'Guion copiado al portapapeles');
         }
 
-        async function exportarHtmlOffscreenA4_(badge, meta, sub, footerMid, bodyHtml, filename, themeKey = 'vibrante') {
+        async function exportarHtmlOffscreenA4_(badge, meta, sub, footerMid, bodyHtml, filename, themeKey = 'vibrante', opts = null) {
             generarLogoCorporativoCanvas();
             const wrap = document.getElementById('pdf-offscreen-doc-wrap');
             const sheet = document.getElementById('pdf-offscreen-doc-sheet');
@@ -3776,7 +3857,7 @@
             wrap.style.opacity = '1';
             await new Promise(r => setTimeout(r, 180));
             try {
-                await exportarHojaA4ConMembrete_(sheet, filename, themeKey, footerMid);
+                await exportarHojaA4ConMembrete_(sheet, filename, themeKey, footerMid, opts ? Object.assign({ badge, meta, sub }, opts) : null);
             } finally {
                 wrap.style.opacity = '0';
                 wrap.style.zIndex = '-9999';
@@ -5186,12 +5267,16 @@
                 'KICKOFF_ACCESOS': 'CHECKLIST ACCESOS & KICKOFF (RECIBIDO)',
                 'CUESTIONARIO_RAPIDO': 'CUESTIONARIO EXPRÉS (RECIBIDO)',
                 'SATISFACCION': 'ENCUESTA DE SATISFACCIÓN & FEEDBACK',
-                'IDENTIDAD_VISUAL': 'BRIEF IDENTIDAD VISUAL (RECIBIDO)'
+                'IDENTIDAD_VISUAL': 'BRIEF IDENTIDAD VISUAL (RECIBIDO)',
+                'CONFORMIDAD_ENTREGA': 'ACTA DE CONFORMIDAD DE ENTREGA'
             };
 
+            // Las secciones vacías se omiten y las que quedan se numeran en orden (01, 02, 03...)
+            let nSec = 0;
             const box = (num, tit, pairs, color = '#2563EB') => {
-                const valid = pairs.filter(([, v]) => v);
+                const valid = pairs.filter(([, v]) => v && String(v).trim());
                 if (!valid.length) return '';
+                num = String(++nSec).padStart(2, '0');
                 return `<div class="space-y-2.5 pdf-avoid-break">
                     <div class="flex items-end justify-between pb-1.5 border-b border-slate-200">
                         <div>
@@ -5251,6 +5336,25 @@
                     box('02', 'Servicios y Cliente Ideal', [['Servicios Estrella', d.serviciosLista, true], ['Cliente Ideal', d.clienteIdeal, true], ['Diferencial', d.diferencial, true]], '#8B5CF6'),
                     box('03', 'Estilo y Metas', [['Colores / Referencias', d.referenciasVisuales, true], ['Meta a 90 días', d.meta90, true]], '#EC4899')
                 ].join('');
+            } else if (tipoCod === 'CONFORMIDAD_ENTREGA') {
+                const lista = (arr, ok) => {
+                    const a = Array.isArray(arr) ? arr : String(arr || '').split(/\n|\|/).map(x => x.trim()).filter(Boolean);
+                    return a.map(t => `<div class="flex items-start gap-2 py-1 border-b border-slate-100 text-[11px]"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:4px;flex-shrink:0;margin-top:1px;${ok ? 'background:#10B981;color:#fff;font-size:9px;font-weight:900;' : 'border:1.5px solid #94A3B8;'}">${ok ? '✓' : ''}</span><span class="flex-1 text-slate-800">${entEsc(String(t).replace(/^[✓○]\s*/, ''))}</span><span class="text-[9.5px] font-bold ${ok ? 'text-emerald-700' : 'text-amber-700'}">${ok ? 'Recibido' : 'Pendiente'}</span></div>`).join('');
+                };
+                const recib = lista(d.entregablesRecibidos, true), pend = lista(d.entregablesPendientes, false);
+                const seccion = (tit, inner, color) => {
+                    if (!inner) return '';
+                    const num = String(++nSec).padStart(2, '0');
+                    return `<div class="space-y-2.5 pdf-avoid-break"><div class="flex items-end justify-between pb-1.5 border-b border-slate-200"><div><span class="text-[9px] font-extrabold uppercase tracking-[0.16em]" style="color:${color};">SECCIÓN ${num}</span><h4 class="font-display font-black text-sm text-slate-900 leading-tight">${tit}</h4></div><div class="h-1 w-10 rounded-full" style="background:${color};"></div></div>${inner}</div>`;
+                };
+                htmlRes = [
+                    box('01', 'Proyecto entregado', [['Marca / Empresa', br.marca], ['Responsable', br.responsable], ['Cargo', d.cargo], ['Contacto', `${br.celular || ''} ${br.email || ''}`.trim()], ['Servicio', d.servicioContratado], ['Plan', d.planContratado], ['Fecha de recepción', d.fechaRecepcion], ['Expediente', d.idExpediente]], '#E11D48'),
+                    seccion('Entregables', (recib || pend) ? `<div>${recib}${pend}</div>` : '', '#F97316'),
+                    box('03', 'Observaciones', [['Observaciones del cliente', d.observaciones, true]], '#8B5CF6'),
+                    seccion('Conformidad y firma', `<div class="rounded-xl p-3.5 bg-slate-50 text-[11px] text-slate-700 leading-relaxed">El cliente declara haber recibido los entregables marcados como <strong>Recibido</strong> y da su conformidad a <strong>MAS Digital Perú</strong>. Las cuentas, archivos y accesos entregados son de su propiedad.</div>
+                        <div class="grid grid-cols-2 gap-2.5">${[['Conformidad', d.conformidad], ['Firma (nombre completo)', d.firma], ['DNI / RUC', d.documento], ['Fecha de confirmación', d.fechaConfirmacion || br.fecha], ['Reseña en Google', d.resenaGoogle]].filter(([, v]) => v).map(([k, v]) => `<div class="bg-[#F4F6FE]/70 rounded-xl p-3"><p class="text-[8.5px] font-extrabold uppercase tracking-wider text-slate-400 mb-0.5">${k}</p><p class="text-[11px] text-slate-800 font-bold">${entEsc(String(v))}</p></div>`).join('')}</div>
+                        <div class="grid grid-cols-2 gap-10 pt-8 text-[10.5px] text-slate-600"><div class="border-t-2 border-slate-800 pt-2"><strong class="text-slate-900 block">${entEsc(d.firma || br.responsable || 'Cliente')}</strong>${entEsc(br.marca || '')}<br>Firma digital · ${entEsc(String(d.fechaConfirmacion || br.fecha || '').slice(0, 10))}</div><div class="border-t-2 border-slate-800 pt-2"><strong class="text-slate-900 block">MAS Digital Perú</strong>Content Studio<br>Firma y sello</div></div>`, '#059669')
+                ].join('');
             } else {
                 htmlRes = [
                     box('01', 'Datos Generales', [['Marca', br.marca, true], ['Razón Social / RUC', d.razonRuc], ['Rubro', d.rubro], ['Responsable', br.responsable], ['Contacto', `${br.celular || ''} ${br.email || ''}`], ['Ciudad / Dirección', d.ciudadDireccion], ['Redes', d.redesActuales]], '#2563EB'),
@@ -5270,7 +5374,8 @@
                     `Cuestionario · ${br.marca || 'Cliente'}`,
                     htmlRes,
                     `${tipoCod}_${(br.marca || 'Cliente').replace(/[^a-z0-9]/gi, '_')}_A4.pdf`,
-                    'vibrante'
+                    'vibrante',
+                    { membrete: true, sub: 'Agencia Digital · Huancayo, Perú' }
                 );
                 toast('PDF A4 de respuestas descargado');
             } catch (e) {
@@ -5986,6 +6091,20 @@
         Object.keys(ENT_CATALOGO).forEach(k => {
             ENT_CATALOGO[k].formularios.push({ tipo: 'conformidad', label: 'Acta de Conformidad (firma digital)', brief: 'CONFORMIDAD_ENTREGA', momento: 'Al entregar' });
         });
+        // Content Studio es la división SUNSET: Web & Sistemas pertenece a MAS Tech (CYBER) y no se gestiona aquí
+        delete ENT_CATALOGO.desarrollo_web;
+        // Colores de servicio tomados de la paleta Sunset del manual de marca
+        Object.assign(ENT_CATALOGO.creacion_rrss, { color: '#E11D48' });
+        Object.assign(ENT_CATALOGO.gestion_rrss, { color: '#F43F5E' });
+        Object.assign(ENT_CATALOGO.branding, { color: '#E11D48' });
+        Object.assign(ENT_CATALOGO.audiovisual, { color: '#F97316' });
+        // Es de MAS Tech solo si suena a web/sistemas y NO menciona nada de contenido (redes, video, marca...)
+        function entEsTech_(texto) {
+            const t = String(texto || '');
+            if (/redes|rrss|contenido|community|audiovisual|video|reel|foto|brand|marca|logo|dise[ñn]o|creaci[oó]n de redes/i.test(t)) return false;
+            return /mas tech|\btech\b|p[aá]gina web|sitio web|\bweb\b|sistema|landing|tienda virtual|e-?commerce|software|aplicativ|\bapp\b|carta digital|hosting|dominio/i.test(t);
+        }
+        function entProyStudio(p) { return !!p && !entEsTech_((p.servicio || '') + ' ' + (p.detalle || '')); }
 
         // ---------- Utilidades ----------
         function entEsc(s) {
@@ -6075,11 +6194,13 @@
 
         // ---------- Persistencia (localStorage + Google Sheets) ----------
         function entGuardarLocal() {
-            try { localStorage.setItem(ENT_LS_KEY, JSON.stringify(globalEntregas)); } catch (_) {}
+            // Los expedientes leídos del Admin (auto) solo se guardan cuando trabajas en ellos
+            try { localStorage.setItem(ENT_LS_KEY, JSON.stringify(globalEntregas.filter(e => !e.auto))); } catch (_) {}
         }
         function entCargarLocal() {
             try { globalEntregas = JSON.parse(localStorage.getItem(ENT_LS_KEY) || '[]'); } catch (_) { globalEntregas = []; }
             if (!Array.isArray(globalEntregas)) globalEntregas = [];
+            globalEntregas = globalEntregas.filter(e => e && ENT_CATALOGO[e.servicio]);
         }
         function entPost(accion, extra) {
             if (!currentSession || !currentSession.user) return Promise.reject(new Error('sin sesión'));
@@ -6092,23 +6213,20 @@
         function entPintarSync() {
             const el = document.getElementById('ent-sync');
             if (!el) return;
-            const map = {
-                ok: ['Sincronizado con Google Sheets', 'text-emerald-700 bg-emerald-50 border-emerald-200'],
-                saving: ['Guardando...', 'text-stone-600 bg-stone-50 border-stone-200'],
-                local: ['Guardado en este equipo (falta activar el GS)', 'text-amber-800 bg-amber-50 border-amber-200']
-            };
+            const map = {}; // No se muestra ningún texto de sincronización con la base de datos
             const m = map[entSyncEstado];
             el.className = 'px-2.5 py-1 rounded-full border text-[10px] font-bold ' + (m ? m[1] : 'hidden');
             el.innerText = m ? m[0] : '';
         }
         function entGuardar(exp, inmediato) {
+            delete exp.auto;
             exp.actualizado = new Date().toISOString();
             exp.avance = entAvance(exp).pct;
             entGuardarLocal();
             clearTimeout(entSaveTimers[exp.id]);
             entSyncEstado = 'saving'; entPintarSync();
             entSaveTimers[exp.id] = setTimeout(() => {
-                entPost('guardarEntregaStudio', { entrega: exp })
+                entGuardarRemoto_(exp)
                     .then(res => { entSyncEstado = (res && res.success) ? 'ok' : 'local'; entPintarSync(); })
                     .catch(() => { entSyncEstado = 'local'; entPintarSync(); });
             }, inmediato ? 0 : 1200);
@@ -6117,23 +6235,235 @@
             entCargarLocal();
             entPost('obtenerEntregasStudio')
                 .then(res => {
-                    if (!res || !res.success || !Array.isArray(res.entregas)) { entSyncEstado = globalEntregas.length ? 'local' : ''; return; }
-                    const map = {};
-                    globalEntregas.forEach(e => { map[e.id] = e; });
-                    res.entregas.forEach(r => {
-                        const loc = map[r.id];
-                        if (!loc || String(r.actualizado || '') >= String(loc.actualizado || '')) map[r.id] = r;
-                    });
-                    globalEntregas = Object.values(map);
-                    entGuardarLocal();
+                    const respaldo = entLeerRespaldo_();
+                    if (!res || !res.success || !Array.isArray(res.entregas)) {
+                        // El Apps Script publicado aún no tiene Entregas: se usa el respaldo en la base de datos (hoja BrandKit_Studio)
+                        entModoRespaldo = true;
+                        entErrorLectura = (res && res.message) || 'sin respuesta';
+                        console.info('[Entregas] Guardando en la base de datos mediante el respaldo (BrandKit_Studio). Motivo:', entErrorLectura);
+                        entFusionar_(respaldo);
+                        entSyncEstado = 'ok';
+                        return;
+                    }
+                    entModoRespaldo = false;
+                    entErrorLectura = '';
+                    entFusionar_(res.entregas);
+                    // Migración: lo guardado por respaldo pasa a la hoja Entregas_Studio
+                    const ids = new Set(res.entregas.map(r => r.id));
+                    respaldo.filter(r => !ids.has(r.id) && !r.eliminado).forEach(r => { const e = entGet(r.id); if (e) entPost('guardarEntregaStudio', { entrega: e }).catch(() => {}); });
                     entSyncEstado = 'ok';
                 })
-                .catch(() => { entSyncEstado = globalEntregas.length ? 'local' : ''; })
+                .catch(() => { entErrorLectura = 'Sin conexión con el Apps Script.'; entFusionar_(entLeerRespaldo_()); })
                 .finally(() => {
+                    entSincronizarDesdeAdmin();
+                    if (typeof renderSegmentacionClientes === 'function') renderSegmentacionClientes();
                     if (!document.getElementById('sview-entregas')?.classList.contains('hidden')) renderEntregasStudio();
                     if (typeof renderResumenStudio === 'function') renderResumenStudio();
                 });
         }
+
+        // ---------- Servicios del Admin → expedientes automáticos ----------
+        // Cada servicio registrado en el Admin (hoja Proyectos_Contenido) aparece en Entregas aunque nadie
+        // haya creado su checklist. Se guarda en el Sheet recién cuando lo trabajas (marcas, editas, etc.).
+        let entErrorLectura = '';
+        let entProyectosSinPlan = [];
+        function entPlanPorPrecio(svcKey, monto) {
+            const svc = ENT_CATALOGO[svcKey]; if (!svc) return '';
+            const keys = Object.keys(svc.planes);
+            if (!(Number(monto) > 0)) return keys[0] || '';
+            return keys.slice().sort((a, b) => Math.abs((svc.planes[a].precio || 0) - monto) - Math.abs((svc.planes[b].precio || 0) - monto))[0] || '';
+        }
+        function entSincronizarDesdeAdmin() {
+            globalEntregas = (globalEntregas || []).filter(e => !e.auto);
+            entProyectosSinPlan = [];
+            const elim = entEliminados_();
+            (globalContenido || []).forEach(pro => {
+                if (!pro || !pro.id || /CANCEL|ANUL/i.test(pro.estado || '')) return;
+                if (elim.has('P:' + pro.id) || elim.has('ENT-P' + pro.id)) return;
+                if (globalEntregas.some(e => String(e.idProyecto) === String(pro.id) || e.id === 'ENT-P' + pro.id)) return;
+                if (!entProyStudio(pro)) return; // Web & Sistemas no es de Content Studio
+                const svcKey = entGuessSvc(pro.servicio + ' ' + pro.detalle);
+                if (!svcKey || !ENT_CATALOGO[svcKey] || ENT_CATALOGO[svcKey].saas) { entProyectosSinPlan.push(pro); return; }
+                let plan = entGuessPlan(svcKey, pro.detalle);
+                const sugerido = !plan;
+                if (!plan) plan = entPlanPorPrecio(svcKey, Number(pro.monto));
+                if (!plan) { entProyectosSinPlan.push(pro); return; }
+                const inicio = pro.fechaInicio || dateToYMD(new Date());
+                globalEntregas.push({
+                    id: 'ENT-P' + pro.id,
+                    idCliente: pro.idCliente,
+                    idProyecto: pro.id,
+                    servicio: svcKey,
+                    plan,
+                    inicio,
+                    entrega: entCalcEntrega(svcKey, plan, inicio),
+                    estado: /FINAL|COMPLET|ENTREG|CERRAD|TERMIN/i.test(pro.estado || '') ? 'ENTREGADO' : 'EN_CURSO',
+                    checks: {}, notas: '',
+                    monto: Number(pro.monto) || 0,
+                    origen: 'admin', auto: true, planSugerido: sugerido,
+                    creado: new Date().toISOString(), actualizado: ''
+                });
+            });
+        }
+        // ---------- Conexión con la base de datos ----------
+        // Con el Apps Script nuevo: hoja Entregas_Studio. Con el publicado hoy (sin esas acciones): cada expediente
+        // se guarda como una fila "ENT::<id>" de la hoja BrandKit_Studio mediante guardarBrandKit, que ya existe.
+        const ENT_BK_PREFIJO = 'ENT::';
+        const ENT_LS_ELIM = 'mas_studio_entregas_eliminadas';
+        let entModoRespaldo = false;
+        function entEliminados_() { try { return new Set(JSON.parse(localStorage.getItem(ENT_LS_ELIM) || '[]')); } catch (_) { return new Set(); } }
+        function entMarcarEliminado_(id, idProyecto) {
+            const s = entEliminados_(); s.add(id); if (idProyecto) s.add('P:' + idProyecto);
+            try { localStorage.setItem(ENT_LS_ELIM, JSON.stringify([...s])); } catch (_) {}
+        }
+        function entPodar_(o, max) {
+            // Quita textos muy largos (borradores HTML) para no pasar el límite de una celda (50.000 caracteres)
+            Object.keys(o || {}).forEach(k => {
+                const v = o[k];
+                if (typeof v === 'string' && v.length > max) delete o[k];
+                else if (v && typeof v === 'object') entPodar_(v, max);
+            });
+            return o;
+        }
+        function entCompactar_(exp) {
+            let o = JSON.parse(JSON.stringify(exp)); delete o.auto;
+            [20000, 6000, 1500, 400].some(max => { if (JSON.stringify(o).length <= 45000) return true; entPodar_(o, max); return false; });
+            return o;
+        }
+        function entGuardarRespaldo_(exp) {
+            return entPost('guardarBrandKit', { brandkit: {
+                idCliente: ENT_BK_PREFIJO + exp.id, colores: '', tipografia: '', driveUrl: '', tono: '', publico: '',
+                redes: entCompactar_(exp),
+                notas: 'Expediente de Entregas · Content Studio (no editar esta fila)'
+            } });
+        }
+        function entGuardarRemoto_(exp) {
+            if (entModoRespaldo) return entGuardarRespaldo_(exp);
+            return entPost('guardarEntregaStudio', { entrega: exp }).then(res => {
+                if (res && res.success) return res;
+                entModoRespaldo = true;
+                return entGuardarRespaldo_(exp);
+            });
+        }
+        function entLeerRespaldo_() {
+            const filas = (globalBrandKits || []).filter(b => String(b.idCliente || '').indexOf(ENT_BK_PREFIJO) === 0)
+                .map(b => { let r = b.redes; if (typeof r === 'string') { try { r = JSON.parse(r); } catch (_) { r = null; } } return (r && typeof r === 'object') ? r : null; }).filter(o => o && o.id);
+            const elim = entEliminados_(); let cambio = false;
+            filas.filter(o => o.eliminado).forEach(o => { if (!elim.has(o.id)) { elim.add(o.id); cambio = true; } if (o.idProyecto && !elim.has('P:' + o.idProyecto)) { elim.add('P:' + o.idProyecto); cambio = true; } });
+            if (cambio) try { localStorage.setItem(ENT_LS_ELIM, JSON.stringify([...elim])); } catch (_) {}
+            return filas;
+        }
+        function entFusionar_(lista) {
+            const elim = entEliminados_();
+            const map = {};
+            globalEntregas.filter(e => !e.auto && !elim.has(e.id)).forEach(e => { map[e.id] = e; });
+            (lista || []).forEach(r => {
+                if (!r || !r.id || r.eliminado || elim.has(r.id)) return;
+                const loc = map[r.id];
+                if (!loc || String(r.actualizado || '') >= String(loc.actualizado || '')) map[r.id] = r;
+            });
+            globalEntregas = Object.values(map).filter(e => ENT_CATALOGO[e.servicio]);
+            entGuardarLocal();
+        }
+
+        function entCambiarPlan(expId, plan) {
+            const exp = entGet(expId); if (!exp || !ENT_CATALOGO[exp.servicio] || !ENT_CATALOGO[exp.servicio].planes[plan]) return;
+            exp.plan = plan; exp.planSugerido = false;
+            exp.entrega = entCalcEntrega(exp.servicio, plan, exp.inicio);
+            entGuardar(exp, true);
+            renderEntregasStudio();
+            toast('Plan actualizado: el checklist se ajustó al nuevo plan');
+        }
+
+        // ---------- Resumen Studio: panel "Pendientes de hoy" ----------
+        function renderPendientesStudio_() {
+            const box = document.getElementById('st-pendientes'); if (!box) return;
+            const focusCli = document.getElementById('global-cliente-focus')?.value || 'ALL';
+            const delFoco = id => focusCli === 'ALL' || String(id) === String(focusCli);
+            const enCurso = (globalEntregas || []).filter(e => ENT_CATALOGO[e.servicio] && e.estado !== 'ENTREGADO' && delFoco(e.idCliente));
+            const nom = id => { const c = entCliente(id); return c ? c.empresa : 'Cliente'; };
+            const fila = (onclick, titulo, sub, accion, cls) => `<button type="button" onclick="${onclick}" class="w-full text-left flex items-center justify-between gap-2 p-2.5 rounded-xl border ${cls} hover:shadow-sm transition-all"><span class="min-w-0"><span class="block text-[11.5px] font-bold text-stone-900 truncate">${titulo}</span><span class="block text-[10.5px] text-stone-500 truncate">${sub}</span></span><span class="text-[10px] font-extrabold shrink-0">${accion}</span></button>`;
+
+            // 1. Atrasos: entregas vencidas y etapas del proceso pasadas de fecha
+            const atrasos = [];
+            enCurso.forEach(e => {
+                const svc = ENT_CATALOGO[e.servicio]; const pl = svc.planes[e.plan] || {};
+                const d = entDiasRestantes(e);
+                const etapas = entSecciones(e).proceso.filter(it => !e.checks[it.id] && calcularDiasRestantes(it.fecha) !== null && calcularDiasRestantes(it.fecha) < 0);
+                if ((d !== null && d < 0) || etapas.length) atrasos.push({ e, d, etapas, txt: `${svc.nombre} · ${pl.nombre || ''}` });
+            });
+            atrasos.sort((a, b) => (a.d ?? 0) - (b.d ?? 0));
+
+            // 2. Cuestionarios sin responder hace 3+ días
+            const formsPend = [];
+            enCurso.forEach(e => {
+                const dias = -(calcularDiasRestantes(e.inicio) ?? 0);
+                if (dias < 3) return;
+                entFormsDelExp(e).filter(f => f.brief && !['conformidad', 'satisfaccion'].includes(f.tipo) && !entBriefRespondido(e.idCliente, f.brief))
+                    .forEach(f => formsPend.push({ e, f, dias }));
+            });
+            formsPend.sort((a, b) => b.dias - a.dias);
+
+            // 3. Contratos por firmar
+            const contratos = enCurso.filter(e => !e.contrato || e.contrato.estado !== 'FIRMADO');
+
+            // 4. Saldos por cobrar (desde el Admin)
+            const saldos = [];
+            (globalCRM || []).filter(c => delFoco(c.id)).forEach(c => {
+                const proys = (globalContenido || []).filter(p => String(p.idCliente) === String(c.id) && !/CANCEL|ANUL/i.test(p.estado || ''));
+                const saldo = proys.reduce((a, p) => a + Math.max(0, (Number(p.monto) || 0) - entPagadoProyecto(p.id)), 0);
+                if (saldo > 0) saldos.push({ c, saldo, n: proys.length });
+            });
+            saldos.sort((a, b) => b.saldo - a.saldo);
+            const totalSaldo = saldos.reduce((a, x) => a + x.saldo, 0);
+
+            const cats = [
+                { k: 'atrasos', t: 'Entregas atrasadas', c: '#E11D48', bg: '#FFF1F2', n: atrasos.length, v: String(atrasos.length), vacio: 'Ninguna entrega atrasada',
+                  filas: atrasos.map(x => ({ on: `switchStudioView('entregas'); entAbrir('${x.e.idCliente}','${x.e.id}')`, a: nom(x.e.idCliente), b: x.txt, tag: x.d !== null && x.d < 0 ? `Vencida hace ${-x.d}d` : `${x.etapas.length} etapa${x.etapas.length === 1 ? '' : 's'} atrasada${x.etapas.length === 1 ? '' : 's'}`, btn: 'Abrir' })) },
+                { k: 'forms', t: 'Cuestionarios sin responder', c: '#2563EB', bg: '#EFF6FF', n: formsPend.length, v: String(formsPend.length), vacio: 'Todos los clientes respondieron',
+                  filas: formsPend.map(x => ({ on: `entEnviarForm('${x.e.idCliente}','${x.f.tipo}')`, a: nom(x.e.idCliente), b: x.f.label, tag: `Hace ${x.dias}d`, btn: 'Recordar por WSP' })) },
+                { k: 'contratos', t: 'Contratos por firmar', c: '#F97316', bg: '#FFF7ED', n: contratos.length, v: String(contratos.length), vacio: 'Todos los contratos firmados',
+                  filas: contratos.map(e => ({ on: `ctrAbrir('${e.id}')`, a: nom(e.idCliente), b: ENT_CATALOGO[e.servicio].nombre, tag: e.contrato ? `${e.contrato.numero} · enviado` : 'Sin generar', btn: e.contrato ? 'Ver' : 'Generar' })) },
+                { k: 'saldos', t: 'Saldos por cobrar', c: '#059669', bg: '#ECFDF5', n: saldos.length, v: totalSaldo ? entSoles(totalSaldo) : 'S/ 0', vacio: 'Nadie tiene saldo pendiente',
+                  filas: saldos.map(x => ({ on: `entWspPago('${x.c.id}')`, a: x.c.empresa, b: `${x.n} servicio${x.n === 1 ? '' : 's'}`, tag: 'Debe ' + entSoles(x.saldo), btn: 'Recordar pago' })) }
+            ];
+            if (!stPend.elegido || !cats.some(x => x.k === stPend.tab)) stPend.tab = (cats.find(x => x.n) || cats[0]).k;
+            const cat = cats.find(x => x.k === stPend.tab);
+            const total = cats.reduce((a, x) => a + x.n, 0);
+            const N = 5; const visibles = stPend.todos ? cat.filas : cat.filas.slice(0, N);
+            box.innerHTML = `<div class="studio-card overflow-hidden">
+                <div class="px-4 pt-3.5 pb-3 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <h3 class="font-display font-black text-[15px] text-stone-900 leading-tight">Pendientes de hoy</h3>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${total ? 'bg-rose-600 text-white' : 'bg-emerald-500 text-white'}">${total ? total : '✓ Al día'}</span>
+                    </div>
+                    <button type="button" onclick="switchStudioView('entregas')" class="text-[11px] font-bold text-stone-500 hover:text-rose-600 shrink-0">Ir a Entregas →</button>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 px-4" role="tablist">${cats.map(x => {
+                    const on = x.k === cat.k;
+                    return `<button type="button" role="tab" aria-selected="${on}" onclick="stPendElegir('${x.k}')" class="text-left rounded-xl border px-3 py-2.5 transition-all ${on ? 'shadow-sm' : 'border-[#EFE9E5] bg-white hover:border-stone-300'}" style="${on ? `background:${x.bg};border-color:${x.c};` : ''}">
+                        <span class="flex items-center gap-1.5 text-[9.5px] font-extrabold uppercase tracking-[0.1em] truncate" style="color:${x.c};"><span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${x.n ? x.c : '#10B981'};"></span>${x.t}</span>
+                        <span class="block font-display font-black text-xl text-stone-900 leading-none mt-1.5">${x.v}</span>
+                    </button>`;
+                }).join('')}</div>
+                <div class="px-4 pt-3 pb-3.5">
+                    ${cat.filas.length ? `<div class="divide-y divide-[#F2ECE8] border border-[#EFE9E5] rounded-xl overflow-hidden">${visibles.map(f => `<div class="flex items-center gap-3 px-3 py-2 bg-white hover:bg-[#FFFAF7]">
+                        <span class="w-1 self-stretch rounded-full shrink-0" style="background:${cat.c};"></span>
+                        <div class="min-w-0 flex-1"><p class="text-[12px] font-bold text-stone-900 truncate">${entEsc(f.a)}</p><p class="text-[10.5px] text-stone-500 truncate">${entEsc(f.b)}</p></div>
+                        <span class="hidden sm:inline text-[10px] font-bold px-2 py-0.5 rounded-md shrink-0" style="color:${cat.c};background:${cat.bg};">${entEsc(f.tag)}</span>
+                        <button type="button" onclick="${f.on}" class="px-2.5 py-1.5 rounded-lg text-[10.5px] font-bold text-white shrink-0" style="background:${cat.c};">${f.btn}</button>
+                    </div>`).join('')}</div>
+                    ${cat.filas.length > N ? `<button type="button" onclick="stPend.todos=!stPend.todos; renderPendientesStudio_();" class="mt-2 text-[11px] font-bold text-stone-500 hover:text-rose-600">${stPend.todos ? 'Ver menos ▴' : `Ver los ${cat.filas.length} ▾`}</button>` : ''}`
+                    : `<p class="text-[11.5px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2.5">✓ ${cat.vacio}</p>`}
+                </div>
+            </div>`;
+        }
+        const stPend = { tab: '', todos: false, elegido: false };
+        function stPendElegir(k) { stPend.tab = k; stPend.todos = false; stPend.elegido = true; renderPendientesStudio_(); }
+        (function () {
+            const base = renderResumenStudio;
+            renderResumenStudio = function () { base.apply(this, arguments); try { renderPendientesStudio_(); } catch (e) { console.error(e); } };
+        })();
 
         // ---------- Alertas para "Resumen Studio" ----------
         function alertasEntregasResumen_() {
@@ -6255,9 +6585,12 @@
         }
         function entEliminar(expId) {
             showConfirm('¿Eliminar este expediente de entrega y su checklist?', () => {
+                const ex = entGet(expId);
+                entMarcarEliminado_(expId, ex ? ex.idProyecto : '');
                 globalEntregas = globalEntregas.filter(e => e.id !== expId);
                 entGuardarLocal();
                 entPost('eliminarEntregaStudio', { id: expId }).catch(() => {});
+                if (entModoRespaldo) entGuardarRespaldo_({ id: expId, idProyecto: ex ? ex.idProyecto || '' : '', eliminado: true, actualizado: new Date().toISOString() }).catch(() => {});
                 if (entSel.expId === expId) entSel.expId = '';
                 renderEntregasStudio();
             });
@@ -6300,8 +6633,10 @@
 
         // ---------- Documentos PDF A4 (reutiliza el exportador oficial MAS Digital) ----------
         function entPdfBloque(num, titulo, sub, inner) {
-            return `<div class="space-y-3 pdf-avoid-break">
-                <div class="flex items-end justify-between pb-2 border-b border-slate-200">
+            // Si el bloque trae filas propias que no se cortan, el bloque puede seguir en la hoja siguiente
+            const largo = /pdf-avoid-break/.test(inner);
+            return `<div class="space-y-3 ${largo ? '' : 'pdf-avoid-break'}">
+                <div class="flex items-end justify-between pb-2 border-b border-slate-200 pdf-avoid-break">
                     <div>
                         <span class="text-[9px] font-extrabold uppercase tracking-[0.18em]" style="color:#E11D48;">${num} · ${sub}</span>
                         <h3 class="font-display font-black text-[15px] text-slate-900 leading-tight mt-0.5">${titulo}</h3>
@@ -6355,7 +6690,7 @@
             ].join('');
             toggleLoader(true, 'Generando Plan de Trabajo para el cliente...');
             try {
-                await exportarHtmlOffscreenA4_('PLAN DE TRABAJO & ENTREGABLES', `${pl.nombre} · ${new Date().toLocaleDateString('es-PE')}`, getThemeConfig('sunset').divSub, `${svc.nombre} · ${cli ? cli.empresa : ''}`, body, `Plan_Trabajo_${exp.servicio}_${(cli ? cli.empresa : 'Cliente').replace(/[^a-z0-9]/gi, '_')}.pdf`, 'sunset');
+                await exportarHtmlOffscreenA4_('PLAN DE TRABAJO & ENTREGABLES', `${pl.nombre} · ${new Date().toLocaleDateString('es-PE')}`, getThemeConfig('sunset').divSub, `${svc.nombre} · ${cli ? cli.empresa : ''}`, body, `Plan_Trabajo_${exp.servicio}_${(cli ? cli.empresa : 'Cliente').replace(/[^a-z0-9]/gi, '_')}.pdf`, 'sunset', { membrete: true, sub: 'Agencia Digital · Huancayo, Perú' });
                 toast('Plan de Trabajo PDF descargado');
             } catch (e) { toast('Error al generar el PDF', true); }
             finally { toggleLoader(false); }
@@ -6410,7 +6745,7 @@
         function entSoles(n) { return 'S/ ' + (Number(n) || 0).toFixed(2); }
         function entGuessSvc(texto) {
             const t = String(texto || '').toLowerCase();
-            if (/tech|web|sistema|landing|tienda|software/.test(t)) return 'desarrollo_web';
+            if (entEsTech_(t)) return 'desarrollo_web';
             if (/creaci/.test(t)) return 'creacion_rrss';
             if (/gesti|redes|rrss|community/.test(t)) return 'gestion_rrss';
             if (/brand|logo|marca|identidad|dise/.test(t)) return 'branding';
@@ -6527,7 +6862,7 @@
                         ${filaDato('Proveedor', 'MAS Digital Perú')}${filaDato('Servicio', entEsc(svc.nombre))}${filaDato('Plan', entEsc(pl.nombre))}${filaDato(mensual ? 'Ciclo' : 'Periodo', formatearFechaBonita(exp.inicio) + ' → ' + formatearFechaBonita(fechaEnt))}</div>
                 </div>`,
                 `<p class="text-[11.5px] text-slate-700 leading-relaxed pdf-avoid-break">Por medio de la presente, <strong>MAS Digital Perú</strong> hace entrega formal al cliente <strong>${entEsc(cli ? cli.empresa : '')}</strong> de los entregables correspondientes al servicio <strong>${entEsc(svc.nombre)} · ${entEsc(pl.nombre)}</strong>, según el detalle siguiente:</p>`,
-                entPdfBloque('01', 'Entregables', 'Detalle de lo entregado', `<div class="grid grid-cols-1 gap-1">${s.entregables.map((it, i) => { const ok = exp.checks[it.id]; return `<div class="flex items-start gap-2.5 text-[11px] py-1.5 border-b border-slate-100"><span class="font-display font-black text-[10px] w-5 shrink-0" style="color:#E11D48;">${String(i + 1).padStart(2, '0')}</span><span class="shrink-0 mt-[1px]">${ok ? okBox : penBox}</span><span class="flex-1 text-slate-800">${entEsc(it.txt)}</span><span class="text-[9.5px] font-bold ${ok ? 'text-emerald-700' : 'text-amber-700'} shrink-0">${ok ? 'Entregado' : 'Pendiente'}</span></div>`; }).join('')}</div>`),
+                entPdfBloque('01', 'Entregables', 'Detalle de lo entregado', `<div class="grid grid-cols-1 gap-1">${s.entregables.map((it, i) => { const ok = exp.checks[it.id]; return `<div class="pdf-avoid-break flex items-start gap-2.5 text-[11px] py-1.5 border-b border-slate-100"><span class="font-display font-black text-[10px] w-5 shrink-0" style="color:#E11D48;">${String(i + 1).padStart(2, '0')}</span><span class="shrink-0 mt-[1px]">${ok ? okBox : penBox}</span><span class="flex-1 text-slate-800">${entEsc(it.txt)}</span><span class="text-[9.5px] font-bold ${ok ? 'text-emerald-700' : 'text-amber-700'} shrink-0">${ok ? 'Entregado' : 'Pendiente'}</span></div>`; }).join('')}</div>`),
                 entPdfBloque('02', 'Estado de pago', 'Liquidación del servicio', `<div class="grid grid-cols-3 gap-3 text-center">
                     <div class="rounded-2xl p-3.5 bg-slate-50"><span class="block text-[8.5px] font-extrabold uppercase tracking-wider text-slate-400">Inversión total</span><strong class="font-display font-black text-lg text-slate-900">${pg.total ? entSoles(pg.total) : 'Según cotización'}</strong></div>
                     <div class="rounded-2xl p-3.5" style="background:#ECFDF5;"><span class="block text-[8.5px] font-extrabold uppercase tracking-wider text-emerald-700">Pagado</span><strong class="font-display font-black text-lg text-emerald-700">${entSoles(pg.pagado)}</strong></div>
@@ -6547,7 +6882,7 @@
             ].join('');
             toggleLoader(true, 'Generando Acta de Entrega...');
             try {
-                await exportarHtmlOffscreenA4_('ACTA DE ENTREGA Y CONFORMIDAD', `${nro} · ${formatearFechaBonita(fechaEnt)}`, getThemeConfig('sunset').divSub, `Acta ${nro} · ${cli ? cli.empresa : ''}`, body, `Acta_Entrega_${nro}_${(cli ? cli.empresa : 'Cliente').replace(/[^a-z0-9]/gi, '_')}.pdf`, 'sunset');
+                await exportarHtmlOffscreenA4_('ACTA DE ENTREGA Y CONFORMIDAD', `${nro} · ${formatearFechaBonita(fechaEnt)}`, getThemeConfig('sunset').divSub, `Acta ${nro} · ${cli ? cli.empresa : ''}`, body, `Acta_Entrega_${nro}_${(cli ? cli.empresa : 'Cliente').replace(/[^a-z0-9]/gi, '_')}.pdf`, 'sunset', { membrete: true, sub: 'Agencia Digital · Huancayo, Perú' });
                 toast('Acta de Entrega descargada');
             } catch (e) { toast('Error al generar el acta', true); }
             finally { toggleLoader(false); }
@@ -6604,16 +6939,20 @@
             const pasoDocs = docsPlan.filter(d => (entDocEstado(exp, d.doc) || {}).estado === 'APROBADO').length + '/' + docsPlan.length + ' aprobados';
             return `
             <div class="studio-card overflow-hidden">
-                <div class="h-1.5 w-full" style="background:${svc.color};"></div>
                 <div class="p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-white" style="background:${svc.color};">${entEsc(svc.nombre)}</span>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-[0.12em] text-white grad-sunset shadow-xs">${entEsc(svc.nombre)}</span>
                             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${est.cls}">${est.txt}</span>
                             ${pl.manual ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-pink-50 text-pink-700 border border-pink-200">Manual ${entEsc(pl.manual)}</span>` : ''}
                         </div>
                         <h3 class="font-display font-black text-lg md:text-xl text-stone-900 mt-1.5 leading-tight">${entEsc(pl.nombre)} <span class="text-sm font-bold text-stone-400">· ${entPrecioTxt(exp)}</span></h3>
-                        ${(() => { const pg = entPagos(exp); return pg.total ? `<div class="flex flex-wrap gap-1.5 mt-2"><span class="px-2.5 py-1 rounded-lg bg-[#FAF6F3] text-[10.5px] font-bold text-stone-700">Total ${entSoles(pg.total)}</span><span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-[10.5px] font-bold text-emerald-700">Pagado ${entSoles(pg.pagado)}</span><span class="px-2.5 py-1 rounded-lg ${pg.saldo > 0 ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'} text-[10.5px] font-black">${pg.saldo > 0 ? 'Debe ' + entSoles(pg.saldo) : 'Pagado completo'}</span>${exp.idProyecto ? '<span class="px-2.5 py-1 rounded-lg bg-blue-50 text-[10.5px] font-bold text-blue-700">Vinculado al Admin</span>' : ''}</div>` : ''; })()}
+                        ${exp.planSugerido ? `<div class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center gap-2 text-[11px] text-amber-900 font-semibold">
+                            <span>Leído del Admin${(() => { const pr = exp.idProyecto ? entProyecto(exp.idProyecto) : null; return pr && pr.detalle ? ' («' + entEsc(pr.detalle) + '»)' : ''; })()}. Confirma el plan:</span>
+                            <select onchange="entCambiarPlan('${exp.id}', this.value)" class="ui-input !w-auto !py-1 !px-2 text-[11px] font-bold">${Object.keys(svc.planes).map(k => `<option value="${k}" ${k === exp.plan ? 'selected' : ''}>${entEsc(svc.planes[k].nombre)}</option>`).join('')}</select>
+                            <button type="button" onclick="entCambiarPlan('${exp.id}', '${exp.plan}')" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-[10.5px] font-bold">Es correcto</button>
+                        </div>` : ''}
+                        ${(() => { const pg = entPagos(exp); return pg.total ? `<div class="flex flex-wrap gap-1.5 mt-2"><span class="px-2.5 py-1 rounded-lg bg-[#FAF6F3] text-[10.5px] font-bold text-stone-700">Total ${entSoles(pg.total)}</span><span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-[10.5px] font-bold text-emerald-700">Pagado ${entSoles(pg.pagado)}</span><span class="px-2.5 py-1 rounded-lg ${pg.saldo > 0 ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'} text-[10.5px] font-black">${pg.saldo > 0 ? 'Debe ' + entSoles(pg.saldo) : 'Pagado completo'}</span>${exp.contrato ? `<span class="px-2.5 py-1 rounded-lg ${exp.contrato.estado === 'FIRMADO' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'} text-[10.5px] font-bold">Contrato ${entEsc(exp.contrato.numero)} · ${exp.contrato.estado === 'FIRMADO' ? 'firmado' : 'por firmar'}</span>` : ''}</div>` : ''; })()}
                         <div class="flex flex-wrap items-center gap-3 mt-2 text-[11px] text-stone-600">
                             <label class="flex items-center gap-1.5 font-semibold">${svc.cobro === 'mensual' ? 'Inicio ciclo' : 'Inicio del plazo'} <input type="date" value="${exp.inicio}" onchange="entCambiarFecha('${exp.id}','inicio',this.value)" class="ui-input !w-auto !py-1 !px-2 text-[11px] font-bold"></label>
                             <label class="flex items-center gap-1.5 font-semibold">${svc.cobro === 'mensual' ? 'Cierre' : 'Entrega'} <input type="date" value="${exp.entrega}" onchange="entCambiarFecha('${exp.id}','entrega',this.value)" class="ui-input !w-auto !py-1 !px-2 text-[11px] font-bold"></label>
@@ -6629,13 +6968,16 @@
                 <div class="px-5 pb-4 flex flex-wrap gap-2">
                     <button type="button" onclick="entPdfCliente('${exp.id}')" class="px-3.5 py-2 grad-sunset text-white rounded-xl text-xs font-bold shadow-xs">PDF para el cliente</button>
                     <button type="button" onclick="entPdfInterno('${exp.id}')" class="px-3.5 py-2 bg-[#18181B] hover:bg-stone-800 text-white rounded-xl text-xs font-bold">PDF checklist interno</button>
+                    <button type="button" onclick="ctrAbrir('${exp.id}')" class="px-3.5 py-2 bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold">${exp.contrato ? 'Ver contrato' : 'Generar contrato'}</button>
                     <button type="button" onclick="entWspNecesitamos('${exp.id}')" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold">WSP: lo que necesitamos</button>
                     <button type="button" onclick="entWspAvance('${exp.id}')" class="px-3.5 py-2 bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-bold">WSP: avance</button>
                     <button type="button" onclick="entEliminar('${exp.id}')" class="ml-auto px-3 py-2 text-stone-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl text-xs font-bold">Eliminar</button>
                 </div>
             </div>
 
-            ${entPasoTitulo(1, 'Formularios y ficha de marca', 'El cliente responde desde su celular y sus respuestas alimentan los documentos del Paso 2.', pasoForms)}
+            ${entPasosNavHtml(exp, { formsBrief, docsPlan, av, svc })}
+            ${entSel.paso ? `<div id="ent-paso-panel" class="space-y-4 scroll-mt-4">${entPasoPanelHead(entSel.paso, svc)}` : ''}
+            ${entSel.paso === 1 ? `
             <div class="studio-card p-4">
                 ${entFichaResumenHtml(exp.idCliente, exp.id)}
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -6644,22 +6986,21 @@
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">${forms}</div>
                 ${entFormsPickerHtml(exp)}
-            </div>
+            </div>` : ''}
 
-            ${entPasoTitulo(2, 'Entregables PDF', 'Con sus respuestas armas cada documento, lo descargas con membrete y lo envías por WhatsApp.', pasoDocs) + entDocsHtml(exp)}
+            ${entSel.paso === 2 ? entDocsHtml(exp) : ''}
 
-            ${entPasoTitulo(3, 'Producción y control de calidad', 'Marca cada punto a medida que avanzas.', av.pct + '% completado')}
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-                ${entSeccionHtml(exp, 'necesita', '01', 'Lo que necesitamos del cliente', 'Insumos', s.necesita, false)}
-                ${entSeccionHtml(exp, 'proceso', '02', 'Proceso y fechas', 'Etapas', s.proceso, true)}
-                ${entSeccionHtml(exp, 'entregables', '03', 'Entregables del plan', 'Lo que se entrega', s.entregables, false)}
-                ${entSeccionHtml(exp, 'calidad', '04', 'Checklist de entrega', 'Control de calidad', s.calidad, false)}
-            </div>
+            ${entSel.paso === 3 ? entChecklistHtml(exp, s) : ''}
 
-            ${entPasoTitulo(4, svc.cobro === 'mensual' ? 'Cierre del mes' : 'Cierre y acta de entrega', '', exp.estado === 'ENTREGADO' ? 'Entregado ' + (exp.fechaEntregaReal ? formatearFechaBonita(exp.fechaEntregaReal) : '') : 'En curso')}
-            ${entCierreHtml(exp)}
+            ${entSel.paso === 4 ? entCierreHtml(exp) : ''}
+            ${entSel.paso ? '</div>' : ''}
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+            <details class="studio-card group/info ${entSel.paso ? 'hidden' : ''}">
+                <summary class="px-4 py-3 flex items-center justify-between gap-2 cursor-pointer select-none list-none">
+                    <span class="text-[11px] font-extrabold text-stone-700">Reglas de entrega, lo que no incluye y notas internas${exp.notas ? ' <span class="ml-1 px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[9.5px]">con notas</span>' : ''}</span>
+                    <span class="text-stone-400 text-xs font-black group-open/info:rotate-180 transition-transform">▾</span>
+                </summary>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start px-4 pb-4">
                 <div class="studio-card p-4 lg:col-span-1">
                     <span class="text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-rose-600">05 · Reglas de entrega</span>
                     <div class="mt-2 space-y-1.5 text-[11.5px] text-stone-700">${ENT_REGLAS[svc.cobro].map((r, i) => `<p class="flex gap-2"><strong class="text-rose-600 shrink-0">${i + 1}.</strong><span>${entEsc(r)}</span></p>`).join('')}</div>
@@ -6672,7 +7013,146 @@
                     <span class="text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-rose-600">07 · Notas internas</span>
                     <textarea onchange="entGuardarNotas('${exp.id}', this.value)" class="ui-input text-xs h-28 mt-2" placeholder="Acuerdos, cambios pedidos, accesos pendientes...">${entEsc(exp.notas || '')}</textarea>
                 </div>
+            </div>
+            </details>`;
+        }
+
+        // ---------- Pasos (estilo Manual de Marca · Sunset): tarjetas → al abrir, solo ese paso ----------
+        const ENT_PASOS_INFO = {
+            1: { t: 'Formularios y ficha de marca', d: 'El cliente responde desde su celular y sus respuestas alimentan los documentos del Paso 2.', ic: '<rect x="5" y="4.5" width="14" height="16.5" rx="3"/><path d="M9.5 3h5v3h-5z"/><path d="M9 11.5h6M9 15.5h4"/>' },
+            2: { t: 'Entregables PDF', d: 'Arma cada documento con sus respuestas, descárgalo con membrete y envíalo por WhatsApp.', ic: '<path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>' },
+            3: { t: 'Producción y calidad', d: 'Abre cada parte del checklist y marca los puntos a medida que avanzas.', ic: '<rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/>' },
+            4: { t: 'Cierre y acta', d: 'Entrega final, acta de conformidad y cobro del saldo.', ic: '<path d="M12 3.5 19 7v5.5c0 4-3 6.8-7 8-4-1.2-7-4-7-8V7Z"/><path d="m9 12 2.2 2.2L15.5 10"/>' }
+        };
+        const ENT_SEC_ICON = {
+            necesita: '<path d="M4 13.5 6.5 6h11l2.5 7.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M4 13.5h4.5l1.2 2h4.6l1.2-2H20"/>',
+            proceso: '<rect x="4" y="5" width="16" height="15" rx="3.5"/><path d="M8 3v4M16 3v4M4 10h16M8.5 14h2M13.5 14h2"/>',
+            entregables: '<rect x="4" y="9" width="16" height="11" rx="2.5"/><path d="M3 9h18v-1.5A1.5 1.5 0 0 0 19.5 6h-15A1.5 1.5 0 0 0 3 7.5ZM12 6v14"/><path d="M12 6c-1.5-3-5-3-5-.8C7 6 9 6 12 6Zm0 0c1.5-3 5-3 5-.8C17 6 15 6 12 6Z"/>',
+            calidad: '<circle cx="12" cy="10" r="6"/><path d="m9.5 10 1.8 1.8L14.8 8.3M8.5 15l-1.5 6 5-2.5 5 2.5-1.5-6"/>'
+        };
+        let entIcoN = 0;
+        // Ícono de marca: trazo grueso redondeado, degradado Sunset, relleno translúcido 15% y signo (+) flotante
+        function entIconoMarca(paths, caja) {
+            const id = 'entg' + (++entIcoN);
+            return `<span class="relative inline-flex items-center justify-center ${caja || 'w-14 h-14'} rounded-2xl shrink-0" style="background:#FFF1F2;">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white" style="box-shadow:0 2px 10px rgba(225,29,72,.12);">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="url(#${id})" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21"><stop offset="0" stop-color="#E11D48"/><stop offset=".4" stop-color="#F43F5E"/><stop offset=".8" stop-color="#F97316"/><stop offset="1" stop-color="#FBBF24"/></linearGradient></defs><g fill="url(#${id})" fill-opacity=".15">${paths}</g></svg>
+                </span>
+                <span class="absolute top-1 right-1.5 font-black leading-none text-[13px]" style="color:#F97316;">+</span>
+            </span>`;
+        }
+        function entBarra(pct, oscuro) {
+            return `<div class="w-full h-2 rounded-full overflow-hidden ${oscuro ? 'bg-white/15' : 'bg-[#F4ECEA]'}"><div class="h-full rounded-full transition-all ${pct >= 100 ? 'bg-emerald-500' : 'grad-sunset'}" style="width:${Math.max(pct, pct > 0 ? 4 : 0)}%;"></div></div>`;
+        }
+        function entScrollA_(id) { setTimeout(() => { const p = document.getElementById(id); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40); }
+        function entPasoAbrir(n) { entSel.paso = n; entSel.sec = ''; renderEntregasStudio(); entScrollA_('ent-paso-panel'); }
+        function entPasoVolver() { entSel.paso = 0; entSel.sec = ''; renderEntregasStudio(); entScrollA_('ent-pasos-nav'); }
+        function entSecAbrir(k) { entSel.sec = k; renderEntregasStudio(); entScrollA_('ent-paso-panel'); }
+        function entSecVolver() { entSel.sec = ''; renderEntregasStudio(); entScrollA_('ent-paso-panel'); }
+
+        function entPasosNavHtml(exp, ctx) {
+            if (entSel.pasoExp !== exp.id) { entSel.pasoExp = exp.id; entSel.paso = 0; entSel.sec = ''; }
+            const { formsBrief, docsPlan, av, svc } = ctx;
+            const fDone = formsBrief.filter(f => entBriefRespondido(exp.idCliente, f.brief)).length;
+            const dDone = docsPlan.filter(d => (entDocEstado(exp, d.doc) || {}).estado === 'APROBADO').length;
+            const entregado = exp.estado === 'ENTREGADO';
+            const pc = (a, b) => b ? Math.round(a * 100 / b) : 100;
+            const titulo4 = svc.cobro === 'mensual' ? 'Cierre del mes' : 'Cierre y acta';
+            const pasos = [
+                { n: 1, pct: pc(fDone, formsBrief.length), txt: formsBrief.length ? `${fDone} de ${formsBrief.length} respondidos` : 'Sin formularios' },
+                { n: 2, pct: pc(dDone, docsPlan.length), txt: docsPlan.length ? `${dDone} de ${docsPlan.length} aprobados` : 'Sin documentos' },
+                { n: 3, pct: av.pct, txt: `${av.done} de ${av.total} puntos` },
+                { n: 4, pct: entregado ? 100 : 0, txt: entregado ? 'Entregado' + (exp.fechaEntregaReal ? ' ' + formatearFechaBonita(exp.fechaEntregaReal) : '') : 'Pendiente' }
+            ].map(p => Object.assign(p, { t: p.n === 4 ? titulo4 : ENT_PASOS_INFO[p.n].t }));
+            entSel._pasos = pasos;
+            if (entSel.paso) return ''; // Con un paso abierto, las tarjetas desaparecen
+            return `<div id="ent-pasos-nav" class="scroll-mt-4">
+                <div class="flex items-end justify-between gap-3 mb-3">
+                    <div><span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-rose-600">Ruta del servicio</span><h3 class="font-display font-black text-lg text-[#0F172A] leading-tight">4 pasos para entregar</h3></div>
+                    <span class="text-[11px] font-semibold text-[#475569]">Toca un paso para trabajarlo</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">${pasos.map(p => {
+                    const ok = p.pct >= 100;
+                    return `<button type="button" onclick="entPasoAbrir(${p.n})" class="group text-left rounded-[22px] bg-white border border-[#F1E6E3] p-4 flex flex-col gap-3.5 transition-all hover:-translate-y-0.5 hover:border-rose-200" style="box-shadow:0 1px 2px rgba(15,23,42,.04);" onmouseover="this.style.boxShadow='0 12px 28px -12px rgba(225,29,72,.28)'" onmouseout="this.style.boxShadow='0 1px 2px rgba(15,23,42,.04)'">
+                        <div class="flex items-start justify-between gap-2">
+                            ${entIconoMarca(ENT_PASOS_INFO[p.n].ic)}
+                            <span class="px-2.5 py-1 rounded-full text-[9.5px] font-black ${ok ? 'bg-emerald-500 text-white' : 'bg-[#F4F6FE] text-[#475569]'}">${ok ? '✓ Listo' : p.pct + '%'}</span>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-rose-600">Paso ${String(p.n).padStart(2, '0')}</p>
+                            <h4 class="font-display font-black text-[15px] text-[#0F172A] leading-tight mt-0.5">${entEsc(p.t)}</h4>
+                        </div>
+                        <div class="mt-auto">
+                            <p class="text-[11px] font-semibold text-[#475569] mb-1.5">${p.txt}</p>
+                            ${entBarra(p.pct)}
+                            <span class="mt-3 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-[11px] font-bold border border-[#0F172A] text-[#0F172A] group-hover:bg-[#0F172A] group-hover:text-white transition-colors">Abrir paso <span aria-hidden="true">→</span></span>
+                        </div>
+                    </button>`;
+                }).join('')}</div>
             </div>`;
+        }
+        function entPasoPanelHead(n, svc) {
+            const info = ENT_PASOS_INFO[n];
+            const p = (entSel._pasos || []).find(x => x.n === n) || { pct: 0, txt: '', t: info.t };
+            const sig = n < 4 ? (entSel._pasos || []).find(x => x.n === n + 1) : null;
+            return `<div class="studio-card p-4 md:p-5 flex flex-col md:flex-row md:items-center gap-4">
+                <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                    <button type="button" onclick="entPasoVolver()" title="Volver a los pasos" aria-label="Volver a los pasos" class="w-11 h-11 rounded-full border border-[#E2E8F0] bg-white hover:border-rose-300 hover:text-rose-600 text-[#0F172A] flex items-center justify-center shrink-0 transition-colors">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+                    </button>
+                    ${entIconoMarca(info.ic, 'w-12 h-12')}
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-rose-600">Paso ${String(n).padStart(2, '0')} de 04</p>
+                        <h3 class="font-display font-black text-lg text-[#0F172A] leading-tight">${entEsc(p.t)}</h3>
+                        <p class="text-[11.5px] text-[#475569] mt-0.5">${info.d}</p>
+                    </div>
+                </div>
+                <div class="w-full md:w-56 shrink-0">
+                    <div class="flex items-end justify-between mb-1.5"><span class="text-[11px] font-semibold text-[#475569]">${p.txt}</span><span class="font-display font-black text-xl text-[#0F172A] leading-none">${p.pct}%</span></div>
+                    ${entBarra(p.pct)}
+                    ${sig ? `<button type="button" onclick="entPasoAbrir(${n + 1})" class="mt-2.5 text-[11px] font-bold text-[#475569] hover:text-rose-600">Siguiente: ${entEsc(sig.t)} →</button>` : `<button type="button" onclick="entPasoVolver()" class="mt-2.5 text-[11px] font-bold text-[#475569] hover:text-rose-600">← Ver los 4 pasos</button>`}
+                </div>
+            </div>`;
+        }
+        function entChecklistHtml(exp, s) {
+            const secs = [
+                { k: 'necesita', num: '01', t: 'Lo que necesitamos del cliente', sub: 'Insumos', items: s.necesita, f: false },
+                { k: 'proceso', num: '02', t: 'Proceso y fechas', sub: 'Etapas', items: s.proceso, f: true },
+                { k: 'entregables', num: '03', t: 'Entregables del plan', sub: 'Lo que se entrega', items: s.entregables, f: false },
+                { k: 'calidad', num: '04', t: 'Checklist de entrega', sub: 'Control de calidad', items: s.calidad, f: false }
+            ];
+            const abierta = secs.find(x => x.k === entSel.sec);
+            if (abierta) {
+                // Solo la parte elegida, con flecha para volver al checklist
+                return `<div id="ent-sec-panel" class="space-y-3">
+                    <button type="button" onclick="entSecVolver()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#E2E8F0] hover:border-rose-300 text-[12px] font-bold text-[#0F172A] hover:text-rose-600 transition-colors">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+                        Volver al checklist
+                    </button>
+                    ${entSeccionHtml(exp, abierta.k, abierta.num, abierta.t, abierta.sub, abierta.items, abierta.f)}
+                </div>`;
+            }
+            return `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">${secs.map(x => {
+                const done = x.items.filter(it => exp.checks[it.id]).length; const tot = x.items.length;
+                const pct = tot ? Math.round(done * 100 / tot) : 0; const ok = tot && done === tot;
+                const atras = x.f && exp.estado !== 'ENTREGADO' && x.items.some(it => !exp.checks[it.id] && calcularDiasRestantes(it.fecha) !== null && calcularDiasRestantes(it.fecha) < 0);
+                return `<button type="button" onclick="entSecAbrir('${x.k}')" class="group text-left rounded-[22px] bg-white border border-[#F1E6E3] hover:border-rose-200 p-4 flex flex-col gap-3 transition-all hover:-translate-y-0.5">
+                    <div class="flex items-start justify-between gap-2">
+                        ${entIconoMarca(ENT_SEC_ICON[x.k], 'w-12 h-12')}
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-black shrink-0 ${ok ? 'bg-emerald-500 text-white' : (atras ? 'bg-rose-600 text-white' : 'bg-[#F4F6FE] text-[#475569]')}">${done}/${tot}</span>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-rose-600">${x.num} · ${x.sub}</p>
+                        <h5 class="font-display font-black text-[14px] text-[#0F172A] leading-tight mt-0.5">${x.t}</h5>
+                    </div>
+                    <div class="mt-auto">${entBarra(pct)}
+                        <div class="mt-2.5 flex items-center justify-between gap-2">
+                            <span class="text-[10.5px] font-bold ${atras ? 'text-rose-600' : 'text-[#475569]'}">${atras ? 'Etapas atrasadas' : pct + '% completo'}</span>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-[10.5px] font-bold border border-[#0F172A] text-[#0F172A] group-hover:bg-[#0F172A] group-hover:text-white transition-colors">Abrir →</span>
+                        </div>
+                    </div>
+                </button>`;
+            }).join('')}</div>`;
         }
 
         function entTarjetaExp(exp, activo) {
@@ -6727,6 +7207,14 @@
         }
 
         function entVistaGeneral() {
+            const aviso = ''; // Sin textos de la base de datos en pantalla (el detalle queda en la consola)
+            const sinPlan = entProyectosSinPlan.length ? `<div class="studio-card overflow-hidden">
+                <div class="p-4 border-b border-[#EFE9E5]"><span class="text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-rose-600">Desde el Admin</span><h4 class="font-display font-black text-sm text-stone-900">Servicios sin checklist (no se reconoció el tipo)</h4></div>
+                <div class="divide-y divide-[#EFE9E5]">${entProyectosSinPlan.map(p => { const c = entCliente(p.idCliente); return `<div class="px-4 py-2.5 flex items-center justify-between gap-3"><div class="min-w-0"><p class="text-xs font-bold text-stone-900">${entEsc(c ? c.empresa : 'Cliente')}</p><p class="text-[10.5px] text-stone-500 truncate">${entEsc(p.servicio)}${p.detalle ? ' · ' + entEsc(p.detalle) : ''}</p></div><button type="button" onclick="entCrearDesdeProyecto('${entEsc(p.id)}')" class="px-2.5 py-1 grad-sunset text-white rounded-lg text-[10px] font-bold shrink-0">Crear checklist</button></div>`; }).join('')}</div>
+            </div>` : '';
+            return aviso + entVistaGeneralLista_() + sinPlan;
+        }
+        function entVistaGeneralLista_() {
             const lista = (globalEntregas || []).filter(e => ENT_CATALOGO[e.servicio] && e.estado !== 'ENTREGADO')
                 .sort((a, b) => String(a.entrega).localeCompare(String(b.entrega)));
             if (!lista.length) {
@@ -6734,13 +7222,14 @@
                     <div class="flex justify-center mb-3">${masIconSvg('check', 'sunset', 44)}</div>
                     <p class="font-display font-black text-base text-stone-900">Aún no hay entregas en curso</p>
                     <p class="text-xs text-stone-500 mt-1 max-w-md mx-auto">Elige un cliente arriba, agrega el servicio y plan que contrató, y tendrás al instante todo lo que debes entregar, lo que necesitas del cliente, las fechas y los documentos.</p>
+                    ${(window._diagDash && window._diagDash.contenido === 0 && (globalCRM || []).length) ? `<p class="text-[11.5px] text-[#475569] mt-3 max-w-md mx-auto px-4 py-2.5 rounded-2xl bg-[#F4F6FE]">Tu usuario <b>${entEsc((currentSession && currentSession.user && currentSession.user.usuario) || '')}</b> no tiene servicios asignados en el Admin. Solo ves los servicios que registraste tú, salvo que tu cuenta sea SuperAdmin.</p>` : ''}
                 </div>`;
             }
             return `<div class="modern-table-container"><table class="modern-table"><thead><tr><th>Cliente</th><th>Servicio · Plan</th><th>Entrega</th><th>Plazo</th><th class="w-[22%]">Avance</th></tr></thead><tbody>${lista.map(e => {
                 const cli = entCliente(e.idCliente); const svc = ENT_CATALOGO[e.servicio]; const pl = svc.planes[e.plan] || {}; const av = entAvance(e); const est = entEstadoPlazo(e);
                 return `<tr class="cursor-pointer" onclick="entSel.cliente='${e.idCliente}'; entSel.expId='${e.id}'; renderEntregasStudio();">
                     <td><p class="text-xs font-bold text-stone-900">${entEsc(cli ? cli.empresa : 'Cliente eliminado')}</p></td>
-                    <td><p class="text-[10px] font-extrabold uppercase" style="color:${svc.color};">${entEsc(svc.nombre)}</p><p class="text-xs font-semibold text-stone-700">${entEsc(pl.nombre || '')}</p></td>
+                    <td><p class="text-[10px] font-extrabold uppercase" style="color:${svc.color};">${entEsc(svc.nombre)}</p><p class="text-xs font-semibold text-stone-700">${entEsc(pl.nombre || '')}${e.planSugerido ? ' <span class="ml-1 px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[9.5px] font-bold">confirmar plan</span>' : ''}</p></td>
                     <td class="text-xs font-bold text-stone-900">${formatearFechaBonita(e.entrega)}</td>
                     <td><span class="px-2.5 py-0.5 rounded-full text-[10px] font-black border ${est.cls}">${est.txt}</span></td>
                     <td><div class="flex items-center gap-2"><div class="flex-1 h-1.5 rounded-full bg-stone-100 overflow-hidden"><div class="h-full grad-sunset" style="width:${av.pct}%;"></div></div><span class="text-[11px] font-black">${av.pct}%</span></div></td>
@@ -7503,6 +7992,579 @@
             _entSetTipoOrig(tipo);
             if (entWs.modo === 'doc') entWsHead();
         };
+
+        // =====================================================
+        // CHECKLIST EDITABLE + CUESTIONARIO -> ENTREGABLES + CONTRATOS
+        // =====================================================
+        function entHoy() { return dateToYMD(new Date()); }
+        function entNuevoId() { return 'x' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36); }
+        const ENT_SECCION_LETRA = { necesita: 'n', proceso: 'p', entregables: 'e', calidad: 'c' };
+
+        // Puntos extra vinculados a un documento o cuestionario
+        function entItemVinculadoAgregar(exp, seccion, txt, vinculo) {
+            exp.itemsExtra = exp.itemsExtra || {};
+            const arr = exp.itemsExtra[seccion] = exp.itemsExtra[seccion] || [];
+            const ya = arr.find(it => (vinculo.doc && it.doc === vinculo.doc) || (vinculo.form && it.form === vinculo.form));
+            if (ya) { exp.itemsOcultos = (exp.itemsOcultos || []).filter(id => id !== ya.id); return false; }
+            arr.push(Object.assign({ id: entNuevoId(), txt }, vinculo));
+            return true;
+        }
+        function entItemVinculadoQuitar(exp, seccion, vinculo) {
+            if (!exp.itemsExtra || !exp.itemsExtra[seccion]) return;
+            exp.itemsExtra[seccion] = exp.itemsExtra[seccion].filter(it => !((vinculo.doc && it.doc === vinculo.doc) || (vinculo.form && it.form === vinculo.form)));
+        }
+        function entDocVincular(exp, doc) {
+            // Agrega el documento al Paso 2 y su punto en "Entregables del plan" del checklist
+            exp.docsOcultos = (exp.docsOcultos || []).filter(d => d !== doc);
+            if (!entDocsDelExp(exp).some(d => d.doc === doc)) {
+                exp.docsExtra = exp.docsExtra || [];
+                if (exp.docsExtra.indexOf(doc) === -1) exp.docsExtra.push(doc);
+            }
+            const def = (ENT_DOCS[exp.servicio] || []).find(d => d.doc === doc);
+            if (!def || !def.match) entItemVinculadoAgregar(exp, 'entregables', (ENT_DOC_NOMBRES[doc] || doc) + ' en PDF, aprobado por el cliente', { doc });
+        }
+        function entSyncVinculos(exp) {
+            // Marca solo los puntos vinculados: cuestionario respondido / documento aprobado
+            if (!exp || !exp.itemsExtra) return false;
+            exp.checks = exp.checks || {};
+            let cambio = false;
+            (exp.itemsExtra.necesita || []).forEach(it => {
+                if (!it.form || exp.checks[it.id]) return;
+                const f = ENT_FORMS_ALL[it.form];
+                if (f && f.brief && entBriefRespondido(exp.idCliente, f.brief)) { exp.checks[it.id] = entHoy(); cambio = true; }
+            });
+            (exp.itemsExtra.entregables || []).forEach(it => {
+                if (!it.doc || exp.checks[it.id]) return;
+                const st = entDocEstado(exp, it.doc);
+                if (st && (st.estado === 'APROBADO' || (it.doc === 'REPORTE' && st.estado === 'ENVIADO'))) { exp.checks[it.id] = entHoy(); cambio = true; }
+            });
+            return cambio;
+        }
+
+        // Cuestionario agregado -> entregables + puntos del checklist
+        entFormAgregar = function (expId, tipo) {
+            const exp = entGet(expId); if (!exp || !ENT_FORMS_ALL[tipo]) return;
+            const form = ENT_FORMS_ALL[tipo];
+            exp.formsOcultos = (exp.formsOcultos || []).filter(t => t !== tipo);
+            if (!ENT_CATALOGO[exp.servicio].formularios.some(f => f.tipo === tipo)) {
+                exp.formsExtra = exp.formsExtra || [];
+                if (exp.formsExtra.indexOf(tipo) === -1) exp.formsExtra.push(tipo);
+            }
+            const sumados = [];
+            const recomendados = (MAP_BRIEF_A_ENTREGABLES[form.brief] || []).map(r => r.doc);
+            recomendados.forEach(doc => {
+                if (!entDocsDelExp(exp).some(d => d.doc === doc)) { entDocVincular(exp, doc); sumados.push(ENT_DOC_NOMBRES[doc] || doc); }
+            });
+            if (form.brief && form.tipo !== 'conformidad' && form.tipo !== 'satisfaccion') {
+                entItemVinculadoAgregar(exp, 'necesita', form.label + ' respondido por el cliente', { form: tipo });
+            }
+            entSyncVinculos(exp);
+            entGuardar(exp, true);
+            renderEntregasStudio();
+            toast(form.label + ' agregado' + (sumados.length ? ' · entregables sumados: ' + sumados.join(', ') : ''));
+        };
+        entFormQuitar = function (expId, tipo) {
+            const exp = entGet(expId); if (!exp) return;
+            const f = entFormsDelExp(exp).find(x => x.tipo === tipo);
+            showConfirm(`¿Quitar "${f ? f.label : tipo}" de este expediente? Las respuestas que el cliente ya envió no se borran.`, () => {
+                exp.formsExtra = (exp.formsExtra || []).filter(t => t !== tipo);
+                if (ENT_CATALOGO[exp.servicio].formularios.some(x => x.tipo === tipo)) {
+                    exp.formsOcultos = exp.formsOcultos || [];
+                    if (exp.formsOcultos.indexOf(tipo) === -1) exp.formsOcultos.push(tipo);
+                }
+                entItemVinculadoQuitar(exp, 'necesita', { form: tipo });
+                entGuardar(exp, true);
+                renderEntregasStudio();
+            });
+        };
+        entDocAgregar = function (expId, doc) {
+            const exp = entGet(expId); if (!exp) return;
+            entDocVincular(exp, doc);
+            entSyncVinculos(exp);
+            entGuardar(exp, true);
+            renderEntregasStudio();
+            toast((ENT_DOC_NOMBRES[doc] || doc) + ' agregado al Paso 2 y al checklist de entregables');
+        };
+        entDocQuitar = function (expId, doc) {
+            const exp = entGet(expId); if (!exp) return;
+            showConfirm(`¿Quitar "${ENT_DOC_NOMBRES[doc] || doc}" de los entregables de este expediente?`, () => {
+                exp.docsExtra = (exp.docsExtra || []).filter(d => d !== doc);
+                if ((ENT_DOCS[exp.servicio] || []).some(d => d.doc === doc)) {
+                    exp.docsOcultos = exp.docsOcultos || [];
+                    if (exp.docsOcultos.indexOf(doc) === -1) exp.docsOcultos.push(doc);
+                }
+                entItemVinculadoQuitar(exp, 'entregables', { doc });
+                entGuardar(exp, true);
+                renderEntregasStudio();
+            });
+        };
+        const _entDocSetV3 = entDocSet;
+        entDocSet = function (exp, doc, patch) {
+            const n = _entDocSetV3(exp, doc, patch);
+            if (entSyncVinculos(exp)) { entGuardar(exp, true); return n + 1; }
+            return n;
+        };
+
+        // ---------- Checklist editable: agregar, editar, quitar puntos ----------
+        entSecciones = function (exp) {
+            const ocultos = exp.itemsOcultos || []; const txt = exp.itemsTxt || {}; const extra = exp.itemsExtra || {};
+            const aplicar = (sec, base) => base.filter(it => ocultos.indexOf(it.id) === -1)
+                .map(it => txt[it.id] ? Object.assign({}, it, { txt: txt[it.id], editado: true }) : it)
+                .concat((extra[sec] || []).filter(it => ocultos.indexOf(it.id) === -1).map(it => Object.assign({}, it, { txt: txt[it.id] || it.txt, extra: true })));
+            const proceso = aplicar('proceso', entItems(exp.servicio, exp.plan, 'proceso').map(it => ({ ...it, fecha: entFechaPaso(exp, it.frac) })))
+                .map(it => it.fecha ? it : Object.assign({}, it, { fecha: exp.entrega }))
+                .sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)));
+            return {
+                necesita: aplicar('necesita', entItems(exp.servicio, exp.plan, 'necesita')),
+                proceso,
+                entregables: aplicar('entregables', entItems(exp.servicio, exp.plan, 'entregables')),
+                calidad: aplicar('calidad', entItems(exp.servicio, exp.plan, 'calidad'))
+            };
+        };
+        function entItemAgregar(expId, seccion) {
+            const exp = entGet(expId); if (!exp) return;
+            const inp = document.getElementById(`ent-new-${seccion}`);
+            const txt = (inp ? inp.value : '').trim();
+            if (!txt) { if (inp) inp.focus(); return toast('Escribe el punto que quieres agregar', true); }
+            const item = { id: entNuevoId(), txt };
+            if (seccion === 'proceso') item.fecha = document.getElementById('ent-new-proceso-fecha')?.value || exp.entrega;
+            exp.itemsExtra = exp.itemsExtra || {};
+            (exp.itemsExtra[seccion] = exp.itemsExtra[seccion] || []).push(item);
+            entSel.focusNew = seccion;
+            entGuardar(exp);
+            renderEntregasStudio();
+        }
+        function entItemEditar(expId, itemId) { entSel.editItem = expId + '|' + itemId; renderEntregasStudio(); setTimeout(() => { const el = document.getElementById('ent-edit-input'); if (el) { el.focus(); el.select(); } }, 30); }
+        function entItemGuardarTxt(expId, itemId, val) {
+            const exp = entGet(expId); if (!exp) return;
+            entSel.editItem = '';
+            const txt = String(val || '').trim();
+            if (txt) {
+                const extraIt = Object.values(exp.itemsExtra || {}).flat().find(it => it.id === itemId);
+                if (extraIt) extraIt.txt = txt;
+                else { exp.itemsTxt = exp.itemsTxt || {}; exp.itemsTxt[itemId] = txt; }
+                const fechaEl = document.getElementById('ent-edit-fecha');
+                if (fechaEl && fechaEl.value) {
+                    if (extraIt) extraIt.fecha = fechaEl.value;
+                    else { exp.itemsFecha = exp.itemsFecha || {}; exp.itemsFecha[itemId] = fechaEl.value; }
+                }
+                entGuardar(exp);
+            }
+            renderEntregasStudio();
+        }
+        function entItemQuitar(expId, itemId) {
+            const exp = entGet(expId); if (!exp) return;
+            let esExtra = false;
+            Object.keys(exp.itemsExtra || {}).forEach(sec => {
+                const antes = exp.itemsExtra[sec].length;
+                exp.itemsExtra[sec] = exp.itemsExtra[sec].filter(it => it.id !== itemId);
+                if (exp.itemsExtra[sec].length !== antes) esExtra = true;
+            });
+            if (!esExtra) { exp.itemsOcultos = exp.itemsOcultos || []; if (exp.itemsOcultos.indexOf(itemId) === -1) exp.itemsOcultos.push(itemId); }
+            if (exp.checks) delete exp.checks[itemId];
+            entGuardar(exp);
+            renderEntregasStudio();
+            toast(esExtra ? 'Punto eliminado' : 'Punto del plan ocultado en este expediente (puedes restaurarlo)');
+        }
+        function entItemsRestaurar(expId, seccion) {
+            const exp = entGet(expId); if (!exp) return;
+            const letra = ENT_SECCION_LETRA[seccion];
+            exp.itemsOcultos = (exp.itemsOcultos || []).filter(id => id.charAt(0) !== letra);
+            Object.keys(exp.itemsTxt || {}).forEach(id => { if (id.charAt(0) === letra) delete exp.itemsTxt[id]; });
+            entGuardar(exp);
+            renderEntregasStudio();
+            toast('Puntos originales del plan restaurados');
+        }
+
+        entSeccionHtml = function (exp, key, num, titulo, sub, items, conFecha) {
+            const done = items.filter(it => exp.checks[it.id]).length;
+            const todo = done === items.length && items.length > 0;
+            const letra = ENT_SECCION_LETRA[key];
+            const ocultosBase = (exp.itemsOcultos || []).filter(id => id.charAt(0) === letra).length + Object.keys(exp.itemsTxt || {}).filter(id => id.charAt(0) === letra).length;
+            const fechaDe = it => (exp.itemsFecha && exp.itemsFecha[it.id]) || it.fecha;
+            const filas = items.map(it => {
+                const ok = exp.checks[it.id];
+                const f = fechaDe(it);
+                const atrasado = conFecha && !ok && exp.estado !== 'ENTREGADO' && calcularDiasRestantes(f) !== null && calcularDiasRestantes(f) < 0;
+                if (entSel.editItem === exp.id + '|' + it.id) {
+                    return `<div class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border-2 border-blue-300 bg-blue-50/40">
+                        <input id="ent-edit-input" type="text" value="${entEsc(it.txt)}" onkeydown="if(event.key==='Enter'){entItemGuardarTxt('${exp.id}','${it.id}',this.value)} if(event.key==='Escape'){entSel.editItem='';renderEntregasStudio()}" class="ui-input !py-1.5 text-[12px] font-semibold flex-1">
+                        ${conFecha ? `<input id="ent-edit-fecha" type="date" value="${entEsc(f || '')}" class="ui-input !w-auto !py-1.5 !px-2 text-[11px]">` : ''}
+                        <button type="button" onclick="entItemGuardarTxt('${exp.id}','${it.id}',document.getElementById('ent-edit-input').value)" class="px-2.5 py-1.5 rounded-lg bg-[#18181B] text-white text-[10.5px] font-bold">Guardar</button>
+                        <button type="button" onclick="entSel.editItem='';renderEntregasStudio()" class="px-2 py-1.5 rounded-lg text-stone-500 hover:bg-stone-100 text-[10.5px] font-bold">Cancelar</button>
+                    </div>`;
+                }
+                const vinc = it.doc ? '<span class="ml-1 px-1.5 py-px rounded bg-blue-50 text-blue-700 text-[9px] font-bold">PDF</span>' : (it.form ? '<span class="ml-1 px-1.5 py-px rounded bg-emerald-50 text-emerald-700 text-[9px] font-bold">Formulario</span>' : '');
+                return `<div class="group relative flex items-stretch rounded-xl border transition-colors ${ok ? 'bg-emerald-50/60 border-emerald-200' : (atrasado ? 'bg-rose-50/60 border-rose-200' : 'bg-white border-[#EFE9E5] hover:bg-[#FFF8F5]')}">
+                    <button type="button" onclick="entToggle('${exp.id}','${it.id}')" class="flex-1 min-w-0 flex items-start gap-2.5 text-left px-2.5 py-2">
+                        <span class="w-[18px] h-[18px] rounded-md border-2 flex items-center justify-center shrink-0 mt-px text-[11px] font-black ${ok ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-stone-300 text-transparent'}">✓</span>
+                        <span class="flex-1 text-[12px] leading-snug ${ok ? 'text-stone-400 line-through' : 'text-stone-800 font-semibold'}">${entEsc(it.txt)}${it.extra && !vinc ? ' <span class="ml-1 px-1.5 py-px rounded bg-stone-100 text-stone-500 text-[9px] font-bold no-underline">propio</span>' : ''}${vinc}</span>
+                        ${conFecha ? `<span class="text-[10px] font-bold shrink-0 ${ok ? 'text-emerald-600' : (atrasado ? 'text-rose-600' : 'text-stone-500')}">${formatearFechaBonita(f).slice(0, 5)}</span>` : ''}
+                    </button>
+                    <div class="flex items-center gap-0.5 pr-1.5 opacity-40 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                        <button type="button" title="Editar texto" onclick="entItemEditar('${exp.id}','${it.id}')" class="w-6 h-6 rounded-md text-stone-400 hover:text-blue-600 hover:bg-blue-50 text-[12px]">✎</button>
+                        <button type="button" title="Quitar punto" onclick="entItemQuitar('${exp.id}','${it.id}')" class="w-6 h-6 rounded-md text-stone-400 hover:text-rose-600 hover:bg-rose-50 text-[11px] font-black">✕</button>
+                    </div>
+                </div>`;
+            }).join('');
+            const ph = { necesita: 'Ej. Fotos del equipo en alta resolución', proceso: 'Ej. Reunión de revisión con el cliente', entregables: 'Ej. 2 historias destacadas adicionales', calidad: 'Ej. Revisar links en celular Android' }[key];
+            return `<div class="studio-card p-4 flex flex-col">
+                <div class="flex items-start justify-between gap-2 mb-3">
+                    <div>
+                        <span class="text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-rose-600">${num} · ${sub}</span>
+                        <h4 class="font-display font-black text-sm text-stone-900 leading-tight">${titulo}</h4>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${todo ? 'bg-emerald-500 text-white' : 'bg-[#FAF6F3] text-stone-700 border border-[#EFE9E5]'}">${done}/${items.length}</span>
+                        <button type="button" onclick="entMarcarSeccion('${exp.id}','${key}',${todo ? 'false' : 'true'})" class="text-[10px] font-bold text-stone-400 hover:text-rose-600">${todo ? 'Desmarcar' : 'Todo'}</button>
+                    </div>
+                </div>
+                <div class="space-y-1.5">${filas || '<p class="text-[11px] text-stone-400 px-1">Sin puntos. Agrega el primero abajo.</p>'}</div>
+                <div class="mt-2.5 flex items-center gap-1.5 rounded-xl border border-dashed border-stone-300 bg-[#FAF8F6] px-2 py-1.5 focus-within:border-rose-300 focus-within:bg-white">
+                    <span class="text-rose-500 font-black text-sm pl-1">+</span>
+                    <input id="ent-new-${key}" type="text" placeholder="${ph}" onkeydown="if(event.key==='Enter'){entItemAgregar('${exp.id}','${key}')}" class="flex-1 min-w-0 bg-transparent text-[12px] font-semibold text-stone-800 outline-none py-1">
+                    ${conFecha ? `<input id="ent-new-proceso-fecha" type="date" value="${entEsc(exp.entrega || '')}" class="bg-white border border-stone-200 rounded-lg text-[10.5px] px-1.5 py-1">` : ''}
+                    <button type="button" onclick="entItemAgregar('${exp.id}','${key}')" class="px-2.5 py-1 rounded-lg bg-[#18181B] hover:bg-stone-800 text-white text-[10.5px] font-bold shrink-0">Agregar</button>
+                </div>
+                ${ocultosBase ? `<button type="button" onclick="entItemsRestaurar('${exp.id}','${key}')" class="mt-1.5 self-start text-[10.5px] font-bold text-stone-400 hover:text-blue-600">↺ Restaurar puntos originales del plan (${ocultosBase} cambio${ocultosBase === 1 ? '' : 's'})</button>` : ''}
+            </div>`;
+        };
+        // fecha editada de una etapa del plan también se respeta en PDFs y alertas
+        const _entSeccionesV4 = entSecciones;
+        entSecciones = function (exp) {
+            const s = _entSeccionesV4(exp);
+            if (exp.itemsFecha) {
+                s.proceso = s.proceso.map(it => exp.itemsFecha[it.id] ? Object.assign({}, it, { fecha: exp.itemsFecha[it.id] }) : it)
+                    .sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)));
+            }
+            return s;
+        };
+        // vínculos sincronizados al pintar el expediente
+        const _entDetalleV4 = entDetalleHtml;
+        entDetalleHtml = function (exp) {
+            if (entSyncVinculos(exp)) entGuardar(exp);
+            return _entDetalleV4(exp);
+        };
+        const _entRenderV4 = renderEntregasStudio;
+        renderEntregasStudio = function () {
+            _entRenderV4();
+            if (entSel.focusNew) { const el = document.getElementById('ent-new-' + entSel.focusNew); entSel.focusNew = ''; if (el) el.focus(); }
+        };
+
+        // =====================================================
+        // CONTRATOS (solo Content Studio): datos del cliente + expediente -> contrato PDF con membrete
+        // =====================================================
+        const CTR_LS_PROV = 'mas_contrato_proveedor';
+        const ctrSel = { cliente: '', expId: '', svc: '', plan: '', editado: false };
+        let ctrDatos = null;
+        function ctrProveedorDefault() {
+            let p = {};
+            try { p = JSON.parse(localStorage.getItem(CTR_LS_PROV) || '{}') || {}; } catch (_) {}
+            return Object.assign({ razon: 'MAS Digital Perú', ruc: '', rep: 'Michael Amaya', dni: '', dir: 'Huancayo, Junín, Perú', email: (dataPromo && dataPromo.email) || '', cel: '+51 929 389 268' }, p);
+        }
+        function ctrExpActual() {
+            if (ctrSel.expId) { const e = entGet(ctrSel.expId); if (e) return e; }
+            if (!ctrSel.svc || !ctrSel.plan) return null;
+            const hoy = entHoy();
+            return { id: 'CTR-TMP', idCliente: ctrSel.cliente, servicio: ctrSel.svc, plan: ctrSel.plan, inicio: hoy, entrega: entCalcEntrega(ctrSel.svc, ctrSel.plan, hoy), checks: {}, estado: 'EN_CURSO' };
+        }
+        function ctrCargar() {
+            const cli = entCliente(ctrSel.cliente);
+            const exp = ctrExpActual();
+            ctrSel.editado = false;
+            if (!cli || !exp) { ctrDatos = null; return; }
+            const svc = ENT_CATALOGO[exp.servicio];
+            const guardado = exp.contrato && exp.contrato.datos;
+            ctrDatos = {
+                prov: ctrProveedorDefault(),
+                cli: Object.assign({ razon: cli.empresa || '', ruc: cli.ruc || '', rep: cli.responsable || '', dni: '', dir: cli.direccion || '', email: cli.email || '', cel: cli.celular || '' }, guardado ? guardado.cli : {}),
+                cond: Object.assign({
+                    monto: entPrecio(exp) || '', adelantoPct: svc.cobro === 'mensual' ? 100 : 50, medioPago: 'Transferencia bancaria, Yape o Plin a nombre de MAS Digital',
+                    inicio: exp.inicio || entHoy(), entrega: exp.entrega || '', vigencia: 3, preaviso: 15, diaPago: 5,
+                    ciudad: 'Huancayo', fecha: entHoy(), extra: ''
+                }, guardado ? guardado.cond : {})
+            };
+        }
+        function ctrSetCliente(v) {
+            ctrSel.cliente = v; ctrSel.svc = ''; ctrSel.plan = '';
+            const exps = (globalEntregas || []).filter(e => String(e.idCliente) === String(v) && ENT_CATALOGO[e.servicio])
+                .sort((a, b) => (a.estado === 'ENTREGADO') - (b.estado === 'ENTREGADO') || String(b.inicio).localeCompare(String(a.inicio)));
+            ctrSel.expId = exps.length ? exps[0].id : '';
+            ctrCargar(); renderContratosStudio();
+        }
+        function ctrSetExp(v) {
+            if (v.indexOf('NUEVO:') === 0) { const p = v.slice(6).split('|'); ctrSel.expId = ''; ctrSel.svc = p[0]; ctrSel.plan = p[1]; }
+            else { ctrSel.expId = v; ctrSel.svc = ''; ctrSel.plan = ''; }
+            ctrCargar(); renderContratosStudio();
+        }
+        function ctrSet(grupo, k, v) {
+            if (!ctrDatos) return;
+            ctrDatos[grupo][k] = v;
+            if (grupo === 'prov') { try { localStorage.setItem(CTR_LS_PROV, JSON.stringify(ctrDatos.prov)); } catch (_) {} }
+            if (!ctrSel.editado) ctrPintarDoc();
+        }
+        function ctrAbrir(expId) {
+            const exp = entGet(expId); if (!exp) return;
+            ctrSel.cliente = exp.idCliente; ctrSel.expId = expId; ctrSel.svc = ''; ctrSel.plan = '';
+            ctrCargar();
+            switchStudioView('contratos');
+        }
+        function ctrLetras(n) {
+            n = Math.round((Number(n) || 0) * 100) / 100;
+            const ent = Math.floor(n), cent = Math.round((n - ent) * 100);
+            const U = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte', 'veintiuno', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco', 'veintiséis', 'veintisiete', 'veintiocho', 'veintinueve'];
+            const D = ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'];
+            const C = ['', 'ciento', 'doscientos', 'trescientos', 'cuatrocientos', 'quinientos', 'seiscientos', 'setecientos', 'ochocientos', 'novecientos'];
+            const m99 = x => x < 30 ? U[x] : D[Math.floor(x / 10)] + (x % 10 ? ' y ' + U[x % 10] : '');
+            const m999 = x => x === 100 ? 'cien' : (C[Math.floor(x / 100)] + (x % 100 ? (x >= 100 ? ' ' : '') + m99(x % 100) : '')).trim();
+            const conv = x => {
+                if (x === 0) return 'cero';
+                let out = '';
+                const mill = Math.floor(x / 1e6), mil = Math.floor((x % 1e6) / 1000), r = x % 1000;
+                if (mill) out += (mill === 1 ? 'un millón' : conv(mill) + ' millones') + ' ';
+                if (mil) out += (mil === 1 ? 'mil' : m999(mil).replace(/uno$/, 'un') + ' mil') + ' ';
+                if (r) out += m999(r);
+                return out.trim();
+            };
+            return (conv(ent) + ' con ' + String(cent).padStart(2, '0') + '/100 soles').toUpperCase();
+        }
+        function ctrNumero(exp) {
+            const y = new Date().getFullYear();
+            return 'CTR-' + y + '-' + (String(exp.id).replace(/\D/g, '').slice(-5) || String(Date.now()).slice(-5));
+        }
+        function ctrDocHtml() {
+            const exp = ctrExpActual(); const d = ctrDatos;
+            if (!exp || !d) return '';
+            const svc = ENT_CATALOGO[exp.servicio]; const pl = svc.planes[exp.plan];
+            const s = entSecciones(exp);
+            const mensual = svc.cobro === 'mensual';
+            const v = x => entEsc(String(x == null ? '' : x).trim());
+            const blank = (x, w) => v(x) || `<span style="display:inline-block;min-width:${w || 120}px;border-bottom:1px solid #94A3B8;">&nbsp;</span>`;
+            const monto = Number(d.cond.monto) || 0;
+            const pct = Math.min(100, Math.max(0, Number(d.cond.adelantoPct) || 0));
+            const adel = Math.round(monto * pct) / 100;
+            const saldo = Math.round((monto - adel) * 100) / 100;
+            const ord = ['PRIMERA', 'SEGUNDA', 'TERCERA', 'CUARTA', 'QUINTA', 'SEXTA', 'SÉPTIMA', 'OCTAVA', 'NOVENA', 'DÉCIMA', 'UNDÉCIMA', 'DUODÉCIMA', 'DÉCIMO TERCERA', 'DÉCIMO CUARTA', 'DÉCIMO QUINTA', 'DÉCIMO SEXTA', 'DÉCIMO SÉPTIMA', 'DÉCIMO OCTAVA', 'DÉCIMO NOVENA', 'VIGÉSIMA', 'VIGÉSIMO PRIMERA'];
+            let ci = 0;
+            const cl = (titulo, cuerpo) => `<div class="pdf-avoid-break" style="margin-top:14px;"><p style="font-size:11px;font-weight:900;color:#0F172A;letter-spacing:.02em;margin-bottom:5px;"><span style="color:#E11D48;">CLÁUSULA ${ord[ci++]}</span> · ${titulo}</p><div style="font-size:10.5px;line-height:1.65;color:#334155;text-align:justify;">${cuerpo}</div></div>`;
+            const lista = arr => `<ol style="margin:6px 0 0 0;padding-left:18px;">${arr.map(t => `<li style="margin-bottom:2px;">${entEsc(t)}</li>`).join('')}</ol>`;
+            const rondas = s.entregables.map(it => it.txt).find(t => /ronda/i.test(t)) || '';
+            const plazoTxt = mensual
+                ? `El presente contrato tiene una vigencia inicial de <strong>${v(d.cond.vigencia) || 1} mes(es)</strong> contados desde el <strong>${formatearFechaBonita(d.cond.inicio)}</strong>, organizada en ciclos mensuales. Al vencimiento se renueva automáticamente por periodos mensuales sucesivos, salvo que cualquiera de las partes comunique su decisión de no renovar con una anticipación mínima de <strong>${v(d.cond.preaviso)} días calendario</strong>.`
+                : `El servicio se ejecutará en un plazo de <strong>${v(pl.plazoTxt)}</strong>, con fecha estimada de entrega el <strong>${formatearFechaBonita(d.cond.entrega)}</strong>. El plazo se computa desde que EL CLIENTE entrega la totalidad de la información e insumos indicados en la cláusula quinta y realiza el pago del adelanto; cualquier demora del CLIENTE en entregar insumos o aprobaciones extiende el plazo por igual número de días.`;
+            const pagoTxt = mensual
+                ? `EL CLIENTE pagará a MAS DIGITAL una retribución mensual de <strong>S/ ${monto.toFixed(2)} (${ctrLetras(monto)})</strong>, por adelantado, dentro de los primeros <strong>${v(d.cond.diaPago)} días calendario</strong> de cada ciclo. El servicio del ciclo se inicia una vez confirmado el pago. Los montos no incluyen el saldo publicitario (pauta) de las plataformas, que es asumido y pagado directamente por EL CLIENTE.`
+                : `EL CLIENTE pagará a MAS DIGITAL la suma total de <strong>S/ ${monto.toFixed(2)} (${ctrLetras(monto)})</strong>, de la siguiente forma: (i) <strong>${pct}% como adelanto</strong>, equivalente a S/ ${adel.toFixed(2)}, a la firma del presente contrato, como condición para iniciar el servicio; y (ii) ${saldo > 0 ? `el <strong>saldo de S/ ${saldo.toFixed(2)}</strong> contra la entrega final, antes de la liberación de los archivos finales y accesos.` : 'no queda saldo pendiente.'}`;
+            const partes = `<div style="font-size:10.5px;line-height:1.65;color:#334155;text-align:justify;">
+                Conste por el presente documento el <strong>Contrato de Locación de Servicios</strong> que celebran, de una parte, <strong>${blank(d.prov.razon)}</strong>, con RUC N° ${blank(d.prov.ruc, 90)}, con domicilio en ${blank(d.prov.dir)}, debidamente representada por ${blank(d.prov.rep)}, identificado con DNI N° ${blank(d.prov.dni, 80)}, a quien en adelante se denominará <strong>"MAS DIGITAL"</strong>; y de la otra parte, <strong>${blank(d.cli.razon)}</strong>, con RUC / DNI N° ${blank(d.cli.ruc, 90)}, con domicilio en ${blank(d.cli.dir, 160)}, representada por ${blank(d.cli.rep)}, identificado con DNI N° ${blank(d.cli.dni, 80)}, a quien en adelante se denominará <strong>"EL CLIENTE"</strong>; en los términos y condiciones siguientes:
+            </div>`;
+            const clausulas = [
+                cl('ANTECEDENTES', `MAS DIGITAL es una agencia de marketing digital, contenido, branding y tecnología con sede en Huancayo. EL CLIENTE requiere contratar sus servicios de <strong>${v(svc.nombre)}</strong> para su marca, por lo que ambas partes acuerdan celebrar el presente contrato.`),
+                cl('OBJETO DEL CONTRATO', `Por el presente contrato, MAS DIGITAL se obliga a prestar a EL CLIENTE el servicio de <strong>${v(svc.nombre)} · ${v(pl.nombre)}</strong>, con el alcance, entregables y condiciones que se detallan en las cláusulas siguientes, y EL CLIENTE se obliga a pagar la retribución pactada.`),
+                cl('ALCANCE Y ENTREGABLES', `El servicio comprende los siguientes entregables:${lista(s.entregables.map(it => it.txt))}`),
+                cl('SERVICIOS NO INCLUIDOS', `No forman parte del presente contrato y, de requerirse, se cotizarán por separado: ${svc.noIncluye.map(entEsc).join('; ')}.`),
+                cl('OBLIGACIONES DEL CLIENTE', `Para la correcta ejecución del servicio, EL CLIENTE se obliga a:${lista(s.necesita.map(it => it.txt).concat([
+                    'Designar a una persona de contacto con capacidad de decisión para coordinar y aprobar avances.',
+                    mensual ? 'Revisar y aprobar la parrilla y las piezas dentro de las 48 horas de recibidas.' : 'Revisar y aprobar las propuestas y avances dentro de las 72 horas de recibidos.',
+                    'Pagar la retribución en la forma y plazos pactados.',
+                    'Garantizar que los textos, imágenes, logotipos y demás material que entregue le pertenecen o cuenta con autorización para usarlos.'
+                ]))}`),
+                cl('OBLIGACIONES DE MAS DIGITAL', `MAS DIGITAL se obliga a:${lista([
+                    'Ejecutar el servicio con diligencia profesional y conforme al alcance descrito en la cláusula tercera.',
+                    'Cumplir el cronograma de trabajo acordado, informando oportunamente a EL CLIENTE sobre el avance.',
+                    'Mantener la confidencialidad de la información y accesos proporcionados por EL CLIENTE.',
+                    'Entregar los archivos finales y accesos a EL CLIENTE una vez cancelada la retribución.',
+                    'Emitir el comprobante de pago correspondiente por cada pago recibido.'
+                ])}`),
+                cl(mensual ? 'VIGENCIA Y RENOVACIÓN' : 'PLAZO DE EJECUCIÓN', plazoTxt + `<br>Cronograma referencial:${lista(s.proceso.map(it => it.txt + ' — ' + formatearFechaBonita(it.fecha)))}`),
+                cl('RETRIBUCIÓN Y FORMA DE PAGO', pagoTxt + ` Los pagos se realizarán mediante: ${blank(d.cond.medioPago, 200)}. En caso de retraso en el pago, MAS DIGITAL podrá suspender la ejecución del servicio hasta su regularización, sin que ello genere responsabilidad a su cargo, y el plazo de entrega se extenderá por el tiempo de la suspensión.`),
+                cl('REVISIONES Y CAMBIOS', `${rondas ? 'El servicio incluye: <strong>' + entEsc(rondas) + '</strong>. ' : 'El servicio incluye las rondas de cambios indicadas en el plan contratado. '}Se considera "cambio" el ajuste sobre una propuesta ya presentada; un cambio de concepto, de alcance o un pedido adicional fuera de lo descrito en la cláusula tercera será cotizado por separado y requerirá la aceptación escrita de EL CLIENTE.`),
+                cl('APROBACIONES', `Las aprobaciones podrán realizarse por escrito, por correo electrónico o por WhatsApp. Si EL CLIENTE no formula observaciones dentro de los ${mensual ? '2' : '3'} días hábiles de recibido un avance o entregable, este se tendrá por aprobado, a fin de no detener el cronograma. A la entrega final, las partes suscribirán un Acta de Entrega y Conformidad.`),
+                cl('PROPIEDAD INTELECTUAL', `Una vez cancelada la totalidad de la retribución, MAS DIGITAL cede a EL CLIENTE los derechos patrimoniales de uso sobre los entregables finales aprobados${exp.servicio === 'branding' ? ', incluido el logotipo y su sistema de identidad' : ''}. Las propuestas no elegidas, bocetos y archivos de trabajo intermedios permanecen como propiedad de MAS DIGITAL. MAS DIGITAL podrá mostrar los trabajos realizados en su portafolio y redes, salvo que EL CLIENTE solicite expresamente lo contrario por escrito.`),
+                cl('CUENTAS, ACCESOS Y RESULTADOS', `Las cuentas, perfiles, dominios y activos digitales creados o gestionados para EL CLIENTE son de su propiedad y estarán a su nombre. EL CLIENTE se compromete a cambiar sus contraseñas tras recibir los accesos. MAS DIGITAL no garantiza un número determinado de seguidores, ventas o resultados comerciales, ya que estos dependen de factores ajenos a su control, como los algoritmos de las plataformas, el mercado y la atención comercial de EL CLIENTE.`),
+                cl('CONFIDENCIALIDAD', `Ambas partes se obligan a mantener en reserva toda información comercial, técnica, financiera o de accesos que conozcan con motivo del presente contrato, durante su vigencia y hasta dos (2) años después de su terminación.`),
+                cl('PROTECCIÓN DE DATOS PERSONALES', `Los datos personales intercambiados serán tratados únicamente para la ejecución del presente contrato, de conformidad con la Ley N° 29733, Ley de Protección de Datos Personales, y su Reglamento.`),
+                cl('NATURALEZA DEL CONTRATO', `El presente es un contrato de locación de servicios de naturaleza civil, regulado por los artículos 1764 y siguientes del Código Civil peruano. No existe vínculo laboral ni de subordinación entre EL CLIENTE y MAS DIGITAL o su personal.`),
+                cl('RESOLUCIÓN', `Cualquiera de las partes podrá resolver el contrato si la otra incumple alguna de sus obligaciones y no subsana el incumplimiento dentro de los diez (10) días calendario de requerida por escrito. ${mensual ? 'Asimismo, cualquiera de las partes puede no renovar el contrato comunicándolo con la anticipación indicada en la cláusula de vigencia; el ciclo en curso se cumple y se paga íntegramente.' : 'Si EL CLIENTE resuelve el contrato sin causa imputable a MAS DIGITAL, el adelanto no será reembolsable en la parte correspondiente a los trabajos ya ejecutados.'}`),
+                cl('CASO FORTUITO O FUERZA MAYOR', `Ninguna de las partes será responsable por el retraso o incumplimiento causado por caso fortuito o fuerza mayor, conforme al artículo 1315 del Código Civil. En tal caso, los plazos se suspenderán mientras dure el evento.`),
+                cl('COMUNICACIONES', `Las partes acuerdan que son válidas las comunicaciones cursadas a los siguientes medios: MAS DIGITAL — ${blank(d.prov.email, 140)} / ${blank(d.prov.cel, 90)}; EL CLIENTE — ${blank(d.cli.email, 140)} / ${blank(d.cli.cel, 90)}. Cualquier cambio deberá ser comunicado por escrito.`),
+                cl('SOLUCIÓN DE CONTROVERSIAS', `Toda controversia derivada del presente contrato será resuelta en primer lugar mediante trato directo. De no llegar a un acuerdo en un plazo de quince (15) días, las partes se someten a la competencia de los jueces y tribunales de la ciudad de ${blank(d.cond.ciudad, 90)}, renunciando al fuero de sus domicilios.`)
+            ];
+            if (String(d.cond.extra || '').trim()) clausulas.push(cl('ACUERDOS ADICIONALES', entEsc(d.cond.extra).replace(/\n/g, '<br>')));
+            return `
+                <div class="pdf-avoid-break" style="text-align:center;padding-bottom:12px;border-bottom:1px solid #E2E8F0;">
+                    <span style="font-size:9px;font-weight:800;letter-spacing:.2em;color:#E11D48;">${ctrNumero(exp)}</span>
+                    <h1 style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:21px;color:#0F172A;margin-top:4px;line-height:1.2;">CONTRATO DE LOCACIÓN DE SERVICIOS</h1>
+                    <p style="font-size:11px;font-weight:700;color:#475569;margin-top:3px;">${v(svc.nombre)} · ${v(pl.nombre)}</p>
+                    <div class="grad-mas-sunset" style="height:5px;width:70px;border-radius:99px;margin:9px auto 0;"></div>
+                </div>
+                <div style="margin-top:14px;">${partes}</div>
+                ${clausulas.join('')}
+                <div class="pdf-avoid-break" style="margin-top:16px;font-size:10.5px;line-height:1.65;color:#334155;">En señal de conformidad, las partes suscriben el presente contrato en dos (2) ejemplares de igual valor, en la ciudad de ${blank(d.cond.ciudad, 90)}, el ${formatearFechaBonita(d.cond.fecha)}.</div>
+                <div class="pdf-avoid-break" style="display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:58px;font-size:10px;color:#475569;">
+                    <div style="border-top:2px solid #1E293B;padding-top:6px;"><strong style="color:#0F172A;display:block;">MAS DIGITAL</strong>${blank(d.prov.razon)}<br>${blank(d.prov.rep)}<br>DNI: ${blank(d.prov.dni, 80)}</div>
+                    <div style="border-top:2px solid #1E293B;padding-top:6px;"><strong style="color:#0F172A;display:block;">EL CLIENTE</strong>${blank(d.cli.razon)}<br>${blank(d.cli.rep)}<br>DNI: ${blank(d.cli.dni, 80)}</div>
+                </div>`;
+        }
+        function ctrPintarDoc() {
+            const box = document.getElementById('ctr-doc');
+            if (!box) return;
+            box.innerHTML = ctrDocHtml();
+            ctrSel.editado = false;
+            const av = document.getElementById('ctr-aviso-edit'); if (av) av.classList.add('hidden');
+        }
+        function ctrMarcarEditado() {
+            ctrSel.editado = true;
+            const av = document.getElementById('ctr-aviso-edit'); if (av) av.classList.remove('hidden');
+        }
+        function ctrInput(grupo, k, label, tipo, ph, span) {
+            const val = ctrDatos ? ctrDatos[grupo][k] : '';
+            const ctl = tipo === 'textarea'
+                ? `<textarea oninput="ctrSet('${grupo}','${k}',this.value)" class="ui-input text-xs h-20" placeholder="${entEsc(ph || '')}">${entEsc(val)}</textarea>`
+                : `<input type="${tipo || 'text'}" value="${entEsc(val)}" oninput="ctrSet('${grupo}','${k}',this.value)" class="ui-input text-xs font-semibold" placeholder="${entEsc(ph || '')}">`;
+            return `<div class="${span ? 'col-span-2' : ''}"><label class="block text-[10px] font-bold text-stone-500 mb-0.5">${label}</label>${ctl}</div>`;
+        }
+        function renderContratosStudio() {
+            const box = document.getElementById('sview-contratos'); if (!box) return;
+            const cli = entCliente(ctrSel.cliente);
+            if (cli && !ctrDatos) ctrCargar();
+            const optsCli = '<option value="">-- Selecciona el cliente --</option>' + (globalCRM || []).map(c => `<option value="${entEsc(c.id)}" ${String(c.id) === String(ctrSel.cliente) ? 'selected' : ''}>${entEsc(c.empresa)}</option>`).join('');
+            const exps = cli ? (globalEntregas || []).filter(e => String(e.idCliente) === String(cli.id) && ENT_CATALOGO[e.servicio]) : [];
+            const optsExp = exps.map(e => { const s = ENT_CATALOGO[e.servicio]; return `<option value="${e.id}" ${e.id === ctrSel.expId ? 'selected' : ''}>${entEsc(s.nombre)} · ${entEsc((s.planes[e.plan] || {}).nombre || '')} (${formatearFechaBonita(e.inicio)})${e.contrato ? ' · contrato ' + entEsc(e.contrato.numero) : ''}</option>`; }).join('') +
+                `<optgroup label="Contrato sin expediente (elige servicio y plan)">` + Object.keys(ENT_CATALOGO).map(k => Object.keys(ENT_CATALOGO[k].planes).map(p => `<option value="NUEVO:${k}|${p}" ${!ctrSel.expId && ctrSel.svc === k && ctrSel.plan === p ? 'selected' : ''}>${entEsc(ENT_CATALOGO[k].nombre)} · ${entEsc(ENT_CATALOGO[k].planes[p].nombre)}</option>`).join('')).join('') + `</optgroup>`;
+            const exp = ctrExpActual();
+            const listo = cli && exp && ctrDatos;
+            const mensual = listo && ENT_CATALOGO[exp.servicio].cobro === 'mensual';
+            box.innerHTML = `
+            <div class="rounded-3xl p-6 md:p-7 text-white relative overflow-hidden shadow-md grad-sunset-diag">
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-extrabold uppercase tracking-widest mb-2">Content Studio · Legal</span>
+                        <h3 class="font-display font-black text-xl md:text-2xl tracking-tight">Contratos de servicio</h3>
+                        <p class="text-xs md:text-sm text-white/90 mt-1 max-w-2xl">Elige el cliente y su servicio: el contrato se arma solo con su plan, entregables, cronograma, precio y condiciones. Revísalo, edítalo y descárgalo en PDF con membrete.</p>
+                    </div>
+                    ${listo && exp.contrato ? `<div class="px-4 py-2.5 rounded-2xl bg-white/15 text-center shrink-0"><p class="font-display text-base font-black leading-none">${entEsc(exp.contrato.numero)}</p><p class="text-[9.5px] font-bold uppercase tracking-wider text-white/80 mt-1">${exp.contrato.estado === 'FIRMADO' ? 'Firmado' : 'Generado'} ${formatearFechaBonita(exp.contrato.fecha)}</p></div>` : ''}
+                </div>
+            </div>
+            <div class="studio-card p-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div><label class="block text-[10px] font-extrabold uppercase tracking-wider text-stone-500 mb-1">1 · Cliente</label><select onchange="ctrSetCliente(this.value)" class="ui-input text-xs font-bold">${optsCli}</select></div>
+                <div><label class="block text-[10px] font-extrabold uppercase tracking-wider text-stone-500 mb-1">2 · Servicio a contratar</label><select onchange="ctrSetExp(this.value)" class="ui-input text-xs font-bold" ${cli ? '' : 'disabled'}>${cli ? (ctrSel.expId || ctrSel.svc ? '' : '<option value="">-- Elige el servicio --</option>') + optsExp : '<option>Primero elige el cliente</option>'}</select></div>
+            </div>
+            ${!listo ? `<div class="studio-card p-10 text-center"><div class="flex justify-center mb-3">${masIconSvg('book', 'sunset', 44)}</div><p class="font-display font-black text-base text-stone-900">Elige un cliente y su servicio</p><p class="text-xs text-stone-500 mt-1 max-w-md mx-auto">Si ya tiene expediente en Entregas, el contrato toma sus entregables (incluidos los que agregaste), sus fechas y su precio del Admin.</p></div>` : `
+            <div class="flex flex-col xl:flex-row gap-4 items-start">
+                <div class="w-full xl:w-[400px] shrink-0 space-y-3">
+                    <details class="studio-card p-4" ${ctrDatos.prov.ruc ? '' : 'open'}>
+                        <summary class="text-[11px] font-extrabold text-stone-800 cursor-pointer select-none">MAS Digital (se guarda para todos los contratos)</summary>
+                        <div class="grid grid-cols-2 gap-2 mt-3">
+                            ${ctrInput('prov', 'razon', 'Razón social', 'text', '', true)}${ctrInput('prov', 'ruc', 'RUC', 'text', '20XXXXXXXXX')}${ctrInput('prov', 'dni', 'DNI del representante')}
+                            ${ctrInput('prov', 'rep', 'Representante', 'text', '', true)}${ctrInput('prov', 'dir', 'Domicilio', 'text', '', true)}${ctrInput('prov', 'email', 'Correo')}${ctrInput('prov', 'cel', 'Celular')}
+                        </div>
+                    </details>
+                    <div class="studio-card p-4">
+                        <p class="text-[11px] font-extrabold text-stone-800">El cliente</p>
+                        <div class="grid grid-cols-2 gap-2 mt-3">
+                            ${ctrInput('cli', 'razon', 'Razón social / Nombre', 'text', '', true)}${ctrInput('cli', 'ruc', 'RUC / DNI')}${ctrInput('cli', 'dni', 'DNI del representante')}
+                            ${ctrInput('cli', 'rep', 'Representante', 'text', '', true)}${ctrInput('cli', 'dir', 'Domicilio', 'text', 'Av. ..., Huancayo', true)}${ctrInput('cli', 'email', 'Correo')}${ctrInput('cli', 'cel', 'Celular')}
+                        </div>
+                    </div>
+                    <div class="studio-card p-4">
+                        <p class="text-[11px] font-extrabold text-stone-800">Condiciones</p>
+                        <div class="grid grid-cols-2 gap-2 mt-3">
+                            ${ctrInput('cond', 'monto', mensual ? 'Monto mensual (S/)' : 'Monto total (S/)', 'number')}
+                            ${mensual ? ctrInput('cond', 'diaPago', 'Pago hasta el día (de cada ciclo)', 'number') : ctrInput('cond', 'adelantoPct', 'Adelanto (%)', 'number')}
+                            ${ctrInput('cond', 'inicio', 'Inicio', 'date')}
+                            ${mensual ? ctrInput('cond', 'vigencia', 'Vigencia mínima (meses)', 'number') : ctrInput('cond', 'entrega', 'Entrega estimada', 'date')}
+                            ${mensual ? ctrInput('cond', 'preaviso', 'Preaviso para no renovar (días)', 'number', '', true) : ''}
+                            ${ctrInput('cond', 'medioPago', 'Medio de pago', 'text', '', true)}
+                            ${ctrInput('cond', 'ciudad', 'Ciudad de firma')}${ctrInput('cond', 'fecha', 'Fecha de firma', 'date')}
+                            ${ctrInput('cond', 'extra', 'Acuerdos adicionales (opcional)', 'textarea', 'Ej. Se incluye 1 sesión de fotos adicional en enero.', true)}
+                        </div>
+                    </div>
+                    <div class="studio-card p-4 space-y-2">
+                        <button type="button" onclick="ctrExportarPDF()" class="w-full py-3 grad-sunset text-white font-bold rounded-xl text-xs shadow-sm">Descargar contrato PDF (con membrete)</button>
+                        <button type="button" onclick="ctrEnviarWsp()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs">Enviar por WhatsApp</button>
+                        ${ctrSel.expId ? `<button type="button" onclick="ctrMarcarFirmado()" class="w-full py-2.5 bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold rounded-xl text-xs">${exp.contrato && exp.contrato.estado === 'FIRMADO' ? 'Contrato firmado ✓' : 'Marcar como firmado'}</button>
+                        <button type="button" onclick="entAbrir('${exp.idCliente}','${exp.id}')" class="w-full py-2 text-stone-500 hover:text-rose-600 font-bold text-xs">Ir al expediente →</button>` : '<p class="text-[10.5px] text-stone-500">Consejo: crea su expediente en Entregas para guardar el contrato y su estado.</p>'}
+                        <p class="text-[10px] text-stone-400 leading-snug">Modelo referencial basado en el Código Civil peruano. Para montos altos o casos especiales, revísalo con un abogado.</p>
+                    </div>
+                </div>
+                <div class="flex-1 w-full min-w-0">
+                    <div id="ctr-aviso-edit" class="${ctrSel.editado ? '' : 'hidden'} mb-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2 text-[11px] text-amber-900 font-semibold">
+                        <span>Editaste el texto a mano: los cambios del formulario ya no se aplican solos.</span>
+                        <button type="button" onclick="ctrPintarDoc()" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-[10.5px] font-bold shrink-0">Regenerar con los datos</button>
+                    </div>
+                    <div class="w-full bg-slate-900 rounded-2xl p-4 md:p-7 overflow-x-auto flex justify-center shadow-inner">
+                        <div class="w-[794px] min-h-[1123px] bg-white shadow-2xl flex flex-col" style="box-sizing:border-box;">
+                            <div class="h-[7px] w-full grad-mas-sunset shrink-0"></div>
+                            <div class="select-none shrink-0" contenteditable="false">${membreteHtml_({ badge: 'CONTRATO DE SERVICIOS', meta: (ctrSel.expId && exp.contrato ? exp.contrato.numero : ctrNumero(exp)) + ' · ' + formatearFechaBonita(ctrDatos.cond.fecha) })}</div>
+                            <div class="px-12 pt-5 pb-10 flex-1">
+                                <p class="text-[9.5px] font-bold text-stone-400 mb-3 text-right">Haz clic en el texto para editarlo antes de descargar</p>
+                                <div id="ctr-doc" contenteditable="true" oninput="ctrMarcarEditado()" class="doc-editable outline-none"></div>
+                            </div>
+                            <div class="shrink-0 px-[46px] py-3 flex items-center justify-between text-[10px] font-semibold text-slate-300" style="background:#0F172A;">
+                                <span class="flex items-center gap-2"><img src="${logoBase64 || ''}" class="h-5 w-auto"><strong class="text-white">MAS Digital Perú</strong> · bit.ly/masdigitalpe</span>
+                                <span class="font-bold text-white">+51 929 389 268</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>`}`;
+            if (listo) {
+                const guardadoHtml = exp.contrato && exp.contrato.html;
+                if (guardadoHtml && ctrSel.usarGuardado !== false) { document.getElementById('ctr-doc').innerHTML = guardadoHtml; ctrMarcarEditado(); }
+                else ctrPintarDoc();
+            }
+        }
+        function ctrGuardarEnExp(estado) {
+            const exp = ctrSel.expId ? entGet(ctrSel.expId) : null;
+            if (!exp) return null;
+            const html = document.getElementById('ctr-doc')?.innerHTML || '';
+            const prev = exp.contrato || {};
+            exp.contrato = {
+                numero: prev.numero || ctrNumero(exp),
+                fecha: entHoy(),
+                estado: estado || prev.estado || 'GENERADO',
+                monto: Number(ctrDatos.cond.monto) || 0,
+                datos: { cli: ctrDatos.cli, cond: ctrDatos.cond },
+                html: (ctrSel.editado && html.length <= 45000) ? html : ''
+            };
+            entGuardar(exp, true);
+            return exp;
+        }
+        async function ctrExportarPDF() {
+            const exp = ctrExpActual(); if (!exp || !ctrDatos) return;
+            const cli = entCliente(ctrSel.cliente);
+            const html = document.getElementById('ctr-doc')?.innerHTML || ctrDocHtml();
+            const guardado = ctrGuardarEnExp();
+            const nro = guardado ? guardado.contrato.numero : ctrNumero(exp);
+            toggleLoader(true, 'Generando contrato en hoja membretada...');
+            try {
+                await exportarHtmlOffscreenA4_('CONTRATO DE SERVICIOS', `${nro} · ${formatearFechaBonita(ctrDatos.cond.fecha)}`, 'Agencia Digital · Huancayo, Perú', `Contrato ${nro}`, html,
+                    `Contrato_${nro}_${(cli ? cli.empresa : 'Cliente').replace(/[^a-z0-9]/gi, '_')}.pdf`, 'sunset', { membrete: true });
+                toast('Contrato PDF descargado' + (guardado ? ' y guardado en el expediente' : ''));
+            } catch (e) { toast('Error al generar el contrato', true); }
+            finally { toggleLoader(false); }
+            if (guardado) renderContratosStudio();
+        }
+        function ctrEnviarWsp() {
+            const exp = ctrExpActual(); if (!exp || !ctrDatos) return;
+            const cli = entCliente(ctrSel.cliente);
+            const svc = ENT_CATALOGO[exp.servicio]; const pl = svc.planes[exp.plan];
+            const saludo = ctrDatos.cli.rep || (cli ? cli.empresa : '');
+            const msg = `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Te compartimos el *contrato de servicios* de tu *${svc.nombre} · ${pl.nombre}*.\n\nTe lo adjuntamos en PDF. Revísalo con calma; si todo está conforme, fírmalo y envíanos una foto o el PDF firmado por este medio. Con eso y el ${svc.cobro === 'mensual' ? 'pago del primer mes' : 'adelanto'} iniciamos tu proyecto.\n\nCualquier duda, aquí estamos.\n*Equipo MAS Digital*\n_Siempre dar el extra._`;
+            const cel = ctrDatos.cli.cel || (cli && cli.celular);
+            if (cel) window.open(buildWhatsAppUrl(cel, msg), '_blank');
+            else copiarTextoSeguro(msg, 'Mensaje copiado (el cliente no tiene celular registrado)');
+            toast('Adjunta el PDF en el chat: se descarga ahora');
+            ctrExportarPDF();
+        }
+        function ctrMarcarFirmado() {
+            const exp = ctrSel.expId ? entGet(ctrSel.expId) : null; if (!exp) return;
+            const firmado = exp.contrato && exp.contrato.estado === 'FIRMADO';
+            ctrGuardarEnExp(firmado ? 'GENERADO' : 'FIRMADO');
+            renderContratosStudio();
+            toast(firmado ? 'Contrato marcado como pendiente de firma' : 'Contrato marcado como firmado');
+        }
 
     </script>
 
