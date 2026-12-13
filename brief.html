@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cuestionario para el Cliente — MAS Digital</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script>
@@ -12,7 +14,7 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        sans: ['Montserrat', 'Arial', 'sans-serif'],
                         display: ['Montserrat', 'sans-serif']
                     },
                     colors: {
@@ -30,11 +32,15 @@
             max-width: 100vw;
         }
         body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-family: 'Montserrat', Arial, sans-serif; /* Tipografía oficial Manual de Marca MAS Digital */
             background-color: #FAF9F7;
             color: #0B1120;
             -webkit-font-smoothing: antialiased;
         }
+        input, select, textarea, button { font-family: 'Montserrat', Arial, sans-serif; }
+        .conf-item { display:flex; align-items:flex-start; gap:12px; padding:12px 14px; border:1.5px solid #E2E8F0; border-radius:14px; background:#fff; cursor:pointer; transition:all .15s ease; }
+        .conf-item:hover { border-color:#CBD5E1; background:#F8FAFC; }
+        .conf-item:has(input:checked) { border-color:#10B981; background:#ECFDF5; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         /* Retícula sutil inspirada en la lámina del símbolo M+ */
@@ -212,7 +218,7 @@
 
     <script>
         // URL DEL BACKEND DE GOOGLE APPS SCRIPT (SINCRONIZADO CON index.html Y estudio.html)
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbxwpbxmx-foqTHMmUsIIQQXA1rBR8n9q7COjVQD0ndJF9YUjkog3hAcC8cEe4DQn5hj2g/exec";
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbyAOhvY_Nuh0QB5btux0X0t4jmUDP_yY9nMjHr24DK7aZQQapL2HgHsN5txy3car8RXFg/exec";
         const WSP_AGENCIA = "51929389268";
     </script>
 
@@ -284,6 +290,7 @@
             <button type="button" id="tab-modo-kickoff" onclick="cambiarModoBrief('kickoff')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600">Accesos & Kickoff</button>
             <button type="button" id="tab-modo-onboarding" onclick="cambiarModoBrief('onboarding')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600">Cuestionario Exprés</button>
             <button type="button" id="tab-modo-satisfaccion" onclick="cambiarModoBrief('satisfaccion')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600">Satisfacción</button>
+            <button type="button" id="tab-modo-conformidad" onclick="cambiarModoBrief('conformidad')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600">Acta de conformidad</button>
         </div>
 
         <div id="brief-form-container" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-7 items-start">
@@ -335,7 +342,7 @@
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Correo electrónico</label><input type="email" name="email" id="f-email" class="studio-field" placeholder="correo@empresa.com"></div>
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Ciudad y dirección del negocio</label><input type="text" name="ciudadDireccion" class="studio-field" placeholder="Ej. Lima / Huancayo"></div>
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Redes sociales actuales (si tienes)</label><input type="text" name="redesActuales" class="studio-field" placeholder="@tumarca en IG / FB / TikTok"></div>
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Página web (si tiene)</label><input type="text" name="webActual" class="studio-field" placeholder="www.tumarca.pe"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Página web (si tiene)</label><input type="text" name="webActual" class="studio-field" placeholder="[www.tumarca.pe](https://www.tumarca.pe)"></div>
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Año de inicio / colaboradores</label><input type="text" name="anioInicio" class="studio-field" placeholder="Ej. 2026 · 3 personas"></div>
                             <div class="md:col-span-2">
                                 <label class="block text-xs font-bold text-slate-700 mb-1.5">¿La marca es nueva o es un rediseño?</label>
@@ -1020,6 +1027,47 @@
                         </div>
                     </section>
 
+                    <!-- ==================== MODO 10: ACTA DE CONFORMIDAD DE ENTREGA (3 PASOS) ==================== -->
+                    <section class="brief-step-conf hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-cstep="1">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-rose-600">Paso 01 · Cierre del proyecto</span><h2 class="font-display font-black text-2xl text-ink mt-1">Datos del proyecto entregado</h2><p class="text-sm text-slate-500 mt-1.5">Revisa que los datos sean correctos. Con este formulario confirmas la recepción de tu proyecto.</p></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Marca / empresa *</label><input type="text" name="c_marca" id="fc-marca" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Tu nombre completo *</label><input type="text" name="c_responsable" id="fc-responsable" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Servicio</label><input type="text" name="c_servicio" id="fc-servicio" class="studio-field" placeholder="Ej. Branding & Diseño"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Plan</label><input type="text" name="c_plan" id="fc-plan" class="studio-field" placeholder="Ej. Identidad Corporativa"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Cargo</label><input type="text" name="c_cargo" class="studio-field" placeholder="Ej. Gerente / Propietario"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Fecha de recepción</label><input type="date" name="c_fecha" id="fc-fecha" class="studio-field"></div>
+                        </div>
+                    </section>
+                    <section class="brief-step-conf hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-cstep="2">
+                        <div class="mb-6 flex flex-wrap items-end justify-between gap-3"><div><span class="text-[11px] font-extrabold uppercase tracking-widest text-rose-600">Paso 02 · Entregables</span><h2 class="font-display font-black text-2xl text-ink mt-1">Marca lo que recibiste</h2><p class="text-sm text-slate-500 mt-1.5">Toca cada entregable para confirmarlo. Si falta algo, déjalo sin marcar y cuéntanos abajo.</p></div><button type="button" onclick="confMarcarTodo()" class="px-4 py-2 bg-ink text-white rounded-xl text-xs font-bold shrink-0">Marcar todo</button></div>
+                        <div id="conf-items" class="space-y-2"></div>
+                        <div class="mt-5"><label class="block text-xs font-bold text-slate-700 mb-1.5">Observaciones (opcional)</label><textarea name="c_observaciones" class="studio-field" placeholder="Algo que quieras ajustar o comentar"></textarea></div>
+                    </section>
+                    <section class="brief-step-conf hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-cstep="3">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-rose-600">Paso 03 · ¡Último paso!</span><h2 class="font-display font-black text-2xl text-ink mt-1">Tu conformidad</h2></div>
+                        <div class="space-y-5">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Cómo recibes el proyecto?</label>
+                                <select name="c_conformidad" class="studio-field font-bold">
+                                    <option value="Conforme: recibí todo correctamente">Conforme: recibí todo correctamente</option>
+                                    <option value="Conforme con observaciones">Conforme con observaciones</option>
+                                    <option value="Aún no conforme: necesito revisar algo">Aún no conforme: necesito revisar algo</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Firma: escribe tu nombre completo *</label><input type="text" name="c_firma" id="fc-firma" class="studio-field" style="font-style:italic;font-weight:700;"></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">DNI o RUC (opcional)</label><input type="text" name="c_documento" class="studio-field" inputmode="numeric"></div>
+                            </div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Nos dejarías una reseña en Google?</label>
+                                <select name="c_resena" class="studio-field font-semibold">
+                                    <option value="Sí, con gusto">Sí, con gusto</option>
+                                    <option value="Más adelante">Más adelante</option>
+                                </select>
+                            </div>
+                            <div class="bg-rose-50/60 border border-rose-200 rounded-2xl p-4"><label class="flex items-start gap-3 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="fcf-conformidad" class="w-4 h-4 mt-0.5 rounded text-rose-600"><span>Declaro que recibí los entregables marcados y doy mi conformidad a <strong>MAS Digital Perú</strong>. Las cuentas, archivos y accesos entregados son de mi propiedad.</span></label></div>
+                        </div>
+                    </section>
+
                     <!-- BARRA DE NAVEGACIÓN INFERIOR (FIJA EN CELULAR, INLINE EN TABLET Y COMPUTADORA) -->
                     <div class="mobile-nav-safe fixed sm:static bottom-0 left-0 right-0 z-30 bg-white/95 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none border-t sm:border-t-0 border-slate-200 px-4 pt-3 sm:p-0 sm:mt-6 flex items-center justify-between gap-2.5 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] sm:shadow-none">
                         <button type="button" id="btn-prev" onclick="cambiarPaso(-1)" class="px-4 sm:px-5 py-3 sm:py-3.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold rounded-xl sm:rounded-2xl text-xs sm:text-sm transition-colors disabled:opacity-35 shrink-0">← Anterior</button>
@@ -1071,7 +1119,7 @@
                 <div id="pdf-brief-content" class="space-y-4"></div>
             </div>
             <div class="bg-[#0B1120] px-9 py-3.5 flex justify-between items-center text-[10px] text-slate-300 font-semibold">
-                <span>MAS DIGITAL PERÚ S.A.C. · www.masdigital.pe</span>
+                <span>MAS DIGITAL PERÚ S.A.C. · [www.masdigital.pe](https://www.masdigital.pe)</span>
                 <span>Documento Confidencial de Cliente</span>
                 <span>+51 929 389 268</span>
             </div>
@@ -1119,8 +1167,25 @@
             web: ['Proyecto digital', 'Secciones', 'Estilo y referencias', 'Dominio y plazos'],
             kickoff: ['Contacto', 'Accesos digitales', 'Horarios y cierre'],
             onboarding: ['Tu marca', 'Servicios y público', 'Estilo y meta 90d'],
-            satisfaccion: ['Calificación', 'Experiencia', 'Testimonio']
+            satisfaccion: ['Calificación', 'Experiencia', 'Testimonio'],
+            conformidad: ['Datos del proyecto', 'Entregables', 'Conformidad']
         };
+        let confItemsParam = [];
+        let confExpParam = '';
+        const CONF_ITEMS_BASE = ['Archivos finales del proyecto', 'Accesos y contraseñas (si aplica)', 'Explicación o capacitación de uso', 'Documentación del proyecto'];
+        function renderConfItems() {
+            const box = document.getElementById('conf-items');
+            if (!box) return;
+            const lista = confItemsParam.length ? confItemsParam : CONF_ITEMS_BASE;
+            const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            box.innerHTML = lista.map((t, i) => `<label class="conf-item"><input type="checkbox" class="conf-chk w-4 h-4 mt-0.5 rounded text-emerald-600" value="${esc(t)}" onchange="guardarBorradorLocal()"><span class="text-xs text-slate-500 font-black w-5 shrink-0">${String(i + 1).padStart(2, '0')}</span><span class="text-[13px] font-semibold text-slate-800">${esc(t)}</span></label>`).join('');
+        }
+        function confMarcarTodo() {
+            const chks = Array.from(document.querySelectorAll('.conf-chk'));
+            const todos = chks.every(c => c.checked);
+            chks.forEach(c => { c.checked = !todos; });
+            guardarBorradorLocal();
+        }
 
         function toast(msg, isError = false) {
             const c = document.getElementById('toast-container');
@@ -1225,7 +1290,7 @@
         }
 
         function cambiarModoBrief(modo) {
-            const validModes = ['identidad', 'video', 'redes', 'foto', 'ads', 'web', 'kickoff', 'onboarding', 'satisfaccion'];
+            const validModes = ['identidad', 'video', 'redes', 'foto', 'ads', 'web', 'kickoff', 'onboarding', 'satisfaccion', 'conformidad'];
             briefMode = validModes.includes(modo) ? modo : 'identidad';
             currentStep = 1;
 
@@ -1246,7 +1311,8 @@
                 web: { tag: 'CUESTIONARIO AL CLIENTE · WEB', sub: 'Cuestionario de Página Web / Sistema', tiempo: '8–12 min', desc: 'Definimos secciones, funcionalidades, referencias visuales y dominio para tu plataforma digital.' },
                 kickoff: { tag: 'CUESTIONARIO AL CLIENTE · ARRANQUE', sub: 'Cuestionario de Accesos & Kickoff', tiempo: '3–5 min', desc: 'Confirmamos tus accesos digitales, responsables de aprobación y horarios ideales para iniciar sin demoras.' },
                 onboarding: { tag: 'CUESTIONARIO AL CLIENTE · EXPRÉS', sub: 'Cuestionario Exprés de Marca', tiempo: '5 min', desc: 'Tres pasos rápidos para conocer tu historia, tus servicios estrella y tu meta a 90 días.' },
-                satisfaccion: { tag: 'ENCUESTA AL CLIENTE', sub: 'Encuesta de Satisfacción', tiempo: '2 min', desc: 'Tu opinión nos impulsa a seguir superando tus expectativas en cada proyecto.' }
+                satisfaccion: { tag: 'ENCUESTA AL CLIENTE', sub: 'Encuesta de Satisfacción', tiempo: '2 min', desc: 'Tu opinión nos impulsa a seguir superando tus expectativas en cada proyecto.' },
+                conformidad: { tag: 'CIERRE DE PROYECTO · ACTA', sub: 'Acta de Conformidad de Entrega', tiempo: '2 min', desc: 'Confirma qué entregables recibiste y da tu conformidad. Al enviarlo se descarga tu acta en PDF.' }
             }[briefMode];
 
             document.title = `${meta.sub} — MAS Digital`;
@@ -1270,7 +1336,8 @@
                 ['web', '.brief-step-web', 'data-wstep'],
                 ['kickoff', '.brief-step-kickoff', 'data-kstep'],
                 ['onboarding', '.brief-step-onboarding', 'data-ostep'],
-                ['satisfaccion', '.brief-step-sat', 'data-sstep']
+                ['satisfaccion', '.brief-step-sat', 'data-sstep'],
+                ['conformidad', '.brief-step-conf', 'data-cstep']
             ];
             mapSelectors.forEach(([mode, sel, attr]) => {
                 document.querySelectorAll(sel).forEach(sec => {
@@ -1429,6 +1496,19 @@
                     nombreConfirmacion: campos.o_responsable || '', fechaConfirmacion: new Date().toISOString().split('T')[0]
                 };
             }
+            if (briefMode === 'conformidad') {
+                const recibidos = Array.from(document.querySelectorAll('.conf-chk')).filter(c => c.checked).map(c => c.value);
+                const pendientes = Array.from(document.querySelectorAll('.conf-chk')).filter(c => !c.checked).map(c => c.value);
+                return {
+                    tipoBrief: 'CONFORMIDAD_ENTREGA', idCliente: clientIdParam, idExpediente: confExpParam,
+                    marca: campos.c_marca || '', responsable: campos.c_responsable || '', cargo: campos.c_cargo || '',
+                    servicioContratado: campos.c_servicio || '', planContratado: campos.c_plan || '', fechaRecepcion: campos.c_fecha || '',
+                    entregablesRecibidos: recibidos, entregablesPendientes: pendientes, observaciones: campos.c_observaciones || '',
+                    conformidad: campos.c_conformidad || '', firma: campos.c_firma || '', documento: campos.c_documento || '',
+                    resenaGoogle: campos.c_resena || '',
+                    nombreConfirmacion: campos.c_firma || campos.c_responsable || '', fechaConfirmacion: new Date().toISOString().split('T')[0]
+                };
+            }
             if (briefMode === 'satisfaccion') {
                 return {
                     tipoBrief: 'SATISFACCION', idCliente: clientIdParam,
@@ -1478,12 +1558,13 @@
             const chkIdMap = {
                 identidad: 'f-conformidad', video: 'fv-conformidad', redes: 'fr-conformidad',
                 foto: 'ff-conformidad', ads: 'fa-conformidad', web: 'fw-conformidad',
-                kickoff: 'fk-conformidad', onboarding: 'fo-conformidad', satisfaccion: 'fs-conformidad'
+                kickoff: 'fk-conformidad', onboarding: 'fo-conformidad', satisfaccion: 'fs-conformidad', conformidad: 'fcf-conformidad'
             };
             const chkOk = document.getElementById(chkIdMap[briefMode]);
             if (chkOk && !chkOk.checked) return toast('Marca la casilla de confirmación antes de enviar', true);
 
             const datos = recolectarDatosBrief();
+            if (briefMode === 'conformidad' && !datos.firma) return toast('Escribe tu nombre completo como firma en el Paso 3', true);
             if (!datos.marca && !datos.responsable) {
                 return toast('Ingresa al menos el nombre de tu marca y tu nombre en el Paso 1', true);
             }
@@ -1510,9 +1591,10 @@
                         KICKOFF_ACCESOS: 'Checklist de Accesos & Kickoff',
                         CUESTIONARIO_RAPIDO: 'Cuestionario Exprés de Marca',
                         SATISFACCION: 'Encuesta de Satisfacción & Feedback',
+                        CONFORMIDAD_ENTREGA: 'Acta de Conformidad de Entrega',
                         IDENTIDAD_VISUAL: 'Brief de Identidad Visual'
                     };
-                    const msgWsp = `¡Hola equipo de *MAS Digital*! 😊✨ Acabo de completar el *${tipoTxtMap[datos.tipoBrief] || 'Brief'}* de *${datos.marca || 'mi marca'}* (Código: ${codigo}). ¡Quedo atento para revisarlo juntos! 🚀`;
+                    const msgWsp = `¡Hola, equipo de *MAS Digital*! 👋 Acabo de completar el *${tipoTxtMap[datos.tipoBrief] || 'Brief'}* de *${datos.marca || 'mi marca'}* (código: ${codigo}). Quedo atento para revisarlo juntos.`;
                     document.getElementById('btn-success-wsp').href = `https://api.whatsapp.com/send?phone=${WSP_AGENCIA}&text=${encodeURIComponent(msgWsp)}`;
 
                     try { localStorage.removeItem('mas_brief_draft_' + briefMode); } catch (_) {}
@@ -1540,6 +1622,7 @@
                 KICKOFF_ACCESOS: 'Accesos & Kickoff',
                 CUESTIONARIO_RAPIDO: 'Cuestionario Exprés',
                 SATISFACCION: 'Encuesta Satisfacción',
+                CONFORMIDAD_ENTREGA: 'Acta de Conformidad',
                 IDENTIDAD_VISUAL: 'Brief Identidad Visual'
             };
             document.getElementById('pdf-brief-badge').innerText = tipoNombreMap[d.tipoBrief] || 'Brief Oficial';
@@ -1607,6 +1690,13 @@
                     cardBox('02', 'Servicios y Cliente', [['Servicios Estrella', d.serviciosLista, true], ['Cliente Ideal', d.clienteIdeal, true], ['Diferencial', d.diferencial, true]], '#8B5CF6'),
                     cardBox('03', 'Estilo y Meta 90 Días', [['Referencias Visuales', d.referenciasVisuales, true], ['Meta 90 Días', d.meta90, true]], '#EC4899')
                 ].join('');
+            } else if (d.tipoBrief === 'CONFORMIDAD_ENTREGA') {
+                const lista = (arr, ok) => (arr || []).map(t => `${ok ? '✓' : '○'}  ${t}`).join('\n');
+                html += [
+                    cardBox('01', 'Proyecto entregado', [['Servicio', d.servicioContratado], ['Plan', d.planContratado], ['Fecha de recepción', d.fechaRecepcion], ['Cargo', d.cargo]], '#E11D48'),
+                    cardBox('02', 'Entregables', [['Recibidos', lista(d.entregablesRecibidos, true), true], ['Pendientes', lista(d.entregablesPendientes, false), true], ['Observaciones', d.observaciones, true]], '#F97316'),
+                    cardBox('03', 'Conformidad y firma', [['Conformidad', d.conformidad, true], ['Firma (nombre completo)', d.firma], ['DNI / RUC', d.documento], ['Reseña en Google', d.resenaGoogle], ['Fecha', d.fechaConfirmacion]], '#059669')
+                ].join('');
             } else if (d.tipoBrief === 'SATISFACCION') {
                 html += [
                     cardBox('01', 'Evaluación General', [['Servicio Evaluado', d.servicioContratado], ['Calificación', d.calificacion]], '#059669'),
@@ -1663,6 +1753,12 @@
             const celParam = params.get('cel') || '';
             const emailParam = params.get('email') || '';
             const tipoParam = (params.get('tipo') || '').toLowerCase();
+            confExpParam = params.get('exp') || '';
+            confItemsParam = (params.get('items') || '').split('|').map(s => s.trim()).filter(Boolean);
+            renderConfItems();
+            const fcServ = document.getElementById('fc-servicio'); if (fcServ && params.get('servicio')) fcServ.value = params.get('servicio');
+            const fcPlan = document.getElementById('fc-plan'); if (fcPlan && params.get('plan')) fcPlan.value = params.get('plan');
+            const fcFecha = document.getElementById('fc-fecha'); if (fcFecha && !fcFecha.value) fcFecha.value = new Date().toISOString().split('T')[0];
 
             // El selector de formularios permanece OCULTO siempre para clientes; solo aparece con ?admin=1
             if (params.get('admin') === '1') {
@@ -1671,17 +1767,19 @@
             }
 
             if (marcaParam) {
-                ['f-marca', 'fv-marca', 'fr-marca', 'ff-marca', 'fa-marca', 'fw-marca', 'fk-marca', 'fo-marca', 'fs-marca'].forEach(id => {
+                ['f-marca', 'fv-marca', 'fr-marca', 'ff-marca', 'fa-marca', 'fw-marca', 'fk-marca', 'fo-marca', 'fs-marca', 'fc-marca'].forEach(id => {
                     const el = document.getElementById(id);
                     if (el && !el.value) el.value = marcaParam;
                 });
             }
             if (clienteParam) {
-                ['f-responsable', 'f-confirm-nombre', 'fv-responsable', 'fv-confirm-nombre', 'fr-responsable', 'ff-responsable', 'fa-responsable', 'fw-responsable', 'fk-responsable', 'fo-responsable', 'fs-responsable'].forEach(id => {
+                ['f-responsable', 'f-confirm-nombre', 'fv-responsable', 'fv-confirm-nombre', 'fr-responsable', 'ff-responsable', 'fa-responsable', 'fw-responsable', 'fk-responsable', 'fo-responsable', 'fs-responsable', 'fc-responsable', 'fc-firma'].forEach(id => {
                     const el = document.getElementById(id);
                     if (el && !el.value) el.value = clienteParam;
                 });
-                document.getElementById('welcome-title').innerText = `¡Hola ${clienteParam}! Empecemos con tu marca`;
+                document.getElementById('welcome-title').innerText = (tipoParam === 'conformidad' || tipoParam === 'acta')
+                    ? `¡Hola ${clienteParam}! Cerremos tu proyecto`
+                    : `¡Hola ${clienteParam}! Empecemos con tu marca`;
             }
             if (celParam) {
                 ['f-celular', 'fv-celular', 'fr-celular', 'ff-celular', 'fa-celular', 'fw-celular', 'fk-celular', 'fo-celular'].forEach(id => {
@@ -1704,7 +1802,8 @@
                 web: 'web', sistema: 'web',
                 kickoff: 'kickoff', accesos: 'kickoff',
                 onboarding: 'onboarding', rapido: 'onboarding',
-                satisfaccion: 'satisfaccion', feedback: 'satisfaccion'
+                satisfaccion: 'satisfaccion', feedback: 'satisfaccion',
+                conformidad: 'conformidad', acta: 'conformidad'
             };
             cambiarModoBrief(mapUrlTipo[tipoParam] || 'identidad');
         });
