@@ -403,9 +403,9 @@
                     <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
                     Brand Kit Clientes
                 </button>
-                <button onclick="switchStudioView('documentos')" id="snav-documentos" style="display:none" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all">
+                <button onclick="switchStudioView('documentos')" id="snav-documentos" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all">
                     <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-                    Docs & Brand Book
+                    Cuestionarios & Briefs
                 </button>
                 <button onclick="switchStudioView('reporte')" id="snav-reporte" style="display:none" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all">
                     <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
@@ -481,7 +481,7 @@
                             <div class="flex flex-wrap gap-2 shrink-0">
                                 <button onclick="abrirModalActividad(null, 'PUBLICACION')" class="px-4 py-2.5 bg-white text-rose-600 font-extrabold text-xs rounded-xl shadow-xs hover:bg-orange-50 transition-colors">+ Nueva Pieza</button>
                                 <button onclick="abrirModalActividad(null, 'GRABACION')" class="px-4 py-2.5 bg-stone-950/25 hover:bg-stone-950/35 text-white border border-white/30 font-bold text-xs rounded-xl transition-colors">🎬 Agendar Rodaje</button>
-                                <button onclick="switchStudioView('entregas')" class="px-4 py-2.5 bg-stone-950/25 hover:bg-stone-950/35 text-white border border-white/30 font-bold text-xs rounded-xl transition-colors">Enviar Brief</button>
+                                <button onclick="switchStudioView('documentos')" class="px-4 py-2.5 bg-stone-950/25 hover:bg-stone-950/35 text-white border border-white/30 font-bold text-xs rounded-xl transition-colors">Enviar Brief</button>
                             </div>
                         </div>
                     </div>
@@ -1166,9 +1166,9 @@
                             <div class="flex items-start gap-3">
                                 <div class="w-10 h-10 rounded-2xl grad-mas-vibrante text-white font-display font-black text-sm flex items-center justify-center shrink-0 shadow-xs">m+</div>
                                 <div>
-                                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-600">Flujo Inteligente por Cliente · Manual MAS Digital v5</span>
-                                    <h3 class="font-display font-black text-base md:text-lg text-stone-900 leading-tight">1. Elige tu cliente para ver sus cuestionarios y armar sus entregables</h3>
-                                    <p class="text-xs text-stone-500 mt-0.5">Aquí ves solo lo que este cliente respondió y los entregables exactos que corresponden preparar para él.</p>
+                                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-600">Biblioteca de cuestionarios · MAS Digital</span>
+                                    <h3 class="font-display font-black text-base md:text-lg text-stone-900 leading-tight">Todos tus cuestionarios y las respuestas de cada cliente</h3>
+                                    <p class="text-xs text-stone-500 mt-0.5">Elige un cliente para enviarle cualquier cuestionario, copiar su link o ver lo que ya respondió. Los entregables se arman en Entregas &amp; Checklist.</p>
                                 </div>
                             </div>
 
@@ -1186,11 +1186,11 @@
                         <!-- Barra de navegación entre Expediente del Cliente y Editor Amplio -->
                         <div class="mt-4 pt-3.5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2.5">
                             <div class="flex flex-wrap gap-2">
-                                <button type="button" id="btn-doc-etapa-1" onclick="switchDocEtapa(1)" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#0F172A] text-white transition-all flex items-center gap-2">
+                                <button type="button" id="btn-doc-etapa-1" onclick="switchDocEtapa(1)" style="display:none" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#0F172A] text-white transition-all flex items-center gap-2">
                                     <span class="w-5 h-5 rounded-full bg-blue-500 text-white text-[10px] flex items-center justify-center">1</span>
                                     Expediente & Cuestionarios del Cliente
                                 </button>
-                                <button type="button" id="btn-doc-etapa-2" onclick="switchDocEtapa(2)" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#FAF6F3] text-stone-700 hover:bg-orange-50 border border-[#EFE9E5] transition-all flex items-center gap-2">
+                                <button type="button" id="btn-doc-etapa-2" onclick="switchDocEtapa(2)" style="display:none" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#FAF6F3] text-stone-700 hover:bg-orange-50 border border-[#EFE9E5] transition-all flex items-center gap-2">
                                     <span class="w-5 h-5 rounded-full bg-stone-300 text-stone-800 text-[10px] flex items-center justify-center">2</span>
                                     Editor de Entregables PDF (Espacio Amplio)
                                 </button>
@@ -2304,7 +2304,7 @@
                 clientes: 'Segmentación de Clientes',
                 creativo: 'Laboratorio de Ideas & Guiones',
                 brandkit: 'Brand Kit Clientes',
-                documentos: 'Docs Estratégicos & Brand Book',
+                documentos: 'Cuestionarios & Briefs',
                 reporte: 'Reporte Mensual PDF'
             };
             views.forEach(v => {
@@ -6272,7 +6272,7 @@
             const cli = entCliente(exp.idCliente); const svc = ENT_CATALOGO[exp.servicio]; const pl = svc.planes[exp.plan];
             entPrepararSelectsCliente(exp.idCliente);
             const pend = entSecciones(exp).necesita.filter(it => !exp.checks[it.id]);
-            const forms = svc.formularios.filter(f => f.momento !== 'Al cerrar' && f.momento !== 'Al entregar' && f.momento !== 'Trimestral' && f.tipo !== 'aprobacion' && !entBriefRespondido(exp.idCliente, f.brief));
+            const forms = entFormsDelExp(exp).filter(f => f.momento !== 'Al cerrar' && f.momento !== 'Al entregar' && f.momento !== 'Trimestral' && f.tipo !== 'aprobacion' && !entBriefRespondido(exp.idCliente, f.brief));
             const saludo = cli ? (cli.responsable || cli.empresa) : '';
             let msg = `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Para avanzar con tu *${svc.nombre} · ${pl.nombre}* necesitamos lo siguiente:\n\n`;
             msg += pend.length ? pend.map((it, i) => `${i + 1}. ${it.txt}`).join('\n') : '¡Ya tenemos todo lo necesario, gracias!';
@@ -6583,13 +6583,13 @@
         function entDetalleHtml(exp) {
             const svc = ENT_CATALOGO[exp.servicio]; const pl = svc.planes[exp.plan];
             const s = entSecciones(exp); const av = entAvance(exp); const est = entEstadoPlazo(exp);
-            const forms = svc.formularios.map(f => {
+            const forms = entFormsDelExp(exp).map(f => {
                 const br = entBriefRespondido(exp.idCliente, f.brief);
                 const chip = f.brief
                     ? (br ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9.5px] font-black">Respondido ${entEsc(String(br.fecha || '').slice(0, 10))}</span>` : '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[9.5px] font-bold">Pendiente</span>')
                     : '<span class="px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 text-[9.5px] font-bold">Portal</span>';
                 return `<div class="rounded-xl border border-[#EFE9E5] bg-[#FAF8F6] p-2.5 flex flex-col gap-2">
-                    <div class="flex items-start justify-between gap-2"><div class="min-w-0"><p class="text-[11.5px] font-bold text-stone-900 leading-tight">${entEsc(f.label)}</p><p class="text-[10px] text-stone-500">${entEsc(f.momento)}</p></div>${chip}</div>
+                    <div class="flex items-start justify-between gap-2"><div class="min-w-0"><p class="text-[11.5px] font-bold text-stone-900 leading-tight">${entEsc(f.label)}</p><p class="text-[10px] text-stone-500">${entEsc(f.momento)}${f.extra ? ' · <strong class="text-blue-600">agregado</strong>' : ''}</p></div><div class="flex items-center gap-1 shrink-0">${chip}<button type="button" title="Quitar de este expediente" onclick="entFormQuitar('${exp.id}','${f.tipo}')" class="w-5 h-5 rounded-md text-stone-300 hover:text-rose-600 hover:bg-rose-50 text-[11px] font-black">✕</button></div></div>
                     <div class="flex gap-1">
                         <button type="button" onclick="entEnviarForm('${exp.idCliente}','${f.tipo}')" class="flex-1 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded-lg">WhatsApp</button>
                         <button type="button" onclick="entCopiarForm('${exp.idCliente}','${f.tipo}')" class="px-2.5 py-1.5 bg-white hover:bg-stone-50 text-stone-700 border border-stone-200 text-[10px] font-bold rounded-lg">Link</button>
@@ -6598,7 +6598,7 @@
                 </div>`;
             }).join('');
 
-            const formsBrief = svc.formularios.filter(f => f.brief);
+            const formsBrief = entFormsDelExp(exp).filter(f => f.brief);
             const pasoForms = formsBrief.filter(f => entBriefRespondido(exp.idCliente, f.brief)).length + '/' + formsBrief.length + ' respondidos';
             const docsPlan = entDocsDelExp(exp);
             const pasoDocs = docsPlan.filter(d => (entDocEstado(exp, d.doc) || {}).estado === 'APROBADO').length + '/' + docsPlan.length + ' aprobados';
@@ -6640,13 +6640,15 @@
                 ${entFichaResumenHtml(exp.idCliente, exp.id)}
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div><span class="text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-blue-600">Formularios vinculados a este servicio</span><h4 class="font-display font-black text-sm text-stone-900">Envíalos y recibe las respuestas en tu expediente</h4></div>
+                    <button type="button" onclick="entToggleEdit('forms','${exp.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold ${entSel.formsEdit === exp.id ? 'bg-[#18181B] text-white' : 'bg-white hover:bg-blue-50 text-blue-700 border border-blue-200'}">${entSel.formsEdit === exp.id ? 'Listo' : '+ Agregar cuestionario'}</button>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">${forms}</div>
+                ${entFormsPickerHtml(exp)}
             </div>
 
-            ${entDocsDelExp(exp).length ? entPasoTitulo(2, 'Entregables PDF', 'Con sus respuestas armas cada documento, lo descargas con membrete y lo envías por WhatsApp.', pasoDocs) + entDocsHtml(exp) : ''}
+            ${entPasoTitulo(2, 'Entregables PDF', 'Con sus respuestas armas cada documento, lo descargas con membrete y lo envías por WhatsApp.', pasoDocs) + entDocsHtml(exp)}
 
-            ${entPasoTitulo(entDocsDelExp(exp).length ? 3 : 2, 'Producción y control de calidad', 'Marca cada punto a medida que avanzas.', av.pct + '% completado')}
+            ${entPasoTitulo(3, 'Producción y control de calidad', 'Marca cada punto a medida que avanzas.', av.pct + '% completado')}
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
                 ${entSeccionHtml(exp, 'necesita', '01', 'Lo que necesitamos del cliente', 'Insumos', s.necesita, false)}
                 ${entSeccionHtml(exp, 'proceso', '02', 'Proceso y fechas', 'Etapas', s.proceso, true)}
@@ -6654,7 +6656,7 @@
                 ${entSeccionHtml(exp, 'calidad', '04', 'Checklist de entrega', 'Control de calidad', s.calidad, false)}
             </div>
 
-            ${entPasoTitulo(entDocsDelExp(exp).length ? 4 : 3, svc.cobro === 'mensual' ? 'Cierre del mes' : 'Cierre y acta de entrega', '', exp.estado === 'ENTREGADO' ? 'Entregado ' + (exp.fechaEntregaReal ? formatearFechaBonita(exp.fechaEntregaReal) : '') : 'En curso')}
+            ${entPasoTitulo(4, svc.cobro === 'mensual' ? 'Cierre del mes' : 'Cierre y acta de entrega', '', exp.estado === 'ENTREGADO' ? 'Entregado ' + (exp.fechaEntregaReal ? formatearFechaBonita(exp.fechaEntregaReal) : '') : 'En curso')}
             ${entCierreHtml(exp)}
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
@@ -6908,11 +6910,17 @@
             return !mismos.some(e => String(e.inicio) < String(exp.inicio));
         }
         function entDocsDelExp(exp) {
-            return (ENT_DOCS[exp.servicio] || []).filter(d => {
+            const ocultos = exp.docsOcultos || [];
+            const defs = ENT_DOCS[exp.servicio] || [];
+            const base = defs.filter(d => {
+                if (ocultos.indexOf(d.doc) !== -1) return false;
                 if (d.planes && d.planes.indexOf(exp.plan) === -1) return false;
                 if (d.primerCiclo && !entEsPrimerCiclo(exp) && !entDocEstado(exp, d.doc)) return false;
                 return true;
             });
+            const extra = (exp.docsExtra || []).filter(doc => ENT_DOC_NOMBRES[doc] && ocultos.indexOf(doc) === -1 && !base.some(d => d.doc === doc))
+                .map(doc => Object.assign({}, defs.find(d => d.doc === doc) || { doc, label: ENT_DOC_NOMBRES[doc], desc: ENT_DOC_DESC[doc] || 'Documento adicional' }, { extra: true }));
+            return base.concat(extra);
         }
         function entDocBrief(exp, doc) {
             const tipos = ENT_DOC_BRIEFS[doc] || [];
@@ -7096,7 +7104,6 @@
         // ---------- Paso 2 · Tarjeta de entregables en el expediente ----------
         function entDocsHtml(exp) {
             const docs = entDocsDelExp(exp);
-            if (!docs.length) return '';
             const aprobados = docs.filter(d => (entDocEstado(exp, d.doc) || {}).estado === 'APROBADO').length;
             const cards = docs.map(d => {
                 const st = entDocEstado(exp, d.doc);
@@ -7107,8 +7114,8 @@
                     : (br ? `<span class="text-[10px] font-semibold text-emerald-700">Con sus respuestas: ${entEsc(meta.txt)}</span>` : '<span class="text-[10px] font-semibold text-amber-700">Sin cuestionario: plantilla base</span>');
                 return `<div class="rounded-2xl border ${st && st.estado === 'APROBADO' ? 'border-emerald-200 bg-emerald-50/40' : 'border-[#EFE9E5] bg-white'} p-3 flex flex-col gap-2">
                     <div class="flex items-start justify-between gap-2">
-                        <div class="min-w-0"><p class="text-[12px] font-black text-stone-900 leading-tight">${entEsc(d.label)}</p><p class="text-[10.5px] text-stone-500 mt-0.5">${entEsc(d.desc)}</p></div>
-                        ${entDocChip(st)}
+                        <div class="min-w-0"><p class="text-[12px] font-black text-stone-900 leading-tight">${entEsc(d.label)}</p><p class="text-[10.5px] text-stone-500 mt-0.5">${entEsc(d.desc)}${d.extra ? ' · <strong class="text-blue-600">agregado</strong>' : ''}</p></div>
+                        <div class="flex items-center gap-1 shrink-0">${entDocChip(st)}<button type="button" title="Quitar de este expediente" onclick="entDocQuitar('${exp.id}','${d.doc}')" class="w-5 h-5 rounded-md text-stone-300 hover:text-rose-600 hover:bg-rose-50 text-[11px] font-black">✕</button></div>
                     </div>
                     ${fuente}
                     <div class="flex gap-1.5 mt-auto">
@@ -7120,9 +7127,13 @@
             return `<div class="studio-card p-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div><span class="text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-blue-600">Documentos de este plan</span><h4 class="font-display font-black text-sm text-stone-900">Se arman con sus respuestas, se descargan con membrete y se envían por WhatsApp</h4></div>
-                    <span class="px-2.5 py-1 rounded-full text-[10.5px] font-black ${aprobados === docs.length ? 'bg-emerald-500 text-white' : 'bg-[#FAF6F3] text-stone-700 border border-[#EFE9E5]'}">${aprobados}/${docs.length} aprobados</span>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-full text-[10.5px] font-black ${docs.length && aprobados === docs.length ? 'bg-emerald-500 text-white' : 'bg-[#FAF6F3] text-stone-700 border border-[#EFE9E5]'}">${aprobados}/${docs.length} aprobados</span>
+                        <button type="button" onclick="entToggleEdit('docs','${exp.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold ${entSel.docsEdit === exp.id ? 'bg-[#18181B] text-white' : 'bg-white hover:bg-blue-50 text-blue-700 border border-blue-200'}">${entSel.docsEdit === exp.id ? 'Listo' : '+ Agregar entregable'}</button>
+                    </div>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">${cards}</div>
+                ${docs.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">${cards}</div>` : '<p class="text-[11.5px] text-stone-500 bg-[#FAF8F6] border border-dashed border-[#EFE9E5] rounded-xl p-3">Este expediente no tiene entregables. Usa <strong>+ Agregar entregable</strong>.</p>'}
+                ${entDocsPickerHtml(exp)}
                 <p class="text-[10.5px] text-stone-500 mt-2.5">Flujo: <strong>Borrador</strong> → <strong>Enviado</strong> (al mandarlo por WhatsApp) → <strong>Aprobado</strong> (cuando el cliente responde conforme). Al aprobarlo se marca solo en el checklist.</p>
             </div>`;
         }
@@ -7325,6 +7336,129 @@
             if (avisar) toast('Datos del mes guardados: el próximo reporte se comparará con estas cifras');
         }
 
+
+        // ---------- Cuestionarios y entregables editables por expediente ----------
+        const ENT_FORMS_ALL = {
+            onboarding: { tipo: 'onboarding', label: 'Cuestionario Exprés de Marca', brief: 'CUESTIONARIO_RAPIDO', momento: 'Al iniciar' },
+            identidad: { tipo: 'identidad', label: 'Brief de Identidad Visual', brief: 'IDENTIDAD_VISUAL', momento: 'Al iniciar' },
+            redes: { tipo: 'redes', label: 'Brief Gestión de Redes', brief: 'GESTION_REDES', momento: 'Al iniciar' },
+            video: { tipo: 'video', label: 'Brief Contenido & Video', brief: 'CONTENIDO_VIDEO', momento: 'Al iniciar' },
+            foto: { tipo: 'foto', label: 'Brief Sesión Foto / Video', brief: 'SESION_FOTO', momento: 'Antes del rodaje' },
+            ads: { tipo: 'ads', label: 'Brief Pauta Ads', brief: 'PAUTA_ADS', momento: 'Al iniciar' },
+            web: { tipo: 'web', label: 'Brief Página Web / Sistema', brief: 'WEB_SISTEMA', momento: 'Al iniciar' },
+            kickoff: { tipo: 'kickoff', label: 'Checklist de Accesos & Kickoff', brief: 'KICKOFF_ACCESOS', momento: 'Al iniciar' },
+            aprobacion: { tipo: 'aprobacion', label: 'Portal de Aprobación de Parrilla', brief: '', momento: 'Cada mes' },
+            satisfaccion: { tipo: 'satisfaccion', label: 'Encuesta de Satisfacción', brief: 'SATISFACCION', momento: 'Al cerrar' },
+            conformidad: { tipo: 'conformidad', label: 'Acta de Conformidad (firma digital)', brief: 'CONFORMIDAD_ENTREGA', momento: 'Al entregar' }
+        };
+        const ENT_DOC_DESC = {
+            BRIEF_VIDEO: 'Objetivos, mensajes, voceros y guion', ONBOARDING: 'Historia, público, diferencial y objetivos', BRANDBOOK: 'Identidad, paleta, tipografías y usos',
+            INVESTIGACION: 'Mapa de competidores y oportunidades', AUDITORIA: 'Diagnóstico y victorias rápidas', ESTRATEGIA: 'Objetivos, pilares, formatos y parrilla',
+            BUYER_PERSONA: 'Perfil de audiencia, dolores y objeciones', RODAJE: 'Shotlist, horarios y logística', KICKOFF: 'Cuentas, accesos y acuerdos',
+            REPORTE: 'Publicaciones, métricas vs. mes anterior y propuesta'
+        };
+        entSel.formsEdit = ''; entSel.docsEdit = '';
+        function entToggleEdit(tipo, expId) {
+            const k = tipo === 'forms' ? 'formsEdit' : 'docsEdit';
+            entSel[k] = entSel[k] === expId ? '' : expId;
+            renderEntregasStudio();
+        }
+        function entFormsDelExp(exp) {
+            const svc = ENT_CATALOGO[exp.servicio];
+            const ocultos = exp.formsOcultos || [];
+            const base = (svc ? svc.formularios : []).filter(f => ocultos.indexOf(f.tipo) === -1);
+            const extra = (exp.formsExtra || []).filter(t => ENT_FORMS_ALL[t] && ocultos.indexOf(t) === -1 && !base.some(f => f.tipo === t))
+                .map(t => Object.assign({}, ENT_FORMS_ALL[t], { extra: true }));
+            return base.concat(extra);
+        }
+        function entFormAgregar(expId, tipo) {
+            const exp = entGet(expId); if (!exp || !ENT_FORMS_ALL[tipo]) return;
+            exp.formsOcultos = (exp.formsOcultos || []).filter(t => t !== tipo);
+            const svc = ENT_CATALOGO[exp.servicio];
+            if (!svc.formularios.some(f => f.tipo === tipo)) {
+                exp.formsExtra = exp.formsExtra || [];
+                if (exp.formsExtra.indexOf(tipo) === -1) exp.formsExtra.push(tipo);
+            }
+            // Cuestionario nuevo -> su entregable principal pasa al Paso 2
+            let docTxt = '';
+            const meta = BRIEF_META_MAP[ENT_FORMS_ALL[tipo].brief];
+            if (meta && meta.mainDoc && !entDocsDelExp(exp).some(d => d.doc === meta.mainDoc)) {
+                exp.docsOcultos = (exp.docsOcultos || []).filter(d => d !== meta.mainDoc);
+                if (!entDocsDelExp(exp).some(d => d.doc === meta.mainDoc)) {
+                    exp.docsExtra = exp.docsExtra || [];
+                    if (exp.docsExtra.indexOf(meta.mainDoc) === -1) exp.docsExtra.push(meta.mainDoc);
+                }
+                docTxt = ' · se sumó "' + (ENT_DOC_NOMBRES[meta.mainDoc] || meta.mainDoc) + '" al Paso 2';
+            }
+            entGuardar(exp, true);
+            renderEntregasStudio();
+            toast(ENT_FORMS_ALL[tipo].label + ' agregado al expediente' + docTxt);
+        }
+        function entFormQuitar(expId, tipo) {
+            const exp = entGet(expId); if (!exp) return;
+            const f = entFormsDelExp(exp).find(x => x.tipo === tipo);
+            showConfirm(`¿Quitar "${f ? f.label : tipo}" de este expediente? Las respuestas que el cliente ya envió no se borran.`, () => {
+                exp.formsExtra = (exp.formsExtra || []).filter(t => t !== tipo);
+                if (ENT_CATALOGO[exp.servicio].formularios.some(x => x.tipo === tipo)) {
+                    exp.formsOcultos = exp.formsOcultos || [];
+                    if (exp.formsOcultos.indexOf(tipo) === -1) exp.formsOcultos.push(tipo);
+                }
+                entGuardar(exp, true);
+                renderEntregasStudio();
+            });
+        }
+        function entFormsPickerHtml(exp) {
+            if (entSel.formsEdit !== exp.id) return '';
+            const actuales = entFormsDelExp(exp).map(f => f.tipo);
+            const libres = Object.values(ENT_FORMS_ALL).filter(f => actuales.indexOf(f.tipo) === -1);
+            return `<div class="mt-3 p-3 rounded-2xl bg-[#F4F6FE] border border-blue-200">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 mb-2">Agregar cuestionario a este expediente</p>
+                ${libres.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2">${libres.map(f => {
+                    const meta = BRIEF_META_MAP[f.brief];
+                    return `<button type="button" onclick="entFormAgregar('${exp.id}','${f.tipo}')" class="text-left p-2.5 rounded-xl bg-white hover:bg-blue-50 border border-blue-100 transition-colors">
+                        <span class="block text-[11.5px] font-bold text-stone-900">+ ${entEsc(f.label)}</span>
+                        <span class="block text-[10px] text-stone-500">${entEsc(f.momento)}${meta && meta.mainDoc ? ' · genera ' + entEsc(ENT_DOC_NOMBRES[meta.mainDoc] || '') : ''}</span>
+                    </button>`;
+                }).join('')}</div>` : '<p class="text-[11px] text-stone-500">Ya tiene todos los cuestionarios disponibles.</p>'}
+                <p class="text-[10px] text-stone-500 mt-2">Solo cambia este expediente: el plan sigue igual para los demás clientes. Al cerrar el mes, el nuevo ciclo mantiene tus cambios.</p>
+            </div>`;
+        }
+        function entDocAgregar(expId, doc) {
+            const exp = entGet(expId); if (!exp) return;
+            exp.docsOcultos = (exp.docsOcultos || []).filter(d => d !== doc);
+            if (!entDocsDelExp(exp).some(d => d.doc === doc)) {
+                exp.docsExtra = exp.docsExtra || [];
+                if (exp.docsExtra.indexOf(doc) === -1) exp.docsExtra.push(doc);
+            }
+            entGuardar(exp, true);
+            renderEntregasStudio();
+            toast((ENT_DOC_NOMBRES[doc] || doc) + ' agregado a los entregables');
+        }
+        function entDocQuitar(expId, doc) {
+            const exp = entGet(expId); if (!exp) return;
+            showConfirm(`¿Quitar "${ENT_DOC_NOMBRES[doc] || doc}" de los entregables de este expediente?`, () => {
+                exp.docsExtra = (exp.docsExtra || []).filter(d => d !== doc);
+                if ((ENT_DOCS[exp.servicio] || []).some(d => d.doc === doc)) {
+                    exp.docsOcultos = exp.docsOcultos || [];
+                    if (exp.docsOcultos.indexOf(doc) === -1) exp.docsOcultos.push(doc);
+                }
+                entGuardar(exp, true);
+                renderEntregasStudio();
+            });
+        }
+        function entDocsPickerHtml(exp) {
+            if (entSel.docsEdit !== exp.id) return '';
+            const actuales = entDocsDelExp(exp).map(d => d.doc);
+            const libres = Object.keys(ENT_DOC_NOMBRES).filter(d => actuales.indexOf(d) === -1);
+            return `<div class="mt-3 p-3 rounded-2xl bg-[#F4F6FE] border border-blue-200">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 mb-2">Agregar entregable a este expediente</p>
+                ${libres.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2">${libres.map(d => `<button type="button" onclick="entDocAgregar('${exp.id}','${d}')" class="text-left p-2.5 rounded-xl bg-white hover:bg-blue-50 border border-blue-100 transition-colors">
+                    <span class="block text-[11.5px] font-bold text-stone-900">+ ${entEsc(ENT_DOC_NOMBRES[d])}</span>
+                    <span class="block text-[10px] text-stone-500">${entEsc(ENT_DOC_DESC[d] || '')}</span>
+                </button>`).join('')}</div>` : '<p class="text-[11px] text-stone-500">Ya tiene todas las plantillas disponibles.</p>'}
+            </div>`;
+        }
+
         // ---------- Redirecciones: Docs, Brand Kit y Reporte ahora viven en Entregas ----------
         const _entSwitchOrig = switchStudioView;
         switchStudioView = function (view) {
@@ -7335,7 +7469,13 @@
                 entWsAbrir('bk', entSel.expId);
                 return;
             }
-            if (view === 'documentos' || view === 'reporte') view = 'entregas';
+            if (view === 'reporte') view = 'entregas';
+            if (view === 'documentos') {
+                document.getElementById('doc-etapa-1-wrap')?.classList.remove('hidden');
+                const g = document.getElementById('grid-envio-cuestionarios'); const b = document.getElementById('btn-toggle-envio-q');
+                if (g && b) { g.classList.remove('hidden'); b.innerText = 'Ocultar catálogo ▲'; }
+                if (entSel.cliente && !document.getElementById('hub-crm-select')?.value) { const h = document.getElementById('hub-crm-select'); if (h) { h.value = entSel.cliente; } }
+            }
             if (view === 'entregas' && entWs.modo) {
                 entWs.modo = '';
                 document.getElementById('ent-ws')?.classList.add('hidden');
