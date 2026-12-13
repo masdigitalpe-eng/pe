@@ -11,7 +11,9 @@
     <link id="pwa-apple-icon" rel="apple-touch-icon" href="">
     <link id="pwa-favicon" rel="icon" type="image/png" href="">
     <link id="pwa-manifest" rel="manifest" href="">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -22,7 +24,7 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        sans: ['Montserrat', 'Arial', 'sans-serif'],
                         display: ['Montserrat', 'sans-serif']
                     },
                     colors: {
@@ -46,7 +48,7 @@
     <style>
         /* --- BASE Y TIPOGRAFÍA (MANUAL DE MARCA MAS DIGITAL) --- */
         body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-family: 'Montserrat', Arial, sans-serif; /* Tipografía oficial Manual de Marca MAS Digital */
             background-color: #F4F6FE;
             color: #0F172A;
             overflow: hidden;
@@ -263,6 +265,14 @@
             border-bottom: 2px solid #F97316;
         }
 
+        /* --- AJUSTES DE MARCA MAS DIGITAL --- */
+        input, select, textarea, button { font-family: 'Montserrat', Arial, sans-serif; }
+        h1, h2, h3, h4 { letter-spacing: -0.015em; }
+        .modern-table thead th { font-weight: 800; letter-spacing: 0.08em; }
+        .ui-input { font-weight: 500; }
+        .ui-input:focus { border-color: #8B5CF6; box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.14); }
+        #modal-contenido h3 { font-weight: 900; }
+
         /* Forzar impresión de colores en PDF */
         @media print {
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -275,7 +285,7 @@
 
     <script>
         // URL DEL BACKEND DE GOOGLE APPS SCRIPT
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbw0-6mFHVVKzD_Z-yzaA46haLZE4R6q8XiIVn_NVDZIPfnzYCMZSlOSmxTxqKpzjzyltA/exec";
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbyAOhvY_Nuh0QB5btux0X0t4jmUDP_yY9nMjHr24DK7aZQQapL2HgHsN5txy3car8RXFg/exec";
     </script>
 
     <!-- LOADER GLOBAL -->
@@ -1883,14 +1893,17 @@
 
     <!-- MODAL PROYECTOS DE CONTENIDO -->
     <div id="modal-contenido" class="fixed inset-0 bg-slate-900/55 backdrop-blur-[2px] z-[300] hidden items-center justify-center p-4">
-        <div class="bg-white p-6 md:p-7 rounded-2xl w-full max-w-md shadow-2xl modal-enter border border-slate-200 relative max-h-[90vh] overflow-y-auto">
-            <h3 class="font-bold text-lg text-slate-900">Proyecto de Contenido</h3>
-            <p class="text-xs text-slate-500 mt-0.5 mb-5 pb-4 border-b border-slate-100">Registra servicios de branding, redes sociales o diseño.</p>
+        <div class="bg-white p-6 md:p-7 rounded-3xl w-full max-w-2xl shadow-2xl modal-enter border border-slate-200 relative max-h-[92vh] overflow-y-auto">
+            <div class="absolute top-0 left-0 right-0 h-1.5 grad-mas-line rounded-t-3xl"></div>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#8B5CF6]">Content Studio · MAS Tech</span>
+            <h3 class="font-display font-black text-xl text-slate-900 mt-0.5">Proyecto del Cliente</h3>
+            <p class="text-xs text-slate-500 mt-0.5 mb-5 pb-4 border-b border-slate-100">Elige el servicio y el plan contratado: el total, el adelanto y el saldo se calculan solos.</p>
             <input type="hidden" id="mcon-id">
             <div class="space-y-4 mb-6">
                 <div><label class="block text-xs font-semibold text-slate-600 mb-1.5">Empresa / Cliente</label>
                     <select id="mcon-cliente" class="ui-input font-medium"></select>
                 </div>
+                <div id="mcon-catalogo"></div>
                 <div><label class="block text-xs font-semibold text-slate-600 mb-1.5">Servicio Contratado</label>
                     <select id="mcon-servicio" class="ui-input font-medium"></select>
                 </div>
@@ -1910,6 +1923,7 @@
                     <input type="number" id="mcon-adelanto" class="ui-input font-bold text-emerald-800" placeholder="Ej. 150.00 (se registrará directo en Caja)">
                     <p class="text-[11px] text-emerald-700/80 mt-1">Si el cliente ya dejó un adelanto, se guardará automáticamente como Ingreso en Flujo de Caja.</p>
                 </div>
+                <div id="mcon-resumen"></div>
                 <div id="con-status-container" class="hidden pt-3 border-t border-slate-100">
                      <label class="block text-xs font-semibold text-slate-600 mb-1.5">Estado del Proyecto</label>
                      <select id="mcon-estado" class="ui-input font-semibold cursor-pointer">
@@ -4063,6 +4077,7 @@
                     <td class="text-center">
                         <div class="flex items-center justify-center gap-1">
                             ${wspUrl ? `<a href="${wspUrl}" target="_blank" title="WhatsApp" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-full text-[10px] font-bold transition-colors">WSP</a>` : ''}
+                            <button onclick="abrirModalContenidoCliente('${c.id}')" title="Asignar servicio y calcular pago" class="px-2.5 py-1 grad-mas text-white rounded-full text-[10px] font-bold shadow-xs hover:opacity-90 transition-opacity">+ Servicio</button>
                             <button onclick="abrirModalCRM('${c.id}')" title="Editar" class="text-slate-500 hover:text-blue-600 hover:bg-blue-50 p-1.5 rounded-lg transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>
                             <button onclick="eliminarCRM('${c.id}')" title="Eliminar" class="text-slate-400 hover:text-rose-600 hover:bg-rose-50 p-1.5 rounded-lg transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
                         </div>
@@ -4140,6 +4155,9 @@
                     cerrarModal('modal-crm');
                     toast(res.message || "Cliente guardado");
                     cargarDataGlobal();
+                    if (!cliente.id && savedId) {
+                        setTimeout(() => showConfirm(`${cliente.empresa} ya está en el CRM. ¿Le asignamos ahora el servicio contratado para calcular su pago?`, () => abrirModalContenidoCliente(savedId, cliente.empresa)), 900);
+                    }
                 } else {
                     toggleLoader(false);
                     toast(res.message || "Error al guardar cliente", true);
@@ -4593,28 +4611,28 @@
                     titulo: '👋 Primer contacto cálido',
                     sub: 'Presentación y apertura de conversación',
                     cls: 'bg-blue-50 text-[#2563EB] border-blue-200 hover:bg-blue-100/70',
-                    build: (nom, emp) => `¡Hola *${nom}*! 👋😊 Qué gusto saludarte. Te escribe *Michael* del equipo de *MAS Digital* 🚀.\n\nEstuvimos revisando el proyecto de *${emp}* y nos encantaría ayudarte a potenciar su presencia digital y automatizar sus procesos 💻✨.\n\n¿Tienes 5 minutitos hoy o mañana para conversar por aquí o por una breve llamada? 🙌`
+                    build: (nom, emp) => `¡Hola *${nom}*! 👋 Te escribe *Michael* del equipo de *MAS Digital*.\n\nEstuvimos revisando *${emp}* y nos encantaría ayudarte a potenciar su presencia digital y ordenar sus procesos.\n\n¿Tienes 5 minutos hoy o mañana para conversar por aquí o en una breve llamada?`
                 },
                 {
                     id: 'diagnostico_rapido',
                     titulo: '🎯 Preguntar objetivo clave',
                     sub: 'Detectar si busca sistema o contenido',
                     cls: 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100/70',
-                    build: (nom, emp) => `¡Hola *${nom}*! 😊👋 Para prepararte una idea exacta para *${emp}*, cuéntame un poquito:\n\n1️⃣ ¿Qué te gustaría priorizar ahora: un *sistema de gestión* o *contenido/redes sociales*? 🚀\n2️⃣ ¿Para cuándo te gustaría tenerlo funcionando?\n\nCon eso te armo una propuesta clara y sin compromiso 💡✨`
+                    build: (nom, emp) => `¡Hola *${nom}*! 👋 Para prepararte una propuesta exacta para *${emp}*, cuéntame dos cosas:\n\n1. ¿Qué quieres priorizar ahora: un *sistema de gestión* o *contenido y redes sociales*?\n2. ¿Para cuándo te gustaría tenerlo funcionando?\n\nCon eso te armo una propuesta clara y sin compromiso. 💡`
                 },
                 {
                     id: 'agendar_meet',
                     titulo: '📅 Invitar a demo / Meet',
                     sub: 'Proponer reunión corta de 15 min',
                     cls: 'bg-cyan-50 text-cyan-800 border-cyan-200 hover:bg-cyan-100/70',
-                    build: (nom, emp) => `¡Hola *${nom}*! 🙌✨ ¿Cómo estás? Me encantaría mostrarte en vivo cómo funcionaría la solución digital para *${emp}* en una reunión súper rápida de *15 minutos por Google Meet* 💻🎥.\n\n¿Te queda mejor hoy por la tarde o mañana por la mañana? 😊📅`
+                    build: (nom, emp) => `¡Hola *${nom}*! Me encantaría mostrarte en vivo cómo funcionaría la solución para *${emp}* en una reunión de *15 minutos por Google Meet*. 💻\n\n¿Te queda mejor hoy por la tarde o mañana por la mañana?`
                 },
                 {
                     id: 'seguimiento_contacto',
                     titulo: '⏳ Seguimiento amigable',
                     sub: 'Retomar charla si no respondió',
                     cls: 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100',
-                    build: (nom, emp) => `¡Hola *${nom}*! 😊👋 Paso por aquí rapidito para saber si pudiste revisar mi mensaje anterior sobre *${emp}*.\n\nCualquier duda o consulta, escríbeme con toda confianza por este medio 🙌🚀`
+                    build: (nom, emp) => `¡Hola *${nom}*! 👋 Paso por aquí para saber si pudiste revisar mi mensaje anterior sobre *${emp}*.\n\nCualquier duda, escríbeme con toda confianza por este medio.`
                 }
             ],
             PROPUESTA: [
@@ -4623,28 +4641,28 @@
                     titulo: '📄 Confirmar envío de cotización',
                     sub: 'Acompañar PDF enviado',
                     cls: 'bg-purple-50 text-[#8B5CF6] border-purple-200 hover:bg-purple-100/70',
-                    build: (nom, emp) => `¡Hola *${nom}*! 😊✨ Te comparto la *Cotización Oficial* preparada especialmente para *${emp}* 📄🚀.\n\nAhí detallamos los alcances, tiempos de implementación e inversión. Revísala con calma y cuéntame qué te parece 🙌💬`
+                    build: (nom, emp) => `¡Hola *${nom}*! Te comparto la *Cotización Oficial* preparada para *${emp}*. 📄\n\nAhí detallamos alcances, tiempos e inversión. Revísala con calma y cuéntame qué te parece.\n\n*Equipo MAS Digital*\n_Siempre dar el extra._`
                 },
                 {
                     id: 'consulta_dudas_prop',
                     titulo: '💬 Consultar dudas de propuesta',
                     sub: 'Seguimiento a los 2 días de enviar',
                     cls: 'bg-blue-50 text-[#2563EB] border-blue-200 hover:bg-blue-100/70',
-                    build: (nom, emp) => `¡Hola *${nom}*! 👋😊 ¿Pudiste revisar la propuesta que te enviamos para *${emp}*?\n\nSi deseas que ajustemos algún módulo, plan o forma de pago para que se adapte mejor a tu presupuesto, lo vemos juntos sin problema 💡🤝`
+                    build: (nom, emp) => `¡Hola *${nom}*! ¿Pudiste revisar la propuesta para *${emp}*?\n\nSi quieres que ajustemos algún plan, módulo o forma de pago para que se adapte mejor a tu presupuesto, lo vemos juntos sin problema. 🤝`
                 },
                 {
                     id: 'beneficio_cierre',
                     titulo: '🚀 Impulso de cierre / arranque',
                     sub: 'Ofrecer inicio rápido esta semana',
                     cls: 'bg-pink-50 text-pink-700 border-pink-200 hover:bg-pink-100/70',
-                    build: (nom, emp) => `¡Hola *${nom}*! 🌟 Tenemos cupo disponible esta semana para arrancar con la implementación de *${emp}* y dejarlo operativo lo antes posible ⚡🚀.\n\nSi confirmamos hoy, priorizamos tu configuración inicial. ¿Lo activamos? 😊🙌`
+                    build: (nom, emp) => `¡Hola *${nom}*! Tenemos cupo disponible esta semana para arrancar con *${emp}* y dejarlo operativo lo antes posible. 🚀\n\nSi confirmamos hoy, priorizamos tu configuración inicial. ¿Lo activamos?`
                 },
                 {
                     id: 'llamada_cierre',
                     titulo: '📞 Llamada breve para definir',
                     sub: 'Resolver objeciones en 5 min',
                     cls: 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100/70',
-                    build: (nom, emp) => `¡Hola *${nom}*! 😊👋 ¿Te parece si hacemos una llamadita de 5 minutos hoy para resolver cualquier consulta sobre la propuesta de *${emp}* y dejar todo claro? 📞✨`
+                    build: (nom, emp) => `¡Hola *${nom}*! ¿Te parece si hacemos una llamada de 5 minutos hoy para resolver cualquier consulta sobre la propuesta de *${emp}*? 📞`
                 }
             ],
             ACTIVO: [
@@ -4653,28 +4671,28 @@
                     titulo: '🎉 Bienvenida y arranque',
                     sub: 'Inicio oficial de servicio/sistema',
                     cls: 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100/70',
-                    build: (nom, emp) => `¡Hola *${nom}*! 🎉🚀 ¡Bienvenido oficialmente a la familia *MAS Digital*!\n\nYa estamos trabajando en todo lo necesario para *${emp}* 💻✨. Por este canal estaremos coordinando avances, entregas y soporte directo. ¡Vamos con todo! 🙌💪`
+                    build: (nom, emp) => `¡Hola *${nom}*! 🎉 Te damos la bienvenida oficial a *MAS Digital*.\n\nYa estamos trabajando en todo lo necesario para *${emp}*. Por este canal coordinaremos avances, entregas y soporte directo.\n\n*Equipo MAS Digital*\n_Siempre dar el extra._`
                 },
                 {
                     id: 'check_satisfaccion',
                     titulo: '⭐ Seguimiento de satisfacción',
                     sub: 'Verificar que todo marche al 100%',
                     cls: 'bg-blue-50 text-[#2563EB] border-blue-200 hover:bg-blue-100/70',
-                    build: (nom, emp) => `¡Hola *${nom}*! 😊👋 ¿Cómo va todo con *${emp}*?\n\nQueremos asegurarnos de que el sistema/servicio esté funcionando excelente para ustedes ⭐. Si necesitas alguna capacitación adicional o ajuste, avísanos al toque 🙌✨`
+                    build: (nom, emp) => `¡Hola *${nom}*! 👋 ¿Cómo va todo con *${emp}*?\n\nQueremos asegurarnos de que el servicio esté funcionando excelente. Si necesitas una capacitación o algún ajuste, avísanos y lo vemos.`
                 },
                 {
                     id: 'recordatorio_renovacion',
                     titulo: '💳 Recordatorio amable de pago',
                     sub: 'Antes del vencimiento de cuota',
                     cls: 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100/70',
-                    build: (nom, emp) => `¡Hola *${nom}*! 😊✨ Te saludamos de *MAS Digital* para recordarte amigablemente que ya se acerca la fecha de renovación del servicio de *${emp}* 📅💳.\n\nCuando realices el abono nos compartes el comprobante por aquí para dejar tu licencia renovada al instante 🙌✅`
+                    build: (nom, emp) => `¡Hola *${nom}*! Te saludamos de *MAS Digital* para recordarte que se acerca la fecha de renovación del servicio de *${emp}*. 📅\n\nCuando realices el abono, compártenos el comprobante por aquí y dejamos todo renovado al instante.\n\n*Equipo MAS Digital*\n_Siempre dar el extra._`
                 },
                 {
                     id: 'pedir_referido_extra',
                     titulo: '🚀 Ofrecer mejora / módulo extra',
                     sub: 'Upsell o recomendación',
                     cls: 'bg-purple-50 text-[#8B5CF6] border-purple-200 hover:bg-purple-100/70',
-                    build: (nom, emp) => `¡Hola *${nom}*! 🌟 Qué gusto ver cómo sigue creciendo *${emp}* 🚀.\n\nTenemos nuevas herramientas y campañas que pueden ayudarte a atraer aún más clientes este mes 📈✨. ¿Te gustaría que te cuente cómo aplicarlas? 😊`
+                    build: (nom, emp) => `¡Hola *${nom}*! Qué gusto ver cómo sigue creciendo *${emp}*. 📈\n\nTenemos nuevas herramientas y campañas que pueden ayudarte a atraer más clientes este mes. ¿Te cuento cómo aplicarlas?`
                 }
             ],
             SOLO_INFO: [
@@ -4683,21 +4701,21 @@
                     titulo: '💡 Retomar consulta anterior',
                     sub: 'Volver a conectar sin presión',
                     cls: 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100/70',
-                    build: (nom, emp) => `¡Hola *${nom}*! 👋😊 Hace un tiempo nos escribiste pidiendo información para *${emp}* y queríamos saludarte.\n\n¿Sigues evaluando implementar una solución digital o mejorar tus redes sociales este mes? Cuéntame en qué etapa te encuentras 🙌✨`
+                    build: (nom, emp) => `¡Hola *${nom}*! 👋 Hace un tiempo nos pediste información para *${emp}* y queríamos saludarte.\n\n¿Sigues evaluando implementar una solución digital o mejorar tus redes este mes? Cuéntame en qué etapa estás.`
                 },
                 {
                     id: 'caso_exito_info',
                     titulo: '📊 Compartir caso de éxito',
                     sub: 'Despertar interés con resultados',
                     cls: 'bg-blue-50 text-[#2563EB] border-blue-200 hover:bg-blue-100/70',
-                    build: (nom, emp) => `¡Hola *${nom}*! 😊🚀 Te comparto algo que te puede interesar para *${emp}*: acabamos de implementar un sistema/campaña en un negocio similar y lograron ordenar su atención y aumentar sus consultas por WhatsApp 📈✨.\n\n¿Te gustaría ver cómo funcionaría en tu caso? 👀💬`
+                    build: (nom, emp) => `¡Hola *${nom}*! Te comparto algo que puede interesarle a *${emp}*: implementamos un sistema y una campaña en un negocio similar y lograron ordenar su atención y aumentar sus consultas por WhatsApp. 📈\n\n¿Te gustaría ver cómo funcionaría en tu caso?`
                 },
                 {
                     id: 'promo_reactivacion',
                     titulo: '🎁 Beneficio especial de inicio',
                     sub: 'Incentivo para dar el primer paso',
                     cls: 'bg-pink-50 text-pink-700 border-pink-200 hover:bg-pink-100/70',
-                    build: (nom, emp) => `¡Hola *${nom}*! 🎁✨ En *MAS Digital* abrimos una promoción especial de implementación para nuevos clientes.\n\nMe acordé de *${emp}* y quería avisarte antes de cerrar los cupos del mes 😊. ¿Te paso los detalles? 🚀`
+                    build: (nom, emp) => `¡Hola *${nom}*! 🎁 En *MAS Digital* abrimos una promoción especial de implementación para nuevos clientes.\n\nMe acordé de *${emp}* y quería avisarte antes de cerrar los cupos del mes. ¿Te paso los detalles?`
                 }
             ],
             FINALIZADO: [
@@ -4706,21 +4724,21 @@
                     titulo: '🤝 Agradecimiento y cierre cordial',
                     sub: 'Mantener buena relación post-contrato',
                     cls: 'bg-slate-100 text-slate-800 border-slate-200 hover:bg-slate-200/70',
-                    build: (nom, emp) => `¡Hola *${nom}*! 🤝😊 Queremos agradecerte nuevamente por haber confiado en *MAS Digital* durante el proyecto de *${emp}*.\n\nHa sido un gusto trabajar contigo y tu equipo. Recuerda que aquí seguimos a tu disposición para cualquier proyecto futuro 🙌✨`
+                    build: (nom, emp) => `¡Hola *${nom}*! 🤝 Gracias nuevamente por confiar en *MAS Digital* para el proyecto de *${emp}*.\n\nHa sido un gusto trabajar contigo y tu equipo. Aquí seguimos a tu disposición para cualquier proyecto futuro.\n\n*Equipo MAS Digital*\n_Siempre dar el extra._`
                 },
                 {
                     id: 'reactivar_servicio',
                     titulo: '🔄 Propuesta de reactivación',
                     sub: 'Volver a trabajar juntos',
                     cls: 'bg-blue-50 text-[#2563EB] border-blue-200 hover:bg-blue-100/70',
-                    build: (nom, emp) => `¡Hola *${nom}*! 👋😊 ¿Cómo ha estado todo por *${emp}*?\n\nQueríamos comentarte que hemos lanzado nuevas mejoras y planes flexibles en *MAS Digital* 🚀. Si en algún momento desean retomar el servicio o lanzar una nueva campaña, encantados de apoyarlos 🙌💡`
+                    build: (nom, emp) => `¡Hola *${nom}*! 👋 ¿Cómo ha estado todo por *${emp}*?\n\nLanzamos nuevas mejoras y planes flexibles en *MAS Digital*. Si en algún momento desean retomar el servicio o lanzar una campaña, encantados de apoyarlos.`
                 },
                 {
                     id: 'solicitar_resena',
                     titulo: '⭐ Solicitar recomendación / reseña',
                     sub: 'Capitalizar experiencia previa',
                     cls: 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100/70',
-                    build: (nom, emp) => `¡Hola *${nom}*! 😊🌟 Espero que estés muy bien. Como ya trabajamos juntos en *${emp}*, nos ayudaría muchísimo contar con una breve opinión tuya sobre nuestro trabajo para seguir creciendo como agencia 🙏✨.\n\n¡Un abrazo grande de todo el equipo de *MAS Digital*! 🙌`
+                    build: (nom, emp) => `¡Hola *${nom}*! Como ya trabajamos juntos en *${emp}*, nos ayudaría muchísimo una breve opinión tuya sobre nuestro trabajo. ⭐\n\n¡Un abrazo de todo el equipo de *MAS Digital*!`
                 }
             ]
         };
@@ -4782,7 +4800,7 @@
                 const pct = total > 0 ? Math.min(100, Math.round((pagado / total) * 100)) : 100;
 
                 const wspSaldo = (cli && cli.celular && saldo > 0)
-                    ? buildWhatsAppUrl(cli.celular, `¡Hola ${cli.responsable || cli.empresa}! 😊 Te saludamos de *MAS Digital*. Te compartimos el resumen de tu proyecto *${c.servicio}*:\n💰 Total: S/ ${total.toFixed(2)}\n✅ Adelanto/Pagado: S/ ${pagado.toFixed(2)}\n📌 Saldo pendiente: S/ ${saldo.toFixed(2)}\n\n¡Cualquier consulta estamos a un mensaje! 🙌`)
+                    ? buildWhatsAppUrl(cli.celular, `¡Hola ${cli.responsable || cli.empresa}! 👋 Te saludamos de *MAS Digital*. Este es el estado de pago de tu proyecto *${c.servicio}*:\n\n*Total:* S/ ${total.toFixed(2)}\n*Pagado:* S/ ${pagado.toFixed(2)}\n*Saldo pendiente:* S/ ${saldo.toFixed(2)}\n\nCuando realices el abono, envíanos el comprobante por aquí. ¡Gracias por tu confianza!\n\n*Equipo MAS Digital*\n_Siempre dar el extra._`)
                     : '';
 
                 grid.innerHTML += `
@@ -4938,6 +4956,7 @@
                 body: JSON.stringify({ accion: 'guardarContenido', payload: { usuario: currentSession.user.usuario, token: currentSession.token, contenido } })
             }).then(r => r.json()).then(res => {
                 if (res.success) {
+                    if (!contenido.id && res.id && typeof mconPostGuardado === 'function') mconPostGuardado(res.id, contenido, adelantoInicial);
                     if (adelantoInicial > 0 && res.id) {
                         const cli = globalCRM.find(x => String(x.id) === String(contenido.idCliente));
                         return fetch(URL_BACKEND, {
@@ -6279,5 +6298,305 @@
             } catch (e) {}
         }
     </script>
+    <!-- =====================================================
+         CATÁLOGO DE SERVICIOS MAS DIGITAL (Content Studio + MAS Tech)
+         Al registrar un proyecto: servicio → plan → cálculo de total, adelanto y saldo.
+         Crea automáticamente el expediente de entrega en Content Studio.
+         ===================================================== -->
+    <script>
+        const MAS_CATALOGO = {
+            studio: {
+                label: 'Content Studio', sub: 'Redes, branding y audiovisual', grad: 'grad-sunset', color: '#E11D48',
+                servicios: {
+                    creacion_rrss: { nombre: 'Creación de Redes Sociales', cobro: 'unico', planes: {
+                        esencial: { nombre: 'Pack Redes Esencial', precio: 100, dias: 2, plazoTxt: '48 horas hábiles' },
+                        ecosistema: { nombre: 'Pack Ecosistema Total + Google', precio: 120, dias: 3, plazoTxt: '72 horas hábiles' },
+                        identidad: { nombre: 'Pack Lanzamiento + Identidad', precio: 130, dias: 5, plazoTxt: '5 días hábiles' } } },
+                    gestion_rrss: { nombre: 'Gestión de Redes Sociales', cobro: 'mensual', planes: {
+                        emprendedor: { nombre: 'Plan Emprendedor (12 contenidos)', precio: 300, dias: 30, plazoTxt: 'Ciclo mensual' },
+                        crecimiento: { nombre: 'Plan Crecimiento (20 contenidos)', precio: 500, dias: 30, plazoTxt: 'Ciclo mensual' },
+                        corporativo: { nombre: 'Plan Corporativo Full', precio: 850, dias: 30, plazoTxt: 'Ciclo mensual' } } },
+                    branding: { nombre: 'Branding & Diseño', cobro: 'unico', planes: {
+                        logo: { nombre: 'Logo Esencial', precio: 250, dias: 5, plazoTxt: '5 días hábiles', extra: 'Manual Básico' },
+                        identidad: { nombre: 'Identidad Corporativa', precio: 550, dias: 10, plazoTxt: '10 días hábiles', extra: 'Manual Intermedio' },
+                        marca360: { nombre: 'Marca 360', precio: 990, dias: 15, plazoTxt: '15 días hábiles', extra: 'Manual Completo' } } },
+                    audiovisual: { nombre: 'Audiovisual & Medios', cobro: 'unico', planes: {
+                        starter: { nombre: 'Pack Reels Starter', precio: 350, dias: 5, plazoTxt: '5 días hábiles' },
+                        pro: { nombre: 'Pack Contenido Pro', precio: 650, dias: 7, plazoTxt: '7 días hábiles' },
+                        corporativa: { nombre: 'Producción Corporativa', precio: 1200, dias: 10, plazoTxt: '10 días hábiles' } } }
+                }
+            },
+            tech: {
+                label: 'MAS Tech', sub: 'Webs, sistemas y software', grad: 'grad-cyber', color: '#2563EB',
+                servicios: {
+                    desarrollo_web: { nombre: 'Desarrollo Web & Sistemas', cobro: 'unico', cotiza: true, planes: {
+                        landing: { nombre: 'Landing Page', precio: 0, dias: 7, plazoTxt: '7 días hábiles (referencial)' },
+                        corporativa: { nombre: 'Web Corporativa', precio: 0, dias: 15, plazoTxt: '15 días hábiles (referencial)' },
+                        tienda: { nombre: 'Tienda Virtual / Catálogo', precio: 0, dias: 20, plazoTxt: '20 días hábiles (referencial)' },
+                        sistema: { nombre: 'Sistema a Medida', precio: 0, dias: 30, plazoTxt: '30 días hábiles (referencial)' } } }
+                }
+            }
+        };
+        const MCON_ICONOS = {
+            creacion_rrss: '<path d="M7 8h10M7 12h6M5 4h14a2 2 0 012 2v9a2 2 0 01-2 2h-6l-4 3v-3H5a2 2 0 01-2-2V6a2 2 0 012-2z"/>',
+            gestion_rrss: '<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/>',
+            branding: '<path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/>',
+            audiovisual: '<path d="M4 7a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2zM16 10l5-3v10l-5-3"/>',
+            desarrollo_web: '<path d="M8 9l-3 3 3 3m8-6l3 3-3 3M13 6l-2 12"/>',
+            saas: '<path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2zM8 20h8M12 16v4"/>'
+        };
+        const mconSel = { linea: 'studio', svc: '', plan: '' };
+
+        function mconEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+        function mconSoles(n) { return 'S/ ' + (Number(n) || 0).toFixed(2); }
+        function mconYmd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+        function mconParse(ymd) { const p = String(ymd || '').split('-').map(Number); return (p.length === 3 && !p.some(isNaN)) ? new Date(p[0], p[1] - 1, p[2]) : new Date(); }
+        function mconSumarHabiles(ymd, n) { const d = mconParse(ymd); let c = 0; while (c < n) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) c++; } return mconYmd(d); }
+        function mconSumarDias(ymd, n) { const d = mconParse(ymd); d.setDate(d.getDate() + n); return mconYmd(d); }
+        function mconSumarMes(ymd) { const d = mconParse(ymd); d.setMonth(d.getMonth() + 1); return mconYmd(d); }
+
+        // Sistemas SaaS del catálogo de productos (hoja del Sheet) como servicios Tech mensuales
+        function mconServiciosLinea(linea) {
+            const base = Object.assign({}, MAS_CATALOGO[linea].servicios);
+            if (linea === 'tech') {
+                (globalProductos || []).forEach(p => {
+                    let planes = [];
+                    try { planes = JSON.parse(p.planes || '[]'); } catch (e) {}
+                    if (!planes.length) return;
+                    const pls = {};
+                    planes.forEach((pl, i) => { pls['p' + i] = { nombre: pl.nombre, precio: Number(pl.pMes) || 0, setup: Number(pl.setup) || 0, dias: 30, plazoTxt: 'Suscripción mensual' }; });
+                    base['saas_' + p.id] = { nombre: p.titulo || 'Sistema SaaS', cobro: 'mensual', saas: true, planes: pls };
+                });
+            }
+            return base;
+        }
+        function mconSvcActual() { return mconSel.svc ? mconServiciosLinea(mconSel.linea)[mconSel.svc] : null; }
+        function mconPlanActual() { const s = mconSvcActual(); return s && mconSel.plan ? s.planes[mconSel.plan] : null; }
+
+        function mconRenderCatalogo() {
+            const box = document.getElementById('mcon-catalogo');
+            if (!box) return;
+            const lineaCfg = MAS_CATALOGO[mconSel.linea];
+            const servicios = mconServiciosLinea(mconSel.linea);
+            const tabs = Object.keys(MAS_CATALOGO).map(k => {
+                const L = MAS_CATALOGO[k]; const act = mconSel.linea === k;
+                return `<button type="button" onclick="mconElegirLinea('${k}')" class="flex-1 px-3 py-2.5 rounded-xl text-left transition-all ${act ? 'bg-[#0F172A] text-white shadow-sm' : 'text-slate-600 hover:bg-white'}"><span class="block text-[12px] font-extrabold leading-tight">${L.label}</span><span class="block text-[10px] ${act ? 'text-slate-300' : 'text-slate-400'} font-semibold">${L.sub}</span></button>`;
+            }).join('');
+            const svcCards = Object.keys(servicios).map(k => {
+                const s = servicios[k]; const act = mconSel.svc === k;
+                const precios = Object.values(s.planes).map(p => p.precio).filter(n => n > 0);
+                const desde = s.cotiza ? 'Según cotización' : (precios.length ? `Desde S/ ${Math.min(...precios)}${s.cobro === 'mensual' ? '/mes' : ''}` : '');
+                const ico = MCON_ICONOS[k] || MCON_ICONOS.saas;
+                return `<button type="button" onclick="mconElegirSvc('${k}')" class="text-left p-3 rounded-2xl border-2 transition-all ${act ? 'bg-white shadow-md' : 'bg-white/70 border-slate-200 hover:border-slate-300'}" style="${act ? 'border-color:' + lineaCfg.color : ''}">
+                    <span class="w-8 h-8 rounded-xl ${lineaCfg.grad} text-white flex items-center justify-center mb-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${ico}</svg></span>
+                    <span class="block font-display font-extrabold text-[12.5px] text-slate-900 leading-tight">${mconEsc(s.nombre)}</span>
+                    <span class="block text-[10px] text-slate-500 font-semibold mt-0.5">${desde}${s.cobro === 'mensual' ? ' · mensual' : ' · pago único'}</span>
+                </button>`;
+            }).join('');
+            let planCards = '';
+            const svc = mconSvcActual();
+            if (svc) {
+                planCards = `<p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mt-3.5 mb-2">2 · Plan contratado</p><div class="grid grid-cols-1 sm:grid-cols-3 gap-2">` + Object.keys(svc.planes).map(pk => {
+                    const p = svc.planes[pk]; const act = mconSel.plan === pk;
+                    const precio = p.precio > 0 ? `S/ ${p.precio}<span class="text-[10px] font-bold opacity-60">${svc.cobro === 'mensual' ? ' /mes' : ''}</span>` : '<span class="text-[13px]">A cotizar</span>';
+                    return `<button type="button" onclick="mconElegirPlan('${pk}')" class="text-left p-3 rounded-2xl border-2 transition-all ${act ? 'bg-[#0F172A] border-[#0F172A] text-white' : 'bg-white border-slate-200 hover:border-slate-300 text-slate-900'}">
+                        <span class="block font-display font-extrabold text-[12px] leading-tight">${mconEsc(p.nombre)}</span>
+                        <span class="block font-display text-lg font-black mt-1" style="color:${act ? '#FDBA74' : lineaCfg.color};">${precio}</span>
+                        <span class="block text-[10px] ${act ? 'text-slate-300' : 'text-slate-500'} font-semibold">${mconEsc(p.plazoTxt)}${p.setup ? ' · Setup S/ ' + p.setup : ''}${p.extra ? ' · ' + mconEsc(p.extra) : ''}</span>
+                    </button>`;
+                }).join('') + '</div>';
+            }
+            box.innerHTML = `
+                <div class="rounded-2xl border border-slate-200 bg-[#F4F6FE] p-3.5">
+                    <div class="flex items-center justify-between mb-2"><p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">1 · Servicio contratado</p>${mconSel.svc ? '<button type="button" onclick="mconLimpiar()" class="text-[10px] font-bold text-slate-400 hover:text-rose-600">Quitar selección</button>' : ''}</div>
+                    <div class="flex gap-1.5 p-1 bg-slate-200/60 rounded-2xl mb-3">${tabs}</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${svcCards}</div>
+                    ${planCards}
+                </div>`;
+        }
+
+        function mconElegirLinea(k) { mconSel.linea = k; mconSel.svc = ''; mconSel.plan = ''; mconRenderCatalogo(); mconRenderResumen(); }
+        function mconElegirSvc(k) { mconSel.svc = k; mconSel.plan = ''; mconRenderCatalogo(); mconRenderResumen(); }
+        function mconLimpiar() { mconSel.svc = ''; mconSel.plan = ''; mconRenderCatalogo(); mconRenderResumen(); }
+        function mconElegirPlan(pk) {
+            mconSel.plan = pk;
+            const svc = mconSvcActual(); const p = mconPlanActual();
+            const nombreSvc = (mconSel.linea === 'tech' ? 'MAS Tech · ' : '') + svc.nombre;
+            const selServ = document.getElementById('mcon-servicio');
+            if (selServ) {
+                if (!Array.from(selServ.options).some(o => o.value === nombreSvc)) selServ.insertAdjacentHTML('afterbegin', `<option value="${mconEsc(nombreSvc)}">${mconEsc(nombreSvc)}</option>`);
+                selServ.value = nombreSvc;
+            }
+            document.getElementById('mcon-detalle').value = p.nombre + (p.extra ? ' · ' + p.extra : '');
+            const total = (p.precio || 0) + (p.setup || 0);
+            document.getElementById('mcon-monto').value = total > 0 ? total : '';
+            const inicio = document.getElementById('mcon-inicio').value || mconYmd(new Date());
+            document.getElementById('mcon-prox').value = svc.cobro === 'mensual' ? mconSumarMes(inicio) : '';
+            const ad = document.getElementById('mcon-adelanto');
+            if (ad && total > 0) ad.value = svc.cobro === 'mensual' ? total.toFixed(2) : (total / 2).toFixed(2);
+            if (ad && total <= 0) ad.value = '';
+            if (ad) ad.dataset.auto = '1';
+            mconRenderCatalogo(); mconRenderResumen();
+            if (total <= 0) setTimeout(() => document.getElementById('mcon-monto')?.focus(), 60);
+        }
+        function mconPctAdelanto(pct) {
+            const total = parseFloat(document.getElementById('mcon-monto').value) || 0;
+            const ad = document.getElementById('mcon-adelanto');
+            if (ad) ad.value = total > 0 ? (total * pct / 100).toFixed(2) : '';
+            mconRenderResumen();
+        }
+
+        function mconRenderResumen() {
+            const box = document.getElementById('mcon-resumen');
+            if (!box) return;
+            const esNuevo = !document.getElementById('mcon-id').value;
+            const total = parseFloat(document.getElementById('mcon-monto').value) || 0;
+            const adelanto = esNuevo ? (parseFloat(document.getElementById('mcon-adelanto')?.value) || 0) : 0;
+            if (!esNuevo || total <= 0) { box.innerHTML = ''; return; }
+            const saldo = Math.max(0, total - adelanto);
+            const svc = mconSvcActual(); const p = mconPlanActual();
+            const mensual = svc && svc.cobro === 'mensual';
+            const inicio = document.getElementById('mcon-inicio').value;
+            const entrega = (svc && p && inicio) ? (mensual ? mconSumarDias(inicio, 29) : mconSumarHabiles(inicio, p.dias)) : '';
+            const pct = total > 0 ? Math.min(100, Math.round(adelanto / total * 100)) : 0;
+            box.innerHTML = `
+                <div class="rounded-2xl overflow-hidden border border-slate-200">
+                    <div class="h-1 w-full grad-mas-line"></div>
+                    <div class="p-4 bg-white">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">3 · Lo que el cliente debe pagar</p>
+                            <div class="flex gap-1">${[[50, '50%'], [100, '100%'], [0, 'Sin adelanto']].map(([v, t]) => `<button type="button" onclick="mconPctAdelanto(${v})" class="px-2 py-1 rounded-full text-[10px] font-bold border ${pct === v ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'}">${t}</button>`).join('')}</div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="rounded-xl bg-[#F4F6FE] p-3"><span class="block text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400">Total${mensual ? ' (1er mes)' : ''}</span><strong class="font-display text-[17px] font-black text-slate-900">${mconSoles(total)}</strong></div>
+                            <div class="rounded-xl bg-emerald-50 p-3"><span class="block text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-700/70">Adelanto</span><strong class="font-display text-[17px] font-black text-emerald-700">${mconSoles(adelanto)}</strong></div>
+                            <div class="rounded-xl ${saldo > 0 ? 'bg-rose-50' : 'bg-emerald-50'} p-3"><span class="block text-[9.5px] font-extrabold uppercase tracking-wider ${saldo > 0 ? 'text-rose-700/70' : 'text-emerald-700/70'}">Saldo pendiente</span><strong class="font-display text-[17px] font-black ${saldo > 0 ? 'text-rose-600' : 'text-emerald-700'}">${mconSoles(saldo)}</strong></div>
+                        </div>
+                        <p class="text-[10.5px] text-slate-500 mt-2.5 leading-relaxed">${mensual ? 'Servicio mensual: se cobra por adelantado al inicio de cada mes. Próximo cobro calculado automáticamente.' : 'Pago único: 50% para iniciar y 50% contra entrega.'}${entrega ? ` Entrega estimada: <strong class="text-slate-800">${formatearFechaBonita(entrega)}</strong>.` : ''}${svc && !svc.saas ? ' <span class="text-[#E11D48] font-bold">Se creará su expediente en Content Studio.</span>' : ''}</p>
+                    </div>
+                </div>`;
+        }
+
+        // Después de guardar en el Sheet: crea el expediente en Content Studio y ofrece enviar el resumen por WhatsApp
+        function mconPostGuardado(idProyecto, contenido, adelanto) {
+            const svc = mconSvcActual(); const p = mconPlanActual();
+            const total = Number(contenido.monto) || 0;
+            const resumen = { idProyecto, contenido, adelanto: Number(adelanto) || 0, total, svc, plan: p };
+            if (svc && p && !svc.saas) {
+                const inicio = contenido.fechaInicio || mconYmd(new Date());
+                const entrega = {
+                    id: 'ENT-' + Date.now(),
+                    idCliente: contenido.idCliente,
+                    idProyecto: idProyecto,
+                    servicio: mconSel.svc,
+                    plan: mconSel.plan,
+                    inicio: inicio,
+                    entrega: svc.cobro === 'mensual' ? mconSumarDias(inicio, 29) : mconSumarHabiles(inicio, p.dias),
+                    estado: 'EN_CURSO',
+                    checks: {},
+                    notas: '',
+                    monto: total,
+                    adelanto: Number(adelanto) || 0,
+                    origen: 'admin',
+                    creado: new Date().toISOString(),
+                    actualizado: new Date().toISOString(),
+                    creadoPor: currentSession && currentSession.user ? currentSession.user.usuario : ''
+                };
+                fetch(URL_BACKEND, {
+                    method: 'POST',
+                    body: JSON.stringify({ accion: 'guardarEntregaStudio', payload: { usuario: currentSession.user.usuario, token: currentSession.token, entrega } })
+                }).then(r => r.json()).then(res => {
+                    if (res && res.success) toast('Expediente creado en Content Studio');
+                    else toast('Proyecto guardado. Falta actualizar el Apps Script para crear el expediente en Studio', true);
+                }).catch(() => {});
+            }
+            setTimeout(() => mconMostrarExito(resumen), 700);
+        }
+
+        function mconMensajeContratacion(r) {
+            const cli = globalCRM.find(x => String(x.id) === String(r.contenido.idCliente));
+            const nombre = cli ? (cli.responsable || cli.empresa) : '';
+            const mensual = r.svc && r.svc.cobro === 'mensual';
+            const saldo = Math.max(0, r.total - r.adelanto);
+            let msg = `¡Hola${nombre ? ' ' + nombre : ''}! 👋\nTe damos la bienvenida a *MAS Digital*. Este es el resumen de tu contratación:\n\n`;
+            msg += `*Servicio:* ${r.contenido.servicio}\n*Plan:* ${r.contenido.detalle || '-'}\n`;
+            msg += `*Inversión${mensual ? ' mensual' : ' total'}:* ${mconSoles(r.total)}\n`;
+            if (r.adelanto > 0) msg += `*${mensual ? 'Pago del mes' : 'Adelanto para iniciar'}:* ${mconSoles(r.adelanto)}\n`;
+            if (saldo > 0) msg += `*Saldo pendiente:* ${mconSoles(saldo)}${mensual ? '' : ' (contra entrega)'}\n`;
+            if (mensual && r.contenido.proximoPago) msg += `*Próximo cobro:* ${formatearFechaBonita(r.contenido.proximoPago)}\n`;
+            msg += `\nEn breve te enviamos tus formularios para empezar a trabajar. 🚀\n\n*Equipo MAS Digital*\n_Siempre dar el extra._`;
+            return { msg, cli };
+        }
+
+        function mconMostrarExito(r) {
+            const { msg, cli } = mconMensajeContratacion(r);
+            window.__mconUltimoMsg = msg;
+            const saldo = Math.max(0, r.total - r.adelanto);
+            let ov = document.getElementById('mcon-exito');
+            if (!ov) {
+                ov = document.createElement('div');
+                ov.id = 'mcon-exito';
+                ov.className = 'fixed inset-0 bg-slate-900/55 backdrop-blur-[2px] z-[320] flex items-center justify-center p-4';
+                document.body.appendChild(ov);
+            }
+            ov.classList.remove('hidden'); ov.classList.add('flex');
+            ov.innerHTML = `
+                <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden modal-enter">
+                    <div class="h-1.5 w-full grad-mas-line"></div>
+                    <div class="p-6">
+                        <div class="w-12 h-12 rounded-2xl grad-mas text-white flex items-center justify-center text-xl font-black mb-3">✓</div>
+                        <h3 class="font-display font-black text-xl text-slate-900">Proyecto registrado</h3>
+                        <p class="text-xs text-slate-500 mt-1">${mconEsc(cli ? cli.empresa : 'Cliente')} · ${mconEsc(r.contenido.servicio)} · ${mconEsc(r.contenido.detalle || '')}</p>
+                        <div class="grid grid-cols-3 gap-2 mt-4 text-center">
+                            <div class="rounded-xl bg-[#F4F6FE] p-2.5"><span class="block text-[9px] font-extrabold uppercase text-slate-400">Total</span><strong class="text-sm font-black text-slate-900">${mconSoles(r.total)}</strong></div>
+                            <div class="rounded-xl bg-emerald-50 p-2.5"><span class="block text-[9px] font-extrabold uppercase text-emerald-700/70">Adelanto</span><strong class="text-sm font-black text-emerald-700">${mconSoles(r.adelanto)}</strong></div>
+                            <div class="rounded-xl ${saldo > 0 ? 'bg-rose-50' : 'bg-emerald-50'} p-2.5"><span class="block text-[9px] font-extrabold uppercase ${saldo > 0 ? 'text-rose-700/70' : 'text-emerald-700/70'}">Saldo</span><strong class="text-sm font-black ${saldo > 0 ? 'text-rose-600' : 'text-emerald-700'}">${mconSoles(saldo)}</strong></div>
+                        </div>
+                        <pre class="mt-4 p-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-[11px] text-slate-700 whitespace-pre-wrap font-sans max-h-48 overflow-y-auto">${mconEsc(msg)}</pre>
+                        <div class="flex flex-col sm:flex-row gap-2 mt-4">
+                            ${cli && cli.celular ? `<a href="${buildWhatsAppUrl(cli.celular, msg)}" target="_blank" class="flex-1 text-center px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-full text-xs">Enviar por WhatsApp</a>` : ''}
+                            <button type="button" onclick="copiarTextoSeguro(window.__mconUltimoMsg, 'Resumen copiado')" class="flex-1 px-4 py-2.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold rounded-full text-xs">Copiar mensaje</button>
+                            <button type="button" onclick="document.getElementById('mcon-exito').classList.add('hidden'); document.getElementById('mcon-exito').classList.remove('flex');" class="px-4 py-2.5 bg-[#0F172A] text-white font-bold rounded-full text-xs">Listo</button>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        // Abrir el modal de proyecto ya con el cliente elegido (desde el CRM)
+        function abrirModalContenidoCliente(idCliente, empresa) {
+            abrirModalContenido();
+            const sel = document.getElementById('mcon-cliente');
+            if (sel && idCliente) {
+                if (!Array.from(sel.options).some(o => String(o.value) === String(idCliente))) sel.insertAdjacentHTML('beforeend', `<option value="${mconEsc(idCliente)}">${mconEsc(empresa || 'Nuevo cliente')}</option>`);
+                sel.value = idCliente;
+            }
+        }
+
+        // Envuelve el modal original sin cambiar su lógica: agrega el catálogo y el resumen de pago
+        (function () {
+            const abrirOriginal = abrirModalContenido;
+            abrirModalContenido = function (id) {
+                mconSel.linea = 'studio'; mconSel.svc = ''; mconSel.plan = '';
+                abrirOriginal(id);
+                const cat = document.getElementById('mcon-catalogo');
+                if (cat) cat.classList.toggle('hidden', !!id);
+                mconRenderCatalogo();
+                mconRenderResumen();
+            };
+            ['mcon-monto', 'mcon-adelanto', 'mcon-inicio'].forEach(idEl => {
+                const el = document.getElementById(idEl);
+                if (el) el.addEventListener('input', () => {
+                    if (idEl === 'mcon-inicio') { const s = mconSvcActual(); if (s && s.cobro === 'mensual' && el.value) document.getElementById('mcon-prox').value = mconSumarMes(el.value); }
+                    if (idEl === 'mcon-monto') {
+                        const s = mconSvcActual(); const ad = document.getElementById('mcon-adelanto'); const t = parseFloat(el.value) || 0;
+                        if (s && ad && t > 0 && (ad.value === '' || ad.dataset.auto === '1')) { ad.value = (s.cobro === 'mensual' ? t : t / 2).toFixed(2); ad.dataset.auto = '1'; }
+                    }
+                    if (idEl === 'mcon-adelanto') el.dataset.auto = '';
+                    mconRenderResumen();
+                });
+            });
+        })();
+    </script>
+
 </body>
 </html>
