@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="MAS Studio">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
@@ -18,7 +18,7 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        sans: ['Montserrat', 'Arial', 'sans-serif'],
                         display: ['Montserrat', 'sans-serif']
                     },
                     colors: {
@@ -39,7 +39,7 @@
     <style>
         /* --- IDENTIDAD VISUAL CONTENT STUDIO (SUNSET) --- */
         body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-family: 'Montserrat', Arial, sans-serif; /* Tipografía oficial Manual de Marca v5 */
             background-color: #FAF8F6;
             color: #18181B;
             overflow: hidden;
@@ -247,7 +247,7 @@
 
     <script>
         // Backend sincronizado con Panel Administrador MAS Digital
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbw0-6mFHVVKzD_Z-yzaA46haLZE4R6q8XiIVn_NVDZIPfnzYCMZSlOSmxTxqKpzjzyltA/exec";
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbyAOhvY_Nuh0QB5btux0X0t4jmUDP_yY9nMjHr24DK7aZQQapL2HgHsN5txy3car8RXFg/exec";
     </script>
 
     <!-- LOADER GLOBAL -->
@@ -387,6 +387,10 @@
                 </button>
 
                 <p class="text-[10px] font-bold uppercase tracking-widest mb-1.5 px-3 mt-5 text-stone-400">Creatividad & Clientes</p>
+                <button onclick="switchStudioView('entregas')" id="snav-entregas" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all">
+                    <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                    Entregas & Checklist
+                </button>
                 <button onclick="switchStudioView('clientes')" id="snav-clientes" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all">
                     <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                     Segmentación Clientes
@@ -395,15 +399,15 @@
                     <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
                     Lab de Ideas & Guiones
                 </button>
-                <button onclick="switchStudioView('brandkit')" id="snav-brandkit" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all">
+                <button onclick="switchStudioView('brandkit')" id="snav-brandkit" style="display:none" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all">
                     <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
                     Brand Kit Clientes
                 </button>
-                <button onclick="switchStudioView('documentos')" id="snav-documentos" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all">
+                <button onclick="switchStudioView('documentos')" id="snav-documentos" style="display:none" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all">
                     <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                     Docs & Brand Book
                 </button>
-                <button onclick="switchStudioView('reporte')" id="snav-reporte" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all">
+                <button onclick="switchStudioView('reporte')" id="snav-reporte" style="display:none" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all">
                     <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
                     Reporte Mensual PDF
                 </button>
@@ -477,7 +481,7 @@
                             <div class="flex flex-wrap gap-2 shrink-0">
                                 <button onclick="abrirModalActividad(null, 'PUBLICACION')" class="px-4 py-2.5 bg-white text-rose-600 font-extrabold text-xs rounded-xl shadow-xs hover:bg-orange-50 transition-colors">+ Nueva Pieza</button>
                                 <button onclick="abrirModalActividad(null, 'GRABACION')" class="px-4 py-2.5 bg-stone-950/25 hover:bg-stone-950/35 text-white border border-white/30 font-bold text-xs rounded-xl transition-colors">🎬 Agendar Rodaje</button>
-                                <button onclick="switchStudioView('documentos')" class="px-4 py-2.5 bg-stone-950/25 hover:bg-stone-950/35 text-white border border-white/30 font-bold text-xs rounded-xl transition-colors">Enviar Brief</button>
+                                <button onclick="switchStudioView('entregas')" class="px-4 py-2.5 bg-stone-950/25 hover:bg-stone-950/35 text-white border border-white/30 font-bold text-xs rounded-xl transition-colors">Enviar Brief</button>
                             </div>
                         </div>
                     </div>
@@ -940,6 +944,9 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- ==================== VISTA 11: ENTREGAS & CHECKLIST POR SERVICIO (se genera con renderEntregasStudio) ==================== -->
+                <div id="sview-entregas" class="hidden max-w-[1440px] mx-auto space-y-4"></div>
 
                 <!-- ==================== VISTA 9: REPORTE MENSUAL PDF (AMPLIADO NIVEL AGENCIA) ==================== -->
                 <div id="sview-reporte" class="hidden max-w-7xl mx-auto">
@@ -2175,6 +2182,7 @@
                 return;
             }
             const cfg = getThemeConfig(themeKey);
+            if (!logoBase64) generarLogoCorporativoCanvas();
             const topBars = Array.from(sheetEl.querySelectorAll('[data-pdf-topbar]'));
             const footers = Array.from(sheetEl.querySelectorAll('[data-pdf-footer]'));
             const prevMinH = sheetEl.style.minHeight;
@@ -2204,11 +2212,12 @@
                         const footY = pageH - 11.5;
                         pdf.setFillColor(15, 23, 42);
                         pdf.rect(0, footY, pageW, 11.5, 'F');
+                        try { if (logoBase64) pdf.addImage(logoBase64, 'PNG', 12, footY + 2.3, 12.6, 6.75); } catch (_) {}
                         pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8.5); pdf.setTextColor(255, 255, 255);
-                        pdf.text('MAS Digital Perú', 14, footY + 7.2);
+                        pdf.text('MAS Digital Perú', 27, footY + 7.2);
                         pdf.setFont('helvetica', 'normal'); pdf.setTextColor(148, 163, 184);
-                        pdf.text('·  bit.ly/masdigitalpe', 42, footY + 7.2);
-                        pdf.text(String(midFooter).slice(0, 44), pageW / 2, footY + 7.2, { align: 'center' });
+                        pdf.text('·  bit.ly/masdigitalpe', 54, footY + 7.2);
+                        pdf.text(String(midFooter).slice(0, 36), pageW / 2 + 12, footY + 7.2, { align: 'center' });
                         pdf.setFont('helvetica', 'bold'); pdf.setTextColor(255, 255, 255);
                         pdf.text(`+51 929 389 268   |   ${String(i).padStart(2,'0')}/${String(totalPages).padStart(2,'0')}`, pageW - 14, footY + 7.2, { align: 'right' });
                     }
@@ -2284,8 +2293,9 @@
         }
 
         function switchStudioView(view) {
-            const views = ['resumen', 'horarios', 'calendario', 'parrilla', 'grabaciones', 'clientes', 'creativo', 'brandkit', 'documentos', 'reporte'];
+            const views = ['resumen', 'horarios', 'calendario', 'parrilla', 'grabaciones', 'clientes', 'creativo', 'brandkit', 'documentos', 'reporte', 'entregas'];
             const titles = {
+                entregas: 'Entregas & Checklist por Servicio',
                 resumen: 'Resumen Studio',
                 horarios: 'Horarios Semanales & Bloques',
                 calendario: 'Calendario Visual Editorial',
@@ -2320,6 +2330,7 @@
             else if (view === 'creativo') renderIdeasCreativas();
             else if (view === 'documentos') { generarLogoCorporativoCanvas(); renderExpedienteClienteDocs(); renderDocEstrategico(); }
             else if (view === 'reporte') { generarLogoCorporativoCanvas(); renderVistaPreviaReporte(); }
+            else if (view === 'entregas') { generarLogoCorporativoCanvas(); renderEntregasStudio(); }
         }
 
         function aplicarEnfoqueClienteGlobal() {
@@ -2373,6 +2384,7 @@
 
                 globalCRM = Array.isArray(res.crm) ? res.crm : [];
                 globalContenido = Array.isArray(res.contenido) ? res.contenido : [];
+                window.globalFinanzasStudio = (res.finanzas && Array.isArray(res.finanzas.transacciones)) ? res.finanzas.transacciones : [];
                 globalCronograma = Array.isArray(res.cronograma) ? res.cronograma : [];
                 globalBrandKits = Array.isArray(res.brandkits) ? res.brandkits : [];
                 globalBriefs = Array.isArray(res.briefs) ? res.briefs : [];
@@ -2400,6 +2412,7 @@
                 renderDocEstrategico();
                 renderVistaPreviaReporte();
                 actualizarResumenHubCliente();
+                cargarEntregasStudio();
             })
             .catch(() => {
                 toggleLoader(false);
@@ -2495,7 +2508,7 @@
 
             const boxAten = document.getElementById('st-res-atencion');
             if (boxAten) {
-                const alertas = [];
+                const alertas = (typeof alertasEntregasResumen_ === 'function') ? alertasEntregasResumen_() : [];
                 if (briefsPend > 0) {
                     alertas.push(`<div onclick="abrirModalBriefsRecibidos()" class="cursor-pointer flex items-center justify-between p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-xs"><span class="font-bold text-blue-900">${briefsPend} respuesta${briefsPend === 1 ? '' : 's'} de cuestionario sin revisar</span><span class="text-[10px] font-extrabold text-blue-700">Ver →</span></div>`);
                 }
@@ -5138,16 +5151,16 @@
             const marcaTxt = c ? c.empresa : ((document.getElementById('doc-marca')?.value || 'tu marca').trim());
 
             const plantillas = {
-                identidad: `${EM.hola} ¡Hola${saludo ? ' ' + saludo : ''}! ${EM.sonrisa}${EM.brillo} Qué alegría iniciar el proyecto de *${marcaTxt}* con *MAS Digital*.\n\nTe comparto nuestro *Cuestionario Interactivo de Identidad Visual* para conocer a fondo tu marca:\n${EM.link} ${url}\n\n${EM.lista} *Cómo completarlo:*\n${EM.flecha} 1. Ingresa al enlace desde tu celular o computadora.\n${EM.flecha} 2. Avanza paso a paso con tus propias palabras (se guarda tu avance automáticamente).\n${EM.flecha} 3. Si alguna pregunta no la tienes clara, escribe "no lo tengo claro" y lo vemos juntos.\n${EM.flecha} 4. Al hacer clic en *Enviar*, se descargará automáticamente tu resumen en PDF.\n\n¡Quedo atento para revisar tus respuestas juntos! ${EM.cohete}${EM.manos}`,
-                video: `${EM.hola} ¡Hola${saludo ? ' ' + saludo : ''}! ${EM.sonrisa}${EM.claqueta} Para planificar los videos, guiones y estrategia de comunicación de *${marcaTxt}* en *MAS Digital*, te comparto nuestro *Cuestionario de Contenido y Video*:\n${EM.link} ${url}\n\n${EM.lista} *Pasos para llenarlo (toma 10 min):*\n${EM.flecha} 1. Abre el enlace desde tu celular o PC.\n${EM.flecha} 2. Completa los 6 pasos rápidos (objetivos, servicios prioritarios, voceros y horarios de grabación).\n${EM.flecha} 3. Dale clic en *Enviar* y automáticamente recibirás tu copia estructurada en PDF.\n\n¡Con esto armamos tus primeros guiones y cronograma! ${EM.cohete}`,
-                redes: `${EM.hola} ¡Hola${saludo ? ' ' + saludo : ''}! ${EM.sonrisa}${EM.celular} Para organizar la estrategia y el cronograma mensual de redes sociales de *${marcaTxt}* en *MAS Digital*, te envío nuestro *Cuestionario de Gestión de Redes*:\n${EM.link} ${url}\n\n${EM.lista} *Pasos rápidos (8 min):*\n${EM.flecha} 1. Ingresa al enlace.\n${EM.flecha} 2. Completa los 4 pasos (redes activas, objetivos del mes, servicios prioritarios y tono de marca).\n${EM.flecha} 3. Haz clic en *Enviar* y se descargará automáticamente tu copia en PDF.\n\n¡Con esto armamos tu parrilla mensual! ${EM.cohete}`,
-                foto: `${EM.hola} ¡Hola${saludo ? ' ' + saludo : ''}! ${EM.sonrisa}${EM.camara} Para preparar la jornada de fotos y producción audiovisual de *${marcaTxt}* con *MAS Digital*, te paso nuestro *Cuestionario de Sesión Fotográfica / Producción*:\n${EM.link} ${url}\n\n${EM.lista} *Pasos (5 min):*\n${EM.flecha} 1. Entra al enlace.\n${EM.flecha} 2. Indícanos qué productos, personas o espacios no pueden faltar, el estilo que te gusta y la fecha ideal.\n${EM.flecha} 3. Envía el formulario y descarga tu copia en PDF.\n\n¡Así llegamos súper organizados al rodaje! ${EM.cohete}`,
-                ads: `${EM.hola} ¡Hola${saludo ? ' ' + saludo : ''}! ${EM.sonrisa}${EM.diana} Para estructurar y lanzar la campaña de anuncios de *${marcaTxt}* en *MAS Digital*, te comparto nuestro *Cuestionario de Pauta Publicitaria (Ads)*:\n${EM.link} ${url}\n\n${EM.lista} *Pasos rápidos (5 minutos):*\n${EM.flecha} 1. Ingresa al enlace.\n${EM.flecha} 2. Completa los 4 pasos sobre tu oferta principal, zona/público y presupuesto.\n${EM.flecha} 3. Dale clic en *Enviar* y se descargará automáticamente tu resumen en PDF.\n\n¡Con esto configuramos tu campaña enfocada en resultados! ${EM.cohete}`,
-                web: `${EM.hola} ¡Hola${saludo ? ' ' + saludo : ''}! ${EM.sonrisa}${EM.laptop} Para diseñar la página web / sistema digital de *${marcaTxt}* en *MAS Digital*, te comparto nuestro *Cuestionario Web y Sistema*:\n${EM.link} ${url}\n\n${EM.lista} *Pasos para completarlo (8 min):*\n${EM.flecha} 1. Entra al enlace.\n${EM.flecha} 2. Completa los 4 pasos (tipo de web, secciones, referencias y dominio).\n${EM.flecha} 3. Haz clic en *Enviar* para recibir tu copia en PDF automáticamente.\n\n¡Quedo atento para empezar a diseñar tu propuesta! ${EM.cohete}`,
-                kickoff: `${EM.hola} ¡Hola${saludo ? ' ' + saludo : ''}! ${EM.sonrisa}${EM.check} Para dejar todo configurado y arrancar con fuerza el trabajo de *${marcaTxt}* en *MAS Digital*, te envío el *Checklist Interactivo de Accesos y Kickoff*:\n${EM.link} ${url}\n\n${EM.lista} *Pasos rápidos (3 minutos):*\n${EM.flecha} 1. Ingresa al enlace.\n${EM.flecha} 2. Marca qué redes y accesos tienes listos (Facebook, Instagram, TikTok, WhatsApp Business, Google Maps y Drive).\n${EM.flecha} 3. Indícanos quién aprobará las piezas y qué días podemos grabar.\n${EM.flecha} 4. Envía el formulario y descarga tu copia en PDF.\n\n¡Avísame cualquier duda y lo dejamos listo hoy mismo! ${EM.cohete}${EM.manos}`,
-                onboarding: `${EM.hola} ¡Hola${saludo ? ' ' + saludo : ''}! ${EM.sonrisa}${EM.brillo} Para conocer rápido la esencia de *${marcaTxt}* y preparar tu propuesta en *MAS Digital*, te comparto nuestro *Cuestionario Exprés de Marca*:\n${EM.link} ${url}\n\n${EM.lista} *Pasos (solo 5 minutos):*\n${EM.flecha} 1. Entra al enlace.\n${EM.flecha} 2. Responde los 3 pasos cortos sobre tu historia, servicios estrella y metas.\n${EM.flecha} 3. Haz clic en *Enviar* para guardar tus respuestas y descargar tu PDF.\n\n¡Esto nos ayudará a darte propuestas muy acertadas! ${EM.cohete}`,
-                satisfaccion: `${EM.hola} ¡Hola${saludo ? ' ' + saludo : ''}! ${EM.sonrisa}${EM.estrella} En *MAS Digital* valoramos muchísimo tu opinión. ¿Nos regalas 2 minutos para contarnos cómo ha sido tu experiencia con *${marcaTxt}*?\n${EM.link} ${url}\n\nSolo califica del 1 al 5 y cuéntanos qué te gustó más o qué podemos mejorar. ¡Muchas gracias por confiar en nosotros! ${EM.manos}${EM.brillo}`,
-                aprobacion: `${EM.hola} ¡Hola${saludo ? ' ' + saludo : ''}! ${EM.sonrisa}${EM.fecha} Ya tenemos lista la propuesta del *Cronograma de Contenido* de *${marcaTxt}* en *MAS Digital*.\n\nRevísala aquí en tu portal privado:\n${EM.link} ${url}\n\n${EM.check} *Cómo aprobarlo:*\n${EM.flecha} 1. Ingresa al enlace y revisa cada fecha, tema y copy.\n${EM.flecha} 2. Dale clic en *Aprobar publicación* o escribe cualquier ajuste en el recuadro.\n${EM.flecha} 3. Tus respuestas nos llegan al instante para empezar producción.\n\n¡Quedo atento a tu visto bueno! ${EM.cohete}${EM.manos}`
+                identidad: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Qué alegría iniciar el proyecto de *${marcaTxt}* con *MAS Digital*.\n\nTe comparto nuestro *Cuestionario Interactivo de Identidad Visual* para conocer a fondo tu marca:\n${url}\n\n*Cómo completarlo:*\n1. Ingresa al enlace desde tu celular o computadora.\n2. Avanza paso a paso con tus propias palabras (se guarda tu avance automáticamente).\n3. Si alguna pregunta no la tienes clara, escribe "no lo tengo claro" y lo vemos juntos.\n4. Al hacer clic en *Enviar*, se descargará automáticamente tu resumen en PDF.\n\n¡Quedo atento para revisar tus respuestas juntos! ${EM.cohete}\n\n*Equipo MAS Digital*`,
+                video: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Para planificar los videos, guiones y estrategia de comunicación de *${marcaTxt}* en *MAS Digital*, te comparto nuestro *Cuestionario de Contenido y Video*:\n${url}\n\n*Pasos para llenarlo (toma 10 min):*\n1. Abre el enlace desde tu celular o PC.\n2. Completa los 6 pasos rápidos (objetivos, servicios prioritarios, voceros y horarios de grabación).\n3. Dale clic en *Enviar* y automáticamente recibirás tu copia estructurada en PDF.\n\n¡Con esto armamos tus primeros guiones y cronograma! ${EM.cohete}\n\n*Equipo MAS Digital*`,
+                redes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Para organizar la estrategia y el cronograma mensual de redes sociales de *${marcaTxt}* en *MAS Digital*, te envío nuestro *Cuestionario de Gestión de Redes*:\n${url}\n\n*Pasos rápidos (8 min):*\n1. Ingresa al enlace.\n2. Completa los 4 pasos (redes activas, objetivos del mes, servicios prioritarios y tono de marca).\n3. Haz clic en *Enviar* y se descargará automáticamente tu copia en PDF.\n\n¡Con esto armamos tu parrilla mensual! ${EM.cohete}\n\n*Equipo MAS Digital*`,
+                foto: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Para preparar la jornada de fotos y producción audiovisual de *${marcaTxt}* con *MAS Digital*, te paso nuestro *Cuestionario de Sesión Fotográfica / Producción*:\n${url}\n\n*Pasos (5 min):*\n1. Entra al enlace.\n2. Indícanos qué productos, personas o espacios no pueden faltar, el estilo que te gusta y la fecha ideal.\n3. Envía el formulario y descarga tu copia en PDF.\n\n¡Así llegamos súper organizados al rodaje! ${EM.cohete}\n\n*Equipo MAS Digital*`,
+                ads: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Para estructurar y lanzar la campaña de anuncios de *${marcaTxt}* en *MAS Digital*, te comparto nuestro *Cuestionario de Pauta Publicitaria (Ads)*:\n${url}\n\n*Pasos rápidos (5 minutos):*\n1. Ingresa al enlace.\n2. Completa los 4 pasos sobre tu oferta principal, zona/público y presupuesto.\n3. Dale clic en *Enviar* y se descargará automáticamente tu resumen en PDF.\n\n¡Con esto configuramos tu campaña enfocada en resultados! ${EM.cohete}\n\n*Equipo MAS Digital*`,
+                web: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Para diseñar la página web / sistema digital de *${marcaTxt}* en *MAS Digital*, te comparto nuestro *Cuestionario Web y Sistema*:\n${url}\n\n*Pasos para completarlo (8 min):*\n1. Entra al enlace.\n2. Completa los 4 pasos (tipo de web, secciones, referencias y dominio).\n3. Haz clic en *Enviar* para recibir tu copia en PDF automáticamente.\n\n¡Quedo atento para empezar a diseñar tu propuesta! ${EM.cohete}\n\n*Equipo MAS Digital*`,
+                kickoff: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Para dejar todo configurado y arrancar con fuerza el trabajo de *${marcaTxt}* en *MAS Digital*, te envío el *Checklist Interactivo de Accesos y Kickoff*:\n${url}\n\n*Pasos rápidos (3 minutos):*\n1. Ingresa al enlace.\n2. Marca qué redes y accesos tienes listos (Facebook, Instagram, TikTok, WhatsApp Business, Google Maps y Drive).\n3. Indícanos quién aprobará las piezas y qué días podemos grabar.\n4. Envía el formulario y descarga tu copia en PDF.\n\n¡Avísame cualquier duda y lo dejamos listo hoy mismo! ${EM.cohete}\n\n*Equipo MAS Digital*`,
+                onboarding: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Para conocer rápido la esencia de *${marcaTxt}* y preparar tu propuesta en *MAS Digital*, te comparto nuestro *Cuestionario Exprés de Marca*:\n${url}\n\n*Pasos (solo 5 minutos):*\n1. Entra al enlace.\n2. Responde los 3 pasos cortos sobre tu historia, servicios estrella y metas.\n3. Haz clic en *Enviar* para guardar tus respuestas y descargar tu PDF.\n\n¡Esto nos ayudará a darte propuestas muy acertadas! ${EM.cohete}\n\n*Equipo MAS Digital*`,
+                satisfaccion: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} En *MAS Digital* valoramos muchísimo tu opinión. ¿Nos regalas 2 minutos para contarnos cómo ha sido tu experiencia con *${marcaTxt}*?\n${url}\n\nSolo califica del 1 al 5 y cuéntanos qué te gustó más o qué podemos mejorar. ¡Muchas gracias por confiar en nosotros! ${EM.manos}\n\n*Equipo MAS Digital*`,
+                aprobacion: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Ya tenemos lista la propuesta del *Cronograma de Contenido* de *${marcaTxt}* en *MAS Digital*.\n\nRevísala aquí en tu portal privado:\n${url}\n\n*Cómo aprobarlo:*\n1. Ingresa al enlace y revisa cada fecha, tema y copy.\n2. Dale clic en *Aprobar publicación* o escribe cualquier ajuste en el recuadro.\n3. Tus respuestas nos llegan al instante para empezar producción.\n\n¡Quedo atento a tu visto bueno! ${EM.cohete}\n\n*Equipo MAS Digital*`
             };
 
             const msg = plantillas[tipo] || plantillas.video;
@@ -5455,7 +5468,7 @@
             renderSwatchesBrandKit();
             cerrarModal('modal-briefs-recibidos');
             switchStudioView('brandkit');
-            toast('Brand Kit actualizado con las respuestas del cliente. Haz clic en Guardar Brand Kit.');
+            toast('Ficha de marca llenada con las respuestas del cliente. Revisa y haz clic en Guardar ficha de marca.');
         }
 
         function cargarBriefEnBrandBook(idBrief) {
@@ -5641,5 +5654,1717 @@
             } catch (e) {}
         }
     </script>
+    <!-- =====================================================
+         MÓDULO ENTREGAS & CHECKLIST POR SERVICIO (Estándar Content Studio MAS Digital)
+         Cliente → Servicio → Plan → Qué necesitamos · Proceso · Entregables · Control de calidad · Reglas · PDFs
+         ===================================================== -->
+    <script>
+        const ENT_LS_KEY = 'mas_studio_entregas';
+        let globalEntregas = [];
+        let entSyncEstado = '';
+        const entSel = { cliente: '', expId: '', addOpen: false, addSvc: '', addPlan: '', addInicio: '' };
+        const entSaveTimers = {};
+
+        const ENT_REGLAS = {
+            unico: [
+                'Ningún trabajo inicia sin el brief / formulario completo y los insumos del cliente.',
+                'Pago: 50% para iniciar y 50% contra entrega.',
+                'El plazo de entrega corre desde que el cliente envía TODOS sus insumos (no desde el pago).',
+                'Solo se incluyen las rondas de cambios indicadas en el plan. Un cambio adicional se cotiza aparte.',
+                'Toda pieza se aprueba por escrito (WhatsApp o correo) antes de publicarse o cerrarse.',
+                'Las cuentas y archivos se crean y entregan a nombre del cliente: el cliente siempre es el dueño.',
+                'Al cerrar se entrega el Acta de Conformidad con el checklist de entrega.'
+            ],
+            mensual: [
+                'Pago por adelantado al inicio de cada mes de servicio.',
+                'La parrilla del mes se aprueba en máximo 48 horas; si se retrasa, se recorren las publicaciones.',
+                'Una ronda de cambios por pieza. Cambios extra o piezas adicionales se cotizan aparte.',
+                'Toda pieza se aprueba por escrito (WhatsApp, correo o portal de aprobación) antes de publicarse.',
+                'El saldo publicitario (Ads) lo paga el cliente directamente con su tarjeta.',
+                'Las cuentas siempre son propiedad del cliente; MAS Digital trabaja con acceso de socio/administrador.',
+                'Al cierre de cada mes se envía el reporte de resultados.'
+            ]
+        };
+
+        // Catálogo estándar (mismo contenido que la Guía de Servicios Content Studio)
+        // Formato de ítems: 'texto' (todos los planes) · ['texto', ['plan1','plan2']] · [{plan:'texto'}, null]
+        // Proceso: ['paso', fracciónDelPlazo, planes?]
+        const ENT_CATALOGO = {
+            creacion_rrss: {
+                nombre: 'Creación de Redes Sociales', color: '#E11D48', cobro: 'unico', icono: 'chat',
+                formularios: [
+                    { tipo: 'onboarding', label: 'Cuestionario Exprés de Marca', brief: 'CUESTIONARIO_RAPIDO', momento: 'Al iniciar' },
+                    { tipo: 'kickoff', label: 'Checklist de Accesos & Kickoff', brief: 'KICKOFF_ACCESOS', momento: 'Al iniciar' },
+                    { tipo: 'satisfaccion', label: 'Encuesta de Satisfacción', brief: 'SATISFACCION', momento: 'Al cerrar' }
+                ],
+                planes: {
+                    esencial: { nombre: 'Pack Redes Esencial', precio: 100, dias: 2, plazoTxt: '48 horas hábiles' },
+                    ecosistema: { nombre: 'Pack Ecosistema Total + Google', precio: 120, dias: 3, plazoTxt: '72 horas hábiles' },
+                    identidad: { nombre: 'Pack Lanzamiento + Identidad', precio: 130, dias: 5, plazoTxt: '5 días hábiles' }
+                },
+                necesita: [
+                    ['Logo en buena calidad (PNG o editable)', ['esencial', 'ecosistema']],
+                    ['Ideas para el logo: estilo, colores y 3 marcas de referencia', ['identidad']],
+                    'Nombre comercial, rubro y RUC (opcional)',
+                    'Correo y número de celular que serán dueños de las cuentas',
+                    'Dirección exacta, horario de atención y número de WhatsApp',
+                    '5 a 10 fotos del local, productos o equipo',
+                    ['Lista de productos o servicios con precios (catálogo de WhatsApp)', ['ecosistema', 'identidad']],
+                    ['5 preguntas frecuentes de sus clientes (respuestas automáticas)', ['ecosistema', 'identidad']],
+                    'Estar disponible para los códigos de verificación (SMS / correo)'
+                ],
+                proceso: [
+                    ['Brief y recepción de insumos completos', 0],
+                    ['Diseño de foto de perfil, portadas e íconos → aprobación del cliente', 0.35],
+                    ['Creación de cuentas con el correo del cliente y verificación', 0.55],
+                    ['Configuración: biografía, botones, horarios, catálogo y mensajes automáticos', 0.75],
+                    ['Alta de Google Maps y solicitud de verificación', 0.8, ['ecosistema', 'identidad']],
+                    ['Publicación del post de lanzamiento', 0.9, ['ecosistema', 'identidad']],
+                    ['Entrega: documento de accesos + capacitación + acta de conformidad', 1]
+                ],
+                entregables: [
+                    'Página de Facebook comercial creada y configurada',
+                    'Instagram profesional vinculado a Facebook',
+                    [{ esencial: 'Foto de perfil y 1 portada con su marca', ecosistema: 'Foto de perfil y portadas profesionales', identidad: 'Foto de perfil y portadas profesionales' }, null],
+                    'Biografía comercial con horario y ubicación',
+                    'Botón directo a WhatsApp en Facebook e Instagram',
+                    'Mensaje de bienvenida automático en Messenger e Instagram',
+                    ['Cuenta oficial de TikTok para empresa', ['ecosistema', 'identidad']],
+                    ['Perfil de Negocio en Google Maps con fotos y horarios', ['ecosistema', 'identidad']],
+                    ['WhatsApp Business con catálogo y mensaje de ausencia', ['ecosistema', 'identidad']],
+                    ['Respuestas automáticas a preguntas frecuentes', ['ecosistema', 'identidad']],
+                    ['4 íconos para historias destacadas', ['ecosistema', 'identidad']],
+                    [{ ecosistema: '1 post de lanzamiento publicado', identidad: '3 posts de lanzamiento publicados' }, ['ecosistema', 'identidad']],
+                    ['Meta Business Suite configurado', ['ecosistema', 'identidad']],
+                    ['Diseño o modernización del logotipo + paleta de colores', ['identidad']],
+                    ['Plantillas editables para posts e historias', ['identidad']],
+                    ['Capacitación de 1 hora para manejar sus cuentas', ['identidad']],
+                    'Documento con accesos y contraseñas de todas las cuentas'
+                ],
+                calidad: [
+                    'Facebook: nombre, categoría, foto, portada, biografía, horario, ubicación y botón WhatsApp revisados',
+                    'Instagram: cuenta profesional vinculada y enlace a WhatsApp funcionando',
+                    ['TikTok: cuenta de empresa con foto y biografía', ['ecosistema', 'identidad']],
+                    ['Google Maps: fotos, horario y verificación solicitada', ['ecosistema', 'identidad']],
+                    ['WhatsApp Business: perfil, catálogo, bienvenida y ausencia probados', ['ecosistema', 'identidad']],
+                    'Mensajes automáticos probados con un mensaje de prueba',
+                    ['Logo y paleta entregados en PNG, PDF y editable', ['identidad']],
+                    'El cliente es administrador principal de todas las cuentas',
+                    'El cliente cambió sus contraseñas tras recibir el documento de accesos',
+                    'Acta de conformidad confirmada por WhatsApp'
+                ],
+                noIncluye: ['Publicidad pagada (Ads)', 'Gestión mensual de contenido', 'Compra de seguidores', 'Recuperación de cuentas hackeadas', 'Verificación de Google (depende de Google)']
+            },
+
+            gestion_rrss: {
+                nombre: 'Gestión de Redes Sociales', color: '#EA580C', cobro: 'mensual', icono: 'chart',
+                formularios: [
+                    { tipo: 'redes', label: 'Brief Gestión de Redes', brief: 'GESTION_REDES', momento: 'Al iniciar' },
+                    { tipo: 'kickoff', label: 'Checklist de Accesos & Kickoff', brief: 'KICKOFF_ACCESOS', momento: 'Al iniciar' },
+                    { tipo: 'aprobacion', label: 'Portal de Aprobación de Parrilla', brief: '', momento: 'Cada mes' },
+                    { tipo: 'satisfaccion', label: 'Encuesta de Satisfacción', brief: 'SATISFACCION', momento: 'Trimestral' }
+                ],
+                planes: {
+                    emprendedor: { nombre: 'Plan Emprendedor (12 contenidos)', precio: 300, dias: 30, plazoTxt: 'Ciclo mensual' },
+                    crecimiento: { nombre: 'Plan Crecimiento (20 contenidos)', precio: 500, dias: 30, plazoTxt: 'Ciclo mensual' },
+                    corporativo: { nombre: 'Plan Corporativo Full', precio: 850, dias: 30, plazoTxt: 'Ciclo mensual' }
+                },
+                necesita: [
+                    'Acceso de socio/administrador en Meta Business Suite (Facebook e Instagram)',
+                    'Logo, colores y tipografía (o manual de marca)',
+                    'Productos o servicios a promocionar este mes, promociones y fechas clave',
+                    'Fotos y videos propios de apoyo cuando se pidan',
+                    'Persona de contacto que apruebe la parrilla en 48 horas',
+                    ['Saldo publicitario cargado en su tarjeta', ['crecimiento', 'corporativo']],
+                    ['Acceso a TikTok y Perfil de Google', ['corporativo']]
+                ],
+                proceso: [
+                    ['Planificación del mes: brief y parrilla con fechas, temas y formatos', 0.05],
+                    ['Aprobación de la parrilla por el cliente (máx. 48 h)', 0.12],
+                    ['Producción: diseños, edición de reels y redacción de textos', 0.3],
+                    ['Aprobación de piezas (1 ronda de cambios por pieza)', 0.4],
+                    ['Programación en Meta Business Suite y publicación', 0.45],
+                    ['Gestión de comentarios y anuncios', 0.7, ['crecimiento', 'corporativo']],
+                    ['Sesión de grabación presencial', 0.35, ['corporativo']],
+                    ['Cierre de mes: reporte de resultados y cobro del siguiente mes', 1]
+                ],
+                entregables: [
+                    [{ emprendedor: '12 contenidos publicados (3 por semana)', crecimiento: '20 contenidos publicados (5 por semana)', corporativo: '30 contenidos publicados (diario)' }, null],
+                    [{ emprendedor: '8 diseños o carruseles', crecimiento: '12 diseños o carruseles', corporativo: '15 diseños o carruseles' }, null],
+                    [{ emprendedor: '4 reels / TikToks editados', crecimiento: '8 reels / TikToks editados', corporativo: '15 reels / TikToks editados' }, null],
+                    'Historias de refuerzo para cada publicación',
+                    'Parrilla mensual aprobada por el cliente',
+                    'Textos persuasivos con llamado a WhatsApp',
+                    'Publicación programada en Facebook e Instagram',
+                    ['Portada actualizada por campaña', ['crecimiento', 'corporativo']],
+                    [{ crecimiento: 'Respuesta a comentarios en horario laboral', corporativo: 'Respuesta diaria a comentarios y mensajes' }, ['crecimiento', 'corporativo']],
+                    [{ crecimiento: '1 campaña en Meta Ads configurada', corporativo: 'Campañas en Meta Ads y TikTok Ads gestionadas' }, ['crecimiento', 'corporativo']],
+                    ['1 sesión de grabación presencial en Huancayo', ['corporativo']],
+                    ['Actualización mensual del Perfil de Google', ['corporativo']],
+                    [{ emprendedor: 'Reporte mensual de alcance', crecimiento: 'Reporte mensual de crecimiento', corporativo: 'Reunión mensual de estrategia y resultados' }, null]
+                ],
+                calidad: [
+                    'Parrilla aprobada guardada en Drive',
+                    'N° de contenidos publicados = N° del plan',
+                    'N° de reels / TikToks publicados = N° del plan',
+                    'Todos los textos con llamado a la acción y enlace a WhatsApp',
+                    'Sin errores de ortografía en piezas publicadas',
+                    ['Campaña de anuncios activa con resultados registrados', ['crecimiento', 'corporativo']],
+                    'Reporte del mes enviado al cliente',
+                    'Cobro del siguiente mes realizado'
+                ],
+                noIncluye: ['Saldo publicitario (Ads)', 'Sesiones de foto/video profesional (salvo Corporativo)', 'Atención de ventas por WhatsApp', 'Influencers', 'Piezas adicionales fuera del plan']
+            },
+
+            branding: {
+                nombre: 'Branding & Diseño', color: '#DB2777', cobro: 'unico', icono: 'book',
+                formularios: [
+                    { tipo: 'identidad', label: 'Brief de Identidad Visual', brief: 'IDENTIDAD_VISUAL', momento: 'Al iniciar' },
+                    { tipo: 'onboarding', label: 'Cuestionario Exprés de Marca', brief: 'CUESTIONARIO_RAPIDO', momento: 'Opcional' },
+                    { tipo: 'satisfaccion', label: 'Encuesta de Satisfacción', brief: 'SATISFACCION', momento: 'Al cerrar' }
+                ],
+                planes: {
+                    logo: { nombre: 'Logo Esencial', precio: 250, dias: 5, plazoTxt: '5 días hábiles', manual: 'Básico (6–8 págs.)' },
+                    identidad: { nombre: 'Identidad Corporativa', precio: 550, dias: 10, plazoTxt: '10 días hábiles', manual: 'Intermedio (12–15 págs.)' },
+                    marca360: { nombre: 'Marca 360', precio: 990, dias: 15, plazoTxt: '15 días hábiles', manual: 'Completo (20–25 págs.)' }
+                },
+                necesita: [
+                    'Brief de marca completo: nombre, rubro, público, competencia y valores',
+                    '3 marcas o logos que le gusten y 3 que no',
+                    'Colores que quiere o que quiere evitar',
+                    ['Datos para papelería: nombres, cargos, teléfonos, correo y dirección', ['identidad', 'marca360']],
+                    ['Textos y fotos para el brochure / catálogo', ['marca360']]
+                ],
+                proceso: [
+                    ['Brief y moodboard de referencias', 0],
+                    ['Bocetos y presentación de propuestas', 0.3],
+                    ['Elección de propuesta y rondas de cambios', 0.5],
+                    ['Desarrollo del sistema: paleta, tipografías y versiones', 0.65],
+                    ['Aplicaciones: papelería, redes, manual y brochure', 0.85, ['identidad', 'marca360']],
+                    ['Armado del manual de marca', 0.9],
+                    ['Entrega de carpeta final + presentación del manual', 1]
+                ],
+                entregables: [
+                    [{ logo: '2 propuestas de logotipo', identidad: '3 propuestas de logotipo', marca360: '3 propuestas de logotipo' }, null],
+                    [{ logo: '2 rondas de cambios', identidad: '3 rondas de cambios', marca360: '3 rondas de cambios' }, null],
+                    'Versiones a color / blanco / negro',
+                    'Paleta de colores (HEX · RGB · CMYK) y tipografías',
+                    'Archivos PNG / JPG / PDF y vector editable',
+                    [{ logo: 'Manual de marca BÁSICO (PDF · 6–8 págs.)', identidad: 'Manual de marca INTERMEDIO (PDF · 12–15 págs.)', marca360: 'Manual de marca COMPLETO (PDF · 20–25 págs.)' }, null],
+                    ['Tarjeta de presentación y hoja membretada', ['identidad', 'marca360']],
+                    ['Firma de correo electrónico', ['identidad', 'marca360']],
+                    ['Kit de redes: foto de perfil / portadas / íconos de destacadas', ['identidad', 'marca360']],
+                    ['Sesión de estrategia: misión / tono / público', ['marca360']],
+                    ['Brochure o catálogo digital PDF (hasta 8 págs.)', ['marca360']],
+                    ['10 plantillas editables para redes', ['marca360']],
+                    ['Diseño de merchandising: polo / taza / fotocheck', ['marca360']]
+                ],
+                calidad: [
+                    'Logo final aprobado por escrito',
+                    'Versiones: principal, horizontal / vertical, isotipo, color, blanco y negro',
+                    'Formatos: PNG transparente, JPG, PDF y vector (AI / SVG)',
+                    'Paleta con HEX, RGB y CMYK que coincide con el logo',
+                    'Tipografías con enlace de descarga',
+                    'Manual revisado con su checklist de nivel (sin errores de ortografía)',
+                    ['Papelería con datos reales y sangrado de 3 mm para imprenta', ['identidad', 'marca360']],
+                    ['Plantillas editables probadas', ['marca360']],
+                    'Carpeta de Drive con estructura y nombres estándar',
+                    'Constancia de cesión de derechos del logo al cliente'
+                ],
+                noIncluye: ['Registro de marca en INDECOPI', 'Impresión de papelería o merchandising', 'Fotografía', 'Redacción extensa de textos']
+            },
+
+            audiovisual: {
+                nombre: 'Audiovisual & Medios', color: '#F97316', cobro: 'unico', icono: 'video',
+                formularios: [
+                    { tipo: 'video', label: 'Brief Contenido & Video', brief: 'CONTENIDO_VIDEO', momento: 'Al iniciar' },
+                    { tipo: 'foto', label: 'Brief Sesión Foto / Video', brief: 'SESION_FOTO', momento: 'Antes del rodaje' },
+                    { tipo: 'satisfaccion', label: 'Encuesta de Satisfacción', brief: 'SATISFACCION', momento: 'Al cerrar' }
+                ],
+                planes: {
+                    starter: { nombre: 'Pack Reels Starter', precio: 350, dias: 5, plazoTxt: '5 días hábiles' },
+                    pro: { nombre: 'Pack Contenido Pro', precio: 650, dias: 7, plazoTxt: '7 días hábiles' },
+                    corporativa: { nombre: 'Producción Corporativa', precio: 1200, dias: 10, plazoTxt: '10 días hábiles' }
+                },
+                necesita: [
+                    'Objetivo de los videos (vender, mostrar el local, contratar, etc.)',
+                    'Productos y locación listos y ordenados el día de grabación',
+                    'Personas que salen en cámara confirmadas + autorización de imagen',
+                    'Logo y colores para subtítulos y portadas',
+                    'Permiso del lugar si se graba fuera del local'
+                ],
+                proceso: [
+                    ['Preproducción: brief, guiones y ganchos → aprobación del cliente', 0],
+                    ['Plan de rodaje: fecha, hora y lista de tomas', 0.15],
+                    ['Grabación y fotografía en locación', 0.3],
+                    ['Edición: corte, subtítulos, música, color y portadas', 0.7],
+                    ['Revisión del cliente (rondas según plan)', 0.85],
+                    ['Entrega en alta resolución por Drive', 1]
+                ],
+                entregables: [
+                    [{ starter: '1 sesión de grabación (hasta 2 h)', pro: '1 sesión de grabación (hasta 4 h)', corporativa: 'Rodaje completo con 2 cámaras y audio profesional' }, null],
+                    [{ starter: '4 reels / TikToks editados (≤30 s)', pro: '8 reels / TikToks editados (≤45 s)', corporativa: 'Video corporativo de 1 a 2 minutos' }, null],
+                    [{ starter: 'Guion y gancho para cada video', pro: 'Guion / gancho y portada para cada reel', corporativa: 'Guion / storyboard y locución profesional' }, null],
+                    'Subtítulos dinámicos y música libre de derechos o con licencia',
+                    ['15 fotografías profesionales editadas', ['pro']],
+                    ['25 fotografías profesionales editadas', ['corporativa']],
+                    ['3 cortes verticales para redes', ['corporativa']],
+                    ['Corrección de color profesional', ['corporativa']],
+                    [{ starter: '1 ronda de cambios por video', pro: '2 rondas de cambios por video', corporativa: '2 rondas de cambios' }, null]
+                ],
+                calidad: [
+                    'Guiones aprobados por escrito',
+                    'N° de videos entregados = N° del plan',
+                    'Formato vertical 9:16 (y 16:9 si aplica)',
+                    'Subtítulos revisados sin errores ortográficos',
+                    'Música libre de derechos o con licencia registrada',
+                    ['N° de fotos editadas = N° del plan, en alta resolución', ['pro', 'corporativa']],
+                    'Archivos en 1080p mínimo, nombrados y ordenados en Drive',
+                    'Autorizaciones de imagen archivadas',
+                    'Aprobación final del cliente'
+                ],
+                noIncluye: ['Actores o modelos', 'Alquiler de locación', 'Publicación en redes (es Gestión de RRSS)', 'Traslados fuera de Huancayo', 'Tomas con dron']
+            },
+
+            desarrollo_web: {
+                nombre: 'MAS Tech · Web & Sistemas', color: '#2563EB', cobro: 'unico', icono: 'rocket',
+                formularios: [
+                    { tipo: 'web', label: 'Brief Página Web / Sistema', brief: 'WEB_SISTEMA', momento: 'Al iniciar' },
+                    { tipo: 'kickoff', label: 'Checklist de Accesos & Kickoff', brief: 'KICKOFF_ACCESOS', momento: 'Al iniciar' },
+                    { tipo: 'satisfaccion', label: 'Encuesta de Satisfacción', brief: 'SATISFACCION', momento: 'Al cerrar' }
+                ],
+                planes: {
+                    landing: { nombre: 'Landing Page', precio: 0, dias: 7, plazoTxt: '7 días hábiles (referencial)' },
+                    corporativa: { nombre: 'Web Corporativa', precio: 0, dias: 15, plazoTxt: '15 días hábiles (referencial)' },
+                    tienda: { nombre: 'Tienda Virtual / Catálogo', precio: 0, dias: 20, plazoTxt: '20 días hábiles (referencial)' },
+                    sistema: { nombre: 'Sistema a Medida', precio: 0, dias: 30, plazoTxt: '30 días hábiles (referencial)' }
+                },
+                necesita: [
+                    'Brief web completo: objetivo, secciones o módulos y referencias',
+                    'Logo, colores y tipografía (o manual de marca)',
+                    'Textos, fotos y lista de productos / servicios',
+                    'Datos de contacto: WhatsApp, correo, dirección y redes',
+                    'Acceso o datos para el dominio y hosting (o autorización para comprarlo)',
+                    ['Catálogo con precios, stock y métodos de pago', ['tienda']],
+                    ['Flujo del proceso a automatizar y usuarios / roles del sistema', ['sistema']]
+                ],
+                proceso: [
+                    ['Brief, alcance y mapa del sitio / módulos', 0],
+                    ['Diseño de la propuesta visual → aprobación del cliente', 0.25],
+                    ['Desarrollo y maquetación', 0.6],
+                    ['Carga de contenidos, productos o datos', 0.75],
+                    ['Pruebas en celular y computadora + correcciones', 0.88],
+                    ['Publicación en el dominio y capacitación', 0.95],
+                    ['Entrega: accesos, manual de uso y acta de conformidad', 1]
+                ],
+                entregables: [
+                    [{ landing: 'Landing page de una sección con llamado a WhatsApp', corporativa: 'Web corporativa con sus secciones principales', tienda: 'Tienda virtual / catálogo con carrito o pedido por WhatsApp', sistema: 'Sistema web con los módulos acordados' }, null],
+                    'Diseño adaptado a celular, tablet y computadora',
+                    'Botón de WhatsApp y enlaces a redes sociales',
+                    'Formulario de contacto o captación de datos',
+                    'Configuración básica de SEO (títulos, descripción e indexación)',
+                    'Publicación en el dominio del cliente con certificado SSL',
+                    ['Panel para administrar productos y pedidos', ['tienda']],
+                    ['Usuarios, roles y reportes del sistema', ['sistema']],
+                    'Capacitación de uso y manual en PDF',
+                    'Documento con accesos (dominio, hosting y panel)'
+                ],
+                calidad: [
+                    'Todas las páginas cargan sin errores en celular y computadora',
+                    'Enlaces, botones y formularios probados',
+                    'Textos revisados sin errores de ortografía',
+                    'Imágenes optimizadas y con buena calidad',
+                    'Dominio y SSL activos',
+                    ['Proceso de compra / pedido probado de principio a fin', ['tienda']],
+                    ['Módulos y permisos probados con usuarios de prueba', ['sistema']],
+                    'El cliente es dueño del dominio y tiene sus accesos',
+                    'Acta de conformidad firmada'
+                ],
+                noIncluye: ['Pago del dominio y hosting (salvo acuerdo)', 'Redacción extensa de textos', 'Fotografía profesional', 'Cambios fuera del alcance aprobado', 'Mantenimiento mensual (se cotiza aparte)']
+            }
+        };
+        Object.keys(ENT_CATALOGO).forEach(k => {
+            ENT_CATALOGO[k].formularios.push({ tipo: 'conformidad', label: 'Acta de Conformidad (firma digital)', brief: 'CONFORMIDAD_ENTREGA', momento: 'Al entregar' });
+        });
+
+        // ---------- Utilidades ----------
+        function entEsc(s) {
+            return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+        function entItems(svcKey, plan, seccion) {
+            const svc = ENT_CATALOGO[svcKey];
+            if (!svc) return [];
+            const out = [];
+            (svc[seccion] || []).forEach((raw, idx) => {
+                let txt = raw, planes = null, frac = null;
+                if (Array.isArray(raw)) {
+                    txt = raw[0];
+                    if (seccion === 'proceso') { frac = raw[1]; planes = raw[2] || null; }
+                    else planes = raw[1] || null;
+                }
+                if (planes && planes.indexOf(plan) === -1) return;
+                if (txt && typeof txt === 'object') txt = txt[plan] || '';
+                if (!txt) return;
+                out.push({ id: seccion.charAt(0) + idx, txt, frac });
+            });
+            return out;
+        }
+        function entYmdToDate(ymd) {
+            const p = String(ymd || '').split('-').map(n => parseInt(n, 10));
+            return (p.length === 3 && !p.some(isNaN)) ? new Date(p[0], p[1] - 1, p[2]) : null;
+        }
+        function entSumarHabiles(ymd, n) {
+            const dt = entYmdToDate(ymd) || new Date();
+            let c = 0;
+            while (c < n) { dt.setDate(dt.getDate() + 1); const w = dt.getDay(); if (w !== 0 && w !== 6) c++; }
+            return dateToYMD(dt);
+        }
+        function entSumarDias(ymd, n) {
+            const dt = entYmdToDate(ymd) || new Date();
+            dt.setDate(dt.getDate() + n);
+            return dateToYMD(dt);
+        }
+        function entCalcEntrega(svcKey, plan, inicio) {
+            const svc = ENT_CATALOGO[svcKey]; const pl = svc && svc.planes[plan];
+            if (!pl || !inicio) return inicio || '';
+            return svc.cobro === 'mensual' ? entSumarDias(inicio, 29) : entSumarHabiles(inicio, pl.dias);
+        }
+        function entFechaPaso(exp, frac) {
+            const svc = ENT_CATALOGO[exp.servicio]; const pl = svc && svc.planes[exp.plan];
+            if (!pl) return exp.inicio;
+            if (svc.cobro === 'mensual') return entSumarDias(exp.inicio, Math.round(frac * 29));
+            const n = Math.round(frac * pl.dias);
+            return n <= 0 ? exp.inicio : entSumarHabiles(exp.inicio, n);
+        }
+        function entSecciones(exp) {
+            return {
+                necesita: entItems(exp.servicio, exp.plan, 'necesita'),
+                proceso: entItems(exp.servicio, exp.plan, 'proceso').map(it => ({ ...it, fecha: entFechaPaso(exp, it.frac) })),
+                entregables: entItems(exp.servicio, exp.plan, 'entregables'),
+                calidad: entItems(exp.servicio, exp.plan, 'calidad')
+            };
+        }
+        function entAvance(exp) {
+            const s = entSecciones(exp);
+            const all = [].concat(s.necesita, s.proceso, s.entregables, s.calidad);
+            const done = all.filter(it => exp.checks && exp.checks[it.id]).length;
+            return { done, total: all.length, pct: all.length ? Math.round(done / all.length * 100) : 0 };
+        }
+        function entDiasRestantes(exp) { return calcularDiasRestantes(exp.entrega); }
+        function entEstadoPlazo(exp) {
+            if (exp.estado === 'ENTREGADO') return { txt: 'Entregado', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+            const d = entDiasRestantes(exp);
+            if (d === null) return { txt: 'Sin fecha', cls: 'bg-stone-100 text-stone-600 border-stone-200' };
+            if (d < 0) return { txt: `Vencido hace ${-d} día${d === -1 ? '' : 's'}`, cls: 'bg-rose-600 text-white border-rose-600' };
+            if (d === 0) return { txt: 'Se entrega HOY', cls: 'bg-rose-50 text-rose-700 border-rose-300' };
+            if (d <= 2) return { txt: `Faltan ${d} día${d === 1 ? '' : 's'}`, cls: 'bg-amber-50 text-amber-800 border-amber-300' };
+            return { txt: `Faltan ${d} días`, cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+        }
+        function entCliente(id) { return (globalCRM || []).find(c => String(c.id) === String(id)); }
+        function entBriefRespondido(cliId, briefTipo) {
+            if (!briefTipo) return null;
+            const cli = entCliente(cliId);
+            const emp = (cli && cli.empresa ? cli.empresa : '').trim().toLowerCase();
+            return (globalBriefs || []).find(b => {
+                const t = b.tipoBrief || (b.datos && b.datos.tipoBrief);
+                if (t !== briefTipo) return false;
+                if (b.idCliente && String(b.idCliente) === String(cliId)) return true;
+                return emp && (b.marca || '').trim().toLowerCase() === emp;
+            }) || null;
+        }
+
+        // ---------- Persistencia (localStorage + Google Sheets) ----------
+        function entGuardarLocal() {
+            try { localStorage.setItem(ENT_LS_KEY, JSON.stringify(globalEntregas)); } catch (_) {}
+        }
+        function entCargarLocal() {
+            try { globalEntregas = JSON.parse(localStorage.getItem(ENT_LS_KEY) || '[]'); } catch (_) { globalEntregas = []; }
+            if (!Array.isArray(globalEntregas)) globalEntregas = [];
+        }
+        function entPost(accion, extra) {
+            if (!currentSession || !currentSession.user) return Promise.reject(new Error('sin sesión'));
+            return fetch(URL_BACKEND, {
+                method: 'POST', redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ accion, payload: Object.assign({ usuario: currentSession.user.usuario, token: currentSession.token }, extra || {}) })
+            }).then(r => r.json());
+        }
+        function entPintarSync() {
+            const el = document.getElementById('ent-sync');
+            if (!el) return;
+            const map = {
+                ok: ['Sincronizado con Google Sheets', 'text-emerald-700 bg-emerald-50 border-emerald-200'],
+                saving: ['Guardando...', 'text-stone-600 bg-stone-50 border-stone-200'],
+                local: ['Guardado en este equipo (falta activar el GS)', 'text-amber-800 bg-amber-50 border-amber-200']
+            };
+            const m = map[entSyncEstado];
+            el.className = 'px-2.5 py-1 rounded-full border text-[10px] font-bold ' + (m ? m[1] : 'hidden');
+            el.innerText = m ? m[0] : '';
+        }
+        function entGuardar(exp, inmediato) {
+            exp.actualizado = new Date().toISOString();
+            exp.avance = entAvance(exp).pct;
+            entGuardarLocal();
+            clearTimeout(entSaveTimers[exp.id]);
+            entSyncEstado = 'saving'; entPintarSync();
+            entSaveTimers[exp.id] = setTimeout(() => {
+                entPost('guardarEntregaStudio', { entrega: exp })
+                    .then(res => { entSyncEstado = (res && res.success) ? 'ok' : 'local'; entPintarSync(); })
+                    .catch(() => { entSyncEstado = 'local'; entPintarSync(); });
+            }, inmediato ? 0 : 1200);
+        }
+        function cargarEntregasStudio() {
+            entCargarLocal();
+            entPost('obtenerEntregasStudio')
+                .then(res => {
+                    if (!res || !res.success || !Array.isArray(res.entregas)) { entSyncEstado = globalEntregas.length ? 'local' : ''; return; }
+                    const map = {};
+                    globalEntregas.forEach(e => { map[e.id] = e; });
+                    res.entregas.forEach(r => {
+                        const loc = map[r.id];
+                        if (!loc || String(r.actualizado || '') >= String(loc.actualizado || '')) map[r.id] = r;
+                    });
+                    globalEntregas = Object.values(map);
+                    entGuardarLocal();
+                    entSyncEstado = 'ok';
+                })
+                .catch(() => { entSyncEstado = globalEntregas.length ? 'local' : ''; })
+                .finally(() => {
+                    if (!document.getElementById('sview-entregas')?.classList.contains('hidden')) renderEntregasStudio();
+                    if (typeof renderResumenStudio === 'function') renderResumenStudio();
+                });
+        }
+
+        // ---------- Alertas para "Resumen Studio" ----------
+        function alertasEntregasResumen_() {
+            const focusCli = document.getElementById('global-cliente-focus')?.value || 'ALL';
+            return (globalEntregas || [])
+                .filter(e => e.estado !== 'ENTREGADO' && (focusCli === 'ALL' || String(e.idCliente) === String(focusCli)))
+                .map(e => ({ e, d: entDiasRestantes(e) }))
+                .filter(x => x.d !== null && x.d <= 3)
+                .sort((a, b) => a.d - b.d)
+                .slice(0, 3)
+                .map(({ e, d }) => {
+                    const cli = entCliente(e.idCliente);
+                    const svc = ENT_CATALOGO[e.servicio];
+                    const cuando = d < 0 ? `vencida hace ${-d}d` : (d === 0 ? 'vence HOY' : `vence en ${d}d`);
+                    return `<div onclick="entAbrir('${e.idCliente}','${e.id}')" class="cursor-pointer flex items-center justify-between p-2.5 rounded-xl ${d < 0 ? 'bg-rose-50 border-rose-200' : 'bg-orange-50 border-orange-200'} border text-xs"><span class="font-bold ${d < 0 ? 'text-rose-900' : 'text-orange-900'} truncate">Entrega ${entEsc(svc ? svc.nombre : '')} · ${entEsc(cli ? cli.empresa : 'Cliente')} (${cuando}) · ${entAvance(e).pct}%</span><span class="text-[10px] font-extrabold ${d < 0 ? 'text-rose-700' : 'text-orange-700'} shrink-0 ml-2">Ver →</span></div>`;
+                });
+        }
+
+        // ---------- Acciones ----------
+        function entAbrir(cliId, expId) {
+            entSel.cliente = cliId || '';
+            entSel.expId = expId || '';
+            switchStudioView('entregas');
+        }
+        function entSetCliente(v) {
+            entSel.cliente = v; entSel.expId = ''; entSel.addOpen = false;
+            renderEntregasStudio();
+        }
+        function entToggleAdd() {
+            if (!entSel.cliente) return toast('Primero selecciona un cliente del CRM', true);
+            entSel.addOpen = !entSel.addOpen; entSel.addSvc = ''; entSel.addPlan = ''; entSel.addProyecto = '';
+            entSel.addInicio = dateToYMD(new Date());
+            renderEntregasStudio();
+        }
+        function entElegirSvc(k) { entSel.addSvc = k; entSel.addPlan = ''; renderEntregasStudio(); }
+        function entElegirPlan(k) { entSel.addPlan = k; renderEntregasStudio(); }
+        function entCrear() {
+            const inicio = document.getElementById('ent-add-inicio')?.value || dateToYMD(new Date());
+            if (!entSel.cliente || !entSel.addSvc || !entSel.addPlan) return toast('Elige servicio y plan', true);
+            const exp = {
+                id: 'ENT-' + Date.now(),
+                idCliente: entSel.cliente,
+                servicio: entSel.addSvc,
+                plan: entSel.addPlan,
+                inicio,
+                entrega: entCalcEntrega(entSel.addSvc, entSel.addPlan, inicio),
+                estado: 'EN_CURSO',
+                checks: {},
+                notas: '',
+                creado: new Date().toISOString(),
+                creadoPor: currentSession && currentSession.user ? currentSession.user.usuario : ''
+            };
+            if (entSel.addProyecto) {
+                const pro = entProyecto(entSel.addProyecto);
+                exp.idProyecto = entSel.addProyecto;
+                if (pro) exp.monto = Number(pro.monto) || 0;
+                entSel.addProyecto = '';
+            }
+            globalEntregas.push(exp);
+            entSel.expId = exp.id; entSel.addOpen = false;
+            entGuardar(exp, true);
+            renderEntregasStudio();
+            toast('Expediente creado: ya tienes el checklist completo de este servicio');
+        }
+        function entGet(id) { return globalEntregas.find(e => e.id === id); }
+        function entToggle(expId, itemId) {
+            const exp = entGet(expId); if (!exp) return;
+            exp.checks = exp.checks || {};
+            if (exp.checks[itemId]) delete exp.checks[itemId]; else exp.checks[itemId] = dateToYMD(new Date());
+            entGuardar(exp);
+            renderEntregasStudio();
+        }
+        function entMarcarSeccion(expId, seccion, valor) {
+            const exp = entGet(expId); if (!exp) return;
+            exp.checks = exp.checks || {};
+            entSecciones(exp)[seccion].forEach(it => { if (valor) exp.checks[it.id] = exp.checks[it.id] || dateToYMD(new Date()); else delete exp.checks[it.id]; });
+            entGuardar(exp);
+            renderEntregasStudio();
+        }
+        function entCambiarFecha(expId, campo, val) {
+            const exp = entGet(expId); if (!exp || !val) return;
+            exp[campo] = val;
+            if (campo === 'inicio') exp.entrega = entCalcEntrega(exp.servicio, exp.plan, val);
+            entGuardar(exp);
+            renderEntregasStudio();
+        }
+        function entGuardarNotas(expId, val) {
+            const exp = entGet(expId); if (!exp) return;
+            exp.notas = val; entGuardar(exp);
+        }
+        function entMarcarEntregado(expId) {
+            const exp = entGet(expId); if (!exp) return;
+            const av = entAvance(exp);
+            const fin = () => {
+                exp.estado = exp.estado === 'ENTREGADO' ? 'EN_CURSO' : 'ENTREGADO';
+                exp.fechaEntregaReal = exp.estado === 'ENTREGADO' ? dateToYMD(new Date()) : '';
+                entGuardar(exp, true);
+                renderEntregasStudio();
+                if (exp.estado === 'ENTREGADO') toast('¡Entregado! Envía la Encuesta de Satisfacción y pide una reseña en Google');
+            };
+            if (exp.estado !== 'ENTREGADO' && av.pct < 100) showConfirm(`El checklist va en ${av.pct}% (${av.total - av.done} pendientes). ¿Marcar como entregado igual?`, fin);
+            else fin();
+        }
+        function entRenovarMes(expId) {
+            const exp = entGet(expId); if (!exp) return;
+            const nuevoInicio = entSumarDias(exp.entrega, 1);
+            const repSt = (exp.docs && exp.docs.REPORTE) || null;
+            const avisoRep = (repSt && (repSt.estado === 'ENVIADO' || repSt.estado === 'APROBADO')) ? '' : 'Aún no envías el reporte de este mes. ';
+            showConfirm(`${avisoRep}Se cerrará este mes y se abrirá el checklist del siguiente ciclo (desde ${formatearFechaBonita(nuevoInicio)}). ¿Continuar?`, () => {
+                exp.estado = 'ENTREGADO'; exp.fechaEntregaReal = dateToYMD(new Date());
+                entGuardar(exp, true);
+                const nuevo = { ...exp, id: 'ENT-' + Date.now(), inicio: nuevoInicio, entrega: entCalcEntrega(exp.servicio, exp.plan, nuevoInicio), estado: 'EN_CURSO', checks: {}, notas: '', docs: {}, reporte: null, fechaEntregaReal: '', creado: new Date().toISOString() };
+                globalEntregas.push(nuevo);
+                entSel.expId = nuevo.id;
+                entGuardar(nuevo, true);
+                renderEntregasStudio();
+                toast('Nuevo mes abierto con su checklist limpio');
+            });
+        }
+        function entEliminar(expId) {
+            showConfirm('¿Eliminar este expediente de entrega y su checklist?', () => {
+                globalEntregas = globalEntregas.filter(e => e.id !== expId);
+                entGuardarLocal();
+                entPost('eliminarEntregaStudio', { id: expId }).catch(() => {});
+                if (entSel.expId === expId) entSel.expId = '';
+                renderEntregasStudio();
+            });
+        }
+        function entPrepararSelectsCliente(cliId) {
+            ['hub-crm-select', 'doc-crm-select'].forEach(id => { const el = document.getElementById(id); if (el) el.value = cliId; });
+        }
+        function entEnviarForm(cliId, tipo) { if (tipo === 'conformidad') return entWspConformidad(entSel.expId); entPrepararSelectsCliente(cliId); enviarRecursoLinkWsp(tipo); }
+        function entCopiarForm(cliId, tipo) { if (tipo === 'conformidad') { const e = entGet(entSel.expId); if (e) copiarTextoSeguro(entUrlConformidad(e), 'Link del acta de conformidad copiado'); return; } entPrepararSelectsCliente(cliId); copiarRecursoLink(tipo); }
+        function entWspNecesitamos(expId) {
+            const exp = entGet(expId); if (!exp) return;
+            const cli = entCliente(exp.idCliente); const svc = ENT_CATALOGO[exp.servicio]; const pl = svc.planes[exp.plan];
+            entPrepararSelectsCliente(exp.idCliente);
+            const pend = entSecciones(exp).necesita.filter(it => !exp.checks[it.id]);
+            const forms = svc.formularios.filter(f => f.momento !== 'Al cerrar' && f.momento !== 'Al entregar' && f.momento !== 'Trimestral' && f.tipo !== 'aprobacion' && !entBriefRespondido(exp.idCliente, f.brief));
+            const saludo = cli ? (cli.responsable || cli.empresa) : '';
+            let msg = `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Para avanzar con tu *${svc.nombre} · ${pl.nombre}* necesitamos lo siguiente:\n\n`;
+            msg += pend.length ? pend.map((it, i) => `${i + 1}. ${it.txt}`).join('\n') : '¡Ya tenemos todo lo necesario, gracias!';
+            if (forms.length) {
+                msg += `\n\n*Formularios rápidos* (se responden desde el celular):\n` + forms.map(f => `• ${f.label}:\n${construirUrlRecurso(f.tipo)}`).join('\n');
+            }
+            msg += `\n\n*Plazo:* ${pl.plazoTxt}. ${svc.cobro === 'mensual' ? 'Ciclo del ' + formatearFechaBonita(exp.inicio) + ' al ' + formatearFechaBonita(exp.entrega) + '.' : 'Entrega estimada: *' + formatearFechaBonita(exp.entrega) + '*.'}\n_${svc.cobro === 'mensual' ? 'La parrilla se aprueba en máximo 48 horas para no retrasar publicaciones.' : 'El plazo corre desde que recibimos todos tus insumos.'}_\n\n¡Gracias por confiar en nosotros! ${EM.cohete}\n*Equipo MAS Digital*`;
+            if (cli && cli.celular) window.open(buildWhatsAppUrl(cli.celular, msg), '_blank');
+            else copiarTextoSeguro(msg, 'Mensaje copiado (el cliente no tiene celular registrado)');
+        }
+        function entWspAvance(expId) {
+            const exp = entGet(expId); if (!exp) return;
+            const cli = entCliente(exp.idCliente); const svc = ENT_CATALOGO[exp.servicio]; const pl = svc.planes[exp.plan];
+            const s = entSecciones(exp);
+            const listos = s.entregables.filter(it => exp.checks[it.id]);
+            const faltan = s.entregables.filter(it => !exp.checks[it.id]);
+            const saludo = cli ? (cli.responsable || cli.empresa) : '';
+            let msg = `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Te compartimos el avance de tu *${svc.nombre} · ${pl.nombre}*:\n\n*Avance:* ${entAvance(exp).pct}%\n*Entrega estimada:* ${formatearFechaBonita(exp.entrega)}\n`;
+            if (listos.length) msg += `\n${EM.check} *Listo:*\n` + listos.map(it => `• ${it.txt}`).join('\n') + '\n';
+            if (faltan.length) msg += `\n*En proceso:*\n` + faltan.map(it => `• ${it.txt}`).join('\n') + '\n';
+            msg += `\n¡Seguimos dando el extra! ${EM.cohete}\n*Equipo MAS Digital*`;
+            if (cli && cli.celular) window.open(buildWhatsAppUrl(cli.celular, msg), '_blank');
+            else copiarTextoSeguro(msg, 'Mensaje copiado (el cliente no tiene celular registrado)');
+        }
+
+        // ---------- Documentos PDF A4 (reutiliza el exportador oficial MAS Digital) ----------
+        function entPdfBloque(num, titulo, sub, inner) {
+            return `<div class="space-y-3 pdf-avoid-break">
+                <div class="flex items-end justify-between pb-2 border-b border-slate-200">
+                    <div>
+                        <span class="text-[9px] font-extrabold uppercase tracking-[0.18em]" style="color:#E11D48;">${num} · ${sub}</span>
+                        <h3 class="font-display font-black text-[15px] text-slate-900 leading-tight mt-0.5">${titulo}</h3>
+                    </div>
+                    <div class="h-1 w-11 rounded-full grad-mas-sunset mb-1"></div>
+                </div>${inner}</div>`;
+        }
+        function entPdfLista(items, exp, modo) {
+            return `<div class="grid grid-cols-1 gap-1.5">${items.map(it => {
+                const ok = exp.checks[it.id];
+                let marca = '<span style="display:inline-block;width:13px;height:13px;border:1.5px solid #94A3B8;border-radius:3px;"></span>';
+                if (modo === 'estado' && ok) marca = '<span style="display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;background:#10B981;border-radius:3px;color:#fff;font-size:9px;font-weight:900;">✓</span>';
+                if (modo === 'incluye') marca = '<span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;background:#FFF1F2;border-radius:99px;color:#E11D48;font-size:9px;font-weight:900;">✓</span>';
+                return `<div class="flex items-start gap-2.5 text-[11px] text-slate-700 py-1 border-b border-slate-100"><span class="shrink-0 mt-[1px]">${marca}</span><span class="${modo === 'estado' && ok ? 'text-slate-500' : ''}">${entEsc(it.txt)}${modo === 'estado' && ok && typeof ok === 'string' ? ` <span class="text-[9px] text-emerald-700 font-bold">(${formatearFechaBonita(ok)})</span>` : ''}${modo === 'recibido' && ok ? ' <span class="text-[9px] text-emerald-700 font-bold">· Recibido</span>' : ''}</span></div>`;
+            }).join('')}</div>`;
+        }
+        function entPdfCabecera(exp, titulo, eyebrow, desc) {
+            const cli = entCliente(exp.idCliente); const svc = ENT_CATALOGO[exp.servicio]; const pl = svc.planes[exp.plan];
+            const precio = entPrecioTxt(exp);
+            return `<div class="pb-5 border-b border-slate-200 pdf-avoid-break">
+                    <span class="text-[9.5px] font-extrabold uppercase tracking-[0.2em]" style="color:#E11D48;">${eyebrow}</span>
+                    <h1 class="font-display font-black text-[25px] text-slate-900 leading-[1.15] tracking-tight mt-1.5">${titulo}</h1>
+                    <div class="h-1.5 w-20 rounded-full mt-3 mb-3 grad-mas-sunset"></div>
+                    <p class="text-xs text-slate-600 leading-relaxed">${desc}</p>
+                </div>
+                <div class="grid grid-cols-4 gap-3 text-[11px] pdf-avoid-break">
+                    <div class="rounded-2xl p-3.5" style="background:#FFF5F5;"><span class="block text-[8.5px] font-extrabold uppercase tracking-wider text-slate-400">Cliente</span><strong class="font-display font-black text-slate-900 block mt-0.5">${entEsc(cli ? cli.empresa : 'Cliente')}</strong></div>
+                    <div class="rounded-2xl p-3.5 bg-slate-50"><span class="block text-[8.5px] font-extrabold uppercase tracking-wider text-slate-400">Plan</span><strong class="font-display font-black block mt-0.5" style="color:#E11D48;">${entEsc(pl.nombre)}</strong><span class="text-[10px] text-slate-500">${precio}</span></div>
+                    <div class="rounded-2xl p-3.5 bg-slate-50"><span class="block text-[8.5px] font-extrabold uppercase tracking-wider text-slate-400">${svc.cobro === 'mensual' ? 'Inicio del ciclo' : 'Inicio del plazo'}</span><strong class="font-display font-bold text-slate-900 block mt-0.5">${formatearFechaBonita(exp.inicio)}</strong></div>
+                    <div class="rounded-2xl p-3.5 bg-[#0F172A]"><span class="block text-[8.5px] font-extrabold uppercase tracking-wider text-slate-400">${svc.cobro === 'mensual' ? 'Cierre del ciclo' : 'Entrega estimada'}</span><strong class="font-display font-black text-white block mt-0.5">${formatearFechaBonita(exp.entrega)}</strong><span class="text-[10px] text-amber-300">${entEsc(pl.plazoTxt)}</span></div>
+                </div>`;
+        }
+        function entPdfCronograma(s) {
+            return `<table class="w-full text-[11px] border-collapse"><thead><tr class="border-b-2 border-slate-900 text-slate-500"><th class="py-2 px-2 text-left text-[9.5px] font-extrabold uppercase tracking-wider w-[8%]">#</th><th class="py-2 px-2 text-left text-[9.5px] font-extrabold uppercase tracking-wider">Etapa</th><th class="py-2 px-2 text-right text-[9.5px] font-extrabold uppercase tracking-wider w-[22%]">Fecha estimada</th></tr></thead><tbody>${s.proceso.map((p, i) => `<tr class="border-b border-slate-200"><td class="py-2.5 px-2 font-display font-black" style="color:#E11D48;">${String(i + 1).padStart(2, '0')}</td><td class="py-2.5 px-2 text-slate-800">${entEsc(p.txt)}</td><td class="py-2.5 px-2 text-right font-bold text-slate-900">${formatearFechaBonita(p.fecha)}</td></tr>`).join('')}</tbody></table>`;
+        }
+        async function entPdfCliente(expId) {
+            const exp = entGet(expId); if (!exp) return;
+            const cli = entCliente(exp.idCliente); const svc = ENT_CATALOGO[exp.servicio]; const pl = svc.planes[exp.plan];
+            const s = entSecciones(exp);
+            entPrepararSelectsCliente(exp.idCliente);
+            const forms = svc.formularios.filter(f => f.tipo !== 'aprobacion' && f.tipo !== 'conformidad');
+            const body = [
+                entPdfCabecera(exp, `Plan de Trabajo — ${svc.nombre}`, 'CONTENT STUDIO · PLAN DE TRABAJO & ENTREGABLES', `Este documento resume todo lo que incluye tu <strong>${entEsc(pl.nombre)}</strong>, lo que necesitamos de ti para empezar, las fechas de cada etapa y las reglas del servicio. Así ambos sabemos exactamente qué se entrega y cuándo.`),
+                entPdfBloque('01', 'Qué incluye tu plan', 'Entregables', entPdfLista(s.entregables, exp, 'incluye')),
+                entPdfBloque('02', 'Lo que necesitamos de ti', 'Insumos para iniciar', entPdfLista(s.necesita, exp, 'recibido') + `<p class="text-[10.5px] text-slate-500 mt-2">${svc.cobro === 'mensual' ? 'Envíanos estos insumos al inicio de cada mes para mantener la constancia de publicaciones.' : '<strong>Importante:</strong> el plazo de entrega empieza a contar cuando recibimos todos estos insumos.'}</p>`),
+                forms.length ? entPdfBloque('03', 'Formularios para completar', 'Desde tu celular', `<div class="space-y-1.5 text-[10.5px]">${forms.map(f => `<div class="rounded-xl bg-[#F4F6FE] px-3 py-2"><strong class="text-slate-900">${entEsc(f.label)}</strong> <span class="text-slate-400">· ${entEsc(f.momento)}</span><br><span class="text-[#2563EB] break-all">${entEsc(construirUrlRecurso(f.tipo))}</span></div>`).join('')}</div>`) : '',
+                entPdfBloque('04', 'Cronograma de trabajo', 'Etapas y fechas', entPdfCronograma(s)),
+                entPdfBloque('05', 'Reglas del servicio', 'Para trabajar sin retrasos', `<div class="rounded-2xl p-4 bg-slate-50 space-y-1.5 text-[11px] text-slate-700">${ENT_REGLAS[svc.cobro].map((r, i) => `<p><strong style="color:#E11D48;">${i + 1}.</strong> ${entEsc(r)}</p>`).join('')}</div>`),
+                entPdfBloque('06', 'No incluye', 'Para evitar malentendidos', `<p class="text-[11px] text-slate-600 rounded-2xl p-4 bg-rose-50/60">${svc.noIncluye.map(entEsc).join(' · ')}</p>`),
+                entPdfBloque('07', 'Acta de conformidad de entrega', 'Firma al cerrar', `${entPdfLista(s.entregables, exp, 'acta')}<div class="grid grid-cols-2 gap-8 mt-8 text-[10.5px] text-slate-600"><div class="border-t border-slate-400 pt-1.5">Conforme · ${entEsc(cli ? (cli.responsable || cli.empresa) : 'Cliente')}<br>Fecha: ____ / ____ / ________</div><div class="border-t border-slate-400 pt-1.5">Entregado por · MAS Digital Perú<br>Fecha: ____ / ____ / ________</div></div>`)
+            ].join('');
+            toggleLoader(true, 'Generando Plan de Trabajo para el cliente...');
+            try {
+                await exportarHtmlOffscreenA4_('PLAN DE TRABAJO & ENTREGABLES', `${pl.nombre} · ${new Date().toLocaleDateString('es-PE')}`, getThemeConfig('sunset').divSub, `${svc.nombre} · ${cli ? cli.empresa : ''}`, body, `Plan_Trabajo_${exp.servicio}_${(cli ? cli.empresa : 'Cliente').replace(/[^a-z0-9]/gi, '_')}.pdf`, 'sunset');
+                toast('Plan de Trabajo PDF descargado');
+            } catch (e) { toast('Error al generar el PDF', true); }
+            finally { toggleLoader(false); }
+        }
+        async function entPdfInterno(expId) {
+            const exp = entGet(expId); if (!exp) return;
+            const cli = entCliente(exp.idCliente); const svc = ENT_CATALOGO[exp.servicio]; const pl = svc.planes[exp.plan];
+            const s = entSecciones(exp); const av = entAvance(exp); const est = entEstadoPlazo(exp);
+            const cnt = arr => `${arr.filter(it => exp.checks[it.id]).length}/${arr.length}`;
+            const body = [
+                entPdfCabecera(exp, `Control de Entrega — ${svc.nombre}`, 'USO INTERNO · CHECKLIST DE PRODUCCIÓN', `Estado al ${new Date().toLocaleDateString('es-PE')}: <strong>${av.pct}% completado</strong> (${av.done} de ${av.total} puntos) · <strong>${est.txt}</strong>.`),
+                `<div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden pdf-avoid-break"><div class="h-full grad-mas-sunset" style="width:${av.pct}%;"></div></div>`,
+                entPdfBloque('01', `Insumos del cliente (${cnt(s.necesita)})`, 'Recibido', entPdfLista(s.necesita, exp, 'estado')),
+                entPdfBloque('02', `Proceso (${cnt(s.proceso)})`, 'Etapas y fechas', `<div class="grid grid-cols-1 gap-1.5">${s.proceso.map(p => { const ok = exp.checks[p.id]; return `<div class="flex items-center gap-2.5 text-[11px] py-1 border-b border-slate-100"><span>${ok ? '<span style="display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;background:#10B981;border-radius:3px;color:#fff;font-size:9px;font-weight:900;">✓</span>' : '<span style="display:inline-block;width:13px;height:13px;border:1.5px solid #94A3B8;border-radius:3px;"></span>'}</span><span class="flex-1 text-slate-700">${entEsc(p.txt)}</span><span class="font-bold text-slate-900">${formatearFechaBonita(p.fecha)}</span></div>`; }).join('')}</div>`),
+                entPdfBloque('03', `Entregables del plan (${cnt(s.entregables)})`, 'Producción', entPdfLista(s.entregables, exp, 'estado')),
+                entPdfBloque('04', `Control de calidad (${cnt(s.calidad)})`, 'Antes de entregar', entPdfLista(s.calidad, exp, 'estado')),
+                exp.notas ? entPdfBloque('05', 'Notas internas', 'Equipo', `<p class="text-[11px] text-slate-700 whitespace-pre-line rounded-2xl p-4 bg-slate-50">${entEsc(exp.notas)}</p>`) : '',
+                entPdfBloque(exp.notas ? '06' : '05', 'Reglas y no incluye', 'Recordatorio', `<div class="grid grid-cols-2 gap-4 text-[10.5px]"><div class="rounded-2xl p-4 bg-slate-50 space-y-1">${ENT_REGLAS[svc.cobro].map(r => `<p>• ${entEsc(r)}</p>`).join('')}</div><div class="rounded-2xl p-4 bg-rose-50/60 space-y-1">${svc.noIncluye.map(r => `<p>✕ ${entEsc(r)}</p>`).join('')}</div></div>`)
+            ].join('');
+            toggleLoader(true, 'Generando checklist interno...');
+            try {
+                await exportarHtmlOffscreenA4_('CONTROL DE ENTREGA · INTERNO', `${av.pct}% · ${new Date().toLocaleDateString('es-PE')}`, getThemeConfig('sunset').divSub, `Interno · ${cli ? cli.empresa : ''}`, body, `Checklist_Interno_${exp.servicio}_${(cli ? cli.empresa : 'Cliente').replace(/[^a-z0-9]/gi, '_')}.pdf`, 'sunset');
+                toast('Checklist interno PDF descargado');
+            } catch (e) { toast('Error al generar el PDF', true); }
+            finally { toggleLoader(false); }
+        }
+
+        // ---------- Cuenta del cliente (viene del Admin: proyectos, pagos y saldo) ----------
+        function entFinanzas() { return Array.isArray(window.globalFinanzasStudio) ? window.globalFinanzasStudio : []; }
+        function entPagadoProyecto(idProyecto) {
+            if (!idProyecto) return 0;
+            return entFinanzas().filter(f => f.tipo === 'Ingreso' && String(f.idSuscripcion) === String(idProyecto)).reduce((a, f) => a + (Number(f.monto) || 0), 0);
+        }
+        function entProyecto(idProyecto) { return (globalContenido || []).find(p => String(p.id) === String(idProyecto)); }
+        function entPrecio(exp) {
+            const svc = ENT_CATALOGO[exp.servicio]; const pl = svc && svc.planes[exp.plan];
+            const pro = exp.idProyecto ? entProyecto(exp.idProyecto) : null;
+            if (pro && Number(pro.monto) > 0) return Number(pro.monto);
+            if (Number(exp.monto) > 0) return Number(exp.monto);
+            return pl ? pl.precio : 0;
+        }
+        function entPrecioTxt(exp) {
+            const svc = ENT_CATALOGO[exp.servicio]; const p = entPrecio(exp);
+            if (!p) return 'Según cotización';
+            return `S/ ${p}${svc && svc.cobro === 'mensual' ? ' /mes' : ' (pago único)'}`;
+        }
+        function entPagos(exp) {
+            const total = entPrecio(exp);
+            const pagado = exp.idProyecto ? entPagadoProyecto(exp.idProyecto) : (Number(exp.adelanto) || 0);
+            return { total, pagado, saldo: Math.max(0, total - pagado) };
+        }
+        function entSoles(n) { return 'S/ ' + (Number(n) || 0).toFixed(2); }
+        function entGuessSvc(texto) {
+            const t = String(texto || '').toLowerCase();
+            if (/tech|web|sistema|landing|tienda|software/.test(t)) return 'desarrollo_web';
+            if (/creaci/.test(t)) return 'creacion_rrss';
+            if (/gesti|redes|rrss|community/.test(t)) return 'gestion_rrss';
+            if (/brand|logo|marca|identidad|dise/.test(t)) return 'branding';
+            if (/video|audiovis|reel|foto|producci/.test(t)) return 'audiovisual';
+            return '';
+        }
+        function entGuessPlan(svcKey, detalle) {
+            const svc = ENT_CATALOGO[svcKey]; if (!svc) return '';
+            const d = String(detalle || '').toLowerCase();
+            return Object.keys(svc.planes).find(k => d.indexOf(svc.planes[k].nombre.toLowerCase().split(' (')[0]) !== -1) || '';
+        }
+        function entCrearDesdeProyecto(idProyecto) {
+            const pro = entProyecto(idProyecto); if (!pro) return;
+            const svcKey = entGuessSvc(pro.servicio + ' ' + pro.detalle);
+            const planKey = entGuessPlan(svcKey, pro.detalle);
+            entSel.cliente = pro.idCliente; entSel.addProyecto = idProyecto;
+            entSel.addOpen = true; entSel.addSvc = svcKey; entSel.addPlan = planKey;
+            entSel.addInicio = pro.fechaInicio || dateToYMD(new Date());
+            renderEntregasStudio();
+            toast(svcKey && planKey ? 'Revisa la fecha de inicio y crea el expediente' : 'Elige el servicio y plan de este proyecto');
+        }
+        function entWspPago(cliId) {
+            const cli = entCliente(cliId); if (!cli) return;
+            const proys = (globalContenido || []).filter(p => String(p.idCliente) === String(cliId) && p.estado !== 'CANCELADO');
+            const filas = proys.map(p => { const pag = entPagadoProyecto(p.id); return { p, total: Number(p.monto) || 0, pag, saldo: Math.max(0, (Number(p.monto) || 0) - pag) }; }).filter(x => x.saldo > 0);
+            if (!filas.length) return toast('Este cliente no tiene saldos pendientes');
+            const saldoTotal = filas.reduce((a, x) => a + x.saldo, 0);
+            let msg = `¡Hola ${cli.responsable || cli.empresa}! 👋 Te saludamos de *MAS Digital*. Este es el estado de pago de tus servicios:\n\n`;
+            msg += filas.map(x => `*${x.p.servicio}*${x.p.detalle ? ' · ' + x.p.detalle : ''}\nTotal: ${entSoles(x.total)} · Pagado: ${entSoles(x.pag)} · *Saldo: ${entSoles(x.saldo)}*`).join('\n\n');
+            msg += `\n\n*Saldo total pendiente:* ${entSoles(saldoTotal)}\n\nCuando realices el abono, envíanos el comprobante por aquí. ¡Gracias por tu confianza!\n\n*Equipo MAS Digital*\n_Siempre dar el extra._`;
+            if (cli.celular) window.open(buildWhatsAppUrl(cli.celular, msg), '_blank');
+            else copiarTextoSeguro(msg, 'Mensaje copiado (el cliente no tiene celular registrado)');
+        }
+        function entCuentaClienteHtml(cli) {
+            const proys = (globalContenido || []).filter(p => String(p.idCliente) === String(cli.id) && p.estado !== 'CANCELADO');
+            if (!proys.length) return `<div class="studio-card p-4 flex flex-col md:flex-row md:items-center justify-between gap-3"><div><span class="text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-rose-600">Cuenta del cliente</span><p class="text-xs text-stone-600 mt-0.5">Aún no tiene servicios registrados en el <strong>Admin</strong>. Regístralo allí (CRM → <strong>+ Servicio</strong>) para calcular su pago y ver aquí su deuda.</p></div></div>`;
+            let tot = 0, pag = 0;
+            const filas = proys.map(p => {
+                const total = Number(p.monto) || 0; const pagado = entPagadoProyecto(p.id); const saldo = Math.max(0, total - pagado);
+                tot += total; pag += pagado;
+                const exp = (globalEntregas || []).find(e => String(e.idProyecto) === String(p.id));
+                const pct = total > 0 ? Math.min(100, Math.round(pagado / total * 100)) : 100;
+                return `<tr>
+                    <td><p class="text-xs font-bold text-stone-900">${entEsc(p.servicio)}</p><p class="text-[10.5px] text-stone-500">${entEsc(p.detalle || '')}</p></td>
+                    <td class="text-xs font-bold text-stone-900">${entSoles(total)}</td>
+                    <td><p class="text-xs font-bold text-emerald-700">${entSoles(pagado)}</p><div class="w-20 h-1 rounded-full bg-stone-100 overflow-hidden mt-1"><div class="h-full ${saldo > 0 ? 'grad-sunset' : 'bg-emerald-500'}" style="width:${pct}%;"></div></div></td>
+                    <td class="text-xs font-black ${saldo > 0 ? 'text-rose-600' : 'text-emerald-700'}">${saldo > 0 ? entSoles(saldo) : 'Pagado'}</td>
+                    <td class="text-[11px] font-semibold text-stone-600">${p.proximoPago ? formatearFechaBonita(p.proximoPago) : '—'}</td>
+                    <td class="text-right">${exp ? `<button type="button" onclick="entSel.expId='${exp.id}'; renderEntregasStudio();" class="px-2.5 py-1 bg-[#18181B] text-white rounded-lg text-[10px] font-bold">Ver checklist</button>` : `<button type="button" onclick="entCrearDesdeProyecto('${entEsc(p.id)}')" class="px-2.5 py-1 grad-sunset text-white rounded-lg text-[10px] font-bold">Crear checklist</button>`}</td>
+                </tr>`;
+            }).join('');
+            const saldo = Math.max(0, tot - pag);
+            return `<div class="studio-card overflow-hidden">
+                <div class="p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#EFE9E5]">
+                    <div><span class="text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-rose-600">Cuenta del cliente · desde Admin</span><h4 class="font-display font-black text-sm text-stone-900">Servicios contratados y estado de pago</h4></div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="px-3 py-1.5 rounded-xl bg-[#FAF6F3] text-center"><p class="text-[9px] font-extrabold uppercase text-stone-400">Total</p><p class="font-display font-black text-sm text-stone-900">${entSoles(tot)}</p></div>
+                        <div class="px-3 py-1.5 rounded-xl bg-emerald-50 text-center"><p class="text-[9px] font-extrabold uppercase text-emerald-700/70">Pagado</p><p class="font-display font-black text-sm text-emerald-700">${entSoles(pag)}</p></div>
+                        <div class="px-3 py-1.5 rounded-xl ${saldo > 0 ? 'bg-rose-50' : 'bg-emerald-50'} text-center"><p class="text-[9px] font-extrabold uppercase ${saldo > 0 ? 'text-rose-700/70' : 'text-emerald-700/70'}">Debe</p><p class="font-display font-black text-sm ${saldo > 0 ? 'text-rose-600' : 'text-emerald-700'}">${entSoles(saldo)}</p></div>
+                        ${saldo > 0 ? `<button type="button" onclick="entWspPago('${cli.id}')" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-[11px] font-bold">WSP: recordar pago</button>` : ''}
+                    </div>
+                </div>
+                <div class="overflow-x-auto"><table class="modern-table"><thead><tr><th>Servicio · Plan</th><th>Total</th><th>Pagado</th><th>Saldo</th><th>Próx. cobro</th><th></th></tr></thead><tbody>${filas}</tbody></table></div>
+            </div>`;
+        }
+
+        // ---------- Acta de conformidad digital (formulario en brief.html) ----------
+        function entUrlConformidad(exp) {
+            const svc = ENT_CATALOGO[exp.servicio]; const pl = svc.planes[exp.plan];
+            entPrepararSelectsCliente(exp.idCliente);
+            const base = construirUrlRecurso('conformidad');
+            const items = entSecciones(exp).entregables.map(it => it.txt).join('|');
+            const extra = new URLSearchParams({ servicio: svc.nombre, plan: pl.nombre, exp: exp.id, items });
+            return base + (base.indexOf('?') === -1 ? '?' : '&') + extra.toString();
+        }
+        function entWspConformidad(expId) {
+            const exp = entGet(expId); if (!exp) return;
+            const cli = entCliente(exp.idCliente); const svc = ENT_CATALOGO[exp.servicio]; const pl = svc.planes[exp.plan];
+            const saludo = cli ? (cli.responsable || cli.empresa) : '';
+            const msg = `¡Hola${saludo ? ' ' + saludo : ''}! 🎉 Terminamos tu *${svc.nombre} · ${pl.nombre}*.\n\nPara cerrar el proyecto, revisa los entregables y confirma tu conformidad en este enlace (toma 2 minutos):\n${entUrlConformidad(exp)}\n\nAl enviarlo se descarga tu *Acta de Entrega* en PDF.\n\nGracias por confiar en nosotros.\n*Equipo MAS Digital*\n_Siempre dar el extra._`;
+            if (cli && cli.celular) window.open(buildWhatsAppUrl(cli.celular, msg), '_blank');
+            else copiarTextoSeguro(msg, 'Mensaje copiado (el cliente no tiene celular registrado)');
+        }
+
+        // ---------- ACTA DE ENTREGA Y CONFORMIDAD (PDF oficial con membrete) ----------
+        async function entPdfActa(expId) {
+            const exp = entGet(expId); if (!exp) return;
+            const cli = entCliente(exp.idCliente); const svc = ENT_CATALOGO[exp.servicio]; const pl = svc.planes[exp.plan];
+            const s = entSecciones(exp); const pg = entPagos(exp);
+            const mensual = svc.cobro === 'mensual';
+            const nro = 'ACT-' + String(exp.id).replace(/\D/g, '').slice(-6);
+            const fechaEnt = exp.fechaEntregaReal || dateToYMD(new Date());
+            const conf = entBriefRespondido(exp.idCliente, 'CONFORMIDAD_ENTREGA');
+            const okBox = '<span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;background:#10B981;border-radius:4px;color:#fff;font-size:9px;font-weight:900;">✓</span>';
+            const penBox = '<span style="display:inline-block;width:14px;height:14px;border:1.5px solid #94A3B8;border-radius:4px;"></span>';
+            const filaDato = (k, v) => `<div class="py-1.5 border-b border-slate-100 flex justify-between gap-3 text-[11px]"><span class="text-slate-400 font-bold uppercase text-[9px] tracking-wider pt-0.5">${k}</span><strong class="text-slate-900 text-right">${v}</strong></div>`;
+            const body = [
+                `<div class="pb-5 border-b border-slate-200 pdf-avoid-break flex items-start justify-between gap-4">
+                    <div>
+                        <span class="text-[9.5px] font-extrabold uppercase tracking-[0.2em]" style="color:#E11D48;">${mensual ? 'CIERRE DE CICLO MENSUAL' : 'CIERRE DE PROYECTO'}</span>
+                        <h1 class="font-display font-black text-[26px] text-slate-900 leading-[1.12] tracking-tight mt-1.5">Acta de Entrega y Conformidad</h1>
+                        <div class="h-1.5 w-20 rounded-full mt-3 grad-mas-sunset"></div>
+                    </div>
+                    <div class="text-right shrink-0 rounded-2xl px-4 py-3" style="background:#0F172A;">
+                        <span class="block text-[8.5px] font-extrabold uppercase tracking-wider text-slate-400">N° de acta</span>
+                        <strong class="font-display font-black text-white text-base">${nro}</strong>
+                        <span class="block text-[10px] text-amber-300 font-bold mt-0.5">${formatearFechaBonita(fechaEnt)}</span>
+                    </div>
+                </div>`,
+                `<div class="grid grid-cols-2 gap-4 pdf-avoid-break">
+                    <div class="rounded-2xl p-4" style="background:#FFF5F5;"><p class="text-[9px] font-extrabold uppercase tracking-[0.16em] mb-1.5" style="color:#E11D48;">El cliente</p>
+                        ${filaDato('Empresa', entEsc(cli ? cli.empresa : 'Cliente'))}${filaDato('RUC', entEsc(cli && cli.ruc ? cli.ruc : '—'))}${filaDato('Responsable', entEsc(cli ? (cli.responsable || '—') : '—'))}${filaDato('Contacto', entEsc(cli ? [cli.celular, cli.email].filter(Boolean).join(' · ') || '—' : '—'))}</div>
+                    <div class="rounded-2xl p-4 bg-slate-50"><p class="text-[9px] font-extrabold uppercase tracking-[0.16em] mb-1.5 text-slate-500">El servicio</p>
+                        ${filaDato('Proveedor', 'MAS Digital Perú')}${filaDato('Servicio', entEsc(svc.nombre))}${filaDato('Plan', entEsc(pl.nombre))}${filaDato(mensual ? 'Ciclo' : 'Periodo', formatearFechaBonita(exp.inicio) + ' → ' + formatearFechaBonita(fechaEnt))}</div>
+                </div>`,
+                `<p class="text-[11.5px] text-slate-700 leading-relaxed pdf-avoid-break">Por medio de la presente, <strong>MAS Digital Perú</strong> hace entrega formal al cliente <strong>${entEsc(cli ? cli.empresa : '')}</strong> de los entregables correspondientes al servicio <strong>${entEsc(svc.nombre)} · ${entEsc(pl.nombre)}</strong>, según el detalle siguiente:</p>`,
+                entPdfBloque('01', 'Entregables', 'Detalle de lo entregado', `<div class="grid grid-cols-1 gap-1">${s.entregables.map((it, i) => { const ok = exp.checks[it.id]; return `<div class="flex items-start gap-2.5 text-[11px] py-1.5 border-b border-slate-100"><span class="font-display font-black text-[10px] w-5 shrink-0" style="color:#E11D48;">${String(i + 1).padStart(2, '0')}</span><span class="shrink-0 mt-[1px]">${ok ? okBox : penBox}</span><span class="flex-1 text-slate-800">${entEsc(it.txt)}</span><span class="text-[9.5px] font-bold ${ok ? 'text-emerald-700' : 'text-amber-700'} shrink-0">${ok ? 'Entregado' : 'Pendiente'}</span></div>`; }).join('')}</div>`),
+                entPdfBloque('02', 'Estado de pago', 'Liquidación del servicio', `<div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="rounded-2xl p-3.5 bg-slate-50"><span class="block text-[8.5px] font-extrabold uppercase tracking-wider text-slate-400">Inversión total</span><strong class="font-display font-black text-lg text-slate-900">${pg.total ? entSoles(pg.total) : 'Según cotización'}</strong></div>
+                    <div class="rounded-2xl p-3.5" style="background:#ECFDF5;"><span class="block text-[8.5px] font-extrabold uppercase tracking-wider text-emerald-700">Pagado</span><strong class="font-display font-black text-lg text-emerald-700">${entSoles(pg.pagado)}</strong></div>
+                    <div class="rounded-2xl p-3.5" style="background:${pg.saldo > 0 ? '#FFF1F2' : '#ECFDF5'};"><span class="block text-[8.5px] font-extrabold uppercase tracking-wider ${pg.saldo > 0 ? 'text-rose-700' : 'text-emerald-700'}">Saldo</span><strong class="font-display font-black text-lg ${pg.saldo > 0 ? 'text-rose-600' : 'text-emerald-700'}">${pg.saldo > 0 ? entSoles(pg.saldo) : 'Cancelado'}</strong></div>
+                </div>${pg.saldo > 0 ? '<p class="text-[10.5px] text-slate-500 mt-2">El saldo pendiente se cancela a la firma de la presente acta.</p>' : ''}`),
+                entPdfBloque('03', 'Declaración de conformidad', 'Cierre', `<div class="rounded-2xl p-4 bg-slate-50 space-y-1.5 text-[11px] text-slate-700 leading-relaxed">
+                    <p><strong style="color:#E11D48;">1.</strong> El cliente declara haber recibido los entregables marcados como <strong>Entregado</strong> y los encuentra conformes.</p>
+                    <p><strong style="color:#E11D48;">2.</strong> Las cuentas, archivos y accesos entregados son propiedad del cliente${exp.servicio === 'branding' ? ', incluida la cesión de derechos de uso del logotipo' : ''}.</p>
+                    <p><strong style="color:#E11D48;">3.</strong> ${mensual ? 'Con esta acta se cierra el ciclo mensual indicado; el siguiente ciclo se rige por su propia parrilla aprobada.' : 'Con esta acta el proyecto se considera cerrado. Cualquier cambio o pieza adicional se cotiza por separado.'}</p>
+                </div>
+                <div class="mt-3"><p class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Observaciones</p><div style="border-bottom:1px solid #CBD5E1;height:22px;"></div><div style="border-bottom:1px solid #CBD5E1;height:22px;"></div></div>
+                ${conf ? `<div class="mt-3 rounded-xl px-3.5 py-2.5 text-[10.5px] font-bold text-emerald-800" style="background:#ECFDF5;">✓ Conformidad digital recibida el ${entEsc(String(conf.fecha || '').slice(0, 10))} por ${entEsc(conf.responsable || '')} (código ${entEsc(conf.id || '')}).</div>` : ''}`),
+                `<div class="grid grid-cols-2 gap-10 pt-12 text-[10.5px] text-slate-600 pdf-avoid-break">
+                    <div><div class="border-t-2 border-slate-800 pt-2"><strong class="text-slate-900 block">${entEsc(cli ? (cli.responsable || cli.empresa) : 'Cliente')}</strong>${entEsc(cli ? cli.empresa : '')}<br>DNI / RUC: ______________________<br>Fecha: ____ / ____ / ________</div></div>
+                    <div><div class="border-t-2 border-slate-800 pt-2"><strong class="text-slate-900 block">MAS Digital Perú</strong>Content Studio · Entregado por<br>Firma y sello<br>Fecha: ${formatearFechaBonita(fechaEnt)}</div></div>
+                </div>`
+            ].join('');
+            toggleLoader(true, 'Generando Acta de Entrega...');
+            try {
+                await exportarHtmlOffscreenA4_('ACTA DE ENTREGA Y CONFORMIDAD', `${nro} · ${formatearFechaBonita(fechaEnt)}`, getThemeConfig('sunset').divSub, `Acta ${nro} · ${cli ? cli.empresa : ''}`, body, `Acta_Entrega_${nro}_${(cli ? cli.empresa : 'Cliente').replace(/[^a-z0-9]/gi, '_')}.pdf`, 'sunset');
+                toast('Acta de Entrega descargada');
+            } catch (e) { toast('Error al generar el acta', true); }
+            finally { toggleLoader(false); }
+        }
+
+        // ---------- Render principal ----------
+        function entSeccionHtml(exp, key, num, titulo, sub, items, conFecha) {
+            const done = items.filter(it => exp.checks[it.id]).length;
+            const todo = done === items.length && items.length > 0;
+            return `<div class="studio-card p-4 flex flex-col">
+                <div class="flex items-start justify-between gap-2 mb-3">
+                    <div>
+                        <span class="text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-rose-600">${num} · ${sub}</span>
+                        <h4 class="font-display font-black text-sm text-stone-900 leading-tight">${titulo}</h4>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${todo ? 'bg-emerald-500 text-white' : 'bg-[#FAF6F3] text-stone-700 border border-[#EFE9E5]'}">${done}/${items.length}</span>
+                        <button type="button" onclick="entMarcarSeccion('${exp.id}','${key}',${todo ? 'false' : 'true'})" class="text-[10px] font-bold text-stone-400 hover:text-rose-600">${todo ? 'Desmarcar' : 'Todo'}</button>
+                    </div>
+                </div>
+                <div class="space-y-1.5">${items.map(it => {
+                    const ok = exp.checks[it.id];
+                    const atrasado = conFecha && !ok && exp.estado !== 'ENTREGADO' && calcularDiasRestantes(it.fecha) !== null && calcularDiasRestantes(it.fecha) < 0;
+                    return `<button type="button" onclick="entToggle('${exp.id}','${it.id}')" class="w-full flex items-start gap-2.5 text-left px-2.5 py-2 rounded-xl border transition-colors ${ok ? 'bg-emerald-50/60 border-emerald-200' : (atrasado ? 'bg-rose-50/60 border-rose-200' : 'bg-white border-[#EFE9E5] hover:bg-[#FFF8F5]')}">
+                        <span class="w-[18px] h-[18px] rounded-md border-2 flex items-center justify-center shrink-0 mt-px text-[11px] font-black ${ok ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-stone-300 text-transparent'}">✓</span>
+                        <span class="flex-1 text-[12px] leading-snug ${ok ? 'text-stone-400 line-through' : 'text-stone-800 font-semibold'}">${entEsc(it.txt)}</span>
+                        ${conFecha ? `<span class="text-[10px] font-bold shrink-0 ${ok ? 'text-emerald-600' : (atrasado ? 'text-rose-600' : 'text-stone-500')}">${formatearFechaBonita(it.fecha).slice(0, 5)}</span>` : ''}
+                    </button>`;
+                }).join('')}</div>
+            </div>`;
+        }
+
+        function entDetalleHtml(exp) {
+            const svc = ENT_CATALOGO[exp.servicio]; const pl = svc.planes[exp.plan];
+            const s = entSecciones(exp); const av = entAvance(exp); const est = entEstadoPlazo(exp);
+            const forms = svc.formularios.map(f => {
+                const br = entBriefRespondido(exp.idCliente, f.brief);
+                const chip = f.brief
+                    ? (br ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9.5px] font-black">Respondido ${entEsc(String(br.fecha || '').slice(0, 10))}</span>` : '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[9.5px] font-bold">Pendiente</span>')
+                    : '<span class="px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 text-[9.5px] font-bold">Portal</span>';
+                return `<div class="rounded-xl border border-[#EFE9E5] bg-[#FAF8F6] p-2.5 flex flex-col gap-2">
+                    <div class="flex items-start justify-between gap-2"><div class="min-w-0"><p class="text-[11.5px] font-bold text-stone-900 leading-tight">${entEsc(f.label)}</p><p class="text-[10px] text-stone-500">${entEsc(f.momento)}</p></div>${chip}</div>
+                    <div class="flex gap-1">
+                        <button type="button" onclick="entEnviarForm('${exp.idCliente}','${f.tipo}')" class="flex-1 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded-lg">WhatsApp</button>
+                        <button type="button" onclick="entCopiarForm('${exp.idCliente}','${f.tipo}')" class="px-2.5 py-1.5 bg-white hover:bg-stone-50 text-stone-700 border border-stone-200 text-[10px] font-bold rounded-lg">Link</button>
+                        ${br ? `<button type="button" onclick="descargarBriefRecibidoPDF('${br.id}')" class="px-2.5 py-1.5 bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-bold rounded-lg">PDF</button>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+
+            const formsBrief = svc.formularios.filter(f => f.brief);
+            const pasoForms = formsBrief.filter(f => entBriefRespondido(exp.idCliente, f.brief)).length + '/' + formsBrief.length + ' respondidos';
+            const docsPlan = entDocsDelExp(exp);
+            const pasoDocs = docsPlan.filter(d => (entDocEstado(exp, d.doc) || {}).estado === 'APROBADO').length + '/' + docsPlan.length + ' aprobados';
+            return `
+            <div class="studio-card overflow-hidden">
+                <div class="h-1.5 w-full" style="background:${svc.color};"></div>
+                <div class="p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-white" style="background:${svc.color};">${entEsc(svc.nombre)}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${est.cls}">${est.txt}</span>
+                            ${pl.manual ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-pink-50 text-pink-700 border border-pink-200">Manual ${entEsc(pl.manual)}</span>` : ''}
+                        </div>
+                        <h3 class="font-display font-black text-lg md:text-xl text-stone-900 mt-1.5 leading-tight">${entEsc(pl.nombre)} <span class="text-sm font-bold text-stone-400">· ${entPrecioTxt(exp)}</span></h3>
+                        ${(() => { const pg = entPagos(exp); return pg.total ? `<div class="flex flex-wrap gap-1.5 mt-2"><span class="px-2.5 py-1 rounded-lg bg-[#FAF6F3] text-[10.5px] font-bold text-stone-700">Total ${entSoles(pg.total)}</span><span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-[10.5px] font-bold text-emerald-700">Pagado ${entSoles(pg.pagado)}</span><span class="px-2.5 py-1 rounded-lg ${pg.saldo > 0 ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'} text-[10.5px] font-black">${pg.saldo > 0 ? 'Debe ' + entSoles(pg.saldo) : 'Pagado completo'}</span>${exp.idProyecto ? '<span class="px-2.5 py-1 rounded-lg bg-blue-50 text-[10.5px] font-bold text-blue-700">Vinculado al Admin</span>' : ''}</div>` : ''; })()}
+                        <div class="flex flex-wrap items-center gap-3 mt-2 text-[11px] text-stone-600">
+                            <label class="flex items-center gap-1.5 font-semibold">${svc.cobro === 'mensual' ? 'Inicio ciclo' : 'Inicio del plazo'} <input type="date" value="${exp.inicio}" onchange="entCambiarFecha('${exp.id}','inicio',this.value)" class="ui-input !w-auto !py-1 !px-2 text-[11px] font-bold"></label>
+                            <label class="flex items-center gap-1.5 font-semibold">${svc.cobro === 'mensual' ? 'Cierre' : 'Entrega'} <input type="date" value="${exp.entrega}" onchange="entCambiarFecha('${exp.id}','entrega',this.value)" class="ui-input !w-auto !py-1 !px-2 text-[11px] font-bold"></label>
+                            <span class="font-semibold text-stone-500">Plazo estándar: ${entEsc(pl.plazoTxt)}</span>
+                        </div>
+                    </div>
+                    <div class="w-full xl:w-64 shrink-0">
+                        <div class="flex items-end justify-between mb-1.5"><span class="text-[10px] font-extrabold uppercase tracking-wider text-stone-500">Avance</span><span class="font-display text-2xl font-black text-stone-900 leading-none">${av.pct}%</span></div>
+                        <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden"><div class="h-full grad-sunset rounded-full transition-all" style="width:${av.pct}%;"></div></div>
+                        <p class="text-[10.5px] text-stone-500 mt-1">${av.done} de ${av.total} puntos completados</p>
+                    </div>
+                </div>
+                <div class="px-5 pb-4 flex flex-wrap gap-2">
+                    <button type="button" onclick="entPdfCliente('${exp.id}')" class="px-3.5 py-2 grad-sunset text-white rounded-xl text-xs font-bold shadow-xs">PDF para el cliente</button>
+                    <button type="button" onclick="entPdfInterno('${exp.id}')" class="px-3.5 py-2 bg-[#18181B] hover:bg-stone-800 text-white rounded-xl text-xs font-bold">PDF checklist interno</button>
+                    <button type="button" onclick="entWspNecesitamos('${exp.id}')" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold">WSP: lo que necesitamos</button>
+                    <button type="button" onclick="entWspAvance('${exp.id}')" class="px-3.5 py-2 bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-bold">WSP: avance</button>
+                    <button type="button" onclick="entEliminar('${exp.id}')" class="ml-auto px-3 py-2 text-stone-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl text-xs font-bold">Eliminar</button>
+                </div>
+            </div>
+
+            ${entPasoTitulo(1, 'Formularios y ficha de marca', 'El cliente responde desde su celular y sus respuestas alimentan los documentos del Paso 2.', pasoForms)}
+            <div class="studio-card p-4">
+                ${entFichaResumenHtml(exp.idCliente, exp.id)}
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div><span class="text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-blue-600">Formularios vinculados a este servicio</span><h4 class="font-display font-black text-sm text-stone-900">Envíalos y recibe las respuestas en tu expediente</h4></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">${forms}</div>
+            </div>
+
+            ${entDocsDelExp(exp).length ? entPasoTitulo(2, 'Entregables PDF', 'Con sus respuestas armas cada documento, lo descargas con membrete y lo envías por WhatsApp.', pasoDocs) + entDocsHtml(exp) : ''}
+
+            ${entPasoTitulo(entDocsDelExp(exp).length ? 3 : 2, 'Producción y control de calidad', 'Marca cada punto a medida que avanzas.', av.pct + '% completado')}
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+                ${entSeccionHtml(exp, 'necesita', '01', 'Lo que necesitamos del cliente', 'Insumos', s.necesita, false)}
+                ${entSeccionHtml(exp, 'proceso', '02', 'Proceso y fechas', 'Etapas', s.proceso, true)}
+                ${entSeccionHtml(exp, 'entregables', '03', 'Entregables del plan', 'Lo que se entrega', s.entregables, false)}
+                ${entSeccionHtml(exp, 'calidad', '04', 'Checklist de entrega', 'Control de calidad', s.calidad, false)}
+            </div>
+
+            ${entPasoTitulo(entDocsDelExp(exp).length ? 4 : 3, svc.cobro === 'mensual' ? 'Cierre del mes' : 'Cierre y acta de entrega', '', exp.estado === 'ENTREGADO' ? 'Entregado ' + (exp.fechaEntregaReal ? formatearFechaBonita(exp.fechaEntregaReal) : '') : 'En curso')}
+            ${entCierreHtml(exp)}
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+                <div class="studio-card p-4 lg:col-span-1">
+                    <span class="text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-rose-600">05 · Reglas de entrega</span>
+                    <div class="mt-2 space-y-1.5 text-[11.5px] text-stone-700">${ENT_REGLAS[svc.cobro].map((r, i) => `<p class="flex gap-2"><strong class="text-rose-600 shrink-0">${i + 1}.</strong><span>${entEsc(r)}</span></p>`).join('')}</div>
+                </div>
+                <div class="studio-card p-4">
+                    <span class="text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-rose-600">06 · No incluye</span>
+                    <div class="mt-2 space-y-1.5 text-[11.5px] text-stone-700">${svc.noIncluye.map(r => `<p class="flex gap-2"><span class="text-rose-500 font-black shrink-0">✕</span><span>${entEsc(r)}</span></p>`).join('')}</div>
+                </div>
+                <div class="studio-card p-4">
+                    <span class="text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-rose-600">07 · Notas internas</span>
+                    <textarea onchange="entGuardarNotas('${exp.id}', this.value)" class="ui-input text-xs h-28 mt-2" placeholder="Acuerdos, cambios pedidos, accesos pendientes...">${entEsc(exp.notas || '')}</textarea>
+                </div>
+            </div>`;
+        }
+
+        function entTarjetaExp(exp, activo) {
+            const svc = ENT_CATALOGO[exp.servicio]; if (!svc) return '';
+            const pl = svc.planes[exp.plan]; const av = entAvance(exp); const est = entEstadoPlazo(exp);
+            return `<button type="button" onclick="entSel.expId='${exp.id}'; renderEntregasStudio();" class="text-left rounded-2xl border p-3.5 transition-all ${activo ? 'bg-[#18181B] border-[#18181B] text-white shadow-md' : 'bg-white border-[#EFE9E5] hover:border-rose-200 text-stone-900'}">
+                <div class="flex items-center justify-between gap-2"><span class="text-[9.5px] font-extrabold uppercase tracking-wider" style="color:${activo ? '#FDBA74' : svc.color};">${entEsc(svc.nombre)}</span><span class="px-2 py-0.5 rounded-full text-[9px] font-black border ${est.cls}">${est.txt}</span></div>
+                <p class="font-display font-black text-sm mt-1 leading-tight">${entEsc(pl.nombre)}</p>
+                <p class="text-[10.5px] ${activo ? 'text-stone-400' : 'text-stone-500'} mt-0.5">${svc.cobro === 'mensual' ? 'Ciclo' : 'Entrega'} ${formatearFechaBonita(exp.entrega)}</p>
+                <div class="flex items-center gap-2 mt-2"><div class="flex-1 h-1.5 rounded-full ${activo ? 'bg-stone-700' : 'bg-stone-100'} overflow-hidden"><div class="h-full grad-sunset" style="width:${av.pct}%;"></div></div><span class="text-[10px] font-black">${av.pct}%</span></div>
+            </button>`;
+        }
+
+        function entPanelAgregar() {
+            if (!entSel.addOpen) return '';
+            const svcCards = Object.keys(ENT_CATALOGO).map(k => {
+                const svc = ENT_CATALOGO[k]; const act = entSel.addSvc === k;
+                const precios = Object.values(svc.planes).map(p => p.precio).filter(n => n > 0);
+                const desde = precios.length ? Math.min(...precios) : 0;
+                return `<button type="button" onclick="entElegirSvc('${k}')" class="text-left p-3.5 rounded-2xl border-2 transition-all ${act ? 'bg-white shadow-md' : 'bg-white/70 border-[#EFE9E5] hover:border-stone-300'}" style="${act ? 'border-color:' + svc.color : ''}">
+                    <div class="flex items-center gap-2.5">${masIconSvg(svc.icono, 'sunset', 26)}<span class="font-display font-black text-[13px] text-stone-900 leading-tight">${entEsc(svc.nombre)}</span></div>
+                    <p class="text-[10.5px] text-stone-500 mt-1.5">${desde ? 'Desde S/ ' + desde : 'Según cotización'}${svc.cobro === 'mensual' ? '/mes' : ' · pago único'}</p>
+                </button>`;
+            }).join('');
+            let planCards = '';
+            if (entSel.addSvc) {
+                const svc = ENT_CATALOGO[entSel.addSvc];
+                planCards = `<p class="text-[10px] font-extrabold uppercase tracking-wider text-stone-500 mt-4 mb-2">2 · Elige el plan</p><div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">` + Object.keys(svc.planes).map(pk => {
+                    const pl = svc.planes[pk]; const act = entSel.addPlan === pk;
+                    const n = entItems(entSel.addSvc, pk, 'entregables').length;
+                    return `<button type="button" onclick="entElegirPlan('${pk}')" class="text-left p-3.5 rounded-2xl border-2 transition-all ${act ? 'bg-[#18181B] border-[#18181B] text-white' : 'bg-white border-[#EFE9E5] hover:border-stone-300 text-stone-900'}">
+                        <p class="font-display font-black text-[13px] leading-tight">${entEsc(pl.nombre)}</p>
+                        <p class="font-display text-xl font-black mt-1" style="color:${act ? '#FDBA74' : svc.color};">${pl.precio ? 'S/ ' + pl.precio : 'A cotizar'}<span class="text-[10px] font-bold ${act ? 'text-stone-400' : 'text-stone-400'}">${svc.cobro === 'mensual' ? ' /mes' : ' único'}</span></p>
+                        <p class="text-[10.5px] ${act ? 'text-stone-300' : 'text-stone-500'} mt-0.5">${entEsc(pl.plazoTxt)} · ${n} entregables</p>
+                    </button>`;
+                }).join('') + '</div>';
+            }
+            let confirmar = '';
+            if (entSel.addSvc && entSel.addPlan) {
+                const svc = ENT_CATALOGO[entSel.addSvc]; const pl = svc.planes[entSel.addPlan];
+                confirmar = `<div class="mt-4 pt-4 border-t border-[#EFE9E5] flex flex-col md:flex-row md:items-end gap-3">
+                    <div><label class="block text-[10px] font-extrabold uppercase tracking-wider text-stone-500 mb-1">3 · ${svc.cobro === 'mensual' ? 'Inicio del ciclo mensual' : 'Inicio del plazo (cuando el cliente entrega todo)'}</label><input type="date" id="ent-add-inicio" value="${entSel.addInicio || dateToYMD(new Date())}" class="ui-input text-xs font-bold w-52"></div>
+                    <p class="text-[11px] text-stone-500 flex-1">Plazo estándar: <strong class="text-stone-800">${entEsc(pl.plazoTxt)}</strong>. La fecha de entrega se calcula sola (días hábiles, sin sábados ni domingos) y la puedes ajustar.</p>
+                    <button type="button" onclick="entCrear()" class="px-5 py-2.5 grad-sunset text-white font-bold rounded-xl text-xs shadow-sm">Crear expediente de entrega</button>
+                </div>`;
+            }
+            return `<div class="studio-card p-5 grad-sunset-soft">
+                <div class="flex items-center justify-between mb-3"><p class="text-[10px] font-extrabold uppercase tracking-wider text-stone-500">1 · Elige el servicio que contrató</p><button type="button" onclick="entToggleAdd()" class="text-stone-400 hover:text-stone-700 text-xs font-bold">Cerrar ✕</button></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">${svcCards}</div>
+                ${planCards}${confirmar}
+            </div>`;
+        }
+
+        function entVistaGeneral() {
+            const lista = (globalEntregas || []).filter(e => ENT_CATALOGO[e.servicio] && e.estado !== 'ENTREGADO')
+                .sort((a, b) => String(a.entrega).localeCompare(String(b.entrega)));
+            if (!lista.length) {
+                return `<div class="studio-card p-10 text-center">
+                    <div class="flex justify-center mb-3">${masIconSvg('check', 'sunset', 44)}</div>
+                    <p class="font-display font-black text-base text-stone-900">Aún no hay entregas en curso</p>
+                    <p class="text-xs text-stone-500 mt-1 max-w-md mx-auto">Elige un cliente arriba, agrega el servicio y plan que contrató, y tendrás al instante todo lo que debes entregar, lo que necesitas del cliente, las fechas y los documentos.</p>
+                </div>`;
+            }
+            return `<div class="modern-table-container"><table class="modern-table"><thead><tr><th>Cliente</th><th>Servicio · Plan</th><th>Entrega</th><th>Plazo</th><th class="w-[22%]">Avance</th></tr></thead><tbody>${lista.map(e => {
+                const cli = entCliente(e.idCliente); const svc = ENT_CATALOGO[e.servicio]; const pl = svc.planes[e.plan] || {}; const av = entAvance(e); const est = entEstadoPlazo(e);
+                return `<tr class="cursor-pointer" onclick="entSel.cliente='${e.idCliente}'; entSel.expId='${e.id}'; renderEntregasStudio();">
+                    <td><p class="text-xs font-bold text-stone-900">${entEsc(cli ? cli.empresa : 'Cliente eliminado')}</p></td>
+                    <td><p class="text-[10px] font-extrabold uppercase" style="color:${svc.color};">${entEsc(svc.nombre)}</p><p class="text-xs font-semibold text-stone-700">${entEsc(pl.nombre || '')}</p></td>
+                    <td class="text-xs font-bold text-stone-900">${formatearFechaBonita(e.entrega)}</td>
+                    <td><span class="px-2.5 py-0.5 rounded-full text-[10px] font-black border ${est.cls}">${est.txt}</span></td>
+                    <td><div class="flex items-center gap-2"><div class="flex-1 h-1.5 rounded-full bg-stone-100 overflow-hidden"><div class="h-full grad-sunset" style="width:${av.pct}%;"></div></div><span class="text-[11px] font-black">${av.pct}%</span></div></td>
+                </tr>`;
+            }).join('')}</tbody></table></div>`;
+        }
+
+        function renderEntregasStudio() {
+            const box = entMainBox();
+            if (!box) return;
+            const opciones = '<option value="">Todas las entregas en curso</option>' + (globalCRM || []).map(c => `<option value="${entEsc(c.id)}" ${String(c.id) === String(entSel.cliente) ? 'selected' : ''}>${entEsc(c.empresa)}</option>`).join('');
+            const cli = entCliente(entSel.cliente);
+            const enCurso = (globalEntregas || []).filter(e => e.estado !== 'ENTREGADO');
+            const vencidas = enCurso.filter(e => { const d = entDiasRestantes(e); return d !== null && d < 0; }).length;
+            const semana = enCurso.filter(e => { const d = entDiasRestantes(e); return d !== null && d >= 0 && d <= 7; }).length;
+
+            let cuerpo = '';
+            if (!cli) {
+                cuerpo = entVistaGeneral();
+            } else {
+                const exps = globalEntregas.filter(e => String(e.idCliente) === String(cli.id) && ENT_CATALOGO[e.servicio])
+                    .sort((a, b) => (a.estado === 'ENTREGADO') - (b.estado === 'ENTREGADO') || String(b.inicio).localeCompare(String(a.inicio)));
+                if (!entSel.expId || !exps.some(e => e.id === entSel.expId)) entSel.expId = exps.length ? exps[0].id : '';
+                const actual = exps.find(e => e.id === entSel.expId);
+                cuerpo = entCuentaClienteHtml(cli) + (exps.length
+                    ? `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">${exps.map(e => entTarjetaExp(e, e.id === entSel.expId)).join('')}</div>${actual ? entDetalleHtml(actual) : ''}`
+                    : (entSel.addOpen ? '' : `<div class="studio-card p-8 text-center"><p class="font-display font-black text-sm text-stone-900">${entEsc(cli.empresa)} aún no tiene servicios registrados</p><p class="text-xs text-stone-500 mt-1">Agrega el servicio y plan que contrató para generar su checklist.</p><button type="button" onclick="entToggleAdd()" class="mt-4 px-5 py-2.5 grad-sunset text-white rounded-xl text-xs font-bold">+ Agregar servicio</button></div>`));
+            }
+
+            box.innerHTML = `
+            <div class="rounded-3xl p-6 md:p-7 text-white relative overflow-hidden shadow-md grad-sunset-diag">
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-extrabold uppercase tracking-widest mb-2">Estándar de servicios · Entregas</span>
+                        <h3 class="font-display font-black text-xl md:text-2xl tracking-tight">Entregas & Checklist por servicio</h3>
+                        <p class="text-xs md:text-sm text-white/90 mt-1 max-w-2xl">Elige el cliente, el servicio y su plan: verás todo lo que debes entregar, lo que necesitas del cliente, las fechas y las reglas. Márcalo a medida que avanzas.</p>
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                        <div class="px-4 py-2.5 rounded-2xl bg-white/15 text-center"><p class="font-display text-2xl font-black leading-none">${enCurso.length}</p><p class="text-[9.5px] font-bold uppercase tracking-wider text-white/80 mt-1">En curso</p></div>
+                        <div class="px-4 py-2.5 rounded-2xl bg-white/15 text-center"><p class="font-display text-2xl font-black leading-none">${semana}</p><p class="text-[9.5px] font-bold uppercase tracking-wider text-white/80 mt-1">Esta semana</p></div>
+                        <div class="px-4 py-2.5 rounded-2xl ${vencidas ? 'bg-stone-950/40' : 'bg-white/15'} text-center"><p class="font-display text-2xl font-black leading-none ${vencidas ? 'text-amber-300' : ''}">${vencidas}</p><p class="text-[9.5px] font-bold uppercase tracking-wider text-white/80 mt-1">Vencidas</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="studio-card p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full grad-sunset"></span>
+                    <select onchange="entSetCliente(this.value)" class="ui-input text-xs font-bold w-64">${opciones}</select>
+                    ${cli ? `<span class="text-[11px] text-stone-500">${entEsc(cli.responsable || '')}${cli.celular ? ' · ' + entEsc(cli.celular) : ''}</span>` : ''}
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="ent-sync" class="hidden"></span>
+                    <button type="button" onclick="abrirModalBriefsRecibidos()" class="px-3.5 py-2 bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 rounded-xl text-xs font-bold">Respuestas recibidas</button>
+                    <button type="button" onclick="entToggleAdd()" class="px-4 py-2 grad-sunset text-white rounded-xl text-xs font-bold shadow-xs">+ Agregar servicio</button>
+                </div>
+            </div>
+            ${entPanelAgregar()}
+            ${cuerpo}`;
+            entPintarSync();
+        }
+
+        // =====================================================
+        // ENTREGAS · PASO 2 ENTREGABLES PDF + FICHA DE MARCA + REPORTE MENSUAL
+        // (reutiliza el editor de Docs, el Brand Kit y el Reporte: ya no viven en el menú)
+        // =====================================================
+        const ENT_DOCS = {
+            branding: [
+                { doc: 'ONBOARDING', label: 'Ficha de descubrimiento de marca', desc: 'Historia, público, diferencial y objetivos de la marca', match: /sesión de estrategia/i },
+                { doc: 'BRANDBOOK', label: 'Brand Book · Manual de marca', desc: 'Identidad, paleta, tipografías y usos (nivel según plan)', match: /manual de marca/i, matchCalidad: /manual revisado/i },
+                { doc: 'INVESTIGACION', label: 'Benchmarking & competencia', desc: 'Mapa de competidores y oportunidades', planes: ['identidad', 'marca360'] }
+            ],
+            gestion_rrss: [
+                { doc: 'AUDITORIA', label: 'Auditoría de redes sociales', desc: 'Diagnóstico inicial y victorias rápidas', primerCiclo: true },
+                { doc: 'BUYER_PERSONA', label: 'Buyer persona', desc: 'Perfil de audiencia, dolores y objeciones', primerCiclo: true },
+                { doc: 'ESTRATEGIA', label: 'Estrategia & pilares del mes', desc: 'Objetivos, pilares, formatos y parrilla', match: /parrilla mensual/i },
+                { doc: 'REPORTE', label: 'Reporte mensual de resultados', desc: 'Publicaciones, métricas vs. mes anterior, conclusiones y propuesta', match: /reporte mensual|reunión mensual/i, matchCalidad: /reporte del mes/i, checkEn: 'ENVIADO' }
+            ],
+            audiovisual: [
+                { doc: 'BRIEF_VIDEO', label: 'Brief de contenido & video', desc: 'Objetivos, mensajes, voceros y guion', match: /guion/i },
+                { doc: 'RODAJE', label: 'Guía de rodaje (call sheet)', desc: 'Shotlist, horarios, locación y logística' }
+            ],
+            creacion_rrss: [
+                { doc: 'ONBOARDING', label: 'Ficha de marca', desc: 'Datos base para configurar las cuentas' },
+                { doc: 'KICKOFF', label: 'Documento de accesos & kickoff', desc: 'Cuentas creadas, accesos y acuerdos', match: /documento con accesos/i }
+            ],
+            desarrollo_web: [
+                { doc: 'ONBOARDING', label: 'Ficha del proyecto web', desc: 'Alcance, secciones, objetivos y referencias' },
+                { doc: 'KICKOFF', label: 'Checklist técnico & accesos', desc: 'Dominio, hosting, paneles y entrega', match: /documento con accesos/i }
+            ]
+        };
+        const ENT_DOC_BRIEFS = {
+            ONBOARDING: ['CUESTIONARIO_RAPIDO', 'IDENTIDAD_VISUAL', 'WEB_SISTEMA', 'KICKOFF_ACCESOS', 'GESTION_REDES'],
+            BRANDBOOK: ['IDENTIDAD_VISUAL', 'CUESTIONARIO_RAPIDO'],
+            INVESTIGACION: ['IDENTIDAD_VISUAL', 'CUESTIONARIO_RAPIDO', 'GESTION_REDES'],
+            AUDITORIA: ['GESTION_REDES', 'CUESTIONARIO_RAPIDO'],
+            ESTRATEGIA: ['GESTION_REDES', 'PAUTA_ADS', 'CONTENIDO_VIDEO', 'CUESTIONARIO_RAPIDO'],
+            BUYER_PERSONA: ['GESTION_REDES', 'IDENTIDAD_VISUAL', 'PAUTA_ADS', 'CUESTIONARIO_RAPIDO'],
+            BRIEF_VIDEO: ['CONTENIDO_VIDEO', 'SESION_FOTO'],
+            RODAJE: ['SESION_FOTO', 'CONTENIDO_VIDEO'],
+            KICKOFF: ['KICKOFF_ACCESOS', 'WEB_SISTEMA']
+        };
+        const ENT_DOC_NOMBRES = {
+            BRIEF_VIDEO: 'Brief de contenido & video', ONBOARDING: 'Ficha de marca', BRANDBOOK: 'Brand Book', INVESTIGACION: 'Benchmarking & competencia',
+            AUDITORIA: 'Auditoría de redes', ESTRATEGIA: 'Estrategia & pilares', BUYER_PERSONA: 'Buyer persona', RODAJE: 'Guía de rodaje',
+            KICKOFF: 'Checklist de accesos & kickoff', REPORTE: 'Reporte mensual de resultados'
+        };
+        const ENT_REP_CAMPOS = ['resumen', 'alcance', 'alcance-var', 'seguidores', 'seg-var', 'mensajes', 'msg-var', 'interacciones', 'piezas', 'ads', 'ig', 'fb', 'tt', 'top1-tit', 'top1-met', 'top2-tit', 'top2-met', 'top3-tit', 'top3-met', 'logros', 'plan', 'conclusiones'];
+        const entWs = { modo: '', expId: '', doc: '' };
+
+        // ---------- Estructura: el expediente (ent-main) + el espacio de trabajo (ent-ws) ----------
+        function entMainBox() {
+            const root = document.getElementById('sview-entregas');
+            if (!root) return null;
+            let main = document.getElementById('ent-main');
+            if (!main) {
+                root.innerHTML = '<div id="ent-main" class="space-y-4"></div>' +
+                    '<div id="ent-ws" class="hidden space-y-4"><div id="ent-ws-head"></div><div id="ent-ws-doc" class="hidden"></div><div id="ent-ws-bk" class="hidden"></div><div id="ent-ws-rep" class="hidden"></div></div>';
+                main = document.getElementById('ent-main');
+                const d = document.getElementById('doc-etapa-2-wrap');
+                if (d) document.getElementById('ent-ws-doc').appendChild(d);
+                const bk = document.querySelector('#sview-brandkit > .studio-card');
+                if (bk) document.getElementById('ent-ws-bk').appendChild(bk);
+                const rep = document.querySelector('#sview-reporte > div');
+                if (rep) document.getElementById('ent-ws-rep').appendChild(rep);
+            }
+            return main;
+        }
+
+        function entWsAbrir(modo, expId, doc) {
+            entMainBox();
+            entWs.modo = modo; entWs.expId = expId || entSel.expId || ''; entWs.doc = doc || '';
+            if (document.getElementById('sview-entregas')?.classList.contains('hidden')) _entSwitchOrig('entregas');
+            document.getElementById('ent-main').classList.add('hidden');
+            document.getElementById('ent-ws').classList.remove('hidden');
+            ['doc', 'bk', 'rep'].forEach(k => document.getElementById('ent-ws-' + k).classList.toggle('hidden', k !== modo));
+            entWsHead();
+            document.getElementById('sview-entregas')?.scrollIntoView({ block: 'start' });
+        }
+
+        function entWsCerrar() {
+            entWs.modo = ''; entWs.doc = '';
+            const ws = document.getElementById('ent-ws'); if (ws) ws.classList.add('hidden');
+            const main = document.getElementById('ent-main'); if (main) main.classList.remove('hidden');
+            if (document.body.classList.contains('sidebar-collapsed') && document.getElementById('doc-config-sidebar')?.classList.contains('hidden')) toggleDocEditorAmplio();
+            renderEntregasStudio();
+            document.getElementById('sview-entregas')?.scrollIntoView({ block: 'start' });
+        }
+
+        function entDocActual() {
+            if (entWs.modo === 'rep') return 'REPORTE';
+            return document.getElementById('doc-tipo-actual')?.value || entWs.doc || '';
+        }
+        function entDocDef(exp, doc) {
+            return exp ? (ENT_DOCS[exp.servicio] || []).find(d => d.doc === doc) || null : null;
+        }
+        function entDocEstado(exp, doc) { return (exp && exp.docs && exp.docs[doc]) || null; }
+        function entDocChip(st) {
+            if (!st) return '<span class="px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 text-[9.5px] font-bold">Pendiente</span>';
+            const f = st.fecha ? ' ' + formatearFechaBonita(st.fecha).slice(0, 5) : '';
+            if (st.estado === 'APROBADO') return `<span class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[9.5px] font-black">Aprobado${f}</span>`;
+            if (st.estado === 'ENVIADO') return `<span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[9.5px] font-black">Enviado${f}</span>`;
+            return `<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[9.5px] font-bold">Borrador${f}</span>`;
+        }
+        function entEsPrimerCiclo(exp) {
+            const mismos = (globalEntregas || []).filter(e => String(e.idCliente) === String(exp.idCliente) && e.servicio === exp.servicio);
+            return !mismos.some(e => String(e.inicio) < String(exp.inicio));
+        }
+        function entDocsDelExp(exp) {
+            return (ENT_DOCS[exp.servicio] || []).filter(d => {
+                if (d.planes && d.planes.indexOf(exp.plan) === -1) return false;
+                if (d.primerCiclo && !entEsPrimerCiclo(exp) && !entDocEstado(exp, d.doc)) return false;
+                return true;
+            });
+        }
+        function entDocBrief(exp, doc) {
+            const tipos = ENT_DOC_BRIEFS[doc] || [];
+            for (const t of tipos) { const br = entBriefRespondido(exp.idCliente, t); if (br) return br; }
+            return null;
+        }
+        function entDocAutoCheck(exp, def) {
+            if (!def) return 0;
+            exp.checks = exp.checks || {};
+            const s = entSecciones(exp); let n = 0;
+            const marcar = (items, re) => { if (!re) return; items.forEach(it => { if (re.test(it.txt) && !exp.checks[it.id]) { exp.checks[it.id] = dateToYMD(new Date()); n++; } }); };
+            marcar(s.entregables, def.match); marcar(s.calidad, def.matchCalidad);
+            return n;
+        }
+        function entDocSet(exp, doc, patch) {
+            exp.docs = exp.docs || {};
+            exp.docs[doc] = Object.assign({ estado: 'BORRADOR' }, exp.docs[doc] || {}, patch, { fecha: dateToYMD(new Date()) });
+            const def = entDocDef(exp, doc);
+            let n = 0;
+            if (def && (patch.estado === 'APROBADO' || (patch.estado === 'ENVIADO' && def.checkEn === 'ENVIADO'))) n = entDocAutoCheck(exp, def);
+            entGuardar(exp, true);
+            return n;
+        }
+
+        // ---------- Cabecera del espacio de trabajo ----------
+        function entWsHead() {
+            const box = document.getElementById('ent-ws-head'); if (!box) return;
+            const exp = entGet(entWs.expId);
+            const svc = exp ? ENT_CATALOGO[exp.servicio] : null;
+            const pl = svc ? svc.planes[exp.plan] : null;
+            const btn = 'px-3.5 py-2 rounded-xl text-xs font-bold transition-colors';
+            let eyebrow = '', titulo = '', acciones = '', chip = '';
+            if (entWs.modo === 'bk') {
+                const cli = entCliente(document.getElementById('bk-cliente')?.value || entSel.cliente);
+                const brs = cli ? (globalBriefs || []).filter(b => (b.idCliente && String(b.idCliente) === String(cli.id)) || ((b.marca || '').trim().toLowerCase() === (cli.empresa || '').trim().toLowerCase())) : [];
+                eyebrow = 'Paso 1 · Ficha de marca del cliente';
+                titulo = cli ? cli.empresa : 'Selecciona un cliente';
+                acciones = (brs.length ? `<button type="button" onclick="aplicarBriefABrandKit('${brs[0].id}')" class="${btn} bg-white hover:bg-rose-50 text-rose-700 border border-rose-200">Llenar con sus respuestas</button>` : '') +
+                    `<button type="button" onclick="guardarBrandKitCliente()" class="${btn} grad-sunset text-white shadow-xs">Guardar ficha de marca</button>`;
+            } else {
+                const doc = entDocActual();
+                const st = entDocEstado(exp, doc);
+                chip = exp ? entDocChip(st) : '';
+                eyebrow = entWs.modo === 'rep' ? 'Paso 2 · Cierre de mes · Reporte de resultados' : 'Paso 2 · Entregable PDF';
+                titulo = (ENT_DOC_NOMBRES[doc] || 'Documento') + (exp && entCliente(exp.idCliente) ? ' · ' + entCliente(exp.idCliente).empresa : '');
+                const esRep = entWs.modo === 'rep';
+                acciones = (esRep
+                    ? `<button type="button" onclick="entRepCargarPublicaciones(true)" class="${btn} bg-white hover:bg-orange-50 text-orange-700 border border-orange-200">Cargar publicaciones del ciclo</button>
+                       <button type="button" onclick="entRepGuardar(true)" class="${btn} bg-white hover:bg-stone-50 text-stone-800 border border-stone-200">Guardar datos del mes</button>
+                       <button type="button" onclick="exportarReporteMensualPDF()" class="${btn} bg-[#0F172A] hover:bg-slate-800 text-white">Descargar PDF</button>`
+                    : `<button type="button" onclick="entDocGuardarBorrador()" class="${btn} bg-white hover:bg-stone-50 text-stone-800 border border-stone-200">Guardar borrador</button>
+                       <button type="button" onclick="exportarDocEstrategicoPDF()" class="${btn} bg-[#0F172A] hover:bg-slate-800 text-white">Descargar PDF</button>`) +
+                    (exp ? `<button type="button" onclick="entDocEnviarWsp()" class="${btn} bg-emerald-600 hover:bg-emerald-700 text-white">Enviar por WhatsApp</button>
+                       <button type="button" onclick="entDocMarcar('APROBADO')" class="${btn} ${st && st.estado === 'APROBADO' ? 'bg-emerald-500 text-white' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200'}">${st && st.estado === 'APROBADO' ? 'Aprobado ✓' : 'Marcar aprobado'}</button>` : '');
+            }
+            box.innerHTML = `<div class="studio-card overflow-hidden">
+                <div class="h-1.5 w-full" style="background:${svc ? svc.color : '#E11D48'};"></div>
+                <div class="p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3 min-w-0">
+                        <button type="button" onclick="entWsCerrar()" class="px-3 py-2 rounded-xl bg-[#18181B] hover:bg-stone-800 text-white text-xs font-bold shrink-0">← Volver al expediente</button>
+                        <div class="min-w-0">
+                            <span class="text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-rose-600">${entEsc(eyebrow)}</span>
+                            <h3 class="font-display font-black text-base md:text-lg text-stone-900 leading-tight truncate">${entEsc(titulo)} ${chip}</h3>
+                            ${svc ? `<p class="text-[11px] text-stone-500">${entEsc(svc.nombre)} · ${entEsc(pl ? pl.nombre : '')}${svc.cobro === 'mensual' ? ' · Ciclo ' + formatearFechaBonita(exp.inicio) + ' al ' + formatearFechaBonita(exp.entrega) : ''}</p>` : ''}
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 shrink-0">${acciones}</div>
+                </div>
+            </div>`;
+        }
+
+        // ---------- Paso 2 · Abrir un entregable en el editor ----------
+        function entAbrirDoc(expId, doc) {
+            const exp = entGet(expId); if (!exp) return;
+            if (doc === 'REPORTE') return entAbrirReporte(expId);
+            entWsAbrir('doc', expId, doc);
+            generarLogoCorporativoCanvas();
+            entPrepararSelectsCliente(exp.idCliente);
+            const br = entDocBrief(exp, doc);
+            if (br) {
+                _entCargarBriefOrig(br.id);
+            } else {
+                activeBriefDatos = null;
+                ['doc-rubro', 'doc-sectores', 'doc-tagline'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+                const selBrief = document.getElementById('doc-brief-select'); if (selBrief) selBrief.value = '';
+                renderVistaRapidaBriefEtapa2(null);
+                seleccionarClienteDocEstrategico();
+                actualizarResumenHubCliente();
+                switchDocEtapa(2);
+            }
+            setTipoDocEstrategico(doc);
+            renderExpedienteClienteDocs();
+            const st = entDocEstado(exp, doc);
+            const body = document.getElementById('doc-estrategico-body');
+            if (st && st.html && body) body.innerHTML = st.html;
+            entWsHead();
+            if (!br) toast('Este cliente aún no responde el cuestionario de este documento: se abrió la plantilla para completarla');
+        }
+
+        function entDocGuardarBorrador(silencioso) {
+            const exp = entGet(entWs.expId); if (!exp) return;
+            const doc = entDocActual();
+            const html = document.getElementById('doc-estrategico-body')?.innerHTML || '';
+            const patch = {};
+            if (html.length <= 45000) patch.html = html;
+            if (!entDocEstado(exp, doc)) patch.estado = 'BORRADOR';
+            entDocSet(exp, doc, patch);
+            entWsHead();
+            if (!silencioso) toast(html.length > 45000 ? 'Estado guardado (el documento es muy extenso para guardar su texto; descárgalo en PDF)' : 'Borrador guardado en el expediente');
+        }
+
+        function entDocMarcar(estado) {
+            const exp = entGet(entWs.expId); if (!exp) return;
+            const doc = entDocActual();
+            if (entWs.modo === 'rep') entRepGuardar(false);
+            else entDocGuardarBorrador(true);
+            const n = entDocSet(exp, doc, { estado });
+            entWsHead();
+            toast(estado === 'APROBADO'
+                ? `${ENT_DOC_NOMBRES[doc] || 'Documento'} aprobado${n ? ' · se marcó en el checklist' : ''}`
+                : `${ENT_DOC_NOMBRES[doc] || 'Documento'} marcado como enviado${n ? ' · se marcó en el checklist' : ''}`);
+        }
+
+        function entDocAprobarDirecto(expId, doc) {
+            const exp = entGet(expId); if (!exp) return;
+            const n = entDocSet(exp, doc, { estado: 'APROBADO' });
+            renderEntregasStudio();
+            toast(`${ENT_DOC_NOMBRES[doc] || 'Documento'} aprobado${n ? ' · se marcó en el checklist' : ''}`);
+        }
+
+        function entDocEnviarWsp() {
+            const exp = entGet(entWs.expId); if (!exp) return;
+            const cli = entCliente(exp.idCliente);
+            const svc = ENT_CATALOGO[exp.servicio];
+            const doc = entDocActual();
+            const nombre = ENT_DOC_NOMBRES[doc] || 'documento';
+            const saludo = cli ? (cli.responsable || cli.empresa) : '';
+            let msg;
+            if (doc === 'REPORTE') {
+                const v = id => (document.getElementById('rep-' + id)?.value || '').trim();
+                const linea = (lbl, a, b) => a ? `• ${lbl}: *${a}*${b ? ' (' + b + ')' : ''}\n` : '';
+                msg = `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Te compartimos el *reporte de resultados* de *${cli ? cli.empresa : 'tu marca'}* del ciclo ${formatearFechaBonita(exp.inicio)} al ${formatearFechaBonita(exp.entrega)}.\n\n*Resumen del mes*\n` +
+                    linea('Publicaciones', v('piezas')) + linea('Alcance', v('alcance'), v('alcance-var')) + linea('Seguidores nuevos', v('seguidores'), v('seg-var')) + linea('Mensajes a WhatsApp', v('mensajes'), v('msg-var')) +
+                    `\nTe adjuntamos el PDF con el detalle, las conclusiones y nuestra propuesta para el próximo mes. Si estás de acuerdo, respóndenos *APROBADO* y arrancamos el siguiente ciclo. ${EM.cohete}\n\n*Equipo MAS Digital*\n_Siempre dar el extra._`;
+            } else {
+                msg = `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Te compartimos tu *${nombre}*, preparado con las respuestas que nos diste, como parte de tu *${svc ? svc.nombre : 'proyecto'}*.\n\nTe lo adjuntamos en PDF. Revísalo con calma y cuéntanos si quieres ajustar algo. Si todo está conforme, respóndenos *APROBADO* para seguir con el siguiente paso. ${EM.cohete}\n\n*Equipo MAS Digital*\n_Siempre dar el extra._`;
+            }
+            if (cli && cli.celular) window.open(buildWhatsAppUrl(cli.celular, msg), '_blank');
+            else copiarTextoSeguro(msg, 'Mensaje copiado (el cliente no tiene celular registrado)');
+            entDocMarcar('ENVIADO');
+            toast('Adjunta el PDF en el chat: se descarga ahora');
+            if (doc === 'REPORTE') exportarReporteMensualPDF(); else exportarDocEstrategicoPDF();
+        }
+
+        // ---------- Paso 1 · Ficha de marca ----------
+        function entAbrirFicha(cliId, expId) {
+            const sel = document.getElementById('bk-cliente');
+            if (sel) sel.value = cliId;
+            entSel.cliente = cliId;
+            cargarBrandKitCliente();
+            entWsAbrir('bk', expId);
+        }
+        function entFichaResumenHtml(cliId, expId) {
+            const bk = (globalBrandKits || []).find(b => String(b.idCliente) === String(cliId));
+            const hexes = bk ? String(bk.colores || '').split(',').map(s => s.trim()).filter(s => /^#[0-9A-Fa-f]{3,6}$/.test(s)) : [];
+            const r = (bk && bk.redes) || {};
+            const redes = [r.ig, r.fb, r.tt].filter(Boolean).length;
+            const completo = bk ? [bk.colores, bk.tipografia, bk.tono, bk.publico, bk.driveUrl].filter(Boolean).length : 0;
+            return `<div class="rounded-2xl border border-rose-200/70 bg-rose-50/40 p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="flex -space-x-1.5 shrink-0">${hexes.length ? hexes.slice(0, 5).map(h => `<span class="w-7 h-7 rounded-full border-2 border-white shadow-xs" style="background:${h};"></span>`).join('') : '<span class="w-7 h-7 rounded-full border-2 border-dashed border-rose-300"></span>'}</div>
+                    <div class="min-w-0">
+                        <p class="text-[11.5px] font-black text-stone-900">Ficha de marca <span class="ml-1 px-2 py-0.5 rounded-full text-[9.5px] font-black ${completo >= 4 ? 'bg-emerald-500 text-white' : 'bg-white text-rose-700 border border-rose-200'}">${completo}/5 datos clave</span></p>
+                        <p class="text-[10.5px] text-stone-500 truncate">${bk ? entEsc([bk.tipografia, bk.tono].filter(Boolean).join(' · ') || 'Completa colores, tipografía, tono y público') : 'Aún no tiene ficha: colores, tipografías, tono, público y redes'}${redes ? ' · ' + redes + ' redes' : ''}</p>
+                    </div>
+                </div>
+                <button type="button" onclick="entAbrirFicha('${cliId}','${expId}')" class="px-3.5 py-2 bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold shrink-0">${bk ? 'Ver / editar ficha' : 'Crear ficha de marca'}</button>
+            </div>`;
+        }
+
+        // ---------- Paso 2 · Tarjeta de entregables en el expediente ----------
+        function entDocsHtml(exp) {
+            const docs = entDocsDelExp(exp);
+            if (!docs.length) return '';
+            const aprobados = docs.filter(d => (entDocEstado(exp, d.doc) || {}).estado === 'APROBADO').length;
+            const cards = docs.map(d => {
+                const st = entDocEstado(exp, d.doc);
+                const br = d.doc === 'REPORTE' ? null : entDocBrief(exp, d.doc);
+                const meta = br ? (BRIEF_META_MAP[br.tipoBrief || (br.datos && br.datos.tipoBrief)] || { txt: 'Cuestionario' }) : null;
+                const fuente = d.doc === 'REPORTE'
+                    ? '<span class="text-[10px] font-semibold text-orange-700">Se arma con la parrilla del ciclo</span>'
+                    : (br ? `<span class="text-[10px] font-semibold text-emerald-700">Con sus respuestas: ${entEsc(meta.txt)}</span>` : '<span class="text-[10px] font-semibold text-amber-700">Sin cuestionario: plantilla base</span>');
+                return `<div class="rounded-2xl border ${st && st.estado === 'APROBADO' ? 'border-emerald-200 bg-emerald-50/40' : 'border-[#EFE9E5] bg-white'} p-3 flex flex-col gap-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0"><p class="text-[12px] font-black text-stone-900 leading-tight">${entEsc(d.label)}</p><p class="text-[10.5px] text-stone-500 mt-0.5">${entEsc(d.desc)}</p></div>
+                        ${entDocChip(st)}
+                    </div>
+                    ${fuente}
+                    <div class="flex gap-1.5 mt-auto">
+                        <button type="button" onclick="entAbrirDoc('${exp.id}','${d.doc}')" class="flex-1 py-1.5 bg-[#18181B] hover:bg-stone-800 text-white text-[10.5px] font-bold rounded-lg">${st ? 'Abrir y editar' : 'Armar documento'}</button>
+                        ${st && st.estado === 'ENVIADO' ? `<button type="button" onclick="entDocAprobarDirecto('${exp.id}','${d.doc}')" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10.5px] font-bold rounded-lg">Aprobado</button>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+            return `<div class="studio-card p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div><span class="text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-blue-600">Documentos de este plan</span><h4 class="font-display font-black text-sm text-stone-900">Se arman con sus respuestas, se descargan con membrete y se envían por WhatsApp</h4></div>
+                    <span class="px-2.5 py-1 rounded-full text-[10.5px] font-black ${aprobados === docs.length ? 'bg-emerald-500 text-white' : 'bg-[#FAF6F3] text-stone-700 border border-[#EFE9E5]'}">${aprobados}/${docs.length} aprobados</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">${cards}</div>
+                <p class="text-[10.5px] text-stone-500 mt-2.5">Flujo: <strong>Borrador</strong> → <strong>Enviado</strong> (al mandarlo por WhatsApp) → <strong>Aprobado</strong> (cuando el cliente responde conforme). Al aprobarlo se marca solo en el checklist.</p>
+            </div>`;
+        }
+
+        function entPasoTitulo(n, titulo, sub, estado) {
+            return `<div class="flex items-center gap-3 pt-3">
+                <span class="w-8 h-8 rounded-full grad-sunset text-white font-display font-black text-sm flex items-center justify-center shadow-xs shrink-0">${n}</span>
+                <div class="min-w-0"><p class="text-[9.5px] font-extrabold uppercase tracking-[0.18em] text-stone-500">Paso ${n}</p><h3 class="font-display font-black text-base text-stone-900 leading-tight">${titulo}</h3></div>
+                <div class="h-px flex-1 bg-[#EFE9E5] hidden md:block"></div>
+                ${estado ? `<span class="text-[10.5px] font-bold text-stone-600 shrink-0">${estado}</span>` : ''}
+                ${sub ? `<p class="text-[11px] text-stone-500 hidden lg:block max-w-sm text-right">${sub}</p>` : ''}
+            </div>`;
+        }
+
+        function entCierreHtml(exp) {
+            const svc = ENT_CATALOGO[exp.servicio];
+            const mensual = svc.cobro === 'mensual';
+            const rep = entDocEstado(exp, 'REPORTE');
+            const btn = 'px-3.5 py-2 rounded-xl text-xs font-bold transition-colors';
+            return `<div class="studio-card p-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <span class="text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-rose-600">${mensual ? 'Cierre del ciclo mensual' : 'Cierre del proyecto'}</span>
+                        <h4 class="font-display font-black text-sm text-stone-900">${mensual ? 'Envía el reporte, cobra el siguiente mes y abre el nuevo ciclo' : 'Acta de entrega, conformidad del cliente y encuesta'}</h4>
+                        ${mensual ? `<p class="text-[11px] mt-1 ${rep && (rep.estado === 'ENVIADO' || rep.estado === 'APROBADO') ? 'text-emerald-700 font-bold' : 'text-amber-700 font-semibold'}">${rep && (rep.estado === 'ENVIADO' || rep.estado === 'APROBADO') ? 'Reporte del mes ' + (rep.estado === 'APROBADO' ? 'aprobado' : 'enviado') + ' ✓' : 'Falta enviar el reporte del mes'}</p>` : ''}
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        ${mensual ? `<button type="button" onclick="entAbrirReporte('${exp.id}')" class="${btn} grad-sunset text-white shadow-xs">Reporte del mes</button>` : ''}
+                        <button type="button" onclick="entPdfActa('${exp.id}')" class="${btn} bg-white hover:bg-rose-50 text-rose-700 border-2 border-rose-200 font-black">Acta de entrega PDF</button>
+                        <button type="button" onclick="entWspConformidad('${exp.id}')" class="${btn} bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200">WSP: acta digital</button>
+                        <button type="button" onclick="entEnviarForm('${exp.idCliente}','satisfaccion')" class="${btn} bg-white hover:bg-lime-50 text-lime-800 border border-lime-200">WSP: encuesta y reseña</button>
+                        ${mensual ? `<button type="button" onclick="entRenovarMes('${exp.id}')" class="${btn} bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200">Cerrar mes y abrir siguiente</button>` : ''}
+                        <button type="button" onclick="entMarcarEntregado('${exp.id}')" class="${btn} ${exp.estado === 'ENTREGADO' ? 'bg-white text-stone-700 border border-stone-200' : 'bg-emerald-600 hover:bg-emerald-700 text-white'}">${exp.estado === 'ENTREGADO' ? 'Reabrir' : 'Marcar entregado'}</button>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        // ---------- Reporte mensual potenciado (Gestión de Redes) ----------
+        function entRepVal(id) { return (document.getElementById('rep-' + id)?.value || '').trim(); }
+        function entRepNum(v) {
+            const s = String(v == null ? '' : v).replace(/[^\d.,-]/g, '').replace(/,/g, '');
+            const n = parseFloat(s);
+            return isNaN(n) ? null : n;
+        }
+        function entRepAnterior(exp) {
+            if (!exp) return null;
+            return (globalEntregas || []).filter(e => e.id !== exp.id && String(e.idCliente) === String(exp.idCliente) && e.servicio === exp.servicio && String(e.inicio) < String(exp.inicio) && e.reporte)
+                .sort((a, b) => String(b.inicio).localeCompare(String(a.inicio)))[0] || null;
+        }
+        function entRepPubs() {
+            const exp = entWs.modo === 'rep' ? entGet(entWs.expId) : null;
+            const idCli = exp ? exp.idCliente : document.getElementById('rep-cliente')?.value;
+            const ym = document.getElementById('rep-mes')?.value || '';
+            return (globalCronograma || []).filter(x => {
+                if (String(x.idCliente) !== String(idCli)) return false;
+                if ((x.tipoActividad || 'PUBLICACION') !== 'PUBLICACION') return false;
+                const f = String(x.fechaPub || '').slice(0, 10);
+                return exp ? (f >= String(exp.inicio) && f <= String(exp.entrega)) : (ym && f.startsWith(ym));
+            }).sort((a, b) => String(a.fechaPub).localeCompare(String(b.fechaPub)));
+        }
+        function entRepPrepararUI() {
+            if (document.getElementById('rep-conclusiones')) return;
+            const logros = document.getElementById('rep-logros');
+            if (logros && logros.parentElement) {
+                logros.parentElement.insertAdjacentHTML('afterend', `<div>
+                    <label class="block text-[11px] font-semibold text-stone-600 mb-1">Conclusiones del mes</label>
+                    <textarea id="rep-conclusiones" oninput="renderVistaPreviaReporte()" class="ui-input text-xs h-20" placeholder="Qué funcionó, qué no y por qué. Ej.: los reels con rostro experto duplicaron el alcance; los posts estáticos de precios no generaron consultas."></textarea>
+                </div>`);
+                const lblPlan = document.getElementById('rep-plan')?.parentElement?.querySelector('label');
+                if (lblPlan) lblPlan.innerText = 'Propuesta para el próximo mes';
+            }
+            const resumen = document.getElementById('rep-resumen');
+            if (resumen && resumen.parentElement && !document.getElementById('rep-pubs-info')) {
+                resumen.parentElement.insertAdjacentHTML('afterend', `<div id="rep-pubs-info" class="p-3 rounded-xl bg-orange-50/60 border border-orange-200 text-[11px] text-stone-700"></div>`);
+            }
+            ['alcance-var', 'seg-var', 'msg-var'].forEach(id => {
+                const el = document.getElementById('rep-' + id);
+                if (el) el.addEventListener('input', () => { el.dataset.auto = ''; });
+            });
+            ['alcance', 'seguidores', 'mensajes'].forEach(id => {
+                const el = document.getElementById('rep-' + id);
+                if (el) el.addEventListener('input', entRepCalcVariaciones);
+            });
+            const logrosOut = document.getElementById('rep-out-logros');
+            const grid45 = logrosOut ? logrosOut.closest('.grid') : null;
+            if (grid45) {
+                grid45.insertAdjacentHTML('beforebegin', '<div id="rep-out-extra"></div>');
+                grid45.insertAdjacentHTML('afterend', '<div id="rep-out-concl"></div>');
+            }
+        }
+        function entRepCalcVariaciones() {
+            const exp = entWs.modo === 'rep' ? entGet(entWs.expId) : null;
+            const prev = entRepAnterior(exp);
+            if (!prev || !prev.reporte) return;
+            [['alcance', 'alcance-var'], ['seguidores', 'seg-var'], ['mensajes', 'msg-var']].forEach(([k, kv]) => {
+                const el = document.getElementById('rep-' + kv);
+                if (!el || (el.value && el.dataset.auto !== '1')) return;
+                const a = entRepNum(prev.reporte[k]); const b = entRepNum(entRepVal(k));
+                if (a === null || b === null || a === 0) return;
+                const pct = Math.round((b - a) / Math.abs(a) * 100);
+                el.value = `${pct >= 0 ? '+' : ''}${pct}% vs mes anterior`;
+                el.dataset.auto = '1';
+            });
+            renderVistaPreviaReporte();
+        }
+        function entRepCargarPublicaciones(avisar) {
+            const pubs = entRepPubs();
+            const piezas = document.getElementById('rep-piezas');
+            if (piezas) piezas.value = String(pubs.length);
+            renderVistaPreviaReporte();
+            if (avisar) toast(`${pubs.length} publicaciones del ciclo cargadas desde la parrilla`);
+        }
+        function entRepConteoFormatos(pubs) {
+            const c = {};
+            pubs.forEach(p => { const k = (p.formato || 'Publicación').trim() || 'Publicación'; c[k] = (c[k] || 0) + 1; });
+            return Object.entries(c).sort((a, b) => b[1] - a[1]);
+        }
+        function entRepRenderExtra() {
+            entRepPrepararUI();
+            const extra = document.getElementById('rep-out-extra');
+            const concl = document.getElementById('rep-out-concl');
+            const info = document.getElementById('rep-pubs-info');
+            const exp = entWs.modo === 'rep' ? entGet(entWs.expId) : null;
+            const pubs = entRepPubs();
+            const formatos = entRepConteoFormatos(pubs);
+            const publicadas = pubs.filter(p => p.estado === 'PUBLICADO').length;
+            if (info) {
+                info.innerHTML = `<p class="font-extrabold text-orange-800 mb-1">Publicaciones del ${exp ? 'ciclo' : 'mes'} (desde la parrilla): ${pubs.length}</p>` +
+                    (pubs.length ? `<p>${formatos.map(([f, n]) => `${n} ${entEsc(f)}`).join(' · ')}${publicadas ? ' · ' + publicadas + ' marcadas como publicadas' : ''}</p>` : '<p>No hay publicaciones programadas en este período. Revisa la parrilla del cliente.</p>');
+            }
+            if (extra) {
+                const prev = entRepAnterior(exp);
+                let comp = '';
+                if (exp) {
+                    if (prev && prev.reporte) {
+                        const filas = [['Alcance total', 'alcance'], ['Seguidores nuevos', 'seguidores'], ['Mensajes a WhatsApp', 'mensajes'], ['Interacciones', 'interacciones'], ['Piezas publicadas', 'piezas']].map(([lbl, k]) => {
+                            const a = entRepNum(prev.reporte[k]); const b = entRepNum(entRepVal(k));
+                            let v = '—', cls = 'text-slate-500';
+                            if (a !== null && b !== null && a !== 0) { const p = Math.round((b - a) / Math.abs(a) * 100); v = (p >= 0 ? '+' : '') + p + '%'; cls = p >= 0 ? 'text-emerald-600' : 'text-rose-600'; }
+                            return `<tr class="border-b border-slate-100"><td class="py-2 font-bold text-slate-800">${lbl}</td><td class="py-2 text-right text-slate-500">${entEsc(prev.reporte[k] || '—')}</td><td class="py-2 text-right font-black text-slate-900">${entEsc(entRepVal(k) || '—')}</td><td class="py-2 text-right font-black ${cls}">${v}</td></tr>`;
+                        }).join('');
+                        comp = `<div class="mb-7 pdf-avoid-break">
+                            <div class="flex items-end justify-between border-b border-slate-200 pb-2 mb-3"><div><span class="text-[9px] font-extrabold uppercase tracking-[0.18em] text-blue-600">COMPARATIVA MENSUAL</span><h3 class="font-display font-black text-base text-slate-900 leading-tight mt-0.5">Este ciclo vs. el anterior</h3></div><div class="h-1 w-12 rounded-full grad-mas-vibrante"></div></div>
+                            <table class="w-full text-[11px]"><thead><tr class="text-[9px] uppercase tracking-wider text-slate-400"><th class="text-left py-1.5 font-extrabold">Indicador</th><th class="text-right py-1.5 font-extrabold">Ciclo anterior</th><th class="text-right py-1.5 font-extrabold">Este ciclo</th><th class="text-right py-1.5 font-extrabold">Variación</th></tr></thead><tbody>${filas}</tbody></table>
+                        </div>`;
+                    } else {
+                        comp = `<div class="mb-7 rounded-2xl border border-dashed border-slate-300 p-4 text-[11px] text-slate-600 pdf-avoid-break"><strong class="text-slate-900">Línea base:</strong> este es el primer reporte registrado. Sus cifras serán el punto de partida para medir el crecimiento del próximo mes.</div>`;
+                    }
+                }
+                const filasPubs = pubs.slice(0, 40).map(p => `<tr class="border-b border-slate-100"><td class="py-1.5 pr-2 font-bold text-slate-700 whitespace-nowrap">${entEsc(formatearFechaBonita(String(p.fechaPub).slice(0, 10)).slice(0, 5))}</td><td class="py-1.5 pr-2 text-slate-500 whitespace-nowrap">${entEsc([p.redSocial, p.formato].filter(Boolean).join(' · '))}</td><td class="py-1.5 text-slate-800">${entEsc(p.tema || '')}</td><td class="py-1.5 text-right"><span class="text-[9px] font-extrabold ${p.estado === 'PUBLICADO' ? 'text-emerald-600' : 'text-slate-400'}">${entEsc(p.estado || '')}</span></td></tr>`).join('');
+                const pubsHtml = pubs.length ? `<div class="mb-7">
+                    <div class="flex items-end justify-between border-b border-slate-200 pb-2 mb-3 pdf-avoid-break"><div><span class="text-[9px] font-extrabold uppercase tracking-[0.18em] text-purple-600">PUBLICACIONES DEL ${exp ? 'CICLO' : 'MES'}</span><h3 class="font-display font-black text-base text-slate-900 leading-tight mt-0.5">${pubs.length} contenidos gestionados</h3></div><div class="flex flex-wrap gap-1.5 justify-end">${formatos.map(([f, n]) => `<span class="px-2 py-0.5 rounded-full bg-[#F4F6FE] text-[9.5px] font-bold text-slate-700">${n} ${entEsc(f)}</span>`).join('')}</div></div>
+                    <table class="w-full text-[10.5px]"><tbody>${filasPubs}</tbody></table>
+                    ${pubs.length > 40 ? `<p class="text-[10px] text-slate-400 mt-1">y ${pubs.length - 40} publicaciones más.</p>` : ''}
+                </div>` : '';
+                extra.innerHTML = comp + pubsHtml;
+            }
+            if (concl) {
+                const c = entRepVal('conclusiones');
+                concl.innerHTML = c ? `<div class="mt-5 rounded-2xl bg-[#0F172A] text-white p-5 pdf-avoid-break">
+                    <span class="text-[9px] font-extrabold uppercase tracking-[0.18em] text-amber-400 block mb-1">CONCLUSIONES DEL MES · MAS DIGITAL</span>
+                    <p class="text-[11px] text-slate-200 leading-relaxed whitespace-pre-line">${entEsc(c)}</p>
+                </div>` : '';
+            }
+        }
+        function entAbrirReporte(expId) {
+            const exp = entGet(expId); if (!exp) return;
+            entWsAbrir('rep', expId, 'REPORTE');
+            generarLogoCorporativoCanvas();
+            entRepPrepararUI();
+            const selCli = document.getElementById('rep-cliente'); if (selCli) selCli.value = exp.idCliente;
+            const mes = document.getElementById('rep-mes'); if (mes) mes.value = String(exp.inicio || '').slice(0, 7);
+            const set = (id, v) => { const el = document.getElementById('rep-' + id); if (el) el.value = v == null ? '' : v; };
+            if (exp.reporte) {
+                ENT_REP_CAMPOS.forEach(k => set(k, exp.reporte[k]));
+                ['alcance-var', 'seg-var', 'msg-var'].forEach(k => { const el = document.getElementById('rep-' + k); if (el) el.dataset.auto = ''; });
+            } else {
+                ENT_REP_CAMPOS.forEach(k => set(k, ''));
+                ['alcance-var', 'seg-var', 'msg-var'].forEach(k => { const el = document.getElementById('rep-' + k); if (el) el.dataset.auto = '1'; });
+                const cli = entCliente(exp.idCliente);
+                const pubs = entRepPubs();
+                const fm = entRepConteoFormatos(pubs).map(([f, n]) => `${n} ${f.toLowerCase()}`).join(', ');
+                set('resumen', `Del ${formatearFechaBonita(exp.inicio)} al ${formatearFechaBonita(exp.entrega)} gestionamos ${pubs.length} publicaciones para ${cli ? cli.empresa : 'la marca'}${fm ? ' (' + fm + ')' : ''}. En este reporte verás los resultados del período, la comparación con el mes anterior, nuestras conclusiones y la propuesta para el siguiente ciclo.`);
+            }
+            entRepCargarPublicaciones(false);
+            entRepCalcVariaciones();
+            renderVistaPreviaReporte();
+            entWsHead();
+        }
+        function entRepGuardar(avisar) {
+            const exp = entGet(entWs.expId); if (!exp) return;
+            const r = {};
+            ENT_REP_CAMPOS.forEach(k => { r[k] = entRepVal(k); });
+            r.mes = document.getElementById('rep-mes')?.value || '';
+            exp.reporte = r;
+            if (!entDocEstado(exp, 'REPORTE')) entDocSet(exp, 'REPORTE', { estado: 'BORRADOR' });
+            else entGuardar(exp, true);
+            entWsHead();
+            if (avisar) toast('Datos del mes guardados: el próximo reporte se comparará con estas cifras');
+        }
+
+        // ---------- Redirecciones: Docs, Brand Kit y Reporte ahora viven en Entregas ----------
+        const _entSwitchOrig = switchStudioView;
+        switchStudioView = function (view) {
+            if (view === 'brandkit') {
+                const cli = document.getElementById('bk-cliente')?.value || entSel.cliente;
+                if (cli) entSel.cliente = cli;
+                _entSwitchOrig('entregas');
+                entWsAbrir('bk', entSel.expId);
+                return;
+            }
+            if (view === 'documentos' || view === 'reporte') view = 'entregas';
+            if (view === 'entregas' && entWs.modo) {
+                entWs.modo = '';
+                document.getElementById('ent-ws')?.classList.add('hidden');
+                document.getElementById('ent-main')?.classList.remove('hidden');
+            }
+            _entSwitchOrig(view);
+        };
+        const _entCargarBriefOrig = cargarBriefEnBrandBook;
+        cargarBriefEnBrandBook = function (idBrief) {
+            _entCargarBriefOrig(idBrief);
+            if (entWs.modo === 'doc') { entWsHead(); return; }
+            const cliId = document.getElementById('hub-crm-select')?.value || '';
+            if (cliId) entSel.cliente = cliId;
+            const exp = (globalEntregas || []).filter(e => String(e.idCliente) === String(cliId) && e.estado !== 'ENTREGADO')[0];
+            const tipo = document.getElementById('doc-tipo-actual')?.value || '';
+            entWsAbrir('doc', exp ? exp.id : '', tipo);
+        };
+        const _entRenderRepOrig = renderVistaPreviaReporte;
+        renderVistaPreviaReporte = function () {
+            _entRenderRepOrig();
+            try { entRepRenderExtra(); } catch (e) { console.warn('Reporte extra:', e); }
+        };
+        const _entSetTipoOrig = setTipoDocEstrategico;
+        setTipoDocEstrategico = function (tipo) {
+            _entSetTipoOrig(tipo);
+            if (entWs.modo === 'doc') entWsHead();
+        };
+
+    </script>
+
 </body>
 </html>
