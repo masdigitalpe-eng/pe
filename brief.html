@@ -18,8 +18,8 @@
                         display: ['Montserrat', 'sans-serif']
                     },
                     colors: {
-                        ink: '#0B1120',
-                        canvas: '#FAF9F7'
+                        ink: '#0F172A',
+                        canvas: '#F4F6FE'
                     }
                 }
             }
@@ -210,6 +210,42 @@
         .rail-item.done {
             color: #0F172A;
         }
+
+        /* --- Manual de Marca v5 · Vibrante (Agencia) --- */
+        body { color: #0F172A; }
+        .bg-brand-grid {
+            background-color: #F4F6FE;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg stroke-width='3' stroke-linecap='round' opacity='.09'%3E%3Cpath d='M18 10v14M11 17h14' stroke='%232563EB'/%3E%3Cpath d='M78 22v14M71 29h14' stroke='%238B5CF6'/%3E%3Cpath d='M46 70v14M39 77h14' stroke='%23EC4899'/%3E%3Cpath d='M102 88v14M95 95h14' stroke='%23F97316'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 120px 120px;
+        }
+        #brief-form > section {
+            position: relative; overflow: hidden;
+            border-color: #ECEEF5 !important; border-radius: 28px !important;
+            box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 18px 40px -24px rgba(37,99,235,.18) !important;
+        }
+        #brief-form > section::before {
+            content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+            background: linear-gradient(90deg, #2563EB 0%, #8B5CF6 38%, #EC4899 72%, #F97316 100%);
+        }
+        .bf-head { margin-bottom: 26px !important; padding-bottom: 18px; border-bottom: 1px solid #E2E8F0; }
+        .bf-eyebrow { display: block; font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #64748B; margin-bottom: 8px; }
+        .bf-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 26px; line-height: 1.12; letter-spacing: -.02em; color: #0F172A; }
+        @media (max-width: 640px) { .bf-title { font-size: 22px; } }
+        .bf-num { color: #2563EB; }
+        #brief-form label.block { color: #0F172A !important; font-weight: 700; }
+        .studio-field { border-radius: 16px; border-color: #E2E8F0; }
+        .quick-chip.selected { background: #0F172A; border-color: #0F172A; }
+        .scale-pill.active { background: #0F172A; border-color: #0F172A; }
+        .rail-item.active { position: relative; border-color: #E2E8F0; }
+        .rail-item.active::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: linear-gradient(180deg, #2563EB, #8B5CF6, #EC4899, #F97316); }
+        #welcome-card { position: relative; overflow: hidden; border-color: #ECEEF5 !important; }
+        #welcome-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #2563EB 0%, #8B5CF6 38%, #EC4899 72%, #F97316 100%); }
+        #side-tag { color: #2563EB !important; letter-spacing: .2em; }
+        #welcome-title { font-weight: 900; color: #0F172A; }
+        .bf-btn-prev { border-radius: 999px !important; border: 1.5px solid #0F172A !important; color: #0F172A !important; background: #fff !important; }
+        .bf-btn-prev:hover { background: #0F172A !important; color: #fff !important; }
+        .bf-btn-main { border-radius: 999px !important; background: linear-gradient(135deg, #2563EB 0%, #8B5CF6 38%, #EC4899 72%, #F97316 100%) !important; color: #fff !important; box-shadow: 0 10px 24px -10px rgba(139,92,246,.55) !important; }
+        .bf-btn-main:hover { filter: brightness(1.04); }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-brand-grid">
@@ -218,7 +254,7 @@
 
     <script>
         // URL DEL BACKEND DE GOOGLE APPS SCRIPT (SINCRONIZADO CON index.html Y estudio.html)
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbyAOhvY_Nuh0QB5btux0X0t4jmUDP_yY9nMjHr24DK7aZQQapL2HgHsN5txy3car8RXFg/exec";
+        const URL_BACKEND = "";https://script.google.com/macros/s/AKfycbyAOhvY_Nuh0QB5btux0X0t4jmUDP_yY9nMjHr24DK7aZQQapL2HgHsN5txy3car8RXFg/exec
         const WSP_AGENCIA = "51929389268";
     </script>
 
@@ -266,7 +302,7 @@
                 </span>
                 <div class="flex items-center gap-1.5 bg-slate-100/90 border border-slate-200/80 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full">
                     <span id="step-indicator-badge" class="text-[11px] font-bold text-slate-800 whitespace-nowrap">Paso 1 / 11</span>
-                    <span id="step-pct-badge" class="text-[11px] font-extrabold text-blue-600">9%</span>
+                    <span id="step-pct-badge" class="text-[11px] font-extrabold text-[#2563EB]">9%</span>
                 </div>
             </div>
         </div>
@@ -342,7 +378,7 @@
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Correo electrónico</label><input type="email" name="email" id="f-email" class="studio-field" placeholder="correo@empresa.com"></div>
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Ciudad y dirección del negocio</label><input type="text" name="ciudadDireccion" class="studio-field" placeholder="Ej. Lima / Huancayo"></div>
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Redes sociales actuales (si tienes)</label><input type="text" name="redesActuales" class="studio-field" placeholder="@tumarca en IG / FB / TikTok"></div>
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Página web (si tiene)</label><input type="text" name="webActual" class="studio-field" placeholder="[www.tumarca.pe](https://www.tumarca.pe)"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Página web (si tiene)</label><input type="text" name="webActual" class="studio-field" placeholder="www.tumarca.pe"></div>
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Año de inicio / colaboradores</label><input type="text" name="anioInicio" class="studio-field" placeholder="Ej. 2026 · 3 personas"></div>
                             <div class="md:col-span-2">
                                 <label class="block text-xs font-bold text-slate-700 mb-1.5">¿La marca es nueva o es un rediseño?</label>
@@ -392,7 +428,7 @@
                         <div class="space-y-5">
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué productos o servicios ofreces? Ordénalos del más al menos importante.</label><textarea name="serviciosLista" class="studio-field"></textarea></div>
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Cuál es tu producto o servicio estrella y por qué?</label><textarea name="servicioEstrella" class="studio-field"></textarea></div>
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Rango de precios (económico, medio, premium) y precio promedio</label><textarea name="precios" class="studio-field" placeholder="Ej. Nivel medio-alto · Consulta S/ 200, Domicilio S/ 250..."></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Rango de precios (económico, medio, premium) y precio promedio</label><textarea name="precios" class="studio-field" placeholder="Ej. Nivel medio · Producto estrella S/ 120, servicio premium S/ 250..."></textarea></div>
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Por qué un cliente debería elegirte a ti y no a otro?</label><textarea name="diferencial" class="studio-field"></textarea></div>
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué dicen tus clientes actuales de ti? (frases o reseñas que repiten)</label><textarea name="resenas" class="studio-field"></textarea></div>
                             <div>
@@ -631,8 +667,8 @@
                             <h2 class="font-display font-black text-2xl text-ink mt-1">Tu marca y canales actuales</h2>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Nombre de la marca / centro / empresa *</label><input type="text" name="v_marca" id="fv-marca" class="studio-field"></div>
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Rubro / Especialidad</label><input type="text" name="v_rubro" class="studio-field" placeholder="Ej. Centro médico, clínica dental..."></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Nombre de la marca / empresa *</label><input type="text" name="v_marca" id="fv-marca" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Rubro o sector</label><input type="text" name="v_rubro" class="studio-field" placeholder="Ej. Restaurante, tienda de ropa, clínica, academia..."></div>
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Responsable *</label><input type="text" name="v_responsable" id="fv-responsable" class="studio-field"></div>
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp *</label><input type="text" name="v_celular" id="fv-celular" class="studio-field"></div>
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Correo electrónico</label><input type="email" name="v_email" id="fv-email" class="studio-field"></div>
@@ -650,16 +686,16 @@
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Objetivo principal de los videos</label>
                                 <div class="flex flex-wrap gap-1.5 mb-2">
-                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_objetivo','Generar más citas por WhatsApp')">+ Más citas por WhatsApp</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_objetivo','Generar más consultas y ventas por WhatsApp')">+ Más consultas por WhatsApp</button>
                                     <button type="button" class="quick-chip" onclick="toggleChip(this,'v_objetivo','Educar y generar confianza')">+ Educar y generar confianza</button>
-                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_objetivo','Posicionar especialistas')">+ Posicionar especialistas</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_objetivo','Posicionar al dueño o al equipo como referentes')">+ Posicionar al equipo</button>
                                     <button type="button" class="quick-chip" onclick="toggleChip(this,'v_objetivo','Aumentar alcance local')">+ Alcance local</button>
                                 </div>
                                 <textarea name="v_objetivo" class="studio-field"></textarea>
                             </div>
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué resultado concreto te gustaría ver en 3 a 6 meses?</label><textarea name="v_metaPlazo" class="studio-field"></textarea></div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Llamado a la acción principal (CTA)</label><input type="text" name="v_cta" class="studio-field" placeholder="Ej. Escríbenos al WhatsApp / Agenda tu cita"></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Llamado a la acción principal (CTA)</label><input type="text" name="v_cta" class="studio-field" placeholder="Ej. Escríbenos al WhatsApp / Visítanos / Reserva aquí"></div>
                                 <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Invertirán en pauta (anuncios pagados)?</label><input type="text" name="v_pauta" class="studio-field" placeholder="Sí / No / Más adelante"></div>
                             </div>
                         </div>
@@ -671,9 +707,9 @@
                             <h2 class="font-display font-black text-2xl text-ink mt-1">¿Qué queremos comunicar en cada video?</h2>
                         </div>
                         <div class="space-y-5">
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Servicios / especialidades prioritarias a impulsar</label><textarea name="v_servicios" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Productos o servicios prioritarios a impulsar</label><textarea name="v_servicios" class="studio-field"></textarea></div>
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Mensajes clave o diferenciales que el público DEBE recordar</label><textarea name="v_mensajes" class="studio-field"></textarea></div>
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Las 5 preguntas que más repiten tus pacientes/clientes</label><textarea name="v_faqs" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Las 5 preguntas que más te hacen tus clientes</label><textarea name="v_faqs" class="studio-field"></textarea></div>
                             <div><label class="block text-xs font-bold text-rose-700 mb-1.5">Temas, palabras o escenas que NO debemos mostrar</label><textarea name="v_restricciones" class="studio-field"></textarea></div>
                         </div>
                     </section>
@@ -684,8 +720,8 @@
                             <h2 class="font-display font-black text-2xl text-ink mt-1">Público y tono de comunicación</h2>
                         </div>
                         <div class="space-y-5">
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Quién ve los videos y quién toma la decisión de agendar/comprar?</label><textarea name="v_publico" class="studio-field"></textarea></div>
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Principales dudas, miedos u objeciones antes de acudir</label><textarea name="v_objeciones" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Quién ve los videos y quién toma la decisión de comprar o contratar?</label><textarea name="v_publico" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Principales dudas, miedos u objeciones antes de comprarte</label><textarea name="v_objeciones" class="studio-field"></textarea></div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Tono deseado en cámara</label>
                                 <div class="flex flex-wrap gap-1.5 mb-2">
@@ -705,14 +741,14 @@
                             <h2 class="font-display font-black text-2xl text-ink mt-1">Voceros, formatos y referencias</h2>
                         </div>
                         <div class="space-y-5">
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Quiénes saldrán en cámara? (doctores, especialistas, equipo)</label><textarea name="v_voceros" class="studio-field"></textarea></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Quiénes saldrán en cámara? (dueño, equipo, clientes)</label><textarea name="v_voceros" class="studio-field"></textarea></div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Formatos que más te gustan</label>
                                 <div class="flex flex-wrap gap-1.5 mb-2">
                                     <button type="button" class="quick-chip" onclick="toggleChip(this,'v_formatos','Entrevista guiada')">+ Entrevista guiada</button>
                                     <button type="button" class="quick-chip" onclick="toggleChip(this,'v_formatos','Tips rápidos')">+ Tips rápidos</button>
                                     <button type="button" class="quick-chip" onclick="toggleChip(this,'v_formatos','Mitos vs. Realidades')">+ Mitos vs. Realidades</button>
-                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_formatos','Recorrido de instalaciones')">+ Recorrido</button>
+                                    <button type="button" class="quick-chip" onclick="toggleChip(this,'v_formatos','Recorrido del local o detrás de cámaras')">+ Detrás de cámaras</button>
                                     <button type="button" class="quick-chip" onclick="toggleChip(this,'v_formatos','Testimonios reales')">+ Testimonios</button>
                                 </div>
                                 <input type="text" name="v_formatos" class="studio-field">
@@ -798,7 +834,7 @@
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Tipo de producción</label>
                                 <select name="f_tipoSesion" class="studio-field font-semibold">
                                     <option value="Fotografía de Productos / Carta / Catálogo">Fotografía de Productos / Carta / Catálogo</option>
-                                    <option value="Retratos Corporativos / Equipo Médico / Personal">Retratos Corporativos / Equipo Médico / Personal</option>
+                                    <option value="Retratos corporativos / Equipo / Personal">Retratos corporativos / Equipo / Personal</option>
                                     <option value="Instalaciones + Experiencia de Atención">Instalaciones + Experiencia de Atención</option>
                                     <option value="Producción Mixta (Fotos + Reels)">Producción Mixta (Fotos + Reels)</option>
                                 </select>
@@ -838,7 +874,7 @@
                                 <select name="a_objetivo" class="studio-field font-semibold">
                                     <option value="Mensajes directos a WhatsApp">Mensajes directos a WhatsApp</option>
                                     <option value="Alcance local y reconocimiento de marca">Alcance local y reconocimiento de marca</option>
-                                    <option value="Tráfico a página web / formulario de citas">Tráfico a página web / formulario de citas</option>
+                                    <option value="Tráfico a página web / formulario de citas">Tráfico a página web / formulario de reservas</option>
                                     <option value="Lanzamiento de campaña / promoción puntual">Lanzamiento de campaña / promoción puntual</option>
                                 </select>
                             </div>
@@ -1070,10 +1106,10 @@
 
                     <!-- BARRA DE NAVEGACIÓN INFERIOR (FIJA EN CELULAR, INLINE EN TABLET Y COMPUTADORA) -->
                     <div class="mobile-nav-safe fixed sm:static bottom-0 left-0 right-0 z-30 bg-white/95 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none border-t sm:border-t-0 border-slate-200 px-4 pt-3 sm:p-0 sm:mt-6 flex items-center justify-between gap-2.5 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] sm:shadow-none">
-                        <button type="button" id="btn-prev" onclick="cambiarPaso(-1)" class="px-4 sm:px-5 py-3 sm:py-3.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold rounded-xl sm:rounded-2xl text-xs sm:text-sm transition-colors disabled:opacity-35 shrink-0">← Anterior</button>
+                        <button type="button" id="btn-prev" onclick="cambiarPaso(-1)" class="bf-btn-prev px-4 sm:px-5 py-3 sm:py-3.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold rounded-xl sm:rounded-2xl text-xs sm:text-sm transition-colors disabled:opacity-35 shrink-0">← Anterior</button>
                         <div class="flex items-center gap-2 flex-1 sm:flex-none justify-end">
-                            <button type="button" id="btn-next" onclick="cambiarPaso(1)" class="w-full sm:w-auto px-6 sm:px-7 py-3 sm:py-3.5 bg-ink hover:bg-slate-800 text-white font-bold rounded-xl sm:rounded-2xl text-xs sm:text-sm shadow-sm transition-all">Continuar →</button>
-                            <button type="button" id="btn-submit" onclick="enviarBrief()" class="hidden w-full sm:w-auto px-5 sm:px-7 py-3 sm:py-3.5 grad-mas-corp hover:opacity-95 text-white font-extrabold rounded-xl sm:rounded-2xl text-xs sm:text-sm shadow-lg transition-opacity">Enviar & Descargar PDF ✓</button>
+                            <button type="button" id="btn-next" onclick="cambiarPaso(1)" class="bf-btn-main w-full sm:w-auto px-6 sm:px-7 py-3 sm:py-3.5 bg-ink hover:bg-slate-800 text-white font-bold rounded-xl sm:rounded-2xl text-xs sm:text-sm shadow-sm transition-all">Continuar →</button>
+                            <button type="button" id="btn-submit" onclick="enviarBrief()" class="bf-btn-main hidden w-full sm:w-auto px-5 sm:px-7 py-3 sm:py-3.5 grad-mas-corp hover:opacity-95 text-white font-extrabold rounded-xl sm:rounded-2xl text-xs sm:text-sm shadow-lg transition-opacity">Enviar & Descargar PDF ✓</button>
                         </div>
                     </div>
                 </form>
@@ -1170,6 +1206,11 @@
             satisfaccion: ['Calificación', 'Experiencia', 'Testimonio'],
             conformidad: ['Datos del proyecto', 'Entregables', 'Conformidad']
         };
+        // Branding: el plan Logo Esencial usa la versión corta; Identidad Corporativa y Marca 360, la completa
+        let identNivel = 'completo';
+        const IDENT_ESENCIAL = [1, 3, 4, 6, 7, 8, 11];
+        function pasosIdentidad() { return identNivel === 'esencial' ? IDENT_ESENCIAL : STEP_LABELS.identidad.map((_, i) => i + 1); }
+        function etiquetasPaso() { return briefMode === 'identidad' ? pasosIdentidad().map(n => STEP_LABELS.identidad[n - 1]) : (STEP_LABELS[briefMode] || STEP_LABELS.identidad); }
         let confItemsParam = [];
         let confExpParam = '';
         const CONF_ITEMS_BASE = ['Archivos finales del proyecto', 'Accesos y contraseñas (si aplica)', 'Explicación o capacitación de uso', 'Documentación del proyecto'];
@@ -1286,7 +1327,7 @@
         }
 
         function getTotalSteps() {
-            return (STEP_LABELS[briefMode] || STEP_LABELS.identidad).length;
+            return etiquetasPaso().length;
         }
 
         function cambiarModoBrief(modo) {
@@ -1314,6 +1355,12 @@
                 satisfaccion: { tag: 'ENCUESTA AL CLIENTE', sub: 'Encuesta de Satisfacción', tiempo: '2 min', desc: 'Tu opinión nos impulsa a seguir superando tus expectativas en cada proyecto.' },
                 conformidad: { tag: 'CIERRE DE PROYECTO · ACTA', sub: 'Acta de Conformidad de Entrega', tiempo: '2 min', desc: 'Confirma qué entregables recibiste y da tu conformidad. Al enviarlo se descarga tu acta en PDF.' }
             }[briefMode];
+            if (briefMode === 'identidad' && identNivel === 'esencial') {
+                meta.tag = 'CUESTIONARIO AL CLIENTE · LOGO';
+                meta.sub = 'Cuestionario de Logo & Identidad';
+                meta.tiempo = '10–12 min';
+                meta.desc = 'Lo necesario para diseñar tu logo, tu paleta de colores y tus tipografías. Responde con tus propias palabras.';
+            }
 
             document.title = `${meta.sub} — MAS Digital`;
             document.getElementById('hdr-brief-subtitle').innerText = meta.sub;
@@ -1342,7 +1389,7 @@
             mapSelectors.forEach(([mode, sel, attr]) => {
                 document.querySelectorAll(sel).forEach(sec => {
                     const s = parseInt(sec.getAttribute(attr), 10);
-                    const show = briefMode === mode && s === currentStep;
+                    const show = briefMode === mode && s === (mode === 'identidad' ? pasosIdentidad()[currentStep - 1] : currentStep);
                     sec.classList.toggle('hidden', !show);
                     if (show) {
                         sec.classList.remove('step-animate');
@@ -1352,6 +1399,7 @@
                 });
             });
 
+            decorarEncabezadosPaso_();
             const pct = Math.round((currentStep / total) * 100);
             document.getElementById('step-indicator-badge').innerHTML = `<span class="hidden sm:inline">Paso </span>${currentStep} / ${total}`;
             document.getElementById('step-pct-badge').innerText = `${pct}%`;
@@ -1364,7 +1412,7 @@
                 wCard.classList.add('lg:block');
             }
 
-            const labels = STEP_LABELS[briefMode] || STEP_LABELS.identidad;
+            const labels = etiquetasPaso();
             const rail = document.getElementById('step-rail');
             if (rail) {
                 rail.innerHTML = labels.map((lbl, idx) => {
@@ -1396,6 +1444,23 @@
             document.getElementById('btn-next').classList.toggle('hidden', currentStep >= total);
             document.getElementById('btn-submit').classList.toggle('hidden', currentStep < total);
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function decorarEncabezadosPaso_() {
+            document.querySelectorAll('#brief-form > section').forEach(sec => {
+                const head = sec.firstElementChild; if (!head) return;
+                const eb = head.querySelector('span'); const h2 = head.querySelector('h2');
+                if (!eb || !h2) return;
+                if (!head.classList.contains('bf-head')) {
+                    head.classList.add('bf-head');
+                    const tema = eb.textContent.replace(/^\s*(paso\s*)?\d+\s*·\s*/i, '').trim();
+                    eb.className = 'bf-eyebrow'; eb.textContent = tema;
+                    h2.className = 'bf-title';
+                    h2.insertAdjacentHTML('afterbegin', '<span class="bf-num"></span> ');
+                }
+                const num = h2.querySelector('.bf-num');
+                if (num && !sec.classList.contains('hidden')) num.textContent = String(currentStep).padStart(2, '0') + '.';
+            });
         }
 
         function cambiarPaso(delta) {
@@ -1541,7 +1606,7 @@
             });
 
             return {
-                tipoBrief: 'IDENTIDAD_VISUAL', idCliente: clientIdParam,
+                tipoBrief: 'IDENTIDAD_VISUAL', idCliente: clientIdParam, nivelBrief: identNivel,
                 ...campos,
                 escalas: { ...escalasState },
                 competidores, referencias, aplicaciones
@@ -1754,6 +1819,7 @@
             const emailParam = params.get('email') || '';
             const tipoParam = (params.get('tipo') || '').toLowerCase();
             confExpParam = params.get('exp') || '';
+            identNivel = (params.get('nivel') || '').toLowerCase() === 'esencial' ? 'esencial' : 'completo';
             confItemsParam = (params.get('items') || '').split('|').map(s => s.trim()).filter(Boolean);
             renderConfItems();
             const fcServ = document.getElementById('fc-servicio'); if (fcServ && params.get('servicio')) fcServ.value = params.get('servicio');
