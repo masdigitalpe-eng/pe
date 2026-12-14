@@ -239,6 +239,17 @@
             background: #FFF4F0;
             color: #18181B;
         }
+
+        /* --- Resumen Studio · Manual de Marca v5 (Sunset) --- */
+        .rs-card { background: #FFFFFF; border: 1px solid #ECEEF5; border-radius: 24px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+        .rs-soft { background: #F4F6FE; border-radius: 16px; }
+        .rs-eyebrow { font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
+        .rs-h { font-weight: 900; color: #0F172A; letter-spacing: -0.015em; }
+        .rs-bar { height: 4px; background: linear-gradient(90deg, #E11D48 0%, #F43F5E 35%, #F97316 72%, #FBBF24 100%); }
+        .rs-plus-fade { -webkit-mask-image: linear-gradient(to left, #000 10%, transparent 85%); mask-image: linear-gradient(to left, #000 10%, transparent 85%); }
+        .rs-row { border-bottom: 1px solid #EEF0F5; }
+        .rs-row:last-child { border-bottom: 0; }
+        details.rs-card > summary::-webkit-details-marker { display: none; }
     </style>
 </head>
 <body class="antialiased h-screen flex items-center justify-center relative auth-bg-studio">
@@ -446,7 +457,8 @@
 
                 <!-- Selector Rápido Global de Cliente + Acciones -->
                 <div class="flex items-center gap-2 shrink-0">
-                    <div class="hidden md:flex items-center gap-1.5 bg-[#FAF6F3] border border-[#EFE9E5] rounded-xl px-2.5 py-1.5">
+                    <!-- El filtro global de clientes ya no se muestra: cada apartado tiene su propio filtro -->
+                    <div class="hidden" aria-hidden="true">
                         <span class="w-2 h-2 rounded-full grad-sunset shrink-0"></span>
                         <select id="global-cliente-focus" onchange="aplicarEnfoqueClienteGlobal()" class="bg-transparent text-xs font-bold text-stone-800 outline-none max-w-[175px] cursor-pointer">
                             <option value="ALL">Todos los clientes</option>
@@ -473,147 +485,109 @@
             <div class="flex-1 overflow-y-auto p-4 md:p-7">
 
                 <!-- ==================== VISTA 1: RESUMEN STUDIO ==================== -->
-                <div id="sview-resumen" class="max-w-7xl mx-auto space-y-6">
-                    <!-- Banner Editorial Creativo -->
-                    <div class="rounded-3xl p-6 md:p-7 text-white relative overflow-hidden shadow-md grad-sunset-diag">
-                        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                            <div>
-                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs text-[10px] font-extrabold uppercase tracking-widest mb-2">Content Studio · Mesa Creativa</span>
-                                <h3 class="font-display font-black text-xl md:text-2xl tracking-tight">Control total de producción, rodajes y clientes</h3>
-                                <p class="text-xs md:text-sm text-white/90 mt-1 max-w-2xl">Revisa el pulso creativo de tu agencia en segundos: avances del mes, clientes que necesitan contenido y respuestas nuevas de tus cuestionarios.</p>
+                <div id="sview-resumen" class="max-w-7xl mx-auto space-y-5">
+                    <!-- Cabecera: saludo, acciones y cifras clave (Manual de Marca v5 · Sunset) -->
+                    <section class="rs-card relative overflow-hidden">
+                        <div class="rs-bar"></div>
+                        <svg class="rs-plus-fade absolute right-0 top-0 h-full w-2/3 pointer-events-none" aria-hidden="true" style="opacity:.10">
+                            <defs><pattern id="rs-plus" width="46" height="46" patternUnits="userSpaceOnUse">
+                                <path d="M11 6v9M6.5 10.5h9" stroke="#E11D48" stroke-width="2.8" stroke-linecap="round"/>
+                                <path d="M34 29v9M29.5 33.5h9" stroke="#F97316" stroke-width="2.8" stroke-linecap="round"/>
+                                <path d="M34 6v9M29.5 10.5h9" stroke="#F43F5E" stroke-width="2.8" stroke-linecap="round" opacity=".6"/>
+                            </pattern></defs>
+                            <rect width="100%" height="100%" fill="url(#rs-plus)"/>
+                        </svg>
+                        <div class="relative p-5 md:p-6 grid grid-cols-1 xl:grid-cols-12 gap-5 items-center">
+                            <div class="xl:col-span-4 min-w-0">
+                                <p id="rs-fecha" class="rs-eyebrow text-[10px] text-[#E11D48]">Content Studio</p>
+                                <h2 class="rs-h text-[26px] md:text-[30px] leading-[1.05] mt-1.5">Hola, <span id="rs-nombre">equipo</span><span class="text-[#F97316]">.</span></h2>
+                                <p id="rs-frase" class="text-[12.5px] font-medium text-[#475569] mt-1.5">Así va la producción de hoy.</p>
+                                <div class="flex flex-wrap items-center gap-2 mt-4">
+                                    <button type="button" onclick="abrirModalActividad(null, 'PUBLICACION')" class="px-5 py-2.5 rounded-full grad-sunset-diag text-white text-xs font-bold shadow-sm hover:opacity-95">+ Nueva pieza</button>
+                                    <button type="button" onclick="abrirModalActividad(null, 'GRABACION')" class="px-5 py-2.5 rounded-full border-[1.5px] border-[#0F172A] text-[#0F172A] text-xs font-bold hover:bg-[#0F172A] hover:text-white transition-colors">Agendar rodaje</button>
+                                    <button type="button" onclick="switchStudioView('documentos')" class="px-2 py-2.5 text-xs font-bold text-[#E11D48] hover:text-[#BE123C]">Enviar brief +</button>
+                                </div>
                             </div>
-                            <div class="flex flex-wrap gap-2 shrink-0">
-                                <button onclick="abrirModalActividad(null, 'PUBLICACION')" class="px-4 py-2.5 bg-white text-rose-600 font-extrabold text-xs rounded-xl shadow-xs hover:bg-orange-50 transition-colors">+ Nueva Pieza</button>
-                                <button onclick="abrirModalActividad(null, 'GRABACION')" class="px-4 py-2.5 bg-stone-950/25 hover:bg-stone-950/35 text-white border border-white/30 font-bold text-xs rounded-xl transition-colors">🎬 Agendar Rodaje</button>
-                                <button onclick="switchStudioView('documentos')" class="px-4 py-2.5 bg-stone-950/25 hover:bg-stone-950/35 text-white border border-white/30 font-bold text-xs rounded-xl transition-colors">Enviar Brief</button>
+                            <div class="xl:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-2.5">
+                                <div class="rs-soft p-3.5 min-w-0">
+                                    <p class="rs-eyebrow text-[8.5px] text-[#64748B] flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E11D48]"></span>Este mes</p>
+                                    <p id="st-kpi-mes" class="rs-h text-[30px] leading-none mt-2.5">0</p>
+                                    <p id="st-kpi-mes-sub" class="text-[10.5px] font-semibold text-[#475569] mt-1.5 truncate">0 reels · 0 gráficos</p>
+                                </div>
+                                <div class="rs-soft p-3.5 min-w-0">
+                                    <p class="rs-eyebrow text-[8.5px] text-[#64748B] flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#F97316]"></span>Rodajes</p>
+                                    <p id="st-kpi-rodajes" class="rs-h text-[30px] leading-none mt-2.5">0</p>
+                                    <p class="text-[10.5px] font-semibold text-[#475569] mt-1.5 truncate">Próximos 14 días</p>
+                                </div>
+                                <div class="rs-soft p-3.5 min-w-0">
+                                    <p class="rs-eyebrow text-[8.5px] text-[#64748B] flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#F43F5E]"></span>En revisión</p>
+                                    <p id="st-kpi-revision" class="rs-h text-[30px] leading-none mt-2.5">0</p>
+                                    <p id="st-kpi-briefs-sub" class="text-[10.5px] font-semibold text-[#475569] mt-1.5 truncate">0 cuestionarios por revisar</p>
+                                </div>
+                                <div class="rounded-2xl bg-[#0F172A] p-3.5 min-w-0">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <p class="rs-eyebrow text-[8.5px] text-[#CBD5E1]">Listos</p>
+                                        <span id="st-kpi-cumplimiento" class="px-2 py-0.5 rounded-full bg-white/10 text-white text-[10px] font-black">0%</span>
+                                    </div>
+                                    <p id="st-kpi-listos" class="font-black text-[30px] leading-none mt-2.5 text-white">0</p>
+                                    <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mt-3"><div id="st-kpi-barra" class="h-full grad-sunset rounded-full transition-all" style="width:0%;"></div></div>
+                                </div>
                             </div>
                         </div>
+                    </section>
+
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                        <section class="rs-card p-5 xl:col-span-7 min-w-0">
+                            <div class="flex items-end justify-between gap-3 pb-3 mb-4 border-b border-[#E2E8F0]">
+                                <h3 class="rs-h text-[17px] leading-none"><span class="text-[#E11D48]">01.</span> Pendientes de hoy</h3>
+                                <div class="flex items-center gap-3"><span id="st-pend-total"></span><button type="button" onclick="switchStudioView('entregas')" class="rs-eyebrow text-[9px] text-[#64748B] hover:text-[#E11D48]">Entregas →</button></div>
+                            </div>
+                            <div id="st-pendientes"></div>
+                        </section>
+                        <section class="rs-card p-5 xl:col-span-5 min-w-0">
+                            <div class="flex items-end justify-between gap-3 pb-3 mb-2 border-b border-[#E2E8F0]">
+                                <h3 class="rs-h text-[17px] leading-none whitespace-nowrap"><span class="text-[#E11D48]">02.</span> Atención prioritaria</h3>
+                                <span class="rs-eyebrow text-[9px] text-[#94A3B8] hidden 2xl:inline">Antes de que se atrase</span>
+                            </div>
+                            <div id="st-res-atencion"></div>
+                        </section>
                     </div>
 
-                    <!-- Pendientes del día (entregas, cuestionarios, contratos y cobros) -->
-                    <div id="st-pendientes"></div>
-
-                    <!-- KPIs Editoriales (Diseño Sunset con métricas de contexto) -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div class="bg-white border border-[#EFE9E5] rounded-2xl p-5 shadow-xs flex flex-col justify-between relative overflow-hidden">
-                            <div class="flex items-start justify-between gap-2">
-                                <div>
-                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600">Producción Mensual</span>
-                                    <p class="font-display text-3xl font-black text-stone-900 mt-1 leading-none" id="st-kpi-mes">0</p>
-                                </div>
-                                <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-100 text-rose-600 flex items-center justify-center shrink-0">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                                </div>
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                        <section class="rs-card p-5 xl:col-span-7 min-w-0">
+                            <div class="flex items-end justify-between gap-3 pb-3 mb-4 border-b border-[#E2E8F0]">
+                                <h3 class="rs-h text-[17px] leading-none"><span class="text-[#E11D48]">03.</span> Embudo de producción</h3>
+                                <span class="rs-eyebrow text-[9px] text-[#94A3B8] hidden 2xl:inline">Piezas por etapa</span>
                             </div>
-                            <p class="text-[11px] font-medium text-stone-500 mt-3 pt-2.5 border-t border-stone-100" id="st-kpi-mes-sub">0 Reels · 0 Gráficos</p>
-                        </div>
-
-                        <div class="bg-white border border-[#EFE9E5] rounded-2xl p-5 shadow-xs flex flex-col justify-between relative overflow-hidden">
-                            <div class="flex items-start justify-between gap-2">
-                                <div>
-                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-orange-600">Grabaciones & Visitas</span>
-                                    <p class="font-display text-3xl font-black text-stone-900 mt-1 leading-none" id="st-kpi-rodajes">0</p>
-                                </div>
-                                <div class="w-10 h-10 rounded-xl bg-orange-50 border border-orange-100 text-orange-600 flex items-center justify-center shrink-0">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                                </div>
+                            <div id="st-embudo-estados"></div>
+                        </section>
+                        <section class="rs-card p-5 xl:col-span-5 min-w-0">
+                            <div class="flex items-end justify-between gap-3 pb-3 mb-3 border-b border-[#E2E8F0]">
+                                <h3 class="rs-h text-[17px] leading-none whitespace-nowrap"><span class="text-[#E11D48]">04.</span> Próximos días</h3>
+                                <span class="rs-eyebrow text-[9px] text-[#94A3B8] hidden 2xl:inline">Parrilla y agenda</span>
                             </div>
-                            <p class="text-[11px] font-medium text-stone-500 mt-3 pt-2.5 border-t border-stone-100">Agendadas próximos 14 días</p>
-                        </div>
-
-                        <div class="bg-white border border-[#EFE9E5] rounded-2xl p-5 shadow-xs flex flex-col justify-between relative overflow-hidden">
-                            <div class="flex items-start justify-between gap-2">
-                                <div>
-                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">En Revisión Cliente</span>
-                                    <p class="font-display text-3xl font-black text-stone-900 mt-1 leading-none" id="st-kpi-revision">0</p>
-                                </div>
-                                <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                </div>
+                            <div class="inline-flex items-center gap-1 p-1 rounded-full bg-[#F4F6FE] mb-1" role="tablist">
+                                <button type="button" id="rs-tab-pubs" onclick="rsAgendaTab('pubs')" class="px-3 py-1 rounded-full text-[10.5px] font-bold">Publicaciones</button>
+                                <button type="button" id="rs-tab-rod" onclick="rsAgendaTab('rod')" class="px-3 py-1 rounded-full text-[10.5px] font-bold">Rodajes</button>
                             </div>
-                            <p class="text-[11px] font-medium text-stone-500 mt-3 pt-2.5 border-t border-stone-100" id="st-kpi-briefs-sub">0 briefs nuevos por revisar</p>
-                        </div>
-
-                        <div class="bg-[#18181B] text-white rounded-2xl p-5 shadow-xs flex flex-col justify-between relative overflow-hidden">
-                            <div class="flex items-start justify-between gap-2">
-                                <div>
-                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Listos / Publicados</span>
-                                    <p class="font-display text-3xl font-black text-white mt-1 leading-none" id="st-kpi-listos">0</p>
-                                </div>
-                                <span id="st-kpi-cumplimiento" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-black">0%</span>
-                            </div>
-                            <div class="mt-3 pt-2.5 border-t border-stone-800">
-                                <div class="w-full h-1.5 bg-stone-800 rounded-full overflow-hidden">
-                                    <div id="st-kpi-barra" class="h-full grad-sunset rounded-full transition-all" style="width: 0%;"></div>
-                                </div>
-                            </div>
-                        </div>
+                            <div id="st-res-pubs"></div>
+                            <div id="st-res-rodajes" class="hidden"></div>
+                        </section>
                     </div>
 
-                    <!-- Pulso de Producción + Alertas de Atención -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <div class="lg:col-span-7 studio-card p-5">
-                            <div class="flex items-center justify-between mb-3">
-                                <div>
-                                    <h3 class="font-display font-bold text-sm text-stone-900">Embudo de Producción Activa</h3>
-                                    <p class="text-[11px] text-stone-400">Distribución real de tus piezas por etapa del flujo creativo</p>
-                                </div>
-                                <button onclick="switchStudioView('parrilla'); setModoParrilla('KANBAN');" class="text-xs font-bold text-rose-600 hover:underline">Abrir Kanban →</button>
+                    <details class="rs-card group/mu">
+                        <summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer select-none list-none">
+                            <h3 class="rs-h text-[15px] leading-none"><span class="text-[#E11D48]">05.</span> Agenda de edición · Meta UP</h3>
+                            <span class="flex items-center gap-3"><span class="rs-eyebrow text-[9px] text-[#94A3B8] hidden sm:inline">Ver bloques</span><span class="text-[#94A3B8] text-xs font-black group-open/mu:rotate-180 transition-transform">▾</span></span>
+                        </summary>
+                        <div class="px-5 pb-5">
+                            <div class="flex items-center justify-end gap-2 mb-3">
+                                <button type="button" onclick="refrescarMetaUpStudio()" class="px-3.5 py-1.5 rounded-full bg-[#F4F6FE] hover:bg-[#EEF1FB] text-[#0F172A] text-[11px] font-bold">Actualizar</button>
+                                <button type="button" onclick="switchStudioView('horarios')" class="px-2 text-[11px] font-bold text-[#E11D48]">Ver en Horarios →</button>
                             </div>
-                            <div id="st-embudo-estados" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+                            <div id="st-res-metaup" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5"></div>
                         </div>
-
-                        <div class="lg:col-span-5 studio-card p-5">
-                            <div class="flex items-center justify-between mb-3">
-                                <div>
-                                    <h3 class="font-display font-bold text-sm text-stone-900">Atención Prioritaria</h3>
-                                    <p class="text-[11px] text-stone-400">Briefs pendientes y clientes sin parrilla este mes</p>
-                                </div>
-                                <button onclick="switchStudioView('clientes')" class="text-xs font-bold text-orange-600 hover:underline">Segmentación</button>
-                            </div>
-                            <div id="st-res-atencion" class="space-y-2"></div>
-                        </div>
-                    </div>
-
-                    <!-- Listas Rápidas -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        <div class="studio-card p-5">
-                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-100">
-                                <div>
-                                    <h3 class="font-display font-bold text-sm text-stone-900">Próximas Publicaciones (7 días)</h3>
-                                    <p class="text-[11px] text-stone-400">Piezas que salen esta semana</p>
-                                </div>
-                                <button onclick="switchStudioView('parrilla')" class="text-xs font-bold text-rose-600 hover:underline">Ver parrilla →</button>
-                            </div>
-                            <div id="st-res-pubs" class="space-y-2.5"></div>
-                        </div>
-
-                        <div class="studio-card p-5">
-                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-100">
-                                <div>
-                                    <h3 class="font-display font-bold text-sm text-stone-900">Agenda de Grabaciones & Visitas (14 días)</h3>
-                                    <p class="text-[11px] text-stone-400">Sincronizadas con Google Calendar</p>
-                                </div>
-                                <button onclick="abrirModalActividad(null, 'GRABACION')" class="text-xs font-bold text-orange-600 hover:underline">+ Agendar Rodaje</button>
-                            </div>
-                            <div id="st-res-rodajes" class="space-y-2.5"></div>
-                        </div>
-                    </div>
-
-                    <!-- Bloques Meta UP en Resumen Studio (estilo editorial limpio) -->
-                    <div class="studio-card p-5">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-stone-100">
-                            <div>
-                                <h3 class="font-display font-bold text-sm text-stone-900">Agenda de Edición · Meta UP</h3>
-                                <p class="text-[11px] text-stone-400 mt-0.5">Sincronizado desde Google Sheets · Haz clic en un bloque para ver el detalle.</p>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <button type="button" onclick="refrescarMetaUpStudio()" class="px-2.5 py-1.5 bg-[#FAF6F3] hover:bg-orange-50 text-stone-700 border border-[#EFE9E5] rounded-lg text-[11px] font-semibold">Actualizar</button>
-                                <button type="button" onclick="switchStudioView('horarios')" class="text-xs font-bold text-rose-600 hover:underline">Ver en Horarios →</button>
-                            </div>
-                        </div>
-                        <div id="st-res-metaup" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5"></div>
-                    </div>
+                    </details>
                 </div>
 
                 <!-- ==================== VISTA 2: HORARIOS SEMANALES (ESCALA HORARIA REAL 07:00 AM - 11:00 PM) ==================== -->
@@ -2525,18 +2499,47 @@
             });
         }
 
+        let rsAgenda = 'pubs';
+        function rsAgendaTab(k) {
+            rsAgenda = k;
+            const on = 'bg-white text-[#0F172A] shadow-sm', off = 'text-[#64748B] hover:text-[#0F172A]';
+            const tp = document.getElementById('rs-tab-pubs'), tr = document.getElementById('rs-tab-rod');
+            if (tp) tp.className = 'px-3 py-1 rounded-full text-[10.5px] font-bold transition-colors ' + (k === 'pubs' ? on : off);
+            if (tr) tr.className = 'px-3 py-1 rounded-full text-[10.5px] font-bold transition-colors ' + (k === 'rod' ? on : off);
+            document.getElementById('st-res-pubs')?.classList.toggle('hidden', k !== 'pubs');
+            document.getElementById('st-res-rodajes')?.classList.toggle('hidden', k !== 'rod');
+        }
+        function rsVacio_(titulo, sub) {
+            return `<div class="rs-soft px-4 py-5 flex items-center gap-3 mt-2">
+                <span class="relative w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0" style="box-shadow:0 2px 8px rgba(225,29,72,.10);"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#E11D48" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4 8-9"/></svg><span class="absolute -top-0.5 -right-0.5 text-[12px] font-black leading-none text-[#F97316]">+</span></span>
+                <div><p class="text-[12.5px] font-black text-[#0F172A]">${titulo}</p><p class="text-[11px] text-[#64748B]">${sub}</p></div>
+            </div>`;
+        }
+        function rsFilaAgenda_(it, color) {
+            const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
+            const pf = obtenerPartesFechaCorta(it.fechaPub);
+            const cuando = it.diff === 0 ? 'Hoy' : (it.diff === 1 ? 'Mañana' : `En ${it.diff} días`);
+            const detalle = it.tipoActividad && it.tipoActividad !== 'PUBLICACION' ? (it.ubicacion || it.tipoActividad) : `${it.redSocial || ''} · ${it.formato || ''}`;
+            return `<button type="button" onclick="abrirModalActividad('${it.id}')" class="rs-row w-full flex items-center gap-3 py-2.5 text-left group">
+                <span class="w-11 shrink-0 text-center rs-soft !rounded-xl py-1.5"><span class="block font-black text-[15px] leading-none" style="color:${color};">${pf.dia}</span><span class="block rs-eyebrow text-[8px] text-[#64748B] mt-0.5">${pf.mes}</span></span>
+                <span class="min-w-0 flex-1"><span class="block text-[12.5px] font-bold text-[#0F172A] truncate group-hover:text-[#E11D48]">${entEsc(it.tema || 'Sin título')}</span><span class="block text-[11px] text-[#64748B] truncate">${entEsc(cli ? cli.empresa : 'Cliente')} · ${entEsc(detalle)}</span></span>
+                <span class="shrink-0 text-right"><span class="block text-[10.5px] font-extrabold ${it.diff === 0 ? 'text-[#E11D48]' : 'text-[#0F172A]'}">${cuando}</span><span class="block text-[10px] font-semibold text-[#94A3B8]">${formatearHoraBonita(it.horaPub)}</span></span>
+            </button>`;
+        }
+
         function renderResumenStudio() {
             const focusCli = document.getElementById('global-cliente-focus')?.value || 'ALL';
             const now = new Date();
             const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 
             const filtered = globalCronograma.filter(it => focusCli === 'ALL' || String(it.idCliente) === String(focusCli));
-            const delMes = filtered.filter(it => String(it.fechaPub || '').startsWith(ym));
-            const revision = filtered.filter(it => it.estado === 'EN_REVISION');
-            const listos = filtered.filter(it => it.estado === 'APROBADO' || it.estado === 'PUBLICADO');
+            const piezas = filtered.filter(it => (it.tipoActividad || 'PUBLICACION') === 'PUBLICACION');
+            const delMes = piezas.filter(it => String(it.fechaPub || '').startsWith(ym));
+            const revision = piezas.filter(it => it.estado === 'EN_REVISION');
+            const listos = piezas.filter(it => it.estado === 'APROBADO' || it.estado === 'PUBLICADO');
             const reelsMes = delMes.filter(it => /reel|video/i.test(it.formato)).length;
             const grafMes = Math.max(0, delMes.length - reelsMes);
-            const pctListos = filtered.length > 0 ? Math.round((listos.length / filtered.length) * 100) : 0;
+            const pctListos = piezas.length > 0 ? Math.round((listos.length / piezas.length) * 100) : 0;
             const briefsPend = (globalBriefs || []).filter(b => (b.estado || 'PENDIENTE') === 'PENDIENTE').length;
 
             const proxPubs = [];
@@ -2545,114 +2548,101 @@
                 const diff = calcularDiasRestantes(it.fechaPub);
                 if (diff === null || diff < 0) return;
                 const tipo = it.tipoActividad || 'PUBLICACION';
-                if (tipo === 'PUBLICACION' && diff <= 7 && it.estado !== 'PUBLICADO') {
-                    proxPubs.push({ ...it, diff });
-                } else if ((tipo === 'GRABACION' || tipo === 'VISITA' || tipo === 'REUNION_CREATIVA') && diff <= 14) {
-                    proxRodajes.push({ ...it, diff });
-                }
+                if (tipo === 'PUBLICACION' && diff <= 7 && it.estado !== 'PUBLICADO') proxPubs.push({ ...it, diff });
+                else if ((tipo === 'GRABACION' || tipo === 'VISITA' || tipo === 'REUNION_CREATIVA') && diff <= 14) proxRodajes.push({ ...it, diff });
             });
+            const orden = (a, b) => (a.fechaPub + normalizarHoraInput(a.horaPub)).localeCompare(b.fechaPub + normalizarHoraInput(b.horaPub));
+            proxPubs.sort(orden); proxRodajes.sort(orden);
 
+            // Cabecera
             const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+            const nombre = String((currentSession && currentSession.user && (currentSession.user.nombres || currentSession.user.usuario)) || 'equipo').trim().split(/\s+/)[0];
+            setTxt('rs-nombre', nombre);
+            const fechaTxt = now.toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' });
+            setTxt('rs-fecha', 'Content Studio · ' + fechaTxt);
+            const pubsSemana = proxPubs.filter(x => x.diff <= 7).length;
+            setTxt('rs-frase', pubsSemana || proxRodajes.length
+                ? `Esta semana salen ${pubsSemana} pieza${pubsSemana === 1 ? '' : 's'} y tienes ${proxRodajes.length} rodaje${proxRodajes.length === 1 ? '' : 's'} agendado${proxRodajes.length === 1 ? '' : 's'}.`
+                : 'No hay piezas ni rodajes agendados para los próximos días.');
             setTxt('st-kpi-mes', delMes.length);
-            setTxt('st-kpi-mes-sub', `${reelsMes} Reels/Videos · ${grafMes} Gráficos`);
+            setTxt('st-kpi-mes-sub', `${reelsMes} reels · ${grafMes} gráficos`);
             setTxt('st-kpi-rodajes', proxRodajes.length);
             setTxt('st-kpi-revision', revision.length);
-            setTxt('st-kpi-briefs-sub', `${briefsPend} cuestionario${briefsPend === 1 ? '' : 's'} por revisar`);
+            setTxt('st-kpi-briefs-sub', `${briefsPend} brief${briefsPend === 1 ? '' : 's'} nuevo${briefsPend === 1 ? '' : 's'}`);
             setTxt('st-kpi-listos', listos.length);
             setTxt('st-kpi-cumplimiento', `${pctListos}%`);
             const barra = document.getElementById('st-kpi-barra');
             if (barra) barra.style.width = `${pctListos}%`;
 
+            // 03. Embudo de producción
             const boxEmb = document.getElementById('st-embudo-estados');
             if (boxEmb) {
                 const etapas = [
-                    { k: 'BORRADOR', lbl: 'Idea / Borrador', cls: 'bg-stone-50 border-stone-200 text-stone-700' },
-                    { k: 'EN_DISENO', lbl: 'En Diseño', cls: 'bg-orange-50 border-orange-200 text-orange-800' },
-                    { k: 'EN_REVISION', lbl: 'Revisión', cls: 'bg-amber-50 border-amber-200 text-amber-800' },
-                    { k: 'APROBADO', lbl: 'Aprobado', cls: 'bg-rose-50 border-rose-200 text-rose-800' },
-                    { k: 'PUBLICADO', lbl: 'Publicado', cls: 'bg-emerald-50 border-emerald-200 text-emerald-800' }
-                ];
-                boxEmb.innerHTML = etapas.map(et => {
-                    const cnt = filtered.filter(x => x.estado === et.k).length;
-                    return `<div class="rounded-xl border p-3 text-center ${et.cls}">
-                        <p class="font-display text-xl font-black leading-none">${cnt}</p>
-                        <p class="text-[10px] font-bold mt-1 truncate">${et.lbl}</p>
+                    { k: 'BORRADOR', lbl: 'Idea', c: '#CBD5E1' },
+                    { k: 'EN_DISENO', lbl: 'Diseño', c: '#FBBF24' },
+                    { k: 'EN_REVISION', lbl: 'Revisión', c: '#F97316' },
+                    { k: 'APROBADO', lbl: 'Aprobado', c: '#F43F5E' },
+                    { k: 'PUBLICADO', lbl: 'Publicado', c: '#E11D48' }
+                ].map(et => Object.assign(et, { n: piezas.filter(x => x.estado === et.k).length }));
+                const tot = etapas.reduce((a, x) => a + x.n, 0);
+                const pend = etapas.filter(x => x.k !== 'PUBLICADO');
+                const cuello = pend.reduce((m, x) => (x.n > (m ? m.n : 0) ? x : m), null);
+                const irKanban = `switchStudioView('parrilla'); setModoParrilla('KANBAN');`;
+                boxEmb.innerHTML = `
+                    <div class="flex h-3 rounded-full overflow-hidden bg-[#F1F5F9] gap-[3px]">${tot ? etapas.filter(x => x.n).map(x => `<span title="${x.lbl}: ${x.n}" style="width:${x.n * 100 / tot}%;background:${x.c};"></span>`).join('') : ''}</div>
+                    <div class="grid grid-cols-5 mt-4">${etapas.map((x, i) => `
+                        <button type="button" onclick="${irKanban}" class="text-left px-2.5 py-1 ${i ? 'border-l border-[#E2E8F0]' : 'pl-0'} hover:bg-[#F8FAFC] rounded-lg transition-colors min-w-0">
+                            <span class="flex items-center gap-1.5 rs-eyebrow text-[8.5px] text-[#64748B] truncate"><span class="w-2 h-2 rounded-full shrink-0" style="background:${x.c};"></span>${x.lbl}</span>
+                            <span class="block rs-h text-[26px] leading-none mt-2">${x.n}</span>
+                            <span class="block text-[10.5px] font-semibold text-[#94A3B8] mt-1">${tot ? Math.round(x.n * 100 / tot) : 0}%</span>
+                        </button>`).join('')}</div>
+                    <div class="mt-4 rs-soft px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                        <p class="text-[11.5px] text-[#475569]">${tot
+                            ? `<b class="text-[#0F172A]">${tot}</b> pieza${tot === 1 ? '' : 's'} en el flujo${cuello && cuello.n ? ` · Se acumulan en <b class="text-[#E11D48]">${cuello.lbl}</b> (${cuello.n})` : ' · Todo publicado'}`
+                            : 'Aún no hay piezas en la parrilla.'}</p>
+                        <button type="button" onclick="${irKanban}" class="px-4 py-1.5 rounded-full border-[1.5px] border-[#0F172A] text-[#0F172A] text-[11px] font-bold hover:bg-[#0F172A] hover:text-white transition-colors">Abrir Kanban →</button>
                     </div>`;
-                }).join('');
             }
 
+            // 02. Atención prioritaria: lo que está por atrasarse (lo ya vencido va en Pendientes de hoy)
             const boxAten = document.getElementById('st-res-atencion');
             if (boxAten) {
-                const alertas = (typeof alertasEntregasResumen_ === 'function') ? alertasEntregasResumen_() : [];
-                if (briefsPend > 0) {
-                    alertas.push(`<div onclick="abrirModalBriefsRecibidos()" class="cursor-pointer flex items-center justify-between p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-xs"><span class="font-bold text-blue-900">${briefsPend} respuesta${briefsPend === 1 ? '' : 's'} de cuestionario sin revisar</span><span class="text-[10px] font-extrabold text-blue-700">Ver →</span></div>`);
-                }
-                const sinContenido = globalCRM.filter(c => {
-                    const tienePlan = globalContenido.some(p => String(p.idCliente) === String(c.id) && p.estado !== 'CANCELADO');
+                const items = [];
+                (globalEntregas || []).filter(e => ENT_CATALOGO[e.servicio] && e.estado !== 'ENTREGADO' && (focusCli === 'ALL' || String(e.idCliente) === String(focusCli))).forEach(e => {
+                    const d = entDiasRestantes(e);
+                    if (d === null || d < 0 || d > 3) return;
+                    const cli = entCliente(e.idCliente); const svc = ENT_CATALOGO[e.servicio];
+                    items.push({ ord: d, t: `${cli ? cli.empresa : 'Cliente'} · ${svc.nombre}`, s: `Entrega al ${entAvance(e).pct}% del checklist`, tag: d === 0 ? 'Vence hoy' : (d === 1 ? 'Vence mañana' : `Vence en ${d} días`), c: d <= 1 ? '#E11D48' : '#C2410C', bg: d <= 1 ? '#FFF1F2' : '#FFF7ED', on: `entAbrir('${e.idCliente}','${e.id}')` });
+                });
+                if (briefsPend > 0) items.push({ ord: 4, t: `${briefsPend} respuesta${briefsPend === 1 ? '' : 's'} de cuestionario sin revisar`, s: 'Revísalas para armar los documentos del cliente', tag: 'Nuevas', c: '#2563EB', bg: '#EFF6FF', on: 'abrirModalBriefsRecibidos()' });
+                revision.filter(it => { const d = calcularDiasRestantes(it.fechaPub); return d !== null && d >= 0 && d <= 2; }).slice(0, 3).forEach(it => {
+                    const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
+                    items.push({ ord: 5, t: `${it.tema || 'Pieza'} sin aprobar`, s: `${cli ? cli.empresa : 'Cliente'} · sale ${(d => d === 0 ? 'hoy' : (d === 1 ? 'mañana' : `en ${d} días`))(calcularDiasRestantes(it.fechaPub))}`, tag: 'En revisión', c: '#E11D48', bg: '#FFF1F2', on: `abrirModalActividad('${it.id}')` });
+                });
+                globalCRM.filter(c => {
+                    if (focusCli !== 'ALL' && String(c.id) !== String(focusCli)) return false;
+                    const tienePlan = globalContenido.some(p => String(p.idCliente) === String(c.id) && !/CANCEL|ANUL|FINAL|COMPLET|ENTREG|CERRAD|TERMIN/i.test(p.estado || ''));
                     const tieneMes = globalCronograma.some(x => String(x.idCliente) === String(c.id) && String(x.fechaPub || '').startsWith(ym));
                     return tienePlan && !tieneMes;
-                });
-                sinContenido.slice(0, 3).forEach(c => {
-                    alertas.push(`<div onclick="enfocarClienteYVer('${c.id}', 'parrilla')" class="cursor-pointer flex items-center justify-between p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs"><span class="font-bold text-amber-900 truncate">${c.empresa} sin piezas este mes</span><span class="text-[10px] font-extrabold text-amber-700 shrink-0 ml-2">Crear →</span></div>`);
-                });
-                boxAten.innerHTML = alertas.length
-                    ? alertas.join('')
-                    : '<p class="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 font-semibold">✓ Todo al día: tus clientes activos tienen contenido programado y no hay briefs pendientes.</p>';
+                }).slice(0, 4).forEach(c => items.push({ ord: 6, t: c.empresa, s: 'Servicio activo sin piezas este mes', tag: 'Sin parrilla', c: '#B45309', bg: '#FEF3C7', on: `enfocarClienteYVer('${c.id}', 'parrilla')` }));
+                items.sort((a, b) => a.ord - b.ord);
+                boxAten.innerHTML = items.length
+                    ? items.slice(0, 6).map((x, i) => `<button type="button" onclick="${x.on}" class="rs-row w-full flex items-center gap-3 py-2.5 text-left group">
+                        <span class="font-black text-[15px] w-7 shrink-0 leading-none" style="color:${x.c};">${String(i + 1).padStart(2, '0')}</span>
+                        <span class="min-w-0 flex-1"><span class="block text-[12.5px] font-bold text-[#0F172A] truncate group-hover:text-[#E11D48]">${entEsc(x.t)}</span><span class="block text-[11px] text-[#64748B] truncate">${entEsc(x.s)}</span></span>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0" style="background:${x.bg};color:${x.c};">${x.tag}</span>
+                    </button>`).join('') + (items.length > 6 ? `<p class="text-[10.5px] font-semibold text-[#94A3B8] pt-2">+ ${items.length - 6} más</p>` : '')
+                    : rsVacio_('Todo bajo control', 'Nada por vencer en los próximos 3 días.');
             }
 
+            // 04. Próximos días
             const boxPubs = document.getElementById('st-res-pubs');
-            if (boxPubs) {
-                proxPubs.sort((a, b) => (a.fechaPub + normalizarHoraInput(a.horaPub)).localeCompare(b.fechaPub + normalizarHoraInput(b.horaPub)));
-                boxPubs.innerHTML = proxPubs.length === 0
-                    ? '<p class="text-xs text-stone-400 py-6 text-center">No hay publicaciones pendientes para los próximos 7 días.</p>'
-                    : proxPubs.slice(0, 6).map(it => {
-                        const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
-                        const pf = obtenerPartesFechaCorta(it.fechaPub);
-                        const cuando = it.diff === 0 ? 'Hoy' : (it.diff === 1 ? 'Mañana' : `En ${it.diff}d`);
-                        return `
-                        <div onclick="abrirModalActividad('${it.id}')" class="cursor-pointer flex items-center gap-3 p-3 rounded-xl bg-[#FAF8F6] hover:bg-rose-50/50 border border-[#EFE9E5] transition-colors">
-                            <div class="w-11 h-11 rounded-xl bg-white border border-rose-200 flex flex-col items-center justify-center shrink-0">
-                                <span class="text-sm font-black text-rose-600 leading-none">${pf.dia}</span>
-                                <span class="text-[9px] font-bold text-stone-400 uppercase mt-0.5">${pf.mes}</span>
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-100/80 text-rose-700">${it.redSocial}</span>
-                                    <span class="text-[10px] font-semibold text-stone-500">${formatearHoraBonita(it.horaPub)} · ${cuando}</span>
-                                </div>
-                                <p class="text-xs font-bold text-stone-900 truncate mt-1">${it.tema}</p>
-                                <p class="text-[11px] text-stone-500 truncate">${cli ? cli.empresa : 'Cliente'} · ${it.formato}</p>
-                            </div>
-                        </div>`;
-                    }).join('');
-            }
-
+            if (boxPubs) boxPubs.innerHTML = proxPubs.length ? proxPubs.slice(0, 5).map(it => rsFilaAgenda_(it, '#E11D48')).join('') + (proxPubs.length > 5 ? `<button type="button" onclick="switchStudioView('parrilla')" class="text-[10.5px] font-bold text-[#64748B] hover:text-[#E11D48] pt-2">Ver las ${proxPubs.length} en la parrilla →</button>` : '') : rsVacio_('Sin publicaciones pendientes', 'Nada programado para los próximos 7 días.');
             const boxRod = document.getElementById('st-res-rodajes');
-            if (boxRod) {
-                proxRodajes.sort((a, b) => (a.fechaPub + normalizarHoraInput(a.horaPub)).localeCompare(b.fechaPub + normalizarHoraInput(b.horaPub)));
-                boxRod.innerHTML = proxRodajes.length === 0
-                    ? '<p class="text-xs text-stone-400 py-6 text-center">No hay grabaciones ni visitas en los próximos 14 días.</p>'
-                    : proxRodajes.slice(0, 6).map(it => {
-                        const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
-                        const pf = obtenerPartesFechaCorta(it.fechaPub);
-                        const cuando = it.diff === 0 ? 'Hoy' : (it.diff === 1 ? 'Mañana' : `En ${it.diff}d`);
-                        return `
-                        <div onclick="abrirModalActividad('${it.id}')" class="cursor-pointer flex items-center gap-3 p-3 rounded-xl bg-orange-50/40 hover:bg-orange-50/80 border border-orange-200/70 transition-colors">
-                            <div class="w-11 h-11 rounded-xl bg-white border border-orange-200 flex flex-col items-center justify-center shrink-0">
-                                <span class="text-sm font-black text-orange-600 leading-none">${pf.dia}</span>
-                                <span class="text-[9px] font-bold text-stone-400 uppercase mt-0.5">${pf.mes}</span>
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-800">${it.tipoActividad}</span>
-                                    <span class="text-[10px] font-semibold text-stone-600">${formatearHoraBonita(it.horaPub)} · ${cuando}</span>
-                                </div>
-                                <p class="text-xs font-bold text-stone-900 truncate mt-1">${it.tema}</p>
-                                <p class="text-[11px] text-stone-600 truncate">${cli ? cli.empresa : 'Cliente'}${it.ubicacion ? ' · ' + it.ubicacion : ''}</p>
-                            </div>
-                        </div>`;
-                    }).join('');
-            }
+            if (boxRod) boxRod.innerHTML = proxRodajes.length ? proxRodajes.slice(0, 5).map(it => rsFilaAgenda_(it, '#F97316')).join('') : rsVacio_('Sin rodajes agendados', 'Nada en los próximos 14 días.');
+            const tp = document.getElementById('rs-tab-pubs'); if (tp) tp.innerText = `Publicaciones · ${proxPubs.length}`;
+            const tr = document.getElementById('rs-tab-rod'); if (tr) tr.innerText = `Rodajes · ${proxRodajes.length}`;
+            rsAgendaTab(rsAgenda);
         }
 
         function cambiarSemanaHorario(dias) {
@@ -3683,7 +3673,8 @@
         // =====================================================
         function enfocarClienteYVer(cliId, vista) {
             const sel = document.getElementById('global-cliente-focus');
-            if (sel) { sel.value = cliId; aplicarEnfoqueClienteGlobal(); }
+            // Pasa el cliente al filtro del apartado y deja el global en "Todos" (ya no está a la vista)
+            if (sel) { sel.value = cliId; aplicarEnfoqueClienteGlobal(); sel.value = 'ALL'; }
             switchStudioView(vista);
         }
 
@@ -5196,6 +5187,12 @@
                 : 'brief.html';
             const params = new URLSearchParams();
             params.set('tipo', tipo || 'video');
+            if (tipo === 'identidad' && c) {
+                // Branding: el plan Logo Esencial recibe la versión corta del cuestionario
+                const delCli = (globalEntregas || []).filter(e => e.servicio === 'branding' && String(e.idCliente) === String(c.id));
+                const exp = delCli.find(e => e.id === entSel.expId) || delCli.find(e => e.estado !== 'ENTREGADO') || delCli[0];
+                if (exp) params.set('nivel', exp.plan === 'logo' ? 'esencial' : 'completo');
+            }
             if (c) {
                 params.set('cid', c.id);
                 if (c.empresa) params.set('marca', c.empresa);
@@ -6226,10 +6223,25 @@
             clearTimeout(entSaveTimers[exp.id]);
             entSyncEstado = 'saving'; entPintarSync();
             entSaveTimers[exp.id] = setTimeout(() => {
-                entGuardarRemoto_(exp)
-                    .then(res => { entSyncEstado = (res && res.success) ? 'ok' : 'local'; entPintarSync(); })
-                    .catch(() => { entSyncEstado = 'local'; entPintarSync(); });
+                entSubir_(exp).finally(() => { delete entSaveTimers[exp.id]; });
             }, inmediato ? 0 : 1200);
+        }
+        // Sube un expediente a la base de datos. Si falla (sin internet, servidor ocupado) queda marcado como
+        // pendiente en este navegador y se vuelve a subir al sincronizar: ningún cambio se pierde.
+        function entSubir_(exp) {
+            exp._pendiente = true; entGuardarLocal();
+            const limpio = Object.assign({}, exp); delete limpio._pendiente; delete limpio.auto;
+            return entGuardarRemoto_(limpio)
+                .then(res => {
+                    const ok = !!(res && res.success);
+                    if (ok) { const e = entGet(exp.id); if (e && e.actualizado === limpio.actualizado) delete e._pendiente; entGuardarLocal(); }
+                    entSyncEstado = ok ? 'ok' : 'local'; entPintarSync();
+                    return ok;
+                })
+                .catch(() => { entSyncEstado = 'local'; entPintarSync(); return false; });
+        }
+        function entReintentarPendientes_() {
+            (globalEntregas || []).filter(e => e._pendiente && !entSaveTimers[e.id]).forEach(e => entSubir_(e));
         }
         function cargarEntregasStudio() {
             entCargarLocal();
@@ -6241,21 +6253,23 @@
                         entModoRespaldo = true;
                         entErrorLectura = (res && res.message) || 'sin respuesta';
                         console.info('[Entregas] Guardando en la base de datos mediante el respaldo (BrandKit_Studio). Motivo:', entErrorLectura);
-                        entFusionar_(respaldo);
+                        entFusionar_(respaldo, true);
                         entSyncEstado = 'ok';
                         return;
                     }
                     entModoRespaldo = false;
                     entErrorLectura = '';
-                    entFusionar_(res.entregas);
                     // Migración: lo guardado por respaldo pasa a la hoja Entregas_Studio
                     const ids = new Set(res.entregas.map(r => r.id));
-                    respaldo.filter(r => !ids.has(r.id) && !r.eliminado).forEach(r => { const e = entGet(r.id); if (e) entPost('guardarEntregaStudio', { entrega: e }).catch(() => {}); });
+                    const migrar = respaldo.filter(r => !ids.has(r.id) && !r.eliminado);
+                    entFusionar_(res.entregas.concat(migrar), true);
+                    migrar.forEach(r => { const e = entGet(r.id); if (e) entPost('guardarEntregaStudio', { entrega: e }).catch(() => {}); });
                     entSyncEstado = 'ok';
                 })
                 .catch(() => { entErrorLectura = 'Sin conexión con el Apps Script.'; entFusionar_(entLeerRespaldo_()); })
                 .finally(() => {
                     entSincronizarDesdeAdmin();
+                    entReintentarPendientes_();
                     if (typeof renderSegmentacionClientes === 'function') renderSegmentacionClientes();
                     if (!document.getElementById('sview-entregas')?.classList.contains('hidden')) renderEntregasStudio();
                     if (typeof renderResumenStudio === 'function') renderResumenStudio();
@@ -6275,6 +6289,13 @@
         }
         function entSincronizarDesdeAdmin() {
             globalEntregas = (globalEntregas || []).filter(e => !e.auto);
+            // Si el servicio se borró en el Admin, su expediente se retira (solo si el Admin sí envió proyectos)
+            if (Array.isArray(window._contenidoRaw)) { // la lista solo existe si el Admin respondió bien
+                const vivos = new Set(window._contenidoRaw.map(p => String(p.id)));
+                const antes = globalEntregas.length;
+                globalEntregas = globalEntregas.filter(e => !e.idProyecto || vivos.has(String(e.idProyecto)));
+                if (globalEntregas.length !== antes) { if (entSel.expId && !globalEntregas.some(e => e.id === entSel.expId)) entSel.expId = ''; entGuardarLocal(); }
+            }
             entProyectosSinPlan = [];
             const elim = entEliminados_();
             (globalContenido || []).forEach(pro => {
@@ -6353,14 +6374,17 @@
             if (cambio) try { localStorage.setItem(ENT_LS_ELIM, JSON.stringify([...elim])); } catch (_) {}
             return filas;
         }
-        function entFusionar_(lista) {
+        // fuente = true: la base de datos manda (al abrir o al sincronizar). La copia del navegador solo se usa
+        // sin conexión, o para un cambio recién hecho que todavía se está guardando.
+        function entFusionar_(lista, fuente) {
             const elim = entEliminados_();
             const map = {};
-            globalEntregas.filter(e => !e.auto && !elim.has(e.id)).forEach(e => { map[e.id] = e; });
-            (lista || []).forEach(r => {
-                if (!r || !r.id || r.eliminado || elim.has(r.id)) return;
-                const loc = map[r.id];
-                if (!loc || String(r.actualizado || '') >= String(loc.actualizado || '')) map[r.id] = r;
+            (lista || []).forEach(r => { if (r && r.id && !r.eliminado && !elim.has(r.id)) map[r.id] = r; });
+            const enCurso = e => !!e._pendiente || !!entSaveTimers[e.id];
+            globalEntregas.filter(e => !e.auto && !elim.has(e.id)).forEach(loc => {
+                const r = map[loc.id];
+                if (r) { if (enCurso(loc) && String(loc.actualizado || '') > String(r.actualizado || '')) map[loc.id] = loc; }
+                else if (!fuente || enCurso(loc)) map[loc.id] = loc;
             });
             globalEntregas = Object.values(map).filter(e => ENT_CATALOGO[e.servicio]);
             entGuardarLocal();
@@ -6422,41 +6446,36 @@
                   filas: atrasos.map(x => ({ on: `switchStudioView('entregas'); entAbrir('${x.e.idCliente}','${x.e.id}')`, a: nom(x.e.idCliente), b: x.txt, tag: x.d !== null && x.d < 0 ? `Vencida hace ${-x.d}d` : `${x.etapas.length} etapa${x.etapas.length === 1 ? '' : 's'} atrasada${x.etapas.length === 1 ? '' : 's'}`, btn: 'Abrir' })) },
                 { k: 'forms', t: 'Cuestionarios sin responder', c: '#2563EB', bg: '#EFF6FF', n: formsPend.length, v: String(formsPend.length), vacio: 'Todos los clientes respondieron',
                   filas: formsPend.map(x => ({ on: `entEnviarForm('${x.e.idCliente}','${x.f.tipo}')`, a: nom(x.e.idCliente), b: x.f.label, tag: `Hace ${x.dias}d`, btn: 'Recordar por WSP' })) },
-                { k: 'contratos', t: 'Contratos por firmar', c: '#F97316', bg: '#FFF7ED', n: contratos.length, v: String(contratos.length), vacio: 'Todos los contratos firmados',
+                { k: 'contratos', t: 'Contratos por firmar', c: '#F97316', tc: '#C2410C', bg: '#FFF7ED', n: contratos.length, v: String(contratos.length), vacio: 'Todos los contratos firmados',
                   filas: contratos.map(e => ({ on: `ctrAbrir('${e.id}')`, a: nom(e.idCliente), b: ENT_CATALOGO[e.servicio].nombre, tag: e.contrato ? `${e.contrato.numero} · enviado` : 'Sin generar', btn: e.contrato ? 'Ver' : 'Generar' })) },
-                { k: 'saldos', t: 'Saldos por cobrar', c: '#059669', bg: '#ECFDF5', n: saldos.length, v: totalSaldo ? entSoles(totalSaldo) : 'S/ 0', vacio: 'Nadie tiene saldo pendiente',
+                { k: 'saldos', t: 'Saldos por cobrar', c: '#8B5CF6', tc: '#7C3AED', bg: '#F5F3FF', n: saldos.length, v: 'S/ ' + Math.round(totalSaldo).toLocaleString('es-PE'), vacio: 'Nadie tiene saldo pendiente',
                   filas: saldos.map(x => ({ on: `entWspPago('${x.c.id}')`, a: x.c.empresa, b: `${x.n} servicio${x.n === 1 ? '' : 's'}`, tag: 'Debe ' + entSoles(x.saldo), btn: 'Recordar pago' })) }
             ];
             if (!stPend.elegido || !cats.some(x => x.k === stPend.tab)) stPend.tab = (cats.find(x => x.n) || cats[0]).k;
             const cat = cats.find(x => x.k === stPend.tab);
             const total = cats.reduce((a, x) => a + x.n, 0);
             const N = 5; const visibles = stPend.todos ? cat.filas : cat.filas.slice(0, N);
-            box.innerHTML = `<div class="studio-card overflow-hidden">
-                <div class="px-4 pt-3.5 pb-3 flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <h3 class="font-display font-black text-[15px] text-stone-900 leading-tight">Pendientes de hoy</h3>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${total ? 'bg-rose-600 text-white' : 'bg-emerald-500 text-white'}">${total ? total : '✓ Al día'}</span>
-                    </div>
-                    <button type="button" onclick="switchStudioView('entregas')" class="text-[11px] font-bold text-stone-500 hover:text-rose-600 shrink-0">Ir a Entregas →</button>
-                </div>
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 px-4" role="tablist">${cats.map(x => {
+            const tot = document.getElementById('st-pend-total');
+            if (tot) tot.innerHTML = total
+                ? `<span class="px-2.5 py-1 rounded-full bg-[#E11D48] text-white text-[10px] font-black">${total} por atender</span>`
+                : `<span class="px-2.5 py-1 rounded-full bg-emerald-500 text-white text-[10px] font-black">✓ Al día</span>`;
+            box.innerHTML = `<div class="grid grid-cols-2 md:grid-cols-4 gap-2" role="tablist">${cats.map(x => {
                     const on = x.k === cat.k;
-                    return `<button type="button" role="tab" aria-selected="${on}" onclick="stPendElegir('${x.k}')" class="text-left rounded-xl border px-3 py-2.5 transition-all ${on ? 'shadow-sm' : 'border-[#EFE9E5] bg-white hover:border-stone-300'}" style="${on ? `background:${x.bg};border-color:${x.c};` : ''}">
-                        <span class="flex items-center gap-1.5 text-[9.5px] font-extrabold uppercase tracking-[0.1em] truncate" style="color:${x.c};"><span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${x.n ? x.c : '#10B981'};"></span>${x.t}</span>
-                        <span class="block font-display font-black text-xl text-stone-900 leading-none mt-1.5">${x.v}</span>
+                    return `<button type="button" role="tab" aria-selected="${on}" onclick="stPendElegir('${x.k}')" class="relative text-left rounded-2xl px-3.5 py-3 overflow-hidden transition-all ${on ? 'bg-white ring-1 ring-[#E2E8F0]' : 'bg-[#F4F6FE] hover:bg-[#EEF1FB]'}" style="${on ? 'box-shadow:0 10px 24px -14px rgba(15,23,42,.35);' : ''}">
+                        <span class="absolute top-0 left-0 right-0 h-[3px] ${on ? '' : 'opacity-0'}" style="background:${x.c};"></span>
+                        <span class="rs-eyebrow text-[8.5px] leading-[1.35] block min-h-[23px]" style="color:${x.tc || x.c};">${x.t}</span>
+                        <span class="block rs-h text-[22px] leading-none mt-1.5 whitespace-nowrap">${x.v}</span>
                     </button>`;
                 }).join('')}</div>
-                <div class="px-4 pt-3 pb-3.5">
-                    ${cat.filas.length ? `<div class="divide-y divide-[#F2ECE8] border border-[#EFE9E5] rounded-xl overflow-hidden">${visibles.map(f => `<div class="flex items-center gap-3 px-3 py-2 bg-white hover:bg-[#FFFAF7]">
-                        <span class="w-1 self-stretch rounded-full shrink-0" style="background:${cat.c};"></span>
-                        <div class="min-w-0 flex-1"><p class="text-[12px] font-bold text-stone-900 truncate">${entEsc(f.a)}</p><p class="text-[10.5px] text-stone-500 truncate">${entEsc(f.b)}</p></div>
-                        <span class="hidden sm:inline text-[10px] font-bold px-2 py-0.5 rounded-md shrink-0" style="color:${cat.c};background:${cat.bg};">${entEsc(f.tag)}</span>
-                        <button type="button" onclick="${f.on}" class="px-2.5 py-1.5 rounded-lg text-[10.5px] font-bold text-white shrink-0" style="background:${cat.c};">${f.btn}</button>
-                    </div>`).join('')}</div>
-                    ${cat.filas.length > N ? `<button type="button" onclick="stPend.todos=!stPend.todos; renderPendientesStudio_();" class="mt-2 text-[11px] font-bold text-stone-500 hover:text-rose-600">${stPend.todos ? 'Ver menos ▴' : `Ver los ${cat.filas.length} ▾`}</button>` : ''}`
-                    : `<p class="text-[11.5px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2.5">✓ ${cat.vacio}</p>`}
-                </div>
-            </div>`;
+                <div class="mt-3">
+                    ${cat.filas.length ? visibles.map(f => `<div class="rs-row flex items-center gap-3 py-2.5">
+                        <span class="w-1 h-8 rounded-full shrink-0" style="background:${cat.c};"></span>
+                        <div class="min-w-0 flex-1"><p class="text-[12.5px] font-bold text-[#0F172A] truncate">${entEsc(f.a)}</p><p class="text-[11px] text-[#64748B] truncate">${entEsc(f.b)}</p></div>
+                        <span class="hidden sm:inline px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0" style="color:${cat.tc || cat.c};background:${cat.bg};">${entEsc(f.tag)}</span>
+                        <button type="button" onclick="${f.on}" class="px-3.5 py-1.5 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-[10.5px] font-bold shrink-0 transition-colors">${f.btn}</button>
+                    </div>`).join('') : rsVacio_(cat.vacio, 'Nada pendiente en esta categoría.')}
+                    ${cat.filas.length > N ? `<button type="button" onclick="stPend.todos=!stPend.todos; renderPendientesStudio_();" class="mt-2 text-[10.5px] font-bold text-[#64748B] hover:text-[#E11D48]">${stPend.todos ? 'Ver menos ▴' : `Ver los ${cat.filas.length} ▾`}</button>` : ''}
+                </div>`;
         }
         const stPend = { tab: '', todos: false, elegido: false };
         function stPendElegir(k) { stPend.tab = k; stPend.todos = false; stPend.elegido = true; renderPendientesStudio_(); }
