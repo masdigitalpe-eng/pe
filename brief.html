@@ -254,11 +254,26 @@
 
     <script>
         // URL DEL BACKEND DE GOOGLE APPS SCRIPT (SINCRONIZADO CON index.html Y estudio.html)
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbyAOhvY_Nuh0QB5btux0X0t4jmUDP_yY9nMjHr24DK7aZQQapL2HgHsN5txy3car8RXFg/exec";
+        // IMPORTANTE: pega la dirección completa DENTRO de las comillas, sin borrar ninguna
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbzVWODJ4ziRV8OJZB6BwtSzijmIyVn5YRultiY9pR92OlfG_UZJMPlGweOZbh8FFFZquQ/exec";
+        const URL_BACKEND_ANTERIOR = "https://script.google.com/macros/s/AKfycbw0-6mFHVVKzD_Z-yzaA46haLZE4R6q8XiIVn_NVDZIPfnzYCMZSlOSmxTxqKpzjzyltA/exec";
         const WSP_AGENCIA = "51929389268";
     </script>
 
     <!-- LOADER -->
+    <!-- AVISO CUANDO EL ENVÍO NO SE COMPLETA -->
+    <div id="fallo-envio" class="fixed inset-0 bg-slate-950/60 z-[9990] hidden items-center justify-center p-4" role="alertdialog" aria-labelledby="fallo-envio-titulo">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 w-full max-w-md shadow-lg">
+            <h2 id="fallo-envio-titulo" class="font-display font-black text-xl text-ink">Aún no se envió, pero no perdiste nada</h2>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed"><span id="fallo-envio-motivo"></span> Tus respuestas siguen guardadas en este equipo.</p>
+            <div class="flex flex-col gap-2.5 mt-6">
+                <button type="button" onclick="reintentarEnvio()" class="bf-btn-main px-6 py-3.5 grad-mas-corp text-white font-extrabold rounded-2xl text-sm">Reintentar envío</button>
+                <button type="button" onclick="enviarRespuestasPorWsp()" class="px-6 py-3.5 bg-white border border-slate-300 text-ink font-bold rounded-2xl text-sm">Enviarlas por WhatsApp</button>
+                <button type="button" onclick="cerrarFalloEnvio()" class="px-6 py-2.5 text-slate-600 font-bold text-sm">Volver al cuestionario</button>
+            </div>
+        </div>
+    </div>
+
     <div id="loader" class="fixed inset-0 bg-slate-950/50 backdrop-blur-[3px] z-[9999] hidden items-center justify-center">
         <div class="bg-white px-8 py-7 rounded-3xl shadow-2xl border border-slate-200 flex flex-col items-center gap-3.5 max-w-xs text-center">
             <svg class="animate-spin h-8 w-8 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -327,6 +342,8 @@
             <button type="button" id="tab-modo-onboarding" onclick="cambiarModoBrief('onboarding')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600">Cuestionario Exprés</button>
             <button type="button" id="tab-modo-satisfaccion" onclick="cambiarModoBrief('satisfaccion')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600">Satisfacción</button>
             <button type="button" id="tab-modo-conformidad" onclick="cambiarModoBrief('conformidad')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600">Acta de conformidad</button>
+            <button type="button" id="tab-modo-mes" onclick="cambiarModoBrief('mes')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600">Plan del mes</button>
+            <button type="button" id="tab-modo-campana" onclick="cambiarModoBrief('campana')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600">Campaña por fecha</button>
         </div>
 
         <div id="brief-form-container" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-7 items-start">
@@ -1104,6 +1121,81 @@
                         </div>
                     </section>
 
+                    <!-- ==================== MODO 11: PLAN DEL MES (3 PASOS) ==================== -->
+                    <section class="brief-step-mes hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-mstep="1">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-rose-600">Paso 01 · Plan del mes</span><h2 class="font-display font-black text-2xl text-ink mt-1">¿Qué movemos este mes?</h2></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class=""><label for="fm-marca" class="block text-xs font-bold text-slate-700 mb-1.5">Marca o negocio *</label><input type="text" name="m_marca" id="fm-marca" class="studio-field" placeholder=""></div>
+                            <div class=""><label for="fm-responsable" class="block text-xs font-bold text-slate-700 mb-1.5">Tu nombre *</label><input type="text" name="m_responsable" id="fm-responsable" class="studio-field" placeholder=""></div>
+                            <div class=""><label for="fm-celular" class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp *</label><input type="tel" name="m_celular" id="fm-celular" class="studio-field" placeholder=""></div>
+                            <div class=""><label for="q-m_meta" class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué quieres lograr este mes?</label><input type="text" name="m_meta" id="q-m_meta" class="studio-field" placeholder="Ej. 30 pedidos más por WhatsApp"></div>
+                            <div class="md:col-span-2"><label for="q-m_impulsar" class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué producto o servicio quieres impulsar?</label><textarea name="m_impulsar" id="q-m_impulsar" class="studio-field" placeholder="Escribe de 1 a 3, el más importante primero"></textarea></div>
+                            <div class="md:col-span-2"><label for="q-m_promos" class="block text-xs font-bold text-slate-700 mb-1.5">Promociones del mes</label><p class="text-xs text-slate-500 mb-2">Una por línea, con precio y hasta cuándo vale.</p><textarea name="m_promos" id="q-m_promos" class="studio-field" placeholder="2x1 en alitas, S/ 25, del 5 al 12
+Menú familiar a S/ 60, todo el mes"></textarea></div>
+                            <div class="md:col-span-2"><label for="q-m_agotado" class="block text-xs font-bold text-slate-700 mb-1.5">¿Algo que NO debemos publicar?</label><textarea name="m_agotado" id="q-m_agotado" class="studio-field" placeholder="Productos agotados o precios que cambiaron"></textarea></div>
+                        </div>
+                    </section>
+                    <section class="brief-step-mes hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-mstep="2">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-rose-600">Paso 02 · Plan del mes</span><h2 class="font-display font-black text-2xl text-ink mt-1">Fechas y novedades</h2></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="md:col-span-2"><label for="q-m_fechas" class="block text-xs font-bold text-slate-700 mb-1.5">Fechas importantes del mes</label><p class="text-xs text-slate-500 mb-2">Aniversario, feriados, eventos, días que no atiendes.</p><textarea name="m_fechas" id="q-m_fechas" class="studio-field" placeholder="15: aniversario
+20: cerrado por inventario"></textarea></div>
+                            <div class="md:col-span-2"><label for="q-m_novedades" class="block text-xs font-bold text-slate-700 mb-1.5">¿Hay algo nuevo en tu negocio?</label><div class="flex flex-wrap gap-1.5 mb-2"><button type="button" class="quick-chip" onclick="toggleChip(this,'m_novedades','Producto nuevo')">+ Producto nuevo</button><button type="button" class="quick-chip" onclick="toggleChip(this,'m_novedades','Nuevo horario')">+ Nuevo horario</button><button type="button" class="quick-chip" onclick="toggleChip(this,'m_novedades','Personal nuevo')">+ Personal nuevo</button><button type="button" class="quick-chip" onclick="toggleChip(this,'m_novedades','Local renovado')">+ Local renovado</button><button type="button" class="quick-chip" onclick="toggleChip(this,'m_novedades','Nueva forma de pago')">+ Nueva forma de pago</button></div><textarea name="m_novedades" id="q-m_novedades" class="studio-field" placeholder="Cuéntanos el detalle"></textarea></div>
+                            <div class="md:col-span-2"><label for="q-m_preguntas" class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué te preguntaron más tus clientes por WhatsApp?</label><p class="text-xs text-slate-500 mb-2">Una por línea. Cada pregunta puede ser un video.</p><textarea name="m_preguntas" id="q-m_preguntas" class="studio-field" placeholder="¿Hacen delivery?
+¿Tienen estacionamiento?"></textarea></div>
+                            <div class="md:col-span-2"><label for="q-m_gusto" class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué publicación del mes pasado te gustó o te trajo clientes?</label><textarea name="m_gusto" id="q-m_gusto" class="studio-field" placeholder="Y cuál no te gustó"></textarea></div>
+                        </div>
+                    </section>
+                    <section class="brief-step-mes hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-mstep="3">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-600">Paso 03 · ¡Último paso!</span><h2 class="font-display font-black text-2xl text-ink mt-1">Material y grabación</h2></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="md:col-span-2"><label for="q-m_material" class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué fotos o videos tienes?</label><div class="flex flex-wrap gap-1.5 mb-2"><button type="button" class="quick-chip" onclick="toggleChip(this,'m_material','Fotos de productos')">+ Fotos de productos</button><button type="button" class="quick-chip" onclick="toggleChip(this,'m_material','Videos del local')">+ Videos del local</button><button type="button" class="quick-chip" onclick="toggleChip(this,'m_material','Videos de clientes')">+ Videos de clientes</button><button type="button" class="quick-chip" onclick="toggleChip(this,'m_material','Nada todavía')">+ Nada todavía</button></div><input type="text" name="m_material" id="q-m_material" class="studio-field" placeholder=""></div>
+                            <div class="md:col-span-2"><label for="q-m_drive" class="block text-xs font-bold text-slate-700 mb-1.5">Enlace de la carpeta (opcional)</label><p class="text-xs text-slate-500 mb-2">También puedes enviarlo por WhatsApp.</p><input type="url" name="m_drive" id="q-m_drive" class="studio-field" placeholder="https://drive.google.com/..."></div>
+                            <div class=""><label for="q-m_dias" class="block text-xs font-bold text-slate-700 mb-1.5">Días y horas para grabar</label><input type="text" name="m_dias" id="q-m_dias" class="studio-field" placeholder="Ej. martes de 9 a 11 am"></div>
+                            <div class=""><label for="q-m_camara" class="block text-xs font-bold text-slate-700 mb-1.5">¿Quién puede salir en cámara?</label><input type="text" name="m_camara" id="q-m_camara" class="studio-field" placeholder=""></div>
+                            <div class=""><label for="q-m_aprobador" class="block text-xs font-bold text-slate-700 mb-1.5">¿Quién da el visto bueno por WhatsApp?</label><input type="text" name="m_aprobador" id="q-m_aprobador" class="studio-field" placeholder="Nombre y celular"></div>
+                            <div class="md:col-span-2"><label for="q-m_notas" class="block text-xs font-bold text-slate-700 mb-1.5">¿Algo más que debamos saber?</label><textarea name="m_notas" id="q-m_notas" class="studio-field" placeholder=""></textarea></div>
+                            <div class="md:col-span-2 bg-slate-50 border border-slate-200 rounded-2xl p-4"><label class="flex items-start gap-3 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="fm-conformidad" checked class="w-4 h-4 mt-0.5 rounded text-blue-600"><span>Con esto <strong>MAS Digital</strong> arma mi contenido del mes.</span></label></div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== MODO 12: CAMPAÑA POR FECHA ESPECIAL (3 PASOS) ==================== -->
+                    <section class="brief-step-campana hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-tstep="1">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-orange-600">Paso 01 · Campaña</span><h2 class="font-display font-black text-2xl text-ink mt-1">Tu campaña</h2></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class=""><label for="ft-marca" class="block text-xs font-bold text-slate-700 mb-1.5">Marca o negocio *</label><input type="text" name="t_marca" id="ft-marca" class="studio-field" placeholder=""></div>
+                            <div class=""><label for="ft-responsable" class="block text-xs font-bold text-slate-700 mb-1.5">Tu nombre *</label><input type="text" name="t_responsable" id="ft-responsable" class="studio-field" placeholder=""></div>
+                            <div class=""><label for="ft-celular" class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp *</label><input type="tel" name="t_celular" id="ft-celular" class="studio-field" placeholder=""></div>
+                            <div class=""><label for="q-t_fecha" class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué día es la campaña?</label><input type="date" name="t_fecha" id="q-t_fecha" class="studio-field" placeholder=""></div>
+                            <div class="md:col-span-2"><label for="q-t_motivo" class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué fecha o motivo es?</label><div class="flex flex-wrap gap-1.5 mb-2"><button type="button" class="quick-chip" onclick="toggleChip(this,'t_motivo','Día de la Madre')">+ Día de la Madre</button><button type="button" class="quick-chip" onclick="toggleChip(this,'t_motivo','Día del Padre')">+ Día del Padre</button><button type="button" class="quick-chip" onclick="toggleChip(this,'t_motivo','Fiestas Patrias')">+ Fiestas Patrias</button><button type="button" class="quick-chip" onclick="toggleChip(this,'t_motivo','Navidad')">+ Navidad</button><button type="button" class="quick-chip" onclick="toggleChip(this,'t_motivo','Aniversario')">+ Aniversario</button><button type="button" class="quick-chip" onclick="toggleChip(this,'t_motivo','Lanzamiento')">+ Lanzamiento</button><button type="button" class="quick-chip" onclick="toggleChip(this,'t_motivo','San Valentín')">+ San Valentín</button></div><input type="text" name="t_motivo" id="q-t_motivo" class="studio-field" placeholder=""></div>
+                            <div class="md:col-span-2"><label for="q-t_meta" class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué quieres lograr?</label><div class="flex flex-wrap gap-1.5 mb-2"><button type="button" class="quick-chip" onclick="toggleChip(this,'t_meta','Más ventas ese día')">+ Más ventas ese día</button><button type="button" class="quick-chip" onclick="toggleChip(this,'t_meta','Reservas o pedidos anticipados')">+ Reservas o pedidos anticipados</button><button type="button" class="quick-chip" onclick="toggleChip(this,'t_meta','Terminar stock')">+ Terminar stock</button><button type="button" class="quick-chip" onclick="toggleChip(this,'t_meta','Que conozcan el negocio')">+ Que conozcan el negocio</button></div><input type="text" name="t_meta" id="q-t_meta" class="studio-field" placeholder=""></div>
+                        </div>
+                    </section>
+                    <section class="brief-step-campana hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-tstep="2">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-orange-600">Paso 02 · Campaña</span><h2 class="font-display font-black text-2xl text-ink mt-1">La oferta</h2></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="md:col-span-2"><label for="q-t_oferta" class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué vas a ofrecer y a qué precio?</label><p class="text-xs text-slate-500 mb-2">Mientras más clara la oferta, mejor funciona.</p><textarea name="t_oferta" id="q-t_oferta" class="studio-field" placeholder="Ej. Desayuno sorpresa con delivery a S/ 59"></textarea></div>
+                            <div class=""><label for="q-t_normal" class="block text-xs font-bold text-slate-700 mb-1.5">Precio normal</label><input type="text" name="t_normal" id="q-t_normal" class="studio-field" placeholder="Ej. S/ 75"></div>
+                            <div class=""><label for="q-t_vigencia" class="block text-xs font-bold text-slate-700 mb-1.5">¿Hasta cuándo vale?</label><input type="text" name="t_vigencia" id="q-t_vigencia" class="studio-field" placeholder="Ej. del 8 al 12 de mayo"></div>
+                            <div class=""><label for="q-t_stock" class="block text-xs font-bold text-slate-700 mb-1.5">Stock o cupos</label><input type="text" name="t_stock" id="q-t_stock" class="studio-field" placeholder="Ej. 40 unidades"></div>
+                            <div class="md:col-span-2"><label for="q-t_entrega" class="block text-xs font-bold text-slate-700 mb-1.5">¿Cómo compran?</label><div class="flex flex-wrap gap-1.5 mb-2"><button type="button" class="quick-chip" onclick="toggleChip(this,'t_entrega','En el local')">+ En el local</button><button type="button" class="quick-chip" onclick="toggleChip(this,'t_entrega','Delivery')">+ Delivery</button><button type="button" class="quick-chip" onclick="toggleChip(this,'t_entrega','Con reserva y adelanto')">+ Con reserva y adelanto</button></div><input type="text" name="t_entrega" id="q-t_entrega" class="studio-field" placeholder=""></div>
+                            <div class="md:col-span-2"><label for="q-t_condiciones" class="block text-xs font-bold text-slate-700 mb-1.5">Condiciones que debemos poner</label><textarea name="t_condiciones" id="q-t_condiciones" class="studio-field" placeholder="Ej. No acumulable. Pedidos con un día de anticipación."></textarea></div>
+                        </div>
+                    </section>
+                    <section class="brief-step-campana hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-tstep="3">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-600">Paso 03 · ¡Último paso!</span><h2 class="font-display font-black text-2xl text-ink mt-1">Público y material</h2></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="md:col-span-2"><label for="q-t_publico" class="block text-xs font-bold text-slate-700 mb-1.5">¿A quién va dirigida?</label><input type="text" name="t_publico" id="q-t_publico" class="studio-field" placeholder="Ej. hijos de 20 a 40 años en Huancayo y El Tambo"></div>
+                            <div class="md:col-span-2"><label for="q-t_canal" class="block text-xs font-bold text-slate-700 mb-1.5">¿Quién responde los mensajes y en qué horario?</label><input type="text" name="t_canal" id="q-t_canal" class="studio-field" placeholder="Nombre, número y horario"></div>
+                            <div class="md:col-span-2"><label for="q-t_estilo" class="block text-xs font-bold text-slate-700 mb-1.5">Estilo que imaginas</label><div class="flex flex-wrap gap-1.5 mb-2"><button type="button" class="quick-chip" onclick="toggleChip(this,'t_estilo','Emotivo')">+ Emotivo</button><button type="button" class="quick-chip" onclick="toggleChip(this,'t_estilo','Divertido')">+ Divertido</button><button type="button" class="quick-chip" onclick="toggleChip(this,'t_estilo','Elegante')">+ Elegante</button><button type="button" class="quick-chip" onclick="toggleChip(this,'t_estilo','Directo a la oferta')">+ Directo a la oferta</button></div><input type="text" name="t_estilo" id="q-t_estilo" class="studio-field" placeholder=""></div>
+                            <div class="md:col-span-2"><label for="q-t_material" class="block text-xs font-bold text-slate-700 mb-1.5">¿Qué fotos o videos tienes?</label><div class="flex flex-wrap gap-1.5 mb-2"><button type="button" class="quick-chip" onclick="toggleChip(this,'t_material','Fotos de productos')">+ Fotos de productos</button><button type="button" class="quick-chip" onclick="toggleChip(this,'t_material','Videos del local')">+ Videos del local</button><button type="button" class="quick-chip" onclick="toggleChip(this,'t_material','Nada todavía')">+ Nada todavía</button></div><input type="text" name="t_material" id="q-t_material" class="studio-field" placeholder=""></div>
+                            <div class="md:col-span-2"><label for="q-t_drive" class="block text-xs font-bold text-slate-700 mb-1.5">Enlace de la carpeta (opcional)</label><p class="text-xs text-slate-500 mb-2">También puedes enviarlo por WhatsApp.</p><input type="url" name="t_drive" id="q-t_drive" class="studio-field" placeholder="https://drive.google.com/..."></div>
+                            <div class=""><label for="q-t_aprobador" class="block text-xs font-bold text-slate-700 mb-1.5">¿Quién da el visto bueno por WhatsApp?</label><input type="text" name="t_aprobador" id="q-t_aprobador" class="studio-field" placeholder="Nombre y celular"></div>
+                            <div class="md:col-span-2"><label for="q-t_notas" class="block text-xs font-bold text-slate-700 mb-1.5">¿Algo más que debamos saber?</label><textarea name="t_notas" id="q-t_notas" class="studio-field" placeholder=""></textarea></div>
+                            <div class="md:col-span-2 bg-slate-50 border border-slate-200 rounded-2xl p-4"><label class="flex items-start gap-3 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="ft-conformidad" checked class="w-4 h-4 mt-0.5 rounded text-blue-600"><span>Confirmo la oferta y sus condiciones para que <strong>MAS Digital</strong> arme la campaña.</span></label></div>
+                        </div>
+                    </section>
+
                     <!-- BARRA DE NAVEGACIÓN INFERIOR (FIJA EN CELULAR, INLINE EN TABLET Y COMPUTADORA) -->
                     <div class="mobile-nav-safe fixed sm:static bottom-0 left-0 right-0 z-30 bg-white/95 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none border-t sm:border-t-0 border-slate-200 px-4 pt-3 sm:p-0 sm:mt-6 flex items-center justify-between gap-2.5 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] sm:shadow-none">
                         <button type="button" id="btn-prev" onclick="cambiarPaso(-1)" class="bf-btn-prev px-4 sm:px-5 py-3 sm:py-3.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold rounded-xl sm:rounded-2xl text-xs sm:text-sm transition-colors disabled:opacity-35 shrink-0">← Anterior</button>
@@ -1155,7 +1247,7 @@
                 <div id="pdf-brief-content" class="space-y-4"></div>
             </div>
             <div class="bg-[#0B1120] px-9 py-3.5 flex justify-between items-center text-[10px] text-slate-300 font-semibold">
-                <span>MAS DIGITAL PERÚ S.A.C. · [www.masdigital.pe](https://www.masdigital.pe)</span>
+                <span>MAS Digital Perú · bit.ly/masdigitalpe</span>
                 <span>Documento Confidencial de Cliente</span>
                 <span>+51 929 389 268</span>
             </div>
@@ -1204,7 +1296,9 @@
             kickoff: ['Contacto', 'Accesos digitales', 'Horarios y cierre'],
             onboarding: ['Tu marca', 'Servicios y público', 'Estilo y meta 90d'],
             satisfaccion: ['Calificación', 'Experiencia', 'Testimonio'],
-            conformidad: ['Datos del proyecto', 'Entregables', 'Conformidad']
+            conformidad: ['Datos del proyecto', 'Entregables', 'Conformidad'],
+            mes: ['Qué movemos', 'Fechas y novedades', 'Material y grabación'],
+            campana: ['Tu campaña', 'La oferta', 'Público y material']
         };
         // Branding: el plan Logo Esencial usa la versión corta; Identidad Corporativa y Marca 360, la completa
         let identNivel = 'completo';
@@ -1331,7 +1425,7 @@
         }
 
         function cambiarModoBrief(modo) {
-            const validModes = ['identidad', 'video', 'redes', 'foto', 'ads', 'web', 'kickoff', 'onboarding', 'satisfaccion', 'conformidad'];
+            const validModes = ['identidad', 'video', 'redes', 'foto', 'ads', 'web', 'kickoff', 'onboarding', 'satisfaccion', 'conformidad', 'mes', 'campana'];
             briefMode = validModes.includes(modo) ? modo : 'identidad';
             currentStep = 1;
 
@@ -1353,7 +1447,9 @@
                 kickoff: { tag: 'CUESTIONARIO AL CLIENTE · ARRANQUE', sub: 'Cuestionario de Accesos & Kickoff', tiempo: '3–5 min', desc: 'Confirmamos tus accesos digitales, responsables de aprobación y horarios ideales para iniciar sin demoras.' },
                 onboarding: { tag: 'CUESTIONARIO AL CLIENTE · EXPRÉS', sub: 'Cuestionario Exprés de Marca', tiempo: '5 min', desc: 'Tres pasos rápidos para conocer tu historia, tus servicios estrella y tu meta a 90 días.' },
                 satisfaccion: { tag: 'ENCUESTA AL CLIENTE', sub: 'Encuesta de Satisfacción', tiempo: '2 min', desc: 'Tu opinión nos impulsa a seguir superando tus expectativas en cada proyecto.' },
-                conformidad: { tag: 'CIERRE DE PROYECTO · ACTA', sub: 'Acta de Conformidad de Entrega', tiempo: '2 min', desc: 'Confirma qué entregables recibiste y da tu conformidad. Al enviarlo se descarga tu acta en PDF.' }
+                conformidad: { tag: 'CIERRE DE PROYECTO · ACTA', sub: 'Acta de Conformidad de Entrega', tiempo: '2 min', desc: 'Confirma qué entregables recibiste y da tu conformidad. Al enviarlo se descarga tu acta en PDF.' },
+                mes: { tag: 'CADA MES', sub: 'Plan del mes', tiempo: '3 min', desc: 'Cuéntanos tus promociones, fechas y novedades. Con eso armamos tu contenido. Si algo no aplica, déjalo en blanco.' },
+                campana: { tag: 'FECHA ESPECIAL', sub: 'Campaña por fecha especial', tiempo: '3 min', desc: 'La oferta, la fecha y las condiciones de tu campaña, para que todas las piezas digan lo mismo.' }
             }[briefMode];
             if (briefMode === 'identidad' && identNivel === 'esencial') {
                 meta.tag = 'CUESTIONARIO AL CLIENTE · LOGO';
@@ -1369,6 +1465,7 @@
             const tMob = document.getElementById('intro-tiempo-mob');
             if (tMob) tMob.innerText = meta.tiempo;
             document.getElementById('welcome-desc').innerText = meta.desc;
+            restaurarBorrador_();
             actualizarVistaPaso();
         }
 
@@ -1384,7 +1481,9 @@
                 ['kickoff', '.brief-step-kickoff', 'data-kstep'],
                 ['onboarding', '.brief-step-onboarding', 'data-ostep'],
                 ['satisfaccion', '.brief-step-sat', 'data-sstep'],
-                ['conformidad', '.brief-step-conf', 'data-cstep']
+                ['conformidad', '.brief-step-conf', 'data-cstep'],
+                ['mes', '.brief-step-mes', 'data-mstep'],
+                ['campana', '.brief-step-campana', 'data-tstep']
             ];
             mapSelectors.forEach(([mode, sel, attr]) => {
                 document.querySelectorAll(sel).forEach(sec => {
@@ -1476,7 +1575,47 @@
             actualizarVistaPaso();
         }
 
+        // Preguntas de apoyo para el equipo: [paso, título corto, pregunta, ejemplo]. Para agregar otra, suma una línea.
+        const EXTRAS = {"redes": [[1, "Horario de atención", "¿En qué horario atiendes y quién responde el WhatsApp?", "Ej. lunes a sábado de 9 a 8, responde Ana"],
+            [2, "Más vendidos y precios", "Tus 3 productos o servicios más vendidos, con precio", "Uno por línea"],
+            [3, "Lo que ya funcionó", "¿Qué publicación o promoción ya te trajo clientes?", "Y qué probaste que no funcionó"],
+            [4, "Quién sale en cámara", "¿Quién puede salir en cámara y qué día se puede grabar?", ""]],
+            "video": [[3, "Precios que se pueden decir", "¿Qué precios o promociones sí podemos mencionar?", ""],
+            [5, "Cómo prefieren grabar", "¿Prefieren hablar en cámara, responder preguntas o usar voz en off?", ""],
+            [6, "Lugar de grabación", "¿Hay ruido, poca luz o algún permiso que debamos prever?", ""]],
+            "foto": [[2, "Cantidad de productos", "¿Cuántos productos o espacios vamos a fotografiar?", ""],
+            [3, "Quién recibe al equipo", "¿Quién nos recibe ese día? Nombre y celular", ""]],
+            "ads": [[1, "Precio de lo que se anuncia", "¿Qué precio tiene lo que anunciaremos?", "Normal y en promoción"],
+            [2, "Capacidad de atención", "¿Cuántos clientes nuevos puedes atender por semana?", ""],
+            [3, "Quién responde", "¿Quién responde los mensajes y en cuánto tiempo?", ""]],
+            "web": [[2, "Quién lo usará", "¿Quiénes lo van a usar y quién actualizará la información?", ""],
+            [4, "Cómo trabajan hoy", "¿Cómo llevan hoy ese trabajo: cuaderno, Excel u otro sistema?", ""]],
+            "kickoff": [[2, "Quién administra las cuentas", "¿Quién administra hoy tus cuentas?", "Solo el nombre. No escribas contraseñas aquí."],
+            [3, "Horario, pagos y delivery", "Horario de atención, formas de pago y delivery", ""]],
+            "onboarding": [[2, "Precios principales", "¿Qué precio tienen tus productos o servicios principales?", ""],
+            [2, "Por dónde le compran", "¿Por dónde te compran hoy?", "Local, WhatsApp, redes, recomendación"]],
+            "satisfaccion": [[2, "Qué quiere lograr ahora", "¿Qué te gustaría lograr en los próximos 3 meses?", ""],
+            [3, "Referido", "¿Conoces a alguien a quien podamos ayudar?", "Con su nombre basta. Lo contactamos solo si tú nos presentas."]]};
+        const EXTRA_ATTR = { video: 'data-vstep', redes: 'data-rstep', foto: 'data-fstep', ads: 'data-astep', web: 'data-wstep', kickoff: 'data-kstep', onboarding: 'data-ostep', satisfaccion: 'data-sstep' };
+        function agregarExtras_() {
+            Object.keys(EXTRAS).forEach(modo => EXTRAS[modo].forEach(([paso, , pregunta, ej], i) => {
+                const sec = document.querySelector(`#brief-form section[${EXTRA_ATTR[modo]}="${paso}"]`); if (!sec) return;
+                const nom = `x_${modo}_${i}`; const d = document.createElement('div'); d.className = 'md:col-span-2';
+                d.innerHTML = `<label for="${nom}" class="block text-xs font-bold text-slate-700 mb-1.5">${pregunta}</label><textarea name="${nom}" id="${nom}" class="studio-field" placeholder="${ej}"></textarea>`;
+                const chk = sec.querySelector('input[id$="-conformidad"]');
+                if (chk) { const caja = chk.closest('label').parentElement; caja.parentElement.insertBefore(d, caja); }
+                else if (sec.lastElementChild.matches('.space-y-5, .grid')) sec.lastElementChild.appendChild(d);
+                else { d.classList.add('mt-5'); sec.appendChild(d); }
+            }));
+        }
         function recolectarDatosBrief() {
+            const d = recolectarDatosBase_(); const extras = {};
+            (EXTRAS[briefMode] || []).forEach(([, titulo], i) => { const v = (document.getElementById(`x_${briefMode}_${i}`)?.value || '').trim(); if (v) extras[titulo] = v; });
+            if (Object.keys(extras).length) d.extras = extras;
+            return d;
+        }
+
+        function recolectarDatosBase_() {
             const fd = new FormData(document.getElementById('brief-form'));
             const campos = {};
             fd.forEach((v, k) => { campos[k] = String(v || '').trim(); });
@@ -1561,6 +1700,28 @@
                     nombreConfirmacion: campos.o_responsable || '', fechaConfirmacion: new Date().toISOString().split('T')[0]
                 };
             }
+            if (briefMode === 'mes') {
+                return {
+                    tipoBrief: 'PLAN_MES', idCliente: clientIdParam,
+                    marca: campos.m_marca || '', responsable: campos.m_responsable || '', celular: campos.m_celular || '',
+                    metaMes: campos.m_meta || '', impulsar: campos.m_impulsar || '', promociones: campos.m_promos || '', agotado: campos.m_agotado || '',
+                    fechasMes: campos.m_fechas || '', novedades: campos.m_novedades || '', preguntasMes: campos.m_preguntas || '', gusto: campos.m_gusto || '',
+                    materialMes: campos.m_material || '', linkDrive: campos.m_drive || '', diasGrabar: campos.m_dias || '', camara: campos.m_camara || '',
+                    quienAprueba: campos.m_aprobador || '', comentariosExtra: campos.m_notas || '',
+                    nombreConfirmacion: campos.m_responsable || '', fechaConfirmacion: new Date().toISOString().split('T')[0]
+                };
+            }
+            if (briefMode === 'campana') {
+                return {
+                    tipoBrief: 'CAMPANA_FECHA', idCliente: clientIdParam,
+                    marca: campos.t_marca || '', responsable: campos.t_responsable || '', celular: campos.t_celular || '',
+                    fechaCampana: campos.t_fecha || '', motivo: campos.t_motivo || '', metaCampana: campos.t_meta || '', ofertaCampana: campos.t_oferta || '',
+                    precioNormal: campos.t_normal || '', vigencia: campos.t_vigencia || '', stock: campos.t_stock || '', entrega: campos.t_entrega || '',
+                    condiciones: campos.t_condiciones || '', clienteIdeal: campos.t_publico || '', canalAtencion: campos.t_canal || '', estiloCampana: campos.t_estilo || '',
+                    materialMes: campos.t_material || '', linkDrive: campos.t_drive || '', quienAprueba: campos.t_aprobador || '', comentariosExtra: campos.t_notas || '',
+                    nombreConfirmacion: campos.t_responsable || '', fechaConfirmacion: new Date().toISOString().split('T')[0]
+                };
+            }
             if (briefMode === 'conformidad') {
                 const recibidos = Array.from(document.querySelectorAll('.conf-chk')).filter(c => c.checked).map(c => c.value);
                 const pendientes = Array.from(document.querySelectorAll('.conf-chk')).filter(c => !c.checked).map(c => c.value);
@@ -1607,71 +1768,210 @@
 
             return {
                 tipoBrief: 'IDENTIDAD_VISUAL', idCliente: clientIdParam, nivelBrief: identNivel,
-                ...campos,
+                ...Object.fromEntries(Object.entries(campos).filter(([k]) => !/^[a-z]_/.test(k))),
                 escalas: { ...escalasState },
                 competidores, referencias, aplicaciones
             };
         }
 
+        // ===== BORRADOR: se guarda al escribir y se recupera al volver a abrir el mismo enlace =====
+        const PREFIJO_MODO = { video: 'v_', redes: 'r_', foto: 'f_', ads: 'a_', web: 'w_', kickoff: 'k_', onboarding: 'o_', satisfaccion: 's_', conformidad: 'c_', mes: 'm_', campana: 't_' };
+        let idEnvio = '', briefEnviado = false, enviandoBrief = false, borradorTocado = false, timerBorrador = null;
+
+        function claveBorrador_() {
+            const quien = clientIdParam || (new URLSearchParams(window.location.search).get('marca') || 'general');
+            return 'mas_brief_v2_' + briefMode + '_' + quien;
+        }
+
+        function nuevoIdEnvio_() {
+            const a = new Uint32Array(4);
+            window.crypto.getRandomValues(a);
+            return 'ENV-' + Array.from(a).map(n => n.toString(36)).join('');
+        }
+
         function guardarBorradorLocal() {
+            if (briefEnviado) return;
+            borradorTocado = true;
+            if (!idEnvio) idEnvio = nuevoIdEnvio_();
             try {
-                localStorage.setItem('mas_brief_draft_' + briefMode, JSON.stringify(recolectarDatosBrief()));
+                const campos = {};
+                new FormData(document.getElementById('brief-form')).forEach((v, k) => { campos[k] = String(v || ''); });
+                const marcados = sel => Array.from(document.querySelectorAll(sel)).filter(c => c.checked).map(c => c.value);
+                localStorage.setItem(claveBorrador_(), JSON.stringify({
+                    idEnvio, paso: currentStep, fecha: Date.now(), campos,
+                    escalas: { ...escalasState },
+                    accesos: marcados('.k-acc-chk'), entregables: marcados('.conf-chk'), apps: marcados('.app-chk'),
+                    notasApps: Array.from(document.querySelectorAll('.app-com')).map(i => i.value)
+                }));
             } catch (_) {}
         }
 
-        function enviarBrief() {
+        // Borradores de la versión anterior del cuestionario: usaban otros nombres de campo
+        function convertirBorradorAnterior_(d) {
+            if (!d || String(d.idCliente || '') !== String(clientIdParam || '')) return null;
+            const campos = {};
+            const pre = PREFIJO_MODO[briefMode];
+            if (!pre) {
+                Object.keys(d).forEach(k => { if (typeof d[k] === 'string') campos[k] = d[k]; });
+            } else {
+                const re = /(\w+): campos\.([a-z]_\w+)/g;
+                const codigo = recolectarDatosBase_.toString();
+                let m;
+                while ((m = re.exec(codigo))) if (m[2].startsWith(pre) && typeof d[m[1]] === 'string' && d[m[1]]) campos[m[2]] = d[m[1]];
+            }
+            const apps = [], notasApps = APLICACIONES_LIST.map(() => '');
+            (d.aplicaciones || []).forEach(t => {
+                const idx = APLICACIONES_LIST.findIndex(n => t === n || t.startsWith(n + ' ('));
+                if (idx < 0) return;
+                apps.push(APLICACIONES_LIST[idx]);
+                if (t !== APLICACIONES_LIST[idx]) notasApps[idx] = t.slice(APLICACIONES_LIST[idx].length + 2, -1);
+            });
+            return { campos, escalas: d.escalas || {}, accesos: d.accesosConfirmados || [], entregables: d.entregablesRecibidos || [], apps, notasApps, paso: 1 };
+        }
+
+        function restaurarBorrador_() {
+            idEnvio = '';
+            let b = null;
+            try { b = JSON.parse(localStorage.getItem(claveBorrador_()) || 'null'); } catch (_) {}
+            if (!b) { try { b = convertirBorradorAnterior_(JSON.parse(localStorage.getItem('mas_brief_draft_' + briefMode) || 'null')); } catch (_) {} }
+            if (!b) return;
+            const form = document.getElementById('brief-form');
+            let recuperados = 0;
+            Object.keys(b.campos || {}).forEach(k => {
+                const el = form.elements[k], v = b.campos[k];
+                if (!el || !v || !('value' in el)) return;
+                if (el.tagName === 'SELECT' && !Array.from(el.options).some(o => o.value === v)) return;
+                if (el.value !== v) recuperados++;
+                el.value = v;
+            });
+            const marcar = (sel, lista) => document.querySelectorAll(sel).forEach(c => { if ((lista || []).includes(c.value)) { if (!c.checked) recuperados++; c.checked = true; } });
+            marcar('.k-acc-chk', b.accesos); marcar('.conf-chk', b.entregables); marcar('.app-chk', b.apps);
+            document.querySelectorAll('.app-com').forEach((inp, i) => { if (b.notasApps && b.notasApps[i]) inp.value = b.notasApps[i]; });
+            Object.assign(escalasState, b.escalas || {});
+            renderEscalasUI();
+            document.querySelectorAll('.quick-chip').forEach(btn => {
+                const m = /toggleChip\(this,\s*'([^']+)',\s*'([^']+)'\)/.exec(btn.getAttribute('onclick') || '');
+                const el = m && form.elements[m[1]];
+                if (el) btn.classList.toggle('selected', el.value.split(',').map(s => s.trim()).includes(m[2]));
+            });
+            idEnvio = b.idEnvio || '';
+            currentStep = Math.min(getTotalSteps(), Math.max(1, parseInt(b.paso, 10) || 1));
+            if (recuperados || currentStep > 1) toast('Recuperamos tus respuestas. Puedes continuar donde te quedaste.');
+        }
+
+        function activarAutoguardado_() {
+            const form = document.getElementById('brief-form');
+            const programar = () => { borradorTocado = true; clearTimeout(timerBorrador); timerBorrador = setTimeout(guardarBorradorLocal, 400); };
+            form.addEventListener('input', programar);
+            form.addEventListener('change', programar);
+            const yaMismo = () => { if (borradorTocado) guardarBorradorLocal(); };
+            window.addEventListener('pagehide', yaMismo);
+            document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') yaMismo(); });
+        }
+
+        // ===== ENVÍO: con límite de tiempo y sin perder nunca las respuestas =====
+        async function postBrief_(url, datos) {
+            const corte = new AbortController();
+            const t = setTimeout(() => corte.abort(), 45000);
+            try {
+                const r = await fetch(url, {
+                    method: 'POST', redirect: 'follow', signal: corte.signal,
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ accion: 'guardarBriefCliente', payload: { brief: datos } })
+                });
+                return await r.json();
+            } finally { clearTimeout(t); }
+        }
+
+        function textoRespuestas_() {
+            const d = recolectarDatosBrief();
+            const plano = v => Array.isArray(v) ? v.map(plano).join(' | ') : (v && typeof v === 'object' ? Object.keys(v).map(k => k + ': ' + v[k]).join(', ') : String(v));
+            return Object.keys(d).filter(k => !['idCliente', 'idEnvio', 'idExpediente', 'nivelBrief'].includes(k) && !/^(comp|ref)\d_/.test(k)).map(k => [k, plano(d[k] || '')]).filter(([, v]) => v)
+                .map(([k, v]) => '*' + k.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase()) + ':* ' + v).join('\n');
+        }
+
+        function mostrarFalloEnvio_(motivo) {
+            document.getElementById('fallo-envio-motivo').innerText = motivo;
+            document.getElementById('fallo-envio').classList.replace('hidden', 'flex');
+        }
+        function cerrarFalloEnvio() { document.getElementById('fallo-envio').classList.replace('flex', 'hidden'); }
+        function reintentarEnvio() { cerrarFalloEnvio(); enviarBrief(); }
+        async function enviarRespuestasPorWsp() {
+            const texto = textoRespuestas_();
+            let cuerpo = 'Hola, equipo de *MAS Digital*. Estas son mis respuestas del cuestionario:\n\n' + texto;
+            if (encodeURIComponent(cuerpo).length > 6000) {
+                let copiado = false;
+                try { await navigator.clipboard.writeText(texto); copiado = true; } catch (_) {}
+                if (!copiado) return toast('Tu navegador no permitió copiar las respuestas. Toca Reintentar en unos minutos.', true);
+                cuerpo = 'Hola, equipo de *MAS Digital*. Aquí pego mis respuestas del cuestionario:\n\n';
+                toast('Respuestas copiadas. Pégalas en el chat de WhatsApp.');
+            }
+            window.location.href = `https://api.whatsapp.com/send?phone=${WSP_AGENCIA}&text=${encodeURIComponent(cuerpo)}`;
+        }
+
+        async function enviarBrief() {
+            if (enviandoBrief) return;
             const chkIdMap = {
                 identidad: 'f-conformidad', video: 'fv-conformidad', redes: 'fr-conformidad',
                 foto: 'ff-conformidad', ads: 'fa-conformidad', web: 'fw-conformidad',
-                kickoff: 'fk-conformidad', onboarding: 'fo-conformidad', satisfaccion: 'fs-conformidad', conformidad: 'fcf-conformidad'
+                kickoff: 'fk-conformidad', onboarding: 'fo-conformidad', satisfaccion: 'fs-conformidad', conformidad: 'fcf-conformidad', mes: 'fm-conformidad', campana: 'ft-conformidad'
             };
             const chkOk = document.getElementById(chkIdMap[briefMode]);
             if (chkOk && !chkOk.checked) return toast('Marca la casilla de confirmación antes de enviar', true);
 
-            const datos = recolectarDatosBrief();
+            guardarBorradorLocal();
+            const datos = { idEnvio, ...recolectarDatosBrief() };
             if (briefMode === 'conformidad' && !datos.firma) return toast('Escribe tu nombre completo como firma en el Paso 3', true);
             if (!datos.marca && !datos.responsable) {
                 return toast('Ingresa al menos el nombre de tu marca y tu nombre en el Paso 1', true);
             }
 
-            toggleLoader(true, 'Enviando respuestas y generando tu PDF...');
-            fetch(URL_BACKEND, {
-                method: 'POST', redirect: 'follow',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ accion: 'guardarBriefCliente', payload: { brief: datos } })
-            }).then(r => r.json()).then(res => {
+            enviandoBrief = true;
+            toggleLoader(true, 'Enviando tus respuestas...');
+            const aviso = setTimeout(() => toggleLoader(true, 'Está tardando un poco más. Tus respuestas ya están guardadas en este equipo.'), 9000);
+            let res = null, motivo = '';
+            try {
+                res = await postBrief_(URL_BACKEND, datos);
+                // Solo si este servidor no conoce la acción (no guardó nada) se usa la dirección anterior
+                if (res && !res.success && /acci[oó]n no v[aá]lida/i.test(res.message || '')) res = await postBrief_(URL_BACKEND_ANTERIOR, datos);
+                if (!res || !res.success) motivo = (res && res.message) || 'El servidor no pudo guardar el formulario.';
+            } catch (e) {
+                motivo = e && e.name === 'AbortError' ? 'El servidor tardó demasiado en responder.' : 'No pudimos conectarnos. Revisa tu internet.';
+            } finally {
+                clearTimeout(aviso);
                 toggleLoader(false);
-                if (res && res.success) {
-                    const codigo = res.id || ('BRF-' + Date.now());
-                    document.getElementById('brief-form-container').classList.add('hidden');
-                    document.getElementById('brief-success-screen').classList.remove('hidden');
-                    document.getElementById('success-code-badge').innerText = 'Código de registro: ' + codigo;
+                enviandoBrief = false;
+            }
+            if (!res || !res.success) return mostrarFalloEnvio_(motivo);
 
-                    const tipoTxtMap = {
-                        CONTENIDO_VIDEO: 'Brief de Contenido & Video',
-                        GESTION_REDES: 'Brief de Gestión de Redes Sociales',
-                        SESION_FOTO: 'Brief de Sesión Fotográfica / Producción',
-                        PAUTA_ADS: 'Brief de Pauta Publicitaria (Ads)',
-                        WEB_SISTEMA: 'Brief de Página Web / Sistema',
-                        KICKOFF_ACCESOS: 'Checklist de Accesos & Kickoff',
-                        CUESTIONARIO_RAPIDO: 'Cuestionario Exprés de Marca',
-                        SATISFACCION: 'Encuesta de Satisfacción & Feedback',
-                        CONFORMIDAD_ENTREGA: 'Acta de Conformidad de Entrega',
-                        IDENTIDAD_VISUAL: 'Brief de Identidad Visual'
-                    };
-                    const msgWsp = `¡Hola, equipo de *MAS Digital*! 👋 Acabo de completar el *${tipoTxtMap[datos.tipoBrief] || 'Brief'}* de *${datos.marca || 'mi marca'}* (código: ${codigo}). Quedo atento para revisarlo juntos.`;
-                    document.getElementById('btn-success-wsp').href = `https://api.whatsapp.com/send?phone=${WSP_AGENCIA}&text=${encodeURIComponent(msgWsp)}`;
+            briefEnviado = true;
+            clearTimeout(timerBorrador);
+            try { localStorage.removeItem(claveBorrador_()); localStorage.removeItem('mas_brief_draft_' + briefMode); } catch (_) {}
+            const codigo = res.id || ('BRF-' + Date.now());
+            document.getElementById('brief-form-container').classList.add('hidden');
+            document.getElementById('brief-success-screen').classList.remove('hidden');
+            document.getElementById('success-code-badge').innerText = 'Código de registro: ' + codigo;
 
-                    try { localStorage.removeItem('mas_brief_draft_' + briefMode); } catch (_) {}
-                    toast('¡Respuestas enviadas! Descargando tu resumen PDF...');
-                    setTimeout(() => descargarCopiaBriefPDF(), 450);
-                } else {
-                    toast((res && res.message) || 'No se pudo enviar el formulario', true);
-                }
-            }).catch(() => {
-                toggleLoader(false);
-                toast('Error de conexión. Verifica tu internet e intenta nuevamente.', true);
-            });
+            const tipoTxtMap = {
+                CONTENIDO_VIDEO: 'Brief de Contenido & Video',
+                GESTION_REDES: 'Brief de Gestión de Redes Sociales',
+                SESION_FOTO: 'Brief de Sesión Fotográfica / Producción',
+                PAUTA_ADS: 'Brief de Pauta Publicitaria (Ads)',
+                WEB_SISTEMA: 'Brief de Página Web / Sistema',
+                KICKOFF_ACCESOS: 'Checklist de Accesos & Kickoff',
+                CUESTIONARIO_RAPIDO: 'Cuestionario Exprés de Marca',
+                SATISFACCION: 'Encuesta de Satisfacción & Feedback',
+                CONFORMIDAD_ENTREGA: 'Acta de Conformidad de Entrega',
+                PLAN_MES: 'Plan del mes',
+                CAMPANA_FECHA: 'Cuestionario de campaña',
+                IDENTIDAD_VISUAL: 'Brief de Identidad Visual'
+            };
+            const msgWsp = `¡Hola, equipo de *MAS Digital*! 👋 Acabo de completar el *${tipoTxtMap[datos.tipoBrief] || 'Brief'}* de *${datos.marca || 'mi marca'}* (código: ${codigo}). Quedo atento para revisarlo juntos.`;
+            document.getElementById('btn-success-wsp').href = `https://api.whatsapp.com/send?phone=${WSP_AGENCIA}&text=${encodeURIComponent(msgWsp)}`;
+
+            window.scrollTo({ top: 0 });
+            toast('¡Respuestas enviadas! Preparando tu resumen PDF...');
+            setTimeout(() => descargarCopiaBriefPDF(), 900);
         }
 
         async function descargarCopiaBriefPDF() {
@@ -1688,11 +1988,14 @@
                 CUESTIONARIO_RAPIDO: 'Cuestionario Exprés',
                 SATISFACCION: 'Encuesta Satisfacción',
                 CONFORMIDAD_ENTREGA: 'Acta de Conformidad',
+                PLAN_MES: 'Plan del mes',
+                CAMPANA_FECHA: 'Campaña por fecha',
                 IDENTIDAD_VISUAL: 'Brief Identidad Visual'
             };
             document.getElementById('pdf-brief-badge').innerText = tipoNombreMap[d.tipoBrief] || 'Brief Oficial';
             document.getElementById('pdf-brief-fecha').innerText = 'Emitido el ' + new Date().toLocaleDateString('es-PE');
 
+            const seg = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
             const cardBox = (num, titulo, pairs, accent = '#2563EB') => {
                 const valid = pairs.filter(([, v]) => v);
                 if (!valid.length) return '';
@@ -1700,16 +2003,16 @@
                 <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white">
                     <div class="px-4 py-2 text-white font-bold text-[11px] uppercase tracking-wider" style="background:#0B1120;border-left:4px solid ${accent};">${num} · ${titulo}</div>
                     <div class="p-3.5 grid grid-cols-2 gap-2.5">
-                        ${valid.map(([k, v, full]) => `<div class="${full ? 'col-span-2' : ''} bg-slate-50 border border-slate-200 rounded-xl p-2.5"><p class="text-[9px] font-extrabold uppercase text-slate-400 mb-0.5">${k}</p><div class="text-[11px] text-slate-800 whitespace-pre-line">${v}</div></div>`).join('')}
+                        ${valid.map(([k, v, full]) => `<div class="${full ? 'col-span-2' : ''} bg-slate-50 border border-slate-200 rounded-xl p-2.5"><p class="text-[9px] font-extrabold uppercase text-slate-400 mb-0.5">${k}</p><div class="text-[11px] text-slate-800 whitespace-pre-line">${seg(v)}</div></div>`).join('')}
                     </div>
                 </div>`;
             };
 
             const resumenTop = `
             <div class="grid grid-cols-3 gap-3 bg-slate-50 border border-slate-200 rounded-2xl p-4">
-                <div><span class="block text-[9px] font-bold uppercase text-slate-400">Marca / Empresa</span><strong class="text-sm text-slate-900">${d.marca || 'Sin especificar'}</strong></div>
-                <div><span class="block text-[9px] font-bold uppercase text-slate-400">Responsable</span><strong class="text-xs text-slate-800">${d.responsable || '—'}</strong></div>
-                <div><span class="block text-[9px] font-bold uppercase text-slate-400">Contacto</span><strong class="text-xs text-blue-700">${[d.celular, d.email].filter(Boolean).join(' · ') || '—'}</strong></div>
+                <div><span class="block text-[9px] font-bold uppercase text-slate-400">Marca / Empresa</span><strong class="text-sm text-slate-900">${seg(d.marca) || 'Sin especificar'}</strong></div>
+                <div><span class="block text-[9px] font-bold uppercase text-slate-400">Responsable</span><strong class="text-xs text-slate-800">${seg(d.responsable) || '—'}</strong></div>
+                <div><span class="block text-[9px] font-bold uppercase text-slate-400">Contacto</span><strong class="text-xs text-blue-700">${seg([d.celular, d.email].filter(Boolean).join(' · ')) || '—'}</strong></div>
             </div>`;
 
             let html = resumenTop;
@@ -1762,6 +2065,18 @@
                     cardBox('02', 'Entregables', [['Recibidos', lista(d.entregablesRecibidos, true), true], ['Pendientes', lista(d.entregablesPendientes, false), true], ['Observaciones', d.observaciones, true]], '#F97316'),
                     cardBox('03', 'Conformidad y firma', [['Conformidad', d.conformidad, true], ['Firma (nombre completo)', d.firma], ['DNI / RUC', d.documento], ['Reseña en Google', d.resenaGoogle], ['Fecha', d.fechaConfirmacion]], '#059669')
                 ].join('');
+            } else if (d.tipoBrief === 'PLAN_MES') {
+                html += [
+                    cardBox('01', 'Qué movemos', [['Meta del mes', d.metaMes, true], ['Impulsar', d.impulsar, true], ['Promociones', d.promociones, true], ['No publicar', d.agotado, true]], '#E11D48'),
+                    cardBox('02', 'Fechas y novedades', [['Fechas importantes', d.fechasMes, true], ['Novedades', d.novedades, true], ['Preguntas de clientes', d.preguntasMes, true], ['Mes pasado', d.gusto, true]], '#F97316'),
+                    cardBox('03', 'Material y grabación', [['Material', d.materialMes, true], ['Enlace', d.linkDrive, true], ['Días para grabar', d.diasGrabar], ['En cámara', d.camara], ['Visto bueno', d.quienAprueba], ['Notas', d.comentariosExtra, true]], '#FBBF24')
+                ].join('');
+            } else if (d.tipoBrief === 'CAMPANA_FECHA') {
+                html += [
+                    cardBox('01', 'Campaña', [['Fecha', d.fechaCampana.split('-').reverse().join('/')], ['Motivo', d.motivo], ['Meta', d.metaCampana, true]], '#E11D48'),
+                    cardBox('02', 'Oferta', [['Oferta', d.ofertaCampana, true], ['Precio normal', d.precioNormal], ['Vigencia', d.vigencia], ['Stock o cupos', d.stock], ['Cómo compran', d.entrega], ['Condiciones', d.condiciones, true]], '#F97316'),
+                    cardBox('03', 'Público y material', [['Dirigida a', d.clienteIdeal, true], ['Atención', d.canalAtencion, true], ['Estilo', d.estiloCampana], ['Material', d.materialMes], ['Enlace', d.linkDrive, true], ['Visto bueno', d.quienAprueba], ['Notas', d.comentariosExtra, true]], '#FBBF24')
+                ].join('');
             } else if (d.tipoBrief === 'SATISFACCION') {
                 html += [
                     cardBox('01', 'Evaluación General', [['Servicio Evaluado', d.servicioContratado], ['Calificación', d.calificacion]], '#059669'),
@@ -1781,32 +2096,34 @@
                 ].join('');
             }
 
+            if (d.extras) html += cardBox('+', 'Más información', Object.entries(d.extras).map(([k, v]) => [k, v, true]), '#F97316');
+
             document.getElementById('pdf-brief-content').innerHTML = html;
-            const wrap = document.getElementById('pdf-brief-wrap');
             const sheet = document.getElementById('pdf-brief-sheet');
-            wrap.style.left = '0px';
-            wrap.style.zIndex = '9998'; wrap.style.opacity = '1';
             await new Promise(r => setTimeout(r, 200));
 
             const h = Math.max(1080, sheet.scrollHeight + 24);
             const nom = (d.marca || 'Cliente').replace(/[^a-z0-9]/gi, '_');
-            html2pdf().set({
+            // La hoja se arma fuera de la vista: si el PDF falla, la pantalla de confirmación sigue visible
+            const escala = Math.min(2, Math.sqrt(15000000 / (794 * h)));
+            try {
+            await html2pdf().set({
                 margin: [0, 0, 0, 0],
                 filename: `${d.tipoBrief}_${nom}_MASDigital.pdf`,
                 image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+                html2canvas: { scale: escala, useCORS: true, scrollY: 0 },
                 jsPDF: { unit: 'px', format: [794, h], orientation: 'portrait' }
-            }).from(sheet).save().then(() => {
-                wrap.style.opacity = '0'; wrap.style.zIndex = '-9999'; wrap.style.left = '-9999px';
-            }).catch(() => {
-                wrap.style.opacity = '0'; wrap.style.zIndex = '-9999'; wrap.style.left = '-9999px';
-            });
+            }).from(sheet).save();
+            } catch (_) {
+                toast('Tus respuestas sí se enviaron, pero no se pudo crear el PDF en este equipo.', true);
+            }
         }
 
         window.addEventListener('DOMContentLoaded', () => {
             generarLogoCorporativoPDF();
             renderEscalasUI();
             renderAplicacionesUI();
+            agregarExtras_();
 
             const fFecha = document.getElementById('f-confirm-fecha');
             if (fFecha && !fFecha.value) fFecha.value = new Date().toISOString().split('T')[0];
@@ -1833,22 +2150,24 @@
             }
 
             if (marcaParam) {
-                ['f-marca', 'fv-marca', 'fr-marca', 'ff-marca', 'fa-marca', 'fw-marca', 'fk-marca', 'fo-marca', 'fs-marca', 'fc-marca'].forEach(id => {
+                ['f-marca', 'fv-marca', 'fr-marca', 'ff-marca', 'fa-marca', 'fw-marca', 'fk-marca', 'fo-marca', 'fs-marca', 'fc-marca', 'fm-marca', 'ft-marca'].forEach(id => {
                     const el = document.getElementById(id);
                     if (el && !el.value) el.value = marcaParam;
                 });
             }
             if (clienteParam) {
-                ['f-responsable', 'f-confirm-nombre', 'fv-responsable', 'fv-confirm-nombre', 'fr-responsable', 'ff-responsable', 'fa-responsable', 'fw-responsable', 'fk-responsable', 'fo-responsable', 'fs-responsable', 'fc-responsable', 'fc-firma'].forEach(id => {
+                ['f-responsable', 'f-confirm-nombre', 'fv-responsable', 'fv-confirm-nombre', 'fr-responsable', 'ff-responsable', 'fa-responsable', 'fw-responsable', 'fk-responsable', 'fo-responsable', 'fs-responsable', 'fc-responsable', 'fc-firma', 'fm-responsable', 'ft-responsable'].forEach(id => {
                     const el = document.getElementById(id);
                     if (el && !el.value) el.value = clienteParam;
                 });
                 document.getElementById('welcome-title').innerText = (tipoParam === 'conformidad' || tipoParam === 'acta')
                     ? `¡Hola ${clienteParam}! Cerremos tu proyecto`
+                    : tipoParam === 'mes' ? `¡Hola ${clienteParam}! Armemos tu mes`
+                    : tipoParam === 'campana' ? `¡Hola ${clienteParam}! Armemos tu campaña`
                     : `¡Hola ${clienteParam}! Empecemos con tu marca`;
             }
             if (celParam) {
-                ['f-celular', 'fv-celular', 'fr-celular', 'ff-celular', 'fa-celular', 'fw-celular', 'fk-celular', 'fo-celular'].forEach(id => {
+                ['f-celular', 'fv-celular', 'fr-celular', 'ff-celular', 'fa-celular', 'fw-celular', 'fk-celular', 'fo-celular', 'fm-celular', 'ft-celular'].forEach(id => {
                     const el = document.getElementById(id);
                     if (el && !el.value) el.value = celParam;
                 });
@@ -1869,9 +2188,11 @@
                 kickoff: 'kickoff', accesos: 'kickoff',
                 onboarding: 'onboarding', rapido: 'onboarding',
                 satisfaccion: 'satisfaccion', feedback: 'satisfaccion',
-                conformidad: 'conformidad', acta: 'conformidad'
+                conformidad: 'conformidad', acta: 'conformidad',
+                mes: 'mes', plan: 'mes', campana: 'campana'
             };
             cambiarModoBrief(mapUrlTipo[tipoParam] || 'identidad');
+            activarAutoguardado_();
         });
     </script>
 </body>
