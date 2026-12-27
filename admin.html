@@ -369,7 +369,7 @@
 
     <script>
         // URL DEL BACKEND DE GOOGLE APPS SCRIPT
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbzH9K51HX_RnU7JarhYJSVHshKo_SQLvqW4jmeydGEUUpkyuyHcCIkkOvROXMdvNVs9Ww/exec";
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbwgVVaZGf9t5iK2s1Tp6hpsZlictYFw8q172IHIgigpwkD0qTKuJx7IHa2-0INKYYTihQ/exec";
     </script>
 
     <!-- LOADER GLOBAL -->
@@ -887,6 +887,16 @@
                                         <button type="button" id="reu-eq-todos" onclick="elegirTodoElEquipo()" class="text-xs font-semibold text-blue-700 hover:underline">Elegir a todos</button>
                                     </div>
                                     <div id="reu-eq-lista" class="flex flex-wrap gap-2"></div>
+                                    <div class="mt-4">
+                                        <span class="block text-xs font-semibold text-slate-600 mb-1.5">Agregar a alguien que no está en el sistema</span>
+                                        <div class="flex flex-wrap gap-2">
+                                            <input type="email" id="reu-ext-correo" list="reu-ext-conocidos" aria-label="Correo de la persona" maxlength="120" onkeydown="if (event.key === 'Enter') { event.preventDefault(); agregarExternoReunion(); }" class="ui-input" style="flex:2 1 180px;width:auto;" placeholder="correo@ejemplo.com">
+                                            <input type="text" id="reu-ext-nombre" aria-label="Nombre de la persona, opcional" maxlength="60" onkeydown="if (event.key === 'Enter') { event.preventDefault(); agregarExternoReunion(); }" class="ui-input" style="flex:1 1 130px;width:auto;" placeholder="Nombre (opcional)">
+                                            <button type="button" onclick="agregarExternoReunion()" class="px-5 py-2.5 rounded-full bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold">Agregar</button>
+                                        </div>
+                                        <datalist id="reu-ext-conocidos"></datalist>
+                                        <div id="reu-ext-lista" class="flex flex-wrap gap-2 mt-2"></div>
+                                    </div>
                                     <p id="reu-eq-nota" class="text-[12px] text-slate-500 mt-2"></p>
                                 </div>
 
@@ -996,6 +1006,7 @@
                                     </div>
                                 </div>
 
+                                <p id="reu-fallo" role="alert" class="hidden rounded-2xl bg-rose-50 text-rose-800 text-[13px] font-semibold leading-relaxed px-4 py-3 break-words"></p>
                                 <button id="reu-btn-crear" onclick="guardarReunion()" class="w-full grad-mas hover:opacity-95 text-white font-bold py-3 rounded-full shadow-sm transition-opacity text-sm flex items-center justify-center gap-2">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
                                     <span id="reu-btn-txt">Crear Reunión, Agendar y Enviar Correo</span>
@@ -6185,9 +6196,40 @@
         // ---------- Reuniones del equipo ----------
         let modoReunion = 'cliente';
         let equipoElegido = new Set();
+        let externosReunion = []; // [{ nombre, email }] personas que no tienen cuenta en el sistema
+
+        function externosConocidos() {
+            const m = new Map();
+            globalReuniones.forEach(r => (r.participantes || []).forEach(p => { if (p.externo && p.email && !m.has(p.email)) m.set(p.email, p.nombre === p.email.split('@')[0] ? '' : p.nombre); }));
+            return m;
+        }
+
+        // Acepta uno o varios correos separados por coma, punto y coma o espacio. Devuelve false si alguno está mal escrito
+        function agregarExternoReunion() {
+            const inp = document.getElementById('reu-ext-correo'), nom = document.getElementById('reu-ext-nombre');
+            const correos = inp.value.toLowerCase().split(/[\s,;]+/).filter(Boolean);
+            if (!correos.length) { toast('Escribe el correo de la persona', true); return false; }
+            const mal = correos.find(c => !/^[^\s@,;<>"']+@[^\s@,;<>"']+\.[^\s@,;<>"']+$/.test(c));
+            if (mal) { toast('Revisa este correo: ' + mal, true); return false; }
+            if (correos.some(c => c.endsWith('@masdigital.pe'))) { toast('Los correos @masdigital.pe son de otra agencia', true); return false; }
+            const conocidos = externosConocidos();
+            correos.forEach(c => {
+                if (!externosReunion.some(x => x.email === c)) externosReunion.push({ email: c, nombre: (correos.length === 1 && nom.value.trim()) || conocidos.get(c) || '' });
+            });
+            inp.value = ''; nom.value = '';
+            renderEquipoReunion();
+            inp.focus();
+            return true;
+        }
+
+        function quitarExternoReunion(i) {
+            externosReunion.splice(i, 1);
+            renderEquipoReunion();
+        }
 
         function cambiarModoReunion(modo) {
             modoReunion = modo;
+            mostrarFalloReunion('');
             document.querySelectorAll('#view-reuniones [data-reu]').forEach(el => el.classList.toggle('hidden', el.dataset.reu !== modo));
             ['cliente', 'equipo'].forEach(m => document.getElementById('reu-modo-' + m).setAttribute('aria-pressed', String(m === modo)));
             document.getElementById('reu-titulo').value = '';
@@ -6219,10 +6261,12 @@
             const todos = conCorreo.length > 0 && equipoElegido.size === conCorreo.length;
             document.getElementById('reu-eq-todos').innerText = todos ? 'Quitar a todos' : 'Elegir a todos';
             document.getElementById('reu-eq-todos').classList.toggle('hidden', conCorreo.length < 2);
-            const n = equipoElegido.size;
+            document.getElementById('reu-ext-conocidos').innerHTML = [...externosConocidos()].map(([c, nom]) => `<option value="${escapeHtml(c)}">${escapeHtml(nom)}</option>`).join('');
+            document.getElementById('reu-ext-lista').innerHTML = externosReunion.map((x, i) => `<button type="button" class="reu-persona break-all" aria-pressed="true" aria-label="Quitar a ${escapeHtml(x.nombre || x.email)}" onclick="quitarExternoReunion(${i})">${escapeHtml(x.nombre ? x.nombre + ' · ' + x.email : x.email)} &nbsp;✕</button>`).join('');
+            const n = equipoElegido.size + externosReunion.length;
             document.getElementById('reu-eq-nota').innerText = globalEquipo === null
                 ? 'Para usar esta opción, publica la nueva versión del código de Google.'
-                : (n ? `${n} ${n === 1 ? 'persona recibirá' : 'personas recibirán'} la invitación.` : 'Toca los nombres de quienes van a participar.');
+                : (n ? `${n} ${n === 1 ? 'persona recibirá' : 'personas recibirán'} la invitación.` : 'Toca los nombres de quienes van a participar o agrega su correo.');
             document.getElementById('reu-btn-txt').innerText = modoReunion === 'equipo' ? 'Crear reunión y avisar al equipo' : 'Crear Reunión, Agendar y Enviar Correo';
         }
 
@@ -6290,13 +6334,14 @@
 
         function guardarReunionEquipo() {
             const val = id => document.getElementById(id).value.trim();
+            if (val('reu-ext-correo') && !agregarExternoReunion()) return; // quedó un correo escrito sin pulsar Agregar
             const reunion = {
-                tipo: 'EQUIPO', titulo: val('reu-titulo'), participantes: [...equipoElegido], fechaReunion: val('reu-fecha'), horaReunion: val('reu-hora'),
+                tipo: 'EQUIPO', titulo: val('reu-titulo'), participantes: [...equipoElegido], externos: externosReunion, fechaReunion: val('reu-fecha'), horaReunion: val('reu-hora'),
                 duracionMin: parseInt(val('reu-duracion'), 10), modalidad: reunionEsPresencial() ? 'PRESENCIAL' : 'VIRTUAL', lugar: val('reu-lugar'), linkMeet: val('reu-link'), notas: val('reu-notas'),
                 recordatorios: Array.from(document.querySelectorAll('.reu-noti-chk:checked')).map(el => parseInt(el.value, 10))
             };
             if (globalEquipo === null) return toast('Primero publica la nueva versión del código de Google', true);
-            if (!reunion.participantes.length) return toast('Elige quiénes van a participar', true);
+            if (!reunion.participantes.length && !externosReunion.length) return toast('Elige quiénes van a participar o agrega un correo', true);
             if (!reunion.titulo || !reunion.fechaReunion || !reunion.horaReunion) return toast('Completa el nombre, la fecha y la hora', true);
             if (new Date(`${reunion.fechaReunion}T${reunion.horaReunion}:00-05:00`) < new Date()) return toast('Esa fecha y hora ya pasó', true);
             if (reunion.modalidad === 'PRESENCIAL' && !reunion.lugar) return toast('Escribe el lugar de la reunión', true);
@@ -6306,12 +6351,21 @@
                 method: 'POST',
                 body: JSON.stringify({ accion: 'crearReunion', payload: { usuario: currentSession.user.usuario, token: currentSession.token, reunion } })
             }).then(r => r.json()).then(res => {
-                if (!res.success) { toggleLoader(false); return toast(res.message || 'No se pudo crear la reunión', true); }
+                if (!res.success) { toggleLoader(false); return mostrarFalloReunion(res.message || 'No se pudo crear la reunión.'); }
+                mostrarFalloReunion('');
+                externosReunion = [];
                 ['reu-titulo', 'reu-link', 'reu-notas', 'reu-lugar'].forEach(id => { document.getElementById(id).value = ''; });
                 mostrarReunionEquipoCreada(res);
                 toast(res.message || 'Reunión creada');
                 cargarDataGlobal();
             }).catch(() => { toggleLoader(false); toast('Error de red. Revisa la agenda antes de volver a crearla', true); });
+        }
+
+        // El motivo queda a la vista: un aviso que desaparece no alcanza para leer qué falta
+        function mostrarFalloReunion(msg) {
+            const el = document.getElementById('reu-fallo');
+            el.innerText = msg;
+            el.classList.toggle('hidden', !msg);
         }
 
         function mostrarReunionEquipoCreada(res) {
@@ -6375,12 +6429,13 @@
                     document.getElementById('reu-notas').value = '';
                     const extraEl = document.getElementById('reu-invitados-extra');
                     if (extraEl) extraEl.value = '';
+                    mostrarFalloReunion('');
                     mostrarTarjetaReunionReciente(res);
                     toast(res.message || "Reunión agendada");
                     cargarDataGlobal();
                 } else {
                     toggleLoader(false);
-                    toast(res.message || "Error al agendar reunión", true);
+                    mostrarFalloReunion(res.message || "Error al agendar reunión");
                 }
             }).catch(() => { toggleLoader(false); toast("Error de red", true); });
         }
@@ -6394,13 +6449,13 @@
 
             document.getElementById('reu-ok-titulo').innerText = `¡Listo! ${r.titulo}`;
             const linkEl = document.getElementById('reu-ok-link');
-            linkEl.parentElement.classList.remove('hidden');
+            linkEl.parentElement.classList.toggle('hidden', !r.linkMeet);
             linkEl.href = r.linkMeet;
             linkEl.innerText = r.linkMeet;
 
             const badgesEl = document.getElementById('reu-ok-badges');
             badgesEl.innerHTML = `
-                ${res.meetGeneradoAuto ? '<span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-md">Sala Meet creada automáticamente</span>' : '<span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-md">Aviso: Activa "Google Calendar API" en Apps Script para link Meet automático</span>'}
+                ${res.meetGeneradoAuto ? '<span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-md">Sala Meet creada automáticamente</span>' : (r.linkMeet ? '' : '<span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-md">El enlace de Meet está en tu calendario</span>')}
                 ${res.calendarioAgendado ? '<span class="text-[11px] font-bold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-md">Agendada en Google Calendar</span>' : ''}
                 ${res.correoEnviado ? '<span class="text-[11px] font-bold bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-md">Correo claro + archivo .ics enviado</span>' : ''}
             `;
