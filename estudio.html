@@ -724,6 +724,10 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
                 Instalar como app
             </button>
+            <button id="btn-cel" type="button" onclick="celAbrir()" class="mk-lado mx-3 mt-1 px-3 py-2.5 text-xs font-bold hidden items-center gap-2.5 shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15zM10 21.500h4"/></svg>
+                <span id="cel-txt">Activar notificaciones</span>
+            </button>
             <!-- Footer Usuario -->
             <div class="m-3 mt-2 p-3 rounded-[20px] flex items-center justify-between shrink-0" style="background:#1E293B;">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -1909,6 +1913,11 @@
                 <span class="text-white font-bold">+51 929 389 268</span>
             </div>
         </div>
+    </div>
+
+    <!-- NOTIFICACIONES DE ESTE EQUIPO -->
+    <div id="modal-cel" role="dialog" aria-label="Notificaciones" class="fixed inset-0 bg-stone-950/55 z-[9998] hidden items-center justify-center p-4" onclick="if(event.target===this)cerrarModal('modal-cel')">
+        <div id="cel-caja" class="bg-white p-6 rounded-[28px] max-w-sm w-full modal-enter"></div>
     </div>
 
     <!-- MODAL INSTALACIÓN APP PWA (CELULAR, TABLET Y LAPTOP) -->
@@ -6298,17 +6307,10 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
 
                 // Inyectar manifest solo bajo http/https para evitar errores de parseo en vista previa sandbox
                 if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-                    const manifest = {
-                        name: 'MAS Digital — Content Studio',
-                        short_name: 'MAS Studio',
-                        start_url: window.location.href,
-                        display: 'standalone',
-                        background_color: '#FFFFFF',
-                        theme_color: '#FFFFFF',
-                        icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
-                    };
-                    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-                    setOrCreateHeadLink_('pwa-manifest', 'manifest', URL.createObjectURL(blob));
+                    setOrCreateHeadLink_('pwa-manifest', 'manifest', 'estudio.webmanifest');
+                    setOrCreateHeadLink_('pwa-apple-icon', 'apple-touch-icon', 'icono-mas-192.png');
+                    setOrCreateHeadLink_('pwa-favicon', 'icon', 'icono-mas-192.png', 'image/png');
+                    if (modIcon) modIcon.src = 'icono-mas-192.png';
                 }
             } catch (e) {}
         }
@@ -9561,7 +9563,7 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
             if (id === 'modal-actividad' && uxActCambios) return showConfirm('Tienes cambios sin guardar en esta actividad. ¿Cerrar de todos modos?', () => { uxActCambios = false; cerrarModal(id); });
             cerrarModal(id);
         }
-        const UX_MODALES = ['confirm-modal', 'modal-aprob', 'modal-buscar', 'modal-pwa-install', 'modal-briefs-recibidos', 'modal-excel', 'modal-detalle-bloque-studio', 'modal-actividad'];
+        const UX_MODALES = ['confirm-modal', 'modal-aprob', 'modal-buscar', 'modal-pwa-install', 'modal-cel', 'modal-briefs-recibidos', 'modal-excel', 'modal-detalle-bloque-studio', 'modal-actividad'];
         document.addEventListener('keydown', e => {
             if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!UX_MODALES.some(id => document.getElementById(id)?.classList.contains('flex'))) uxBuscarAbrir(); return; }
             if (e.key !== 'Escape') return;
@@ -10705,7 +10707,7 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
             b.classList.toggle('hidden', !pmVolver); b.classList.toggle('flex', pmVolver);
         };
         const salir = logoutStudio;
-        logoutStudio = function () { if (pmMarco) { pmMarco.remove(); pmMarco = null; } salir(); };
+        logoutStudio = function () { if (pmMarco) { pmMarco.remove(); pmMarco = null; } celSale_(); salir(); };
         const ent = renderEntregasStudio;
         renderEntregasStudio = function () { const r = ent.apply(this, arguments); if (uxVistaActual() === 'punto') pmServicios_(); return r; };
     })();
@@ -10716,10 +10718,87 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
         else if (m.que === 'servicios') { pmServicios_(); if (pmPend) { pmDecir_({ que: 'abrir', id: pmPend }); pmPend = ''; } }
         else if (m.que === 'cambio') { clearTimeout(pmReloj); pmReloj = setTimeout(() => { window._refrescoSuave = true; cargarDatosStudio(); }, 900); }
         else if (m.que === 'sesion') { if (currentSession) { logoutStudio(); toast('Tu sesión expiró. Vuelve a iniciar sesión.', true); } }
+        else if (m.que === 'cel?') celPinta_();
+        else if (m.que === 'cel') celAbrir();
         else if (m.que === 'ir' && m.vista === 'calendario') ir('calendario');
         else if (m.que === 'entrega') { const x = entGet(String(m.id)); if (x) { ir('entregas'); entAbrir(x.idCliente, x.id); } }
         else if (m.que === 'pieza' && (globalCronograma || []).some(x => String(x.id) === String(m.id))) { ir('parrilla'); abrirModalActividad(String(m.id)); }
     });
+
+    // =====================================================
+    // NOTIFICACIONES: llegan a este equipo aunque Content Studio esté cerrado
+    // Las envía el código de Google; aquí solo se pide el permiso y se registra el equipo.
+    // =====================================================
+    const CEL_FB = { apiKey: 'AIzaSyBpHaw27rudy4O2ng8ZPug1eE9BqXSCy_g', authDomain: 'punto-mas.firebaseapp.com', projectId: 'punto-mas', messagingSenderId: '271719011726', appId: '1:271719011726:web:1b928d56aae250d48a40df' };
+    const CEL_LLAVE = 'BN6hF4evUK78wXnCSMLqevWMHV57GJWB-LlhgZktRjTfnnH7a_4bDa6gJTmC_zQidArmwtFRMolME9d4ORG535Y';
+    const celIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const celApp = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    let celMsj = null, celVa = null, celDice = '', celLlega = null;
+    const celYo = () => currentSession && currentSession.user ? String(currentSession.user.usuario) : '';
+    const celDe = v => { try { if (v === undefined) return localStorage.getItem('mas_push') || ''; if (v) localStorage.setItem('mas_push', v); else localStorage.removeItem('mas_push'); } catch (_) {} return ''; };
+    function celEstado() {
+        if (!window.isSecureContext || !/^http/.test(location.protocol)) return 'no';
+        if (celIOS && !celApp()) return 'instalar';
+        if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return celIOS ? 'viejo' : 'no';
+        if (Notification.permission === 'denied') return 'bloqueado';
+        return Notification.permission === 'granted' && celYo() && celDe() === celYo() ? 'activo' : 'pedir';
+    }
+    function celPinta_() {
+        const st = celEstado(), b = document.getElementById('btn-cel');
+        b.classList.toggle('hidden', st === 'no'); b.classList.toggle('flex', st !== 'no');
+        document.getElementById('cel-txt').textContent = st === 'activo' ? 'Notificaciones activas' : 'Activar notificaciones';
+        pmDecir_({ que: 'cel', st }); if (document.getElementById('modal-cel').classList.contains('flex')) celDibuja_();
+    }
+    function celDibuja_() {
+        const st = celEstado(), pasos = l => `<ol class="mt-4 space-y-2.5 text-sm text-slate-700 list-decimal pl-5">${l.map(x => `<li>${x}</li>`).join('')}</ol>`, android = /android/i.test(navigator.userAgent);
+        const x = {
+            pedir: ['Activa las notificaciones', 'Te avisamos en este equipo cuando te escriban, te etiqueten o te toque algo. Tu celular te pedirá permiso: toca <strong>Permitir</strong>.', '', 'Activar'],
+            activo: ['Las notificaciones están activas', 'Este equipo te avisa aunque Content Studio esté cerrado.', '', 'Enviar una prueba'],
+            instalar: ['Primero instala la app', 'El iPhone solo permite notificaciones si Content Studio está en tu pantalla de inicio.', pasos(['Abre esta página en <strong>Safari</strong>.', 'Toca <strong>Compartir</strong> y elige <strong>Agregar a inicio</strong>.', 'Entra desde el ícono nuevo e inicia sesión.', 'Vuelve aquí y toca <strong>Activar</strong>.']), ''],
+            bloqueado: ['Las notificaciones están bloqueadas', 'Hay que permitirlas desde los ajustes.', pasos(celIOS ? ['Abre <strong>Ajustes</strong> y entra a <strong>Notificaciones</strong>.', 'Busca <strong>MAS Studio</strong>.', 'Activa <strong>Permitir notificaciones</strong>.'] : android ? ['Mantén presionado el ícono de la app y toca <strong>Información</strong>. Si usas el navegador, hazlo con Chrome.', 'Entra a <strong>Notificaciones</strong> y actívalas.', 'Cierra la app y vuelve a abrirla.'] : ['Haz clic en el ícono a la izquierda de la dirección de esta página.', 'En <strong>Notificaciones</strong>, elige <strong>Permitir</strong>.', 'Recarga la página.']), ''],
+            viejo: ['Actualiza tu iPhone', 'Las notificaciones necesitan iOS 16.4 o una versión más nueva. Actualízalo en Ajustes, General, Actualización de software.', '', ''],
+            no: ['Este navegador no las permite', 'Abre Content Studio en Chrome, Edge o Safari.', '', '']
+        }[st];
+        document.getElementById('cel-caja').innerHTML = `<h3 class="font-extrabold text-lg text-slate-900 leading-tight">${x[0]}</h3><p class="mt-2 text-sm text-slate-600 leading-relaxed">${x[1]}</p>${x[2]}${celDice ? `<p role="status" class="mt-4 text-sm font-bold text-slate-900">${celDice}</p>` : ''}
+            <div class="flex flex-wrap gap-2 mt-5">${x[3] ? `<button type="button" ${celVa ? 'disabled' : ''} onclick="celActivar()" class="flex-1 px-5 py-3 rounded-full text-white font-extrabold text-sm" style="background:#2563EB">${celVa ? 'Un momento…' : x[3]}</button>` : ''}<button type="button" onclick="cerrarModal('modal-cel')" class="flex-1 px-5 py-3 rounded-full font-extrabold text-sm text-slate-900" style="background:#E3EAFD">${st === 'pedir' ? 'Ahora no' : 'Listo'}</button>${st === 'activo' ? `<button type="button" ${celVa ? 'disabled' : ''} onclick="celQuitar()" class="w-full py-2 text-sm font-bold text-slate-600">Desactivar en este equipo</button>` : ''}</div>`;
+    }
+    function celAbrir() { celDice = ''; const m = document.getElementById('modal-cel'); m.classList.remove('hidden'); m.classList.add('flex'); celDibuja_(); }
+    const celPide_ = extra => fetch(URL_BACKEND, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ accion: 'puntoCelular', payload: Object.assign({ usuario: celYo(), token: currentSession.token }, extra) }) }).then(r => r.json()).then(r => { if (!r.success) throw new Error(r.message === 'Acción no válida' ? 'Falta publicar la nueva versión del código de Google.' : r.message); return r; });
+    async function celFicha_() {
+        await navigator.serviceWorker.register('sw.js'); const reg = await navigator.serviceWorker.ready;
+        if (!celMsj) { const b = 'https://www.gstatic.com/firebasejs/12.6.0/firebase-', [A, M] = await Promise.all([import(b + 'app.js'), import(b + 'messaging.js')]); celMsj = { M, m: M.getMessaging(A.initializeApp(CEL_FB, 'notificaciones')) }; }
+        const pide = () => celMsj.M.getToken(celMsj.m, { vapidKey: CEL_LLAVE, serviceWorkerRegistration: reg });
+        try { return await pide(); } catch (_) { await new Promise(r => setTimeout(r, 800)); return pide(); } // el primer intento puede fallar mientras el equipo se registra
+    }
+    function celActivar() {
+        if (celVa || !currentSession) return; const yo = celYo(); celDice = '';
+        celVa = (async () => {
+            try {
+                if (await Notification.requestPermission() !== 'granted') { celDice = Notification.permission === 'denied' ? '' : 'Falta tu permiso. Toca Activar y luego Permitir.'; return; }
+                const f = await celFicha_(); if (!f) throw new Error('Este equipo no pudo registrarse.'); if (celYo() !== yo) return;
+                const r = await celPide_({ ficha: f, probar: true }); celDe(yo);
+                celDice = r.enviada ? 'Te enviamos una notificación de prueba. Debe llegar en unos segundos.' : 'Este equipo quedó registrado, pero la prueba no salió (' + entEsc(r.error) + ').';
+            } catch (e) { console.warn('Notificaciones:', e); celDice = /Falta publicar|Servidor|registrarse/.test(e.message) ? entEsc(e.message) : 'No pudimos activarlas. Revisa tu conexión e intenta otra vez.'; }
+        })().finally(() => { celVa = null; celPinta_(); });
+        celDibuja_();
+    }
+    function celQuitar() { if (celVa) return; celVa = (async () => { try { const f = await celFicha_(); await celPide_({ ficha: f, que: 'quitar' }); } catch (_) {} await celSuelta_(); celDe(''); celDice = 'Listo. Este equipo ya no te avisará.'; })().finally(() => { celVa = null; celPinta_(); }); celDibuja_(); }
+    const celSuelta_ = async () => { try { const r = await navigator.serviceWorker.getRegistration(); const s = r && r.pushManager && await r.pushManager.getSubscription(); if (s) await s.unsubscribe(); } catch (_) {} };
+    // Al cerrar sesión este equipo deja de avisar; al volver a entrar con la misma cuenta se reactiva solo
+    function celSale_() { cerrarModal('modal-cel'); if ('serviceWorker' in navigator && celDe()) celSuelta_(); }
+    function celEntra_() {
+        celPinta_(); const yo = celYo(); if (celEstado() === 'activo') setTimeout(() => { if (celYo() === yo && !celVa) celFicha_().then(f => { if (f && celYo() === yo) return celPide_({ ficha: f }); }).catch(e => console.warn('Notificaciones:', e)); }, 4000);
+        if (celLlega !== null) { const id = celLlega; celLlega = null; celVe_(id); }
+    }
+    // Al tocar una notificación se abre lo que dice
+    function celVe_(id) { if (!currentSession) { celLlega = id; return; } if (window.innerWidth < 768) UX_MODALES.forEach(m => { if (document.getElementById(m)?.classList.contains('flex')) uxCerrar(m); }); id ? pmAbrir(id) : switchStudioView('punto'); }
+    if (/^#punto=/.test(location.hash)) { try { celLlega = decodeURIComponent(location.hash.slice(7)); } catch (_) { celLlega = ''; } history.replaceState(null, '', location.pathname + location.search); }
+    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', ev => {
+        const d = ev.data || {}; if (d.masAbrir !== undefined) return celVe_(String(d.masAbrir)); if (!d.masPush || !currentSession) return;
+        const punto = uxVistaActual() === 'punto', chat = String(d.masPush.id || '')[0] === '!'; if (punto && chat) return; // el chat ya lo muestra
+        toast(`${d.masPush.ti}: ${d.masPush.tx}`.slice(0, 160)); if (punto) pmDecir_({ que: 'ver' });
+    });
+    (function () { const ini = iniciarAppStudio; iniciarAppStudio = function () { ini(); celEntra_(); }; })();
 </script>
 </body>
 </html>

@@ -1,0 +1,16 @@
+{
+  "id": "./estudio.html",
+  "name": "MAS Digital Content Studio",
+  "short_name": "MAS Studio",
+  "lang": "es",
+  "start_url": "./estudio.html",
+  "scope": "./estudio.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    { "src": "icono-mas-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono-mas-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono-mas-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
