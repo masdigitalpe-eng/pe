@@ -413,6 +413,30 @@
 .bp-caja[data-termo] > .bp-t, .bp-caja[data-termo] > .bp-x { grid-column: 2 / -1; } .bp-caja[data-termo] > .bp-x { margin-top: 5px; } #doc-estrategico-body > .bp-mensaje { margin-top: 20px !important; } #doc-estrategico-body > .bp-fila:has(> .bp-mini) + .bp-fila { margin-top: 24px !important; }
 .bp-caja:has(.bp-tabla) > .bp-t, .bp-caja:has(.bp-tabla) > .bp-x { grid-column: 2 / -1; } .bp-x .bp-tabla { margin-top: 5px; } .bp-x .bp-tabla th { width: auto !important; }
 @media (max-width: 639px) { .doc-hoja:not(.doc-pdf) .bp-caja { grid-template-columns: 32px minmax(0, 1fr) !important; } .doc-hoja:not(.doc-pdf) .bp-caja > .bp-n { grid-column: 1 !important; } .doc-hoja:not(.doc-pdf) .bp-caja > :is(.bp-t, .bp-x) { grid-column: 2 !important; } .doc-hoja:not(.doc-pdf) .bt-f { flex: 0 0 100% !important; } .doc-hoja:not(.doc-pdf) .bt-t { display: block; } .doc-hoja:not(.doc-pdf) .bt-i { flex-basis: 78px !important; font-size: 12px !important; } .doc-hoja:not(.doc-pdf) .bp-tabla tr { padding: 10px 0 !important; margin: 0; border-top: 1px solid #E2E8F0 !important; border-radius: 0; } .doc-hoja:not(.doc-pdf) .bp-tabla td { padding: 2px 0 !important; } .doc-hoja:not(.doc-pdf) .bp-mensaje { padding-left: 32px; } .doc-hoja:not(.doc-pdf) .bp-mensaje > div, .doc-hoja:not(.doc-pdf) .bp-mensaje > div span { font-size: 18px !important; } .doc-hoja:not(.doc-pdf) .bp-cara { max-width: 170px; } }
+
+.arc-l { grid-column: 1 / -1; display: grid; gap: 2px; padding-top: 6px; border-top: 1px solid #E2E8F0; }
+.arc-l li { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.arc-n { flex: 1; min-width: 0; min-height: 44px; padding: 4px 0; text-align: left; }
+.arc-n b { display: block; font-size: 13.5px; font-weight: 700; line-height: 1.35; color: #0F172A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arc-n span { font-size: 12.5px; color: #64748B; } .arc-n:hover b { text-decoration: underline; }
+.arc-b { flex: none; min-height: 44px; padding: 8px 9px; border-radius: 99px; font-size: 13px; font-weight: 700; color: #475569; } .arc-b:hover { color: #BE123C; }
+.arc-n:focus-visible, .arc-b:focus-visible { outline: 3px solid #E11D48; outline-offset: -2px; border-radius: 12px; }
+.arc-caja { margin-top: 14px; padding: 20px; border-radius: 26px; background: #fff; }
+.arc-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.arc-cab h4 { font-size: 16px; font-weight: 800; line-height: 1.25; color: #0F172A; } .arc-cab p { margin-top: 2px; font-size: 13.5px; color: #475569; } .arc-cab .lib-bs { flex-wrap: wrap; justify-content: flex-start; }
+.arc-caja h5 { margin: 14px 0 6px; font-size: 13.5px; font-weight: 800; color: #0F172A; }
+.pd-grid:has(.arc-l) { align-items: start; }
+#modal-arc { position: fixed; inset: 0; z-index: 380; display: grid; place-items: center; padding: 20px; background: rgba(15, 23, 42, .6); } #modal-arc.hidden { display: none; }
+.arc-v { display: flex; flex-direction: column; width: min(980px, 100%); height: 100%; min-height: 0; border-radius: 28px; background: #fff; overflow: hidden; }
+.arc-v-cab { display: flex; align-items: center; gap: 10px; padding: 14px 16px 14px 22px; } .arc-v-cab > div:first-child { flex: 1; min-width: 0; }
+.arc-v-cab h3 { font-size: 16px; font-weight: 800; line-height: 1.3; color: #0F172A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .arc-v-cab p { font-size: 13px; color: #64748B; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arc-v-z { display: flex; gap: 6px; } .arc-v-z button { width: 44px; height: 44px; border-radius: 99px; background: #F1F4FD; font-size: 20px; font-weight: 700; line-height: 1; color: #0F172A; } .arc-v-z button:hover { background: #DFE6FA; }
+.arc-v-hoja { --z: 1; flex: 1; min-height: 0; overflow: auto; padding: 18px; background: #EDF1FC; -webkit-overflow-scrolling: touch; }
+.arc-v-pg { width: calc(min(100%, 820px) * var(--z)); margin: 0 auto 14px; background: #fff; } .arc-v-pg canvas { display: block; width: 100%; height: 100%; } .arc-v-i { display: block; width: calc(min(100%, 820px) * var(--z)); max-width: none; height: auto; margin: 0 auto; }
+.arc-v-n { max-width: 440px; margin: 12vh auto 0; text-align: center; } .arc-v-n h4 { font-size: 19px; font-weight: 800; color: #0F172A; } .arc-v-n p { margin: 6px 0 16px; font-size: 14.5px; line-height: 1.5; color: #475569; }
+.arc-v-pie { padding: 14px 22px 16px; } .arc-v-bs { display: flex; flex-wrap: wrap; gap: 8px; } .arc-v-pie p { margin-top: 10px; font-size: 13px; line-height: 1.45; color: #475569; } .arc-v-pie p button { min-height: 32px; font-weight: 700; color: #BE123C; text-decoration: underline; }
+#modal-arc button:focus-visible, #modal-arc a:focus-visible, .arc-v-hoja:focus-visible { outline: 3px solid #E11D48; outline-offset: -3px; }
+@media (max-width: 640px) { #modal-arc { padding: 0; } .arc-v { border-radius: 0; } .arc-v-cab { flex-wrap: wrap; padding: 12px 14px; } .arc-v-z { display: none; } .arc-v-hoja { padding: 10px; } .arc-v-pie { padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); } .arc-v-bs .lib-b { flex: 1 1 calc(50% - 8px); padding: 8px 10px; } }
 .lib-b:focus-visible, #lib-nav button:focus-visible { outline: 3px solid #E11D48; outline-offset: 2px; }
         @media (max-width: 1180px) { .lib-top { grid-template-columns: 1fr; } .lib { grid-template-columns: minmax(0, 1fr); gap: 14px; } .lib-lado { position: static; } #lib-nav { flex-direction: row; flex-wrap: wrap; gap: 8px; } #lib-nav button { background: #fff; border-radius: 99px; padding: 8px 16px; } }
         @media (max-width: 900px) { .lib-ctl label { flex: 1 1 240px; } .lib-ctl select { width: 100%; } }
@@ -529,7 +553,7 @@
 
     <script>
         // Backend sincronizado con Panel Administrador MAS Digital
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbyKBmu-plEiBs7Ap-FsCjHY5fl-LLLBixGuXJV_dmGSvaao71uvgMp6Em_n35xHnOwYyQ/exec";
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbw00d4YvzxZ5UmcKZ4XEXPswbsVf3ikftUldpdQeOhFieAUErJ2w9Baw-zVDpYK-YBCvw/exec";
     </script>
 
     <!-- LOADER GLOBAL -->
@@ -4775,8 +4799,21 @@
         const DOC_VIEJO = new Set('102guag 103gz62 1041tit 104mhy9 10aivzo 10apm 10erka7 10ho0dg 10hvoh1 10kk2ys 10l83sf 10lampk 10llooq 10ou4sp 10py2kt 10qtrde 10rsgfq 10rtnr9 10vg67b 10vswu0 10wqssp 10yyawe 1103qoo 1103sgj 111dzj3 113e53f 115sm2n 119ijsu 11al81s 11awpg5 11ayiz4 11hd20p 11ojdwc 11s0vtd 11sryrg 11us42o 11v9yhn 11ywn34 1213t9q 1238d9b 1270omo 128w4dh 12c4uu3 12f68i9 12g6p0x 12k1bj0 12oki76 12q6hmf 12r8t48 12sxb1f 12vveb2 12yfvow 12z7qtk 136bp2s 137ac2f 13af3ld 13f0g5u 13hcrda 13hx82n 13kvnhm 13n9igm 13niptq 13rum8n 13rzxa7 13tu1pc 13vt2r1 13vu9ml 142wo0t 1477joo 149f65y 14d76t5 14fs20q 14mmku2 14vpba0 14w1te8 14w1ztx 14yqh6j 14zvpua 150fwgb 153t8jg 1560dqo 157ue91 158dyir 15lyp9e 15mc7ka 15nnyug 15p925h 15pwq9a 1644q49 165xnva 169n8c7 16a8w8u 16ela36 16g4h0b 16jjit9 16kpjws 16mr1tv 16rm0w0 16t0ku8 16tx70h 16ye126 16yzlbc 16yzt9z 170vxc1 171qep2 173ufgv 17429mr 175l44d 177ncj2 178gv63 178ycn9 179ihz 17byay9 17c28gm 17cb3n2 17cnnyw 17dz8x7 17ecpmn 17he48 17i4t2a 17o6b4k 17qnvk6 17v6u6g 17wc6gz 17xinqu 18071cu 180kgcl 180xorr 1812txx 181nkge 1825j3x 18a9cap 18adafl 18cy3v0 18f6lgj 18g14vo 18gs924 18icpwy 18ipk6h 18k1dzl 18ltoba 18n6fp7 18nyhhk 18or1wv 18orrig 18p200s 18r3yor 18wrotq 18x3742 18z3hjj 1914xwr 195wrn0 19b7ckv 19cfzpc 19egpi7 19fpzt 19jolna 19jx0xq 19kj8d9 19l06zp 19l8ghd 19l90d8 19mh674 19no6du 19oa04t 19op4vd 19osyd3 19p50zd 19vxvy5 1a58n8o 1a5ev7b 1aa07t0 1ac0p63 1agv9mh 1ahd75v 1an4cqr 1anbwyh 1aqtla1 1asknro 1atn116 1awbro8 1axam4h 1az7t2c 1b0fn32 1b25l40 1b25pf 1b7xoaj 1bbrl43 1bcpvfa 1bd8i2f 1be8g06 1bftz8u 1bhmile 1bihq0v 1bj5etm 1blg2o3 1bn98br 1bpiiyo 1bqj45z 1btjp4 1c0539i 1c4zc9z 1c6zz8h 1c8nif6 1catoey 1cfb6xl 1cfs3fk 1cknqt5 1cl3rwk 1cqmhfm 1cqy4aq 1ct17h5 1ct3mc2 1cwuf9u 1d0ul2o 1d4uws 1d6rdb1 1d717df 1d74vl3 1d8of43 1dc48h8 1dcjgk4 1dgdqpz 1dgqq4z 1dlhyq3 1dnt37s 1domw6x 1don9as 1dpb4ik 1dse79j 1dss6a1 1dv9iuc 1dvgu7e 1dwcrky 1dy7o8m 1dyeokl 1dym17r 1e0lu4x 1e0o4rm 1e1l5hn 1e78491 1eaey2h 1eduqh2 1eedbwx 1eeqnsf 1eh7zf4 1ejbdyi 1ejq967 1elqvz1 1emgsys 1epmya0 1ept72f 1eqzx3k 1etf391 1exd9ho 1f17v2 1f4quo0 1f7r4po 1f9nhdm 1faea2b 1fan5rj 1fbsjos 1fby6hr 1fcmpms 1ffmoi5 1fk74mt 1fszzce 1fugwqr 1fyg39e 1g1kbwe 1g4aydf 1g4e9tf 1g4zzj 1g6w9zd 1g9yth7 1gaestz 1gb7il4 1ge4ac6 1gf6hbc 1gfwldi 1ghxnjp 1gl2mw2 1gmueo3 1grdlrf 1gre3ks 1gs2llv 1gtf5uk 1gvgmjt 1gwtpxv 1gwytn0 1h0dmfd 1h0op54 1h16dee 1h28wg7 1h2tzra 1h34ijt 1h4pikx 1h5c37z 1h69n3t 1h8k0bq 1hhmbvj 1hihdiv 1hlcr2u 1hm846o 1hpma7s 1hpwc13 1hu86gy 1hvvgn3 1hy9uye 1i1qjci 1i2c5k3 1i2eagm 1i2g4zi 1i37tfs 1i6i9zh 1i9arju 1iad9nf 1iaf59o 1icqcgc 1ictcqe 1idc5xj 1iepnai 1if241y 1ig7o3j 1igebvl 1ik03zu 1ilriyn 1im7vp0 1iml3q8 1ip5gjn 1iwxw2u 1iy0mxw 1iyr7o2 1izdwfv 1j0acjk 1j7k437 1j8pnho 1j9i0xh 1jad666 1je8f4d 1jezyc 1jfvkwk 1jin2z1 1jn1wz7 1jnxgqu 1jo0d9a 1jos9pk 1jp7ozf 1jpb1wy 1jqwi1r 1ju70hi 1jz4zqn 1jzwiqm 1k0jcan 1k150dr 1k1yrb7 1k2ntxt 1k6oh93 1k8l2m2 1kaae2u 1kb1kfc 1kcoqkm 1kdkfpq 1keyeat 1kh1c73 1kixbg9 1kkqome 1kn2bn8 1koqa1k 1kscj30 1ksvwa 1ktor6q 1kuzpbb 1kv4v9x 1kxscan 1kxwbve 1ky70u8 1kyqdkt 1l00673 1l41w86 1l4wzrg 1l5nc8g 1l893os 1larqbg 1lbs4ud 1le3bca 1lfe6i4 1lgdm1e 1ljoj2n 1lkmy5i 1llgofg 1lngw6t 1lo1n5 1lp8f5j 1lr9cqc 1lrwv2v 1lubvk9 1lxy4xw 1m084is 1m26w25 1m5h8wt 1m7y2xi 1maiqxe 1mayby9 1mb702m 1mbys91 1mdnfl9 1medezz 1mfcew4 1mi5s1n 1mj3kw8 1mkm2ic 1moqwd8 1mpzlcr 1mqx69 1mtrnzv 1mwyn14 1n2we10 1n4nqv5 1n5acqn 1n5vmci 1n62exz 1n71j1b 1n7ol3z 1nal5z7 1nayegh 1nbh1h5 1ngynsr 1ni5luj 1nknymi 1nmbf3z 1noeux4 1ns5yvk 1nsquk3 1o3a1jr 1oacine 1ober5 1of2ja2 1ogztyl 1oitjb2 1onh56s 1oq4b3y 1oq5q0b 1ov7me0 1ozqiz6 1p2hx1o 1p36pju 1p4kjrp 1p5u9p9 1p9qzb0 1paui7v 1petagr 1pfp1aa 1pfxdjh 1pg471p 1phthnr 1pj97e4 1pk9308 1pky96m 1psbcv9 1pt1d2b 1ptt6g8 1ptvhh 1pv7btg 1q1pdj1 1q2adb1 1q5gsv5 1q5ne0h 1q6cmgl 1q6r7ft 1q6w3ec 1q87gsp 1q97dv4 1q9lnt7 1qamu3j 1qarcmh 1qbj40t 1qcob0b 1qe6bfk 1qmhknx 1qof3mt 1qonjc4 1qppu5m 1qpqmcl 1qy9lfs 1qyktox 1r413ot 1r514pz 1r619ds 1r7rwaz 1r9m0uz 1r9rowa 1rad8pb 1rc0xqh 1rn9m4o 1rnuxvx 1rrttww 1rtjdb 1rwvszu 1ry8sid 1rzd5au 1s0sea3 1s2fngk 1s66pwh 1s9c2zq 1sammwp 1sbcnqg 1sbsc2b 1sdf3uy 1sdz1ym 1sgjt30 1shmmge 1sivr3r 1siwtx7 1snf751 1snylmz 1srx7m5 1sw076m 1sw5079 1sx2l6l 1t1g579 1t1qy5s 1t25kuf 1t7gn8a 1tceoyq 1te5csh 1tfifwz 1tjuvi3 1tl6mwz 1tnf7me 1tnt8hu 1tqjl8y 1tw5rl3 1tyv73r 1tzy1ke 1u3ayde 1u6hyf3 1u787nu 1u9jgqa 1u9rdl9 1u9ys3q 1uafj78 1uch6y6 1udr06p 1uhcctp 1uinhs1 1uj9s5o 1uthj0v 1uzgn4p 1v7zm5d 1vabvhy 1vcozep 1vdl3n7 1vdrd92 1vg27op 1vjabka 1vmw2gz 1vpb1eo 1vqqhl6 1vsfgzi 1vsroy5 1vv369w 1vvyolt 1vwmr1w 1vy6x1o 1vz0gz4 1w10zc0 1w2hzai 1w3758 1w5dsdv 1w6cex4 1w75hb5 1w9dyxr 1wa75fd 1wbgibo 1wbpaba 1wfqhr5 1wolgkb 1wplk0m 1wsa6cv 1wslame 1wtdikj 1wu1z8s 1wufb2o 1wxkq60 1wyu7w7 1x19hyr 1x2au5i 1x3i3uk 1x3qdgl 1x3xys2 1x4lrdg 1x7ug5m 1x7xlol 1xbmwzf 1xi417 1xii4qy 1xjnar0 1xl45wz 1xmo0dw 1xqyr3h 1xubcyp 1xwg8pp 1xx9zuu 1y2heif 1y2ydrt 1y6sj36 1ycozjj 1yfexe2 1yl8yj6 1ylj0fk 1yodl53 1yp9ee8 1ypq9fl 1yrhfw8 1yun9hw 1yvr8cg 1ywrwmz 1yxxgiv 27zatl 283mcx 285r6l 29lzfa 2bolev 2c11b5 2fnwj2 2g1pwf 2hi7ki 2imc82 2jsqy5 2kx324 2mflu8 2n5520 2o2ofi 2qw1o8 2si9q 2ueg5b 2xcd9g 2zejnb 30u5ky 31busg 32qv5f 3509y7 35het3 36et86 388t52 3c9za6 3cihsq 3dcc7o 3dfqwo 3ed02j 3geex5 3i7xb2 3jscfc 3lgaog 3n53xl 3o3w50 3q72dm 3u4enq 3ywcwa 40aylv 423cz 43fkth 48pv04 4b4pz1 4e6ed5 4ej7vs 4ff3rd 4i9z83 4irvqp 4lb2uk 4q9o5x 4xac5c 4yhhej 4ziaut 4ztdxv 52ok6v 5375mh 54g29d 58pydp 59022g 59q5dc 5bjoa0 5eb9ri 5ewiyx 5jxmug 5l9z4a 5mcr4i 5pegdd 5q2jac 5s5sfb 5u6lvn 5w13u6 5w37js 5xts6j 613303 63skkf 65c9ic 68nyaa 6e3jlw 6gyig1 6iq5es 6j9yla 6lh7op 6m0g5g 6wqwuc 735k67 7362ge 73jv47 74c8nr 77we9y 7aehpx 7bfcj 7ct122 7cvlou 7dlehd 7gd03l 7j4vli 7js6qg 7kjepz 7t6yyq 7v7qj3 7wvwmk 82ncgb 86nl53 86sbt9 88visj 89tqgi 8a1qh2 8et4tg 8ey760 8opacy 8otvas 8pcysx 8sh37b 8xr2d3 8zsm94 902zqn 911xz6 95073g 96cxd6 96e2ef 99h3cd 9c5ogz 9h2a5g 9hxa6i 9jikgo 9psjlj 9rd6wn 9riiqy 9rrnjp 9t3a5q 9w4hxe 9w6tbt a0i4ql a1otb9 a3rziv a41j4b a6q5ob a76nsn a7y7zy a81shx a9g52n ad7j7z ajozq7 ak2o1t al6ag8 am0b2f am345u an2oul arvyax askp88 au11ea ause4x awo7ug awrp00 azdjyk aztcn7 b2xj7m b4viq8 b6amfp b78hjw b7p5to b8549i b8ewmp b8pyx1 b8tjuc bbc45o bc2msi bc981m bi5goe brclzk brz5xc bs6qfl bstn2g bvbbjm bvrdnd bww9ik c1zdjg c5ax8l c876u9 cb47zs cev8ke ci2jd4 cjazbv coke2a cr4hf9 cwh1rz cy14ti cydlj7 cyxeox d1mi8b d24z94 d29nrs d4zfib d68czl d68sch da00iu da8wko dev6yg dfy9ml dhzepn dio6si djx3zc dkmu3w dmibic dnnjwe dqw4jy dto89b dtwpob dub5s3 dwcmsl dwn8dc dx9xfc dxlfwj dy8e9b dz7ako e0g98o e1052i e32895 e3wbda e3wkfc e47pnl e4cq5m e57vgu e76drv e9axg7 e9zs1c eae11s ebkcq0 efyg8i egbdep ej25dm ejvzj ekjjxs em6u9r enktym ep12d6 er6cl4 eu2hvq ewgrts ewjoca f0bh0q f2p2zo f3gzp7 f4vq52 f56bmh f5h7kq f7nnxl f8b32j fbrowg fil6nc fiz84p fjxkah fkl5s fnoyf2 foyopp fuy11e fvw43r fxld5l g0cssa g5i7vx g8bvfa gcyw4k geasa4 gf6g3u gmfxq5 guae3j gzjcke h063ng h0fwv6 h0jna5 h35xz1 h381d7 h3mcjw h5jy0j h871dj h9cjdf hbxfoq hdarm4 hecnyd hedvfj hfjlfa hj4mei hkdl6q hnafzp hngdq6 hxkp3h hyyzuy i2aop6 ianels iay9so ie8t8b igrnur ih6wno ijjguk imflzt in6osf inor19 ioahsi iodkh iujonz ix2yrf j2sy3n j5irvw j7o7re j8ee12 j8y20n j9dp3c jaa2e1 jeebn2 jg2mxx jhbsva jiyqi0 jjeli1 jjn9g7 jl48e3 jn4uz0 jnv3bp jt2ho5 juj2nu jvzew3 k0yjw0 k1vuix k44n7d k540t2 k5nqi1 k6ni2r k7bv2 k98ly3 k9sp7h k9wqld kd33qp kdqem8 kmab69 kmbjtj kpisb6 kqd10l ks9sy3 kse0hg ktchat ktnyjz kvluw9 kw145h kwca35 kyjzz5 l0swz3 l52p86 lbm7b ldwo2y lfyw5m lhj0g8 lhrrpd lkadf1 llpyf6 losqew lruw3t lrxo08 lwo00p lx9k32 lxbxp7 lxqe7l m0v36x m4fwrk m5lqs3 m8ad1z ma3nf mb5vp4 mbkcjf mem0z3 mg35xg mgin2y mhd9zx mj97c8 mkgldr mkki6s mof45i mpbhae ms6msb mtxo0s mvhryb mxscsu mxvdpy myepuh n1459b n7b8cf n7gpna n9twwj naibnc napk4x nawlon nb3qya nbwdoc nd55dz ndgw4q ndmxcl necytf nf63wg nh38m5 nim6dd nl3cn9 nm0lma nmsoiz nnnm7f nnz2pr nomnfc norwhl np0c13 nrvj39 nsg2v0 nwpn43 nz61vr nz73j o36s80 o5orlj o6xzsv o8wwaw oaqth3 odt2od ofeip5 ohg415 oimbpn ojm7dc ojpl1v olm6a3 onsv72 oo01mv ooj2if oqt7ue or5evp os1zn9 ox6mrk ozpss8 p19ubw p36hyi p4g6zr p918b3 p98w1t pb9e2g pgk3an pia1bq pjd3ke pk33xe pk3d1d pl3eb2 pl8zrf pn36nu pn9s1d pnwk1b pq8wu3 pusbh3 pvk4j0 pyht74 pzctgu pzp8kq q5875d q6ptqs q6tsc7 qfl91 qh959h qjg5b0 qmr162 qpmnzi qv9ozk qye7lh qyxx3k qz708a r0ympq r13ip0 r2sbq5 r5nupy rc1tzh rcln85 rcmxr6 rfcme ri5njd rj0goi rj1kgs rjnbaq rpkqem rpn5ht rsbkzq rtpp9h rukj4t ry6h3c ryss8e s0yokd s1sms2 s2wnci s42kxv s55khk s6g5cy s7iglo scvxkf scykyu sdhlr5 sidp32 skupv8 sl0c3p sllga0 slu4dk soe3eq sorrll spxsu9 sqf1pa srpa4c stce7u ste0r7 sv0uc2 sw8m82 swuc7u sxkl6 sxt0gi sycje0 szdhjm szh57l szpyri szw504 t30jk1 t316e0 t61697 t8olni ta56o5 tbqhtf tcfk3o tjouq tkd2ga tmdwua tq1kqo tqidq7 ttf8va tvcyin txb8qy u0fa5c u1tcqc u39gas uazgjy uc36go udmp2c uflmvo uhurx0 ujbwdj um9v73 uokdag uqch0m ur23zq uscu3b utchy3 uuu68i uv4cav uz4q3x v0faej v2gc1z v43a7d v7xfzu v9bn6k vbikai vbnrog vcckhh vhkvod vrs0s3 vsdj2y vt0eo0 vul9px vxxwa5 w6tly8 w7m072 w8ye3s wcpp0t wd1oyv wf5j5d whk03n wo4gl0 wq5lyv wq5na2 wr67fx wszsgo wvhkbs wwp5vg wxwei1 wzl5ew wzzjwr x18s48 x22jgg x2av9f x5f93h x8v7r5 x94t4i xaftmn xds221 xebjmo xeu9xz xkixti xkne97 xkp883 xl5eth xlgfau xlzntr xsle9y xtwcva xuj4km xulh91 xwk75d xxnp0w y0lim7 y3g34l y3tk2w y4xion y7egim y8gzve y8rgwy y9f5tt yal7m7 ycsn0w ye1i21 yedu8w yi3cl1 yj5ot6 yjsnpp yn7ei0 ynrg82 yns9pv ypoojf yr8oia yt2pxi ythvtp yws6ed z0m76f z1cqqo z20q78 z2jjtc z4d89u z4tuo4 z4vmiv z5bgd0 z6juzl za04ve zbrgcm zd5x4y zexw9y zfdcdg zfglxx zg8q4e zghew6 zhowh4 zmaydf znwfyx zs1qm2 zvey1q zxlqen zxry0h zy858u'.split(' '));
         const docHash_ = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; return h.toString(36); };
         const docLimpio_ = s => String(s).replace(/\u00a0/g, ' ').replace(/\[\s*\]/g, ' ').replace(/\s+/g, ' ').trim();
+        // Una respuesta puesta dos veces, con el mismo título y el mismo texto, queda una sola vez
+        function docRepetidos_(r) {
+            let n = 0; const visto = new Set();
+            r.querySelectorAll('.bp-caja').forEach(c => {
+                const x = c.querySelector('.bp-x'), tt = docLimpio_((c.querySelector('.bp-t') || {}).textContent || ''), tx = docLimpio_(x ? x.textContent : ''), k = tt + '|' + tx;
+                const sobra = tx === 'Respuestas del cliente' || (c.querySelector('[data-r]') && !c.hasAttribute('data-termo') && visto.has(k));
+                if (!sobra) return visto.add(k);
+                const f = c.parentElement; n++; c.remove();
+                if (f && f.classList.contains('bp-fila')) f.children.length ? docReparte_(f) : f.remove();
+            });
+            [...r.querySelectorAll('.doc-cap')].reverse().forEach(c => { const s = c.nextElementSibling; if (/Respuestas del cliente|Lo que ya tenías escrito/.test(c.textContent) && (!s || s.classList.contains('doc-cap'))) { c.remove(); n++; } });
+            return n;
+        }
         function docModernizar_(html) {
-            if (/mas-portada/.test(html) && /class="bp-(caja|fila)/.test(html) && !/bp-ini/.test(html)) { const c = document.createElement('div'); c.innerHTML = html; return docSinCajas_(c) ? { html: c.innerHTML, pasado: true } : { html }; }
+            if (/mas-portada/.test(html) && /class="bp-(caja|fila)/.test(html) && !/bp-ini/.test(html)) { const c = document.createElement('div'); c.innerHTML = html; return docSinCajas_(c) + docRepetidos_(c) ? { html: c.innerHTML, pasado: true } : { html }; }
             const t = document.createElement('div'), body = docBody_(); t.innerHTML = html;
             const nuevo = docLimpio_(body.textContent).toLowerCase();
             const datos = [...DOC_DATOS.map(docV_), ...Object.values((docEd.datosViejos || {}))].map(x => docLimpio_(x).toLowerCase()).filter(x => x.length > 1).sort((a, b) => b.length - a.length);
@@ -4784,7 +4821,7 @@
             const grupos = new Map(), w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
             while (w.nextNode()) {
                 const n = w.currentNode, p = n.parentElement, s = docLimpio_(n.data);
-                if (!/[a-záéíóúñ0-9]{2}/i.test(s) || /^[\d.+/%]+$/.test(s) || p.closest('.doc-falta,style,[data-r$="~escalas"],[data-termo],[data-d],.bp-ini') || conocido(s)) continue;
+                if (!/[a-záéíóúñ0-9]{2}/i.test(s) || s === 'Respuestas del cliente' || /^[\d.+/%]+$/.test(s) || p.closest('.doc-falta,style,[data-r$="~escalas"],[data-termo],[data-d],.bp-ini') || conocido(s)) continue;
                 const c = p.closest('td,[data-doc-block]') || [...t.children].find(x => x.contains(n)) || t;
                 if (!grupos.has(c)) grupos.set(c, []); grupos.get(c).push([n, s, p.closest('[data-r]')]);
             }
@@ -5106,8 +5143,8 @@
         function docPonerGrupo(idBrief, paso) {
             const b = (globalBriefs || []).find(x => String(x.id) === idBrief); if (!b) return; const def = PREG[docTipoBrief_(b)];
             const omit = paso ? [] : ['marca', 'responsable', 'celular', 'email', 'nombreConfirmacion', 'fechaConfirmacion'];
-            const h = def.p.filter(p => !paso || p[0] === paso).map(p => { const rs = p[2].filter(x => !omit.includes(x[0])).map(x => docResp_(docRef_(b, x[0]))).filter(r => r.txt); return rs.length ? docCap_('', entEsc(p[1]), 'Respuestas del cliente') + docTarjetas_(rs) : ''; }).join('');
-            if (!h) return; docInsertar_(h); toast('Respuestas agregadas al documento');
+            const h = def.p.filter(p => !paso || p[0] === paso).map(p => { const rs = p[2].filter(x => !omit.includes(x[0])).map(x => docResp_(docRef_(b, x[0]))).filter(r => r.txt && !docBody_().querySelector(`[data-r="${CSS.escape(r.ref)}"]`)); return rs.length ? docCap_('', entEsc(p[1]), 'Respuestas del cliente') + docTarjetas_(rs) : ''; }).join('');
+            if (!h) return toast('Esas respuestas ya están en el documento'); docInsertar_(h); toast('Respuestas agregadas al documento');
         }
         function docVer(ref) {
             const n = docBody_().querySelector(`[data-r="${CSS.escape(ref)}"]`); if (!n) return;
@@ -7325,6 +7362,200 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
                 <p class="lib-s">Solo cambia este servicio. El plan sigue igual para tus otros clientes.</p></section>`;
         }
 
+
+        // ---------- Archivos del cliente: carpeta en Drive, un espacio por documento ----------
+        const ARC_MAX_MB = 15, ARC_EXT = /\.(pdf|png|jpe?g|webp|docx?|xlsx?|pptx?)$/i;
+        const arcLista_ = (cliId, doc) => Object.entries(sdDatos.ARCHIVO).map(([id, d]) => Object.assign({ id }, d)).filter(a => String(a.idCliente) === String(cliId) && (!doc || a.doc === doc)).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+        const arcPeso_ = n => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+        const arcAviso_ = res => stNoExiste_(res) ? 'Falta actualizar el código GS para subir archivos' : /permi|authoriz|autoriza/i.test((res && res.message) || '') && !/^No autorizado/.test(res.message) ? 'Falta dar permiso a Drive: ejecuta autorizarArchivos en el código GS' : (res && res.message) || 'No se pudo completar. Inténtalo otra vez';
+        // En la tarjeta de un documento, el archivo más nuevo ya tiene sus botones grandes
+        function arcFilas_(expId, lista, enTarjeta) {
+            return lista.length ? `<ul class="arc-l">${lista.map((a, i) => `<li><button type="button" class="arc-n" onclick="arcVer('${a.id}','${expId}')"><b>${entEsc(a.nombre)}</b><span>${entEsc(libFecha_(a.fecha))} · ${arcPeso_(+a.tam || 0)}${a.enlace ? ' · con link' : ''}</span></button>${enTarjeta && !i ? '' : `<button type="button" class="arc-b" onclick="arcEnviar('${expId}','${a.id}')">Enviar</button>`}<button type="button" class="arc-b" onclick="arcQuitar('${a.id}')" aria-label="Borrar ${entEsc(a.nombre)}">Borrar</button></li>`).join('')}</ul>` : '';
+        }
+        // Sin archivo se trabaja en el editor. Con archivo, ese es el documento y el editor queda como un botón más
+        function arcBotones_(exp, doc, a, st) {
+            const ed = `onclick="entAbrirDoc('${exp.id}','${doc}')"`, sube = `onclick="arcElegir('${exp.id}','${doc}')"`;
+            if (!a) return `<button type="button" ${ed} class="lib-b fuerte">${st ? 'Abrir y editar' : 'Armar documento'}</button><button type="button" ${sube} class="lib-b">Subir archivo</button>`;
+            return `<button type="button" onclick="arcVer('${a.id}','${exp.id}')" class="lib-b fuerte">Ver archivo</button><button type="button" onclick="arcEnviar('${exp.id}','${a.id}')" class="lib-b wsp">Enviar por WhatsApp</button><button type="button" ${ed} class="lib-b">Abrir editor</button><button type="button" ${sube} class="lib-b">Subir otra versión</button>`;
+        }
+        function arcCarpetaHtml_(exp, visibles) {
+            const cli = entCliente(exp.idCliente); if (!cli) return '';
+            const todos = arcLista_(exp.idCliente), otros = todos.filter(a => !visibles.includes(a.doc)), url = (todos.find(a => /^https:\/\/drive\.google\.com\//.test(a.carpeta)) || {}).carpeta, esSuper = currentSession && currentSession.user && currentSession.user.rol === 'SuperAdmin';
+            const grupos = [...new Set(otros.map(a => a.doc))].map(d => `<h5>${entEsc(ENT_DOC_NOMBRES[d] || 'Otros archivos')}</h5>${arcFilas_(exp.id, otros.filter(a => a.doc === d))}`).join('');
+            return `<section class="arc-caja"><div class="arc-cab"><div><h4>Carpeta de ${entEsc(cli.empresa)}</h4><p>${todos.length ? `${todos.length} ${todos.length === 1 ? 'archivo guardado' : 'archivos guardados'}.` : 'Aún no tiene archivos. Se crea sola con el primero que subas.'}</p></div><div class="lib-bs">${url && esSuper ? `<a href="${entEsc(url)}" target="_blank" rel="noopener" class="lib-b">Abrir en Drive</a>` : ''}<button type="button" onclick="arcElegir('${exp.id}','OTROS')" class="lib-b">Subir otro archivo</button></div></div>${grupos}</section>`;
+        }
+        function arcElegir(expId, doc) {
+            const i = document.createElement('input'); i.type = 'file'; i.id = 'arc-input'; i.hidden = true; i.accept = '.pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.xls,.xlsx,.ppt,.pptx';
+            document.getElementById('arc-input')?.remove(); document.body.appendChild(i);
+            i.onchange = () => { const f = i.files[0]; i.remove(); if (f) arcSubir_(expId, doc, f); }; i.click();
+        }
+        async function arcSubir_(expId, doc, f) {
+            const exp = entGet(expId); if (!exp) return false;
+            if (!ARC_EXT.test(f.name)) { toast('Sube un PDF, imagen, Word, Excel o PowerPoint', true); return false; }
+            if (!f.size) { toast('El archivo está vacío', true); return false; }
+            if (f.size > ARC_MAX_MB * 1048576) { toast(`El archivo pesa más de ${ARC_MAX_MB} MB`, true); return false; }
+            toggleLoader(true, 'Subiendo ' + f.name.slice(0, 60) + '...');
+            try {
+                const base64 = await new Promise((si, no) => { const r = new FileReader(); r.onload = () => si(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(f); });
+                const res = await entPost('subirArchivoStudio', { idCliente: exp.idCliente, doc, nombre: f.name, base64 });
+                if (!res || !res.success) { toast(arcAviso_(res), true); return false; }
+                sdDatos.ARCHIVO[res.id] = res.datos;
+                const act = entGet(expId); if (act && doc !== 'OTROS' && !entDocEstado(act, doc)) entDocSet(act, doc, { estado: 'BORRADOR' });
+                renderEntregasStudio(); toast('Archivo guardado en la carpeta del cliente'); return true;
+            } catch (_) { toast('No se pudo subir. Revisa tu internet e inténtalo otra vez', true); return false; }
+            finally { toggleLoader(false); }
+        }
+        async function arcTraer_(id) {
+            toggleLoader(true, 'Abriendo archivo...');
+            try {
+                const res = await entPost('leerArchivoStudio', { id });
+                if (!res || !res.success) { toast(arcAviso_(res), true); return null; }
+                const b = atob(res.base64), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+                const blob = new Blob([u], { type: res.tipo }); return { nombre: res.nombre, blob, url: URL.createObjectURL(blob) };
+            } catch (_) { toast('No se pudo abrir. Revisa tu internet e inténtalo otra vez', true); return null; }
+            finally { toggleLoader(false); }
+        }
+        function arcBajar_(a, queda) { const l = document.createElement('a'); l.href = a.url; l.download = a.nombre; document.body.appendChild(l); l.click(); l.remove(); if (!queda) setTimeout(() => URL.revokeObjectURL(a.url), 60000); }
+
+        // ---------- Vista previa dentro de Content Studio ----------
+        const ARC_PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+        const arcV = { id: '', exp: '', a: null, pdf: null, zoom: 1, io: null, foco: null };
+        let arcPdfListo_ = null;
+        function arcPdfjs_() {
+            return arcPdfListo_ = arcPdfListo_ || new Promise((si, no) => {
+                const s = document.createElement('script'); s.src = ARC_PDFJS + 'pdf.min.js'; s.crossOrigin = 'anonymous';
+                s.integrity = 'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e';
+                s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = ARC_PDFJS + 'pdf.worker.min.js'; si(window.pdfjsLib); };
+                s.onerror = () => { arcPdfListo_ = null; s.remove(); no(new Error('sin visor')); };
+                document.head.appendChild(s);
+            });
+        }
+        function arcModal_() {
+            let m = document.getElementById('modal-arc'); if (m) return m;
+            m = document.createElement('div'); m.id = 'modal-arc'; m.className = 'hidden'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'arc-v-t');
+            m.innerHTML = '<div class="arc-v"><div class="arc-v-cab"><div><h3 id="arc-v-t"></h3><p id="arc-v-p"></p></div><div class="arc-v-z" id="arc-v-z"><button type="button" onclick="arcZoom(-1)" aria-label="Alejar">−</button><button type="button" onclick="arcZoom(1)" aria-label="Acercar">+</button></div><button type="button" id="arc-v-x" class="lib-b" onclick="arcCerrar()">Cerrar</button></div><div class="arc-v-hoja" id="arc-v-hoja" tabindex="0"></div><div class="arc-v-pie" id="arc-v-pie"></div></div>';
+            m.addEventListener('click', e => { if (e.target === m) arcCerrar(); });
+            m.addEventListener('keydown', e => {
+                if (e.key === 'Escape') { e.stopPropagation(); return arcCerrar(); }
+                if (e.key !== 'Tab') return;
+                const f = [...m.querySelectorAll('button,a[href],[tabindex="0"]')].filter(x => x.offsetWidth), p = f[0], u = f[f.length - 1];
+                if (e.shiftKey && document.activeElement === p) { e.preventDefault(); u.focus(); } else if (!e.shiftKey && document.activeElement === u) { e.preventDefault(); p.focus(); }
+            });
+            document.body.appendChild(m); return m;
+        }
+        // Word, Excel y PowerPoint se editan en Drive; un PDF o una imagen, con el editor del documento
+        function arcEditarUrl_(d) {
+            const id = String(d.fileId || ''), x = (String(d.nombre).match(/\.(docx?|xlsx?|pptx?)$/i) || ['', ''])[1].toLowerCase(); if (!x || !/^[\w-]+$/.test(id)) return '';
+            const t = { docx: 'document', xlsx: 'spreadsheets', pptx: 'presentation' }[x];
+            return t ? `https://docs.google.com/${t}/d/${id}/edit` : `https://drive.google.com/file/d/${id}/view`;
+        }
+        const arcLink_ = d => /^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view$/.test((d && d.enlace) || '') ? d.enlace : '';
+        function arcPie_() {
+            const d = sdDatos.ARCHIVO[arcV.id], p = document.getElementById('arc-v-pie'); if (!d || !p) return;
+            const url = arcEditarUrl_(d), ed = url ? `<a href="${url}" target="_blank" rel="noopener" class="lib-b">Editar en Drive</a>` : d.doc !== 'OTROS' && ENT_DOC_NOMBRES[d.doc] && entGet(arcV.exp) ? `<button type="button" class="lib-b" onclick="arcEditor()">Abrir editor</button>` : '';
+            p.innerHTML = `<div class="arc-v-bs"><button type="button" class="lib-b wsp" onclick="arcEnviar('${arcV.exp}','${arcV.id}')">Enviar por WhatsApp</button><button type="button" class="lib-b" onclick="arcCopiar('${arcV.id}')">Copiar link</button>${ed}<button type="button" class="lib-b" onclick="arcBajar_(arcV.a, true)">Descargar</button></div><p>${arcLink_(d) ? `Link activo: quien lo tenga puede ver este archivo, sin editarlo. <button type="button" onclick="arcApagar('${arcV.id}')">Desactivar link</button>` : 'Archivo privado. Al enviarlo o copiar el link, quien tenga ese link podrá verlo.'}</p>`;
+        }
+        function arcEditor() { const e = arcV.exp, d = sdDatos.ARCHIVO[arcV.id]; arcCerrar(); if (d) entAbrirDoc(e, d.doc); }
+        async function arcVer(id, expId) {
+            const d = sdDatos.ARCHIVO[id]; if (!d) return;
+            const foco = document.activeElement, a = await arcTraer_(id); if (!a) return;
+            if (!document.getElementById('modal-arc')?.classList.contains('hidden')) arcCerrar();
+            const m = arcModal_(), h = document.getElementById('arc-v-hoja');
+            Object.assign(arcV, { id, exp: expId || entSel.expId || '', a, pdf: null, zoom: 1, foco });
+            document.getElementById('arc-v-t').textContent = d.nombre;
+            document.getElementById('arc-v-p').textContent = [ENT_DOC_NOMBRES[d.doc] || 'Otros archivos', libFecha_(d.fecha), arcPeso_(+d.tam || 0)].join(' · ');
+            h.innerHTML = ''; h.scrollTop = 0; m.classList.remove('hidden'); arcPie_(); document.getElementById('arc-v-x').focus();
+            const z = document.getElementById('arc-v-z'); z.style.display = 'none';
+            const nota = (t, s, btn) => { h.innerHTML = `<div class="arc-v-n"><h4>${t}</h4><p>${s}</p>${btn || ''}</div>`; };
+            if (/^image\//.test(d.tipo)) { const i = new Image(); i.alt = d.nombre; i.className = 'arc-v-i'; i.src = a.url; h.appendChild(i); z.style.display = ''; return; }
+            if (d.tipo !== 'application/pdf') return nota('Este tipo de archivo se abre en Drive', 'Word, Excel y PowerPoint no se pueden mostrar aquí. Toca <b>Editar en Drive</b> para verlo y cambiarlo, o descárgalo. Si lo subes en PDF, se ve en esta ventana.');
+            nota('Abriendo el PDF', 'Un momento.');
+            try {
+                const lib = await arcPdfjs_(), datos = new Uint8Array(await a.blob.arrayBuffer());
+                const pdf = await lib.getDocument({ data: datos, isEvalSupported: false }).promise;
+                if (arcV.a !== a) return pdf.destroy();
+                arcV.pdf = pdf; z.style.display = ''; await arcPaginas_();
+            } catch (_) { if (arcV.a === a) nota('No se pudo mostrar aquí', 'Puede tener contraseña o faltar internet. Ábrelo en otra pestaña o descárgalo.', `<a href="${a.url}" target="_blank" rel="noopener" class="lib-b fuerte">Abrir en otra pestaña</a>`); }
+        }
+        // Todas las páginas, una debajo de otra. Solo se dibujan las que están cerca: así no se traba el celular
+        async function arcPaginas_() {
+            const pdf = arcV.pdf, h = document.getElementById('arc-v-hoja'), p1 = (await pdf.getPage(1)).getViewport({ scale: 1 }); if (arcV.pdf !== pdf) return;
+            if (arcV.io) arcV.io.disconnect(); h.innerHTML = '';
+            const io = arcV.io = new IntersectionObserver(es => es.forEach(e => { e.target._ve = e.isIntersecting; if (e.isIntersecting) arcDibujar_(pdf, e.target); else if (e.target.firstChild) { e.target.firstChild.width = 0; e.target.innerHTML = ''; } }), { root: h, rootMargin: '900px 0px' });
+            for (let n = 1; n <= pdf.numPages; n++) {
+                const c = document.createElement('div'); c.className = 'arc-v-pg'; c.dataset.n = n; c.setAttribute('role', 'img'); c.setAttribute('aria-label', `Página ${n} de ${pdf.numPages}`);
+                c.style.aspectRatio = p1.width + '/' + p1.height; h.appendChild(c); io.observe(c);
+            }
+            arcAncho_();
+        }
+        async function arcDibujar_(pdf, c) {
+            if (c.firstChild || c._dib) return; c._dib = true;
+            try {
+                const pg = await pdf.getPage(+c.dataset.n), v1 = pg.getViewport({ scale: 1 }); c.style.aspectRatio = v1.width + '/' + v1.height;
+                const an = Math.min(2400, c.clientWidth * Math.min(window.devicePixelRatio || 1, 2)), v = pg.getViewport({ scale: an / v1.width }), k = document.createElement('canvas'); k.width = Math.round(v.width); k.height = Math.round(v.height);
+                await pg.render({ canvasContext: k.getContext('2d'), viewport: v }).promise;
+                if (c._ve && c.isConnected) c.replaceChildren(k); else k.width = 0;
+            } catch (_) {} finally { c._dib = false; }
+        }
+        function arcAncho_() { const h = document.getElementById('arc-v-hoja'); h.style.setProperty('--z', arcV.zoom); }
+        function arcZoom(s) {
+            const n = Math.min(3, Math.max(1, arcV.zoom + s * .5)); if (n === arcV.zoom) return;
+            const h = document.getElementById('arc-v-hoja'), y = h.scrollTop / (h.scrollHeight || 1); arcV.zoom = n; arcAncho_(); h.scrollTop = y * h.scrollHeight;
+            if (arcV.pdf) h.querySelectorAll('.arc-v-pg').forEach(c => { if (c._ve) { c.innerHTML = ''; arcDibujar_(arcV.pdf, c); } });
+        }
+        function arcCerrar() {
+            const m = document.getElementById('modal-arc'); if (!m || m.classList.contains('hidden')) return;
+            m.classList.add('hidden'); if (arcV.io) arcV.io.disconnect(); if (arcV.pdf) arcV.pdf.destroy();
+            const a = arcV.a, f = arcV.foco; Object.assign(arcV, { id: '', a: null, pdf: null, io: null, foco: null }); document.getElementById('arc-v-hoja').innerHTML = ''; document.getElementById('arc-v-hoja').style.removeProperty('--z');
+            if (a) setTimeout(() => URL.revokeObjectURL(a.url), 60000); if (f && f.isConnected) f.focus();
+        }
+
+        // ---------- Link para el cliente ----------
+        async function arcEnlace_(id, activo) {
+            const d = sdDatos.ARCHIVO[id]; if (activo && arcLink_(d)) return { success: true, datos: d };
+            toggleLoader(true, activo ? 'Preparando el link...' : 'Desactivando el link...');
+            try { const r = await entPost('enlaceArchivoStudio', { id, activo }); if (r && r.success) { sdDatos.ARCHIVO[id] = r.datos; arcPie_(); } return r; }
+            catch (_) { return { success: false, message: 'No se pudo conectar. Revisa tu internet e inténtalo otra vez' }; }
+            finally { toggleLoader(false); }
+        }
+        const arcAvisoLink_ = r => stNoExiste_(r) ? 'Falta actualizar el código GS para usar links' : arcAviso_(r);
+        async function arcCopiar(id) {
+            const r = await arcEnlace_(id, true), l = r && r.success && arcLink_(r.datos); if (!l) return toast(arcAvisoLink_(r), true);
+            copiarTextoSeguro(l, 'Link copiado'); renderEntregasStudio();
+        }
+        function arcApagar(id) {
+            showConfirm('¿Desactivar el link? Tu cliente ya no podrá abrir el archivo con él.', async () => {
+                const r = await arcEnlace_(id, false); if (!r || !r.success) return toast(arcAvisoLink_(r), true);
+                renderEntregasStudio(); toast('Link desactivado');
+            });
+        }
+        async function arcEnviar(expId, id) {
+            const exp = entGet(expId), d = sdDatos.ARCHIVO[id]; if (!exp || !d) return;
+            const cli = entCliente(exp.idCliente), nombre = ENT_DOC_NOMBRES[d.doc] || 'documento', saludo = cli ? (cli.responsable || cli.empresa) : '';
+            const w = cli && cli.celular ? window.open('', '_blank') : null, r = await arcEnlace_(id, true), link = r && r.success ? arcLink_(r.datos) : '';
+            // Con el código GS anterior no hay links: se descarga para adjuntarlo, como antes
+            if (!link && !stNoExiste_(r)) { if (w) w.close(); return toast(arcAviso_(r), true); }
+            if (!link) { const a = await arcTraer_(id); if (!a) { if (w) w.close(); return; } arcBajar_(a); }
+            const msg = `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Te compartimos tu *${nombre}*.\n\n${link ? 'Ábrelo aquí:\n' + link + '\n\n' : 'Te lo adjuntamos aquí. '}Revísalo con calma y cuéntanos si quieres ajustar algo. Si todo está conforme, respóndenos *APROBADO* para seguir con el siguiente paso. ${EM.cohete}\n\n*Equipo MAS Digital*\n_Siempre dar el extra._`;
+            if (cli && cli.celular) { const u = buildWhatsAppUrl(cli.celular, msg); if (w && !w.closed) w.location.href = u; else window.open(u, '_blank'); }
+            else copiarTextoSeguro(msg, 'Mensaje copiado (el cliente no tiene celular registrado)');
+            const act = entGet(expId), st = act && entDocEstado(act, d.doc);
+            if (act && d.doc !== 'OTROS' && (!st || st.estado !== 'APROBADO')) entDocSet(act, d.doc, { estado: 'ENVIADO' });
+            renderEntregasStudio(); if (!link) toast('Adjunta el archivo en el chat: ya se descargó'); else if (cli && cli.celular) toast('El mensaje ya lleva el link del archivo');
+        }
+        function arcQuitar(id) {
+            const d = sdDatos.ARCHIVO[id]; if (!d) return;
+            showConfirm(`¿Borrar "${d.nombre}"? Pasa a la papelera de Drive${d.enlace ? ' y su link deja de funcionar' : ''}.`, async () => {
+                toggleLoader(true, 'Borrando archivo...');
+                try {
+                    const res = await entPost('eliminarArchivoStudio', { id });
+                    if (!res || !res.success) return toast(arcAviso_(res), true);
+                    if (arcV.id === id) arcCerrar(); delete sdDatos.ARCHIVO[id]; renderEntregasStudio(); toast('Archivo enviado a la papelera de Drive');
+                } catch (_) { toast('No se pudo borrar. Revisa tu internet e inténtalo otra vez', true); }
+                finally { toggleLoader(false); }
+            });
+        }
+
         // ---------- Paso 2 · Documentos ----------
         function entDocsHtml(exp) {
             const docs = entDocsDelExp(exp), aprobados = docs.filter(d => (entDocEstado(exp, d.doc) || {}).estado === 'APROBADO').length, abierto = entSel.docsEdit === exp.id;
@@ -7333,16 +7564,16 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
             const cards = docs.map(d => {
                 const st = entDocEstado(exp, d.doc), br = d.doc === 'REPORTE' ? null : entDocBrief(exp, d.doc), k = st ? { BORRADOR: 1, ENVIADO: 2, APROBADO: 3 }[st.estado] || 1 : 0;
                 const meta = br ? (BRIEF_META_MAP[br.tipoBrief || (br.datos && br.datos.tipoBrief)] || { txt: 'Cuestionario' }) : null;
-                const fuente = d.doc === 'REPORTE' ? 'Se arma con las piezas publicadas del mes' : br ? `<b>Se llena con: ${entEsc(meta.txt)}</b>` : algo ? '<b>Se llena con lo que ya respondió</b>' : 'El cliente aún no responde';
+                const arcs = arcLista_(exp.idCliente, d.doc), fuente = arcs.length ? '<b>Usas el archivo que subiste</b>' : d.doc === 'REPORTE' ? 'Se arma con las piezas publicadas del mes' : br ? `<b>Se llena con: ${entEsc(meta.txt)}</b>` : algo ? '<b>Se llena con lo que ya respondió</b>' : 'El cliente aún no responde';
                 return `<article class="pd-card${k === 3 ? ' listo' : ''}"><div class="pd-hoja" aria-hidden="true"><i style="background:linear-gradient(120deg,${MAS_DEG[tema(d.doc)] || MAS_DEG.sunset});"><img src="${MAS_ISO}" alt=""></i><u></u><u></u><u></u></div>
                     <div class="pd-txt"><h4>${entEsc(d.label)}</h4><p>${entEsc(d.desc)}</p><p class="lib-meta">${fuente}</p></div>
                     <ol class="pd-est" aria-label="Estado">${['Borrador', 'Enviado', 'Aprobado'].map((t, i) => `<li ${k > i ? 'class="si"' : ''} ${k === i + 1 ? 'aria-current="step"' : ''}>${t}</li>`).join('')}</ol>
-                    <div class="lib-bs"><button type="button" onclick="entAbrirDoc('${exp.id}','${d.doc}')" class="lib-b fuerte">${st ? 'Abrir y editar' : 'Armar documento'}</button>${k === 2 ? `<button type="button" onclick="entDocAprobarDirecto('${exp.id}','${d.doc}')" class="lib-b">Ya lo aprobó</button>` : ''}<button type="button" onclick="entDocQuitar('${exp.id}','${d.doc}')" class="ps-x">Quitar</button></div></article>`;
+                    <div class="lib-bs">${arcBotones_(exp, d.doc, arcs[0], st)}${k === 2 ? `<button type="button" onclick="entDocAprobarDirecto('${exp.id}','${d.doc}')" class="lib-b">Ya lo aprobó</button>` : ''}<button type="button" onclick="entDocQuitar('${exp.id}','${d.doc}')" class="ps-x">Quitar</button></div>${arcFilas_(exp.id, arcs, true)}</article>`;
             }).join('');
             const quitados = (exp.docsOcultos || []).filter(d => ENT_DOC_NOMBRES[d] && !docs.some(x => x.doc === d));
             return psCab_(!docs.length ? 'Este servicio no tiene documentos' : aprobados === docs.length ? 'Todos los documentos están aprobados' : `${aprobados} de ${docs.length} documentos aprobados`, 'Ábrelo, revisa lo que respondió el cliente y envíalo por WhatsApp. Cuando lo apruebe, se marca solo en el checklist.',
                     `<button type="button" onclick="entToggleEdit('docs','${exp.id}')" class="lib-b" aria-expanded="${abierto}">${abierto ? 'Cerrar lista' : '+ Agregar documento'}</button>`) +
-                entDocsPickerHtml(exp) + (docs.length ? `<div class="pd-grid">${cards}</div>` : '') +
+                entDocsPickerHtml(exp) + (docs.length ? `<div class="pd-grid">${cards}</div>` : '') + arcCarpetaHtml_(exp, docs.map(d => d.doc)) +
                 (quitados.length ? `<div class="ps-quitados"><span>Quitados de este servicio:</span>${quitados.map(d => `<button type="button" onclick="entDocAgregar('${exp.id}','${d}')" class="lib-b">+ ${entEsc(ENT_DOC_NOMBRES[d])}</button>`).join('')}</div>` : '');
         }
 
@@ -9376,7 +9607,7 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
 
         // ---------- Hoja Studio_Datos: ideas, aprobaciones, datos del contrato ----------
         const SD_LS = 'mas_studio_por_enviar';
-        const sdDatos = { IDEA: {}, PROVEEDOR: {}, APROBACION: {}, ELIMINADO: {} };
+        const sdDatos = { IDEA: {}, PROVEEDOR: {}, APROBACION: {}, ELIMINADO: {}, ARCHIVO: {} };
         let sdCola = []; try { sdCola = JSON.parse(localStorage.getItem(SD_LS) || '[]'); if (!Array.isArray(sdCola)) sdCola = []; } catch (_) {}
         let sdEnviando = null, sdFallo = false;
         function sdGuardarCola_() { try { if (sdCola.length) localStorage.setItem(SD_LS, JSON.stringify(sdCola)); else localStorage.removeItem(SD_LS); return true; } catch (_) { return false; } }
