@@ -2752,6 +2752,7 @@
         }
 
         function logout() {
+            if (currentSession && currentSession.token) fetch(URL_BACKEND, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ accion: 'cerrarSesion', payload: { usuario: currentSession.user.usuario, token: currentSession.token } }) }).catch(() => {});
             currentSession = null;
             renderCuentasPendientes([]);
             try { localStorage.removeItem('mas_admin_session'); } catch (_) {}
