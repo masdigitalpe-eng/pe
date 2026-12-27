@@ -392,7 +392,14 @@
 
         /* --- Responder tocando --- */
         .toques { margin-bottom: 10px; } .toques.fila { display: flex; flex-wrap: wrap; gap: 8px; }
-        .toque-oculto { display: none !important; }
+        .toque-oculto, .nv-oculto { display: none !important; }
+        .nv-elige { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; width: 100%; padding: 6px 8px; font-size: 14px; color: #0F172A; } .nv-elige b { font-weight: 800; } .nv-elige select { flex: 1 1 260px; min-height: 48px; padding: 0 14px; border-radius: 14px; border: 2px solid #0F172A; background: #fff; font: inherit; font-weight: 700; }
+        .nv-tabla { --w: repeat(var(--n), minmax(0, 1fr)) 44px; } .nv-cab, .nv-fila { display: grid; grid-template-columns: var(--w); gap: 8px; align-items: start; } .nv-cab b { padding: 0 4px 6px; font-size: 12.5px; font-weight: 700; color: #475569; } .nv-fila { margin-bottom: 8px; } .nv-fila label span { display: none; }
+        .nv-fila textarea { display: block; width: 100%; min-height: 48px; padding: 12px 13px; border: 2px solid #D8DFEF; border-radius: 14px; background: #fff; font: inherit; font-size: 15px; line-height: 1.4; color: #0F172A; resize: none; overflow: hidden; field-sizing: content; } .nv-fila textarea:focus { outline: 3px solid var(--tx); outline-offset: 1px; border-color: transparent; }
+        .nv-quita { width: 44px; height: 48px; border-radius: 14px; font-size: 24px; line-height: 1; color: #64748B; } .nv-quita:hover { background: #FFE4E6; color: #BE123C; } .nv-mas { min-height: 46px; padding: 8px 18px; margin-top: 2px; border-radius: 999px; border: 2px solid #0F172A; background: #fff; font-size: 14px; font-weight: 700; color: #0F172A; } .nv-mas:hover { background: #0F172A; color: #fff; }
+        @media (max-width: 760px) { .nv-cab { display: none; } .nv-fila { position: relative; grid-template-columns: 1fr; gap: 10px; padding: 14px; margin-bottom: 12px; border-radius: 20px; background: rgba(255,255,255,.72); } .nv-fila label span { display: block; margin-bottom: 4px; font-size: 12.5px; font-weight: 700; color: #475569; } .nv-fila label:first-child { padding-right: 44px; } .nv-quita { position: absolute; top: 6px; right: 6px; } }
+        .nv-ops { display: flex; flex-wrap: wrap; gap: 8px; } .nv-nota .quick-chip { width: 46px; min-height: 46px; padding: 0; border-radius: 50%; text-align: center; justify-content: center; }
+        @media (min-width: 640px) { .nv-nota { display: flex; align-items: center; justify-content: space-between; gap: 20px; } .nv-nota .nv-ops { flex: none; flex-wrap: nowrap; } #brief-form .nv-nota label.block { margin-bottom: 0 !important; } }
         .bf-escribir { min-height: 44px; padding: 8px 0; font-size: 14px; font-weight: 700; color: var(--tx); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
         .toques.cartas { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
         @media (min-width: 640px) { .toques.cartas { grid-template-columns: repeat(3, minmax(0,1fr)); } }
@@ -410,6 +417,7 @@
         /* Esto o esto */
         .duelo { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 8px; align-items: center; }
         .duelo + .duelo { margin-top: 10px; }
+        .duelo.falta .medio button { border-color: #F9A8B8; background: #FFF1F3; } .duelo.falta .medio button::after { background: #E11D48; }
         .duelo button { color: #0F172A; border: 2px solid #CBD5E1; background: #fff; font-weight: 700; }
         .duelo .lado { min-height: 58px; padding: 8px 6px; border-radius: 22px 22px 9px 9px; font-size: 13.5px; line-height: 1.15; } @media (min-width: 640px) { .duelo .lado { font-size: 15px; } }
         .duelo .medio { display: flex; gap: 5px; } .duelo .medio button { width: 34px; height: 44px; border-radius: 17px; position: relative; }
@@ -473,8 +481,8 @@
     <script>
         // URL DEL BACKEND DE GOOGLE APPS SCRIPT (SINCRONIZADO CON index.html Y estudio.html)
         // IMPORTANTE: pega la dirección completa DENTRO de las comillas, sin borrar ninguna
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbwHowNeGwJvlFvOAKo795J_E5ewCCLXQhyBcjvDh2VfGR_l5z4OWH17ZZRKfWlHlUk55A/exec";
-        const URL_BACKEND_ANTERIOR = "https://script.google.com/macros/s/AKfycbw0-6mFHVVKzD_Z-yzaA46haLZE4R6q8XiIVn_NVDZIPfnzYCMZSlOSmxTxqKpzjzyltA/exec";
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbyKBmu-plEiBs7Ap-FsCjHY5fl-LLLBixGuXJV_dmGSvaao71uvgMp6Em_n35xHnOwYyQ/exec";
+        const URL_BACKEND_ANTERIOR = "https://script.google.com/macros/s/AKfycbyNeUO6yYyqHUoTrAn81QzTm_vqufvM5lim3MfjKyPZ3SDSq2sOCBIwIAfVkz9Ax5H49A/exec";
         const WSP_AGENCIA = "51929389268";
     </script>
 
@@ -759,6 +767,7 @@
                             <div class="pt-5 border-t border-slate-100">
                                 <h3 class="font-display font-extrabold text-sm text-ink mb-1">Termómetro de personalidad (1 al 5)</h3>
                                 <p class="text-xs text-slate-500 mb-4">Toca el lado que más se parece a tu marca. Si está entre los dos, toca un punto del medio.</p>
+                                <p id="escalas-cuenta" role="status" class="text-sm font-extrabold mb-3"></p>
                                 <div id="escalas-container" class="space-y-2.5"></div>
                             </div>
                         </div>
@@ -1025,7 +1034,6 @@
                                 <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Quién aprueba la parrilla y diseños?</label><input type="text" name="r_aprobador" class="studio-field"></div>
                                 <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Incluirán inversión en pauta Ads?</label><input type="text" name="r_pauta" class="studio-field"></div>
                             </div>
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Enlace a fotos, videos o logo actual (opcional)</label><input type="url" name="r_drive" class="studio-field" placeholder="https://drive.google.com/..."></div>
                             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
                                 <label class="flex items-start gap-3 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="fr-conformidad" checked class="w-4 h-4 mt-0.5 rounded text-blue-600"><span>Confirmo estas pautas para que <strong>MAS Digital</strong> planifique mi cronograma mensual.</span></label>
                             </div>
@@ -1170,17 +1178,15 @@
 
                     <!-- ==================== MODO 7: ACCESOS & KICKOFF (3 PASOS) ==================== -->
                     <section class="brief-step-kickoff hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-kstep="1">
-                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-orange-600">Paso 01 · Accesos & Kickoff</span><h2 class="font-display font-black text-2xl text-ink mt-1">Datos de contacto para arranque</h2></div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-orange-600">Paso 01 · Accesos</span><h2 class="font-display font-black text-2xl text-ink mt-1">¿Qué accesos ya tienes?</h2></div>
+                        <div id="fk-datos" class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Marca / Empresa *</label><input type="text" name="k_marca" id="fk-marca" class="studio-field"></div>
                             <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Responsable *</label><input type="text" name="k_responsable" id="fk-responsable" class="studio-field"></div>
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp *</label><input type="text" name="k_celular" id="fk-celular" class="studio-field"></div>
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Correo electrónico</label><input type="email" name="k_email" id="fk-email" class="studio-field"></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp</label><input type="text" name="k_celular" id="fk-celular" class="studio-field"></div>
                         </div>
-                    </section>
-                    <section class="brief-step-kickoff hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-kstep="2">
-                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-orange-600">Paso 02 · Accesos & Kickoff</span><h2 class="font-display font-black text-2xl text-ink mt-1">Marca los accesos que ya tienes listos</h2></div>
-                        <div class="space-y-2.5 mb-5">
+                        <input type="hidden" name="k_email" id="fk-email">
+                        <p class="text-sm font-semibold text-slate-600 mb-3">Marca los que ya tienes. Si te falta alguno, déjalo sin marcar y lo vemos juntos.</p>
+                        <div class="space-y-2.5">
                             <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white text-xs font-semibold cursor-pointer"><input type="checkbox" class="k-acc-chk w-4 h-4 rounded text-blue-600" value="Facebook / Meta Business Suite"> Página de Facebook / Meta Business Suite</label>
                             <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white text-xs font-semibold cursor-pointer"><input type="checkbox" class="k-acc-chk w-4 h-4 rounded text-blue-600" value="Instagram Profesional"> Cuenta de Instagram Profesional</label>
                             <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white text-xs font-semibold cursor-pointer"><input type="checkbox" class="k-acc-chk w-4 h-4 rounded text-blue-600" value="TikTok Empresa"> Cuenta de TikTok</label>
@@ -1188,18 +1194,13 @@
                             <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white text-xs font-semibold cursor-pointer"><input type="checkbox" class="k-acc-chk w-4 h-4 rounded text-blue-600" value="Google Maps / Business Profile"> Perfil de Google Maps</label>
                             <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white text-xs font-semibold cursor-pointer"><input type="checkbox" class="k-acc-chk w-4 h-4 rounded text-blue-600" value="Logo y fotos en Google Drive"> Logo en alta calidad y fotos en Drive</label>
                         </div>
-                        <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Enlace a tu carpeta de Google Drive</label><input type="url" name="k_drive" class="studio-field" placeholder="https://drive.google.com/..."></div>
                     </section>
-                    <section class="brief-step-kickoff hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-kstep="3">
-                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-600">Paso 03 · ¡Último paso!</span><h2 class="font-display font-black text-2xl text-ink mt-1">Aprobaciones y horarios de trabajo</h2></div>
+                    <section class="brief-step-kickoff hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-kstep="2">
+                        <div class="mb-7"><span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-600">Paso 02 · ¡Último paso!</span><h2 class="font-display font-black text-2xl text-ink mt-1">Tu carpeta y lo que falta</h2></div>
                         <div class="space-y-5">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">¿Quién aprueba el contenido?</label><input type="text" name="k_aprobador" class="studio-field"></div>
-                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Días y horarios ideales para grabar</label><input type="text" name="k_horarios" class="studio-field"></div>
-                            </div>
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Dirección exacta del local</label><input type="text" name="k_direccion" class="studio-field"></div>
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Notas o accesos pendientes</label><textarea name="k_notas" class="studio-field"></textarea></div>
-                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><label class="flex items-start gap-3 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="fk-conformidad" checked class="w-4 h-4 mt-0.5 rounded text-blue-600"><span>Confirmo estos datos de arranque para iniciar operaciones con <strong>MAS Digital</strong>.</span></label></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Enlace a tu carpeta de Google Drive</label><input type="url" name="k_drive" class="studio-field" placeholder="https://drive.google.com/..."></div>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Accesos que te faltan o alguna nota</label><textarea name="k_notas" class="studio-field"></textarea></div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><label class="flex items-start gap-3 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="fk-conformidad" checked class="w-4 h-4 mt-0.5 rounded text-blue-600"><span>Confirmo estos datos para empezar a trabajar con <strong>MAS Digital</strong>.</span></label></div>
                         </div>
                     </section>
 
@@ -1482,6 +1483,219 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
             'Otros (lapiceros, cuadernos, regalos corporativos)'
         ];
 
+        // ===== CUESTIONARIOS DE DIAGNÓSTICO Y ENCUESTAS =====
+        // Cada pregunta: [clave, tipo, pregunta, título corto, opciones o ejemplo, ayuda]
+        // Tipos: t texto corto · T texto largo · 1 elige una · M elige varias · N nota del 1 al 5 · R del 0 al 10
+        const NV = {
+            diagnostico: {"tipo":"DIAGNOSTICO","pre":"d_","txt":"Diagnóstico del negocio","tiempo":"12–15 min","titulo":"Conozcamos tu negocio por dentro","desc":"Con tus respuestas revisamos qué está funcionando, qué está frenando tus ventas y por dónde conviene empezar.","confirma":"Con esto <strong>MAS Digital</strong> prepara el diagnóstico de mi negocio.","pasos":[["Tu negocio",[["marca","t","Marca o negocio *","",""],["responsable","t","Tu nombre *","",""],["celular","t","WhatsApp *","",""],["rubro","t","¿A qué se dedica?","Rubro","Ej. restaurante, clínica, tienda de ropa"],["ciudadDireccion","t","Dirección y sedes","Dirección y sedes",""],["horarioAtencion","t","Horario de atención","Horario","Ej. lunes a sábado de 9 a 8"],["serviciosLista","T","Tus 3 productos o servicios más importantes, con precio","Productos principales","Uno por línea"],["historia","T","¿Cómo empezó tu negocio?","Historia",""]]],["Tus clientes",[["clienteIdeal","T","¿Quién te compra más?","Quién compra más","Piensa en un cliente real: edad, a qué se dedica, por qué viene"],["comoLlegan","M","¿Cómo llegan a ti?","Cómo llegan",["Recomendación","Pasan por el local","Facebook","Instagram","TikTok","Google","No lo sé"]],["preguntasFrecuentes","T","¿Qué te preguntan antes de comprar?","Preguntas antes de comprar","Una por línea"],["objeciones","T","Cuando alguien pregunta y no compra, ¿por qué crees que es?","Por qué no compran",""],["diferencial","T","¿Por qué te eligen a ti y no a otro?","Por qué lo eligen",""]]],["Ventas y atención",[["masVendido","T","¿Qué es lo que más vendes y qué te deja más ganancia?","Lo más vendido y lo más rentable",""],["temporadas","t","¿En qué meses vendes más y en cuáles menos?","Meses altos y bajos",""],["quienResponde","t","¿Quién responde los mensajes y en cuánto tiempo?","Quién responde y en cuánto tiempo","Ej. Ana, en unos 20 minutos"],["registro","M","¿Dónde anotas tus ventas, citas o pedidos?","Dónde registra",["Cuaderno","Excel","WhatsApp","Un sistema","No los anoto"]],["seEscapa","T","¿Qué tarea te quita más tiempo o se te escapa seguido?","Qué se le escapa","Ej. confirmar citas, cobrar saldos, controlar el stock"]]],["Redes y competencia",[["redesActuales","T","Enlaces de tus redes, tu web y tu perfil de Google","Redes y web","Uno por línea"],["publicidadPrevia","T","¿Qué publicidad ya probaste y qué pasó?","Publicidad anterior",""],["competencia","T","¿Con quién te comparan tus clientes?","Con quién lo comparan","Hasta 3 negocios, y qué hacen mejor o peor que tú"]]],["Tu meta",[["problema","T","¿Qué quieres resolver primero?","Qué quiere resolver primero",""],["meta90","T","¿Qué resultado te dejaría contento en 3 meses?","Meta a 3 meses","Ej. pasar de 20 a 30 citas al mes"],["presupuestoAds","1","¿Cuánto podrías invertir al mes en anuncios?","Presupuesto para anuncios",["Nada por ahora","Hasta S/ 150","De S/ 150 a 300","De S/ 300 a 500","Más de S/ 500"]],["disponible","M","¿Qué nos puedes entregar?","Qué puede entregar",["Logo o manual de marca","Fotos y videos","Lista de precios","Ventas de los últimos meses","Estadísticas de mis redes","Nada todavía"],"No escribas contraseñas aquí. Los accesos los vemos juntos."],["quienAprueba","t","¿Quién da el visto bueno?","Quién aprueba","Nombre y celular"],["comentariosExtra","T","¿Algo más que debamos saber?","Notas",""]]]]},
+            clientes: {"tipo":"ENCUESTA_CLIENTES","pre":"l_","txt":"Encuesta a sus clientes","pub":"Encuesta de opinión","tiempo":"2 min","encuesta":1,"titulo":"Tu opinión sobre {m}","desc":"Cuéntanos cómo te fue. No pedimos tu nombre y tus respuestas sirven para mejorar la atención.","pasos":[["Tu compra",[["marca","t","Negocio que visitaste *","",""],["comoConociste","1","¿Cómo conociste este negocio?","Cómo lo conoció",["Me lo recomendaron","Pasaba por ahí","Facebook","Instagram","TikTok","Google","Otro"]],["desdeCuando","1","¿Desde cuándo compras aquí?","Desde cuándo compra",["Es mi primera vez","Menos de 6 meses","De 6 meses a 1 año","Más de 1 año"]],["porQueElige","M","¿Por qué lo elegiste?","Por qué lo eligió",["Precio","Calidad","Atención","Cercanía","Rapidez","Recomendación"],"Marca las que quieras."],["nAtencion","N","La atención","Atención",""],["nEspera","N","El tiempo de espera","Tiempo de espera",""],["nInfo","N","La claridad de precios e información","Claridad de precios",""],["nProducto","N","Lo que recibiste frente a lo que esperabas","Lo recibido frente a lo esperado",""]]],["Tu opinión",[["recomienda","R","Del 0 al 10, ¿qué tanto lo recomendarías?","Recomendación (0 a 10)",""],["freno","T","¿Qué te hizo dudar antes de comprar?","Qué lo hizo dudar",""],["mejorar","T","¿Qué debería mejorar primero?","Qué mejorar primero",""],["edad","1","Tu edad","Edad",["Menos de 18","18 a 24","25 a 34","35 a 44","45 a más"]],["distrito","t","¿En qué distrito vives?","Distrito",""],["contacto","t","¿Quieres recibir novedades por WhatsApp? (opcional)","WhatsApp para novedades","Tu número","Solo si eres mayor de edad. Si lo dejas aquí, aceptas que este negocio te escriba."]]]]},
+            equipo: {"tipo":"ENCUESTA_EQUIPO","pre":"e_","txt":"Encuesta a su equipo","pub":"Encuesta para el equipo","tiempo":"4 min","encuesta":1,"titulo":"Ayúdanos a mejorar {m}","desc":"Tú conoces el día a día mejor que nadie. La encuesta es anónima: no escribas tu nombre ni el de tus compañeros.","pasos":[["Lo que ves cada día",[["marca","t","Negocio donde trabajas *","",""],["razonNoCompra","T","Cuando alguien pregunta y no compra, ¿qué razón te da?","Por qué no compran",""],["reclamo","T","¿Qué reclamo escuchas más?","Reclamo más común",""],["origen","1","¿De dónde llega la mayoría de clientes?","De dónde llegan",["De la calle","De redes","Por recomendación","De todo un poco","No lo sé"]],["momento","t","¿En qué momento se complica la atención?","Cuándo se complica","Ej. sábados al mediodía"],["ayudas","M","¿Qué te ayudaría a atender mejor?","Qué ayudaría",["Lista de precios clara","Respuestas listas para WhatsApp","Un sistema para citas o pedidos","Capacitación en ventas","Más personal en horas punta","Mejor internet o equipo"]],["aMano","T","¿Qué anotas a mano que podría estar en un sistema?","Qué se anota a mano",""]]],["Cómo se trabaja",[["nComunicacion","N","La comunicación entre compañeros y turnos","Comunicación",""],["nFunciones","N","La claridad de tus funciones","Claridad de funciones",""],["nLugar","N","Las condiciones del lugar de trabajo","Lugar de trabajo",""],["nReconocimiento","N","El reconocimiento a tu trabajo","Reconocimiento",""],["recomendarias","1","¿Le recomendarías este negocio a tu familia?","¿Lo recomendaría?",["Sí sin dudar","Sí con algún aviso","No"]],["cambiaria","T","Si pudieras cambiar una sola cosa, ¿cuál sería?","Qué cambiaría",""]]]]},
+            incognito: {"tipo":"CLIENTE_INCOGNITO","pre":"i_","txt":"Cliente incógnito","tiempo":"10 min","interno":1,"titulo":"Visita de cliente incógnito","desc":"Compra como un cliente normal y llena cada parte apenas termine. La visita debe estar autorizada por el dueño.","confirma":"Lo que escribí es lo que viví en la visita. Evalúo el servicio, no a una persona.","pasos":[["Antes de ir",[["marca","t","Negocio visitado *","",""],["responsable","t","Tu nombre (evaluador) *","",""],["fechaVisita","t","Fecha y hora de la visita","Fecha y hora",""],["compro","t","¿Qué compraste o pediste?","Qué compró",""],["nContacto","N","Fue fácil encontrar cómo contactarlos","Fácil de contactar",""],["nRapidez","N","Respondieron rápido","Rapidez al responder",""],["nPrecios","N","Explicaron precios y condiciones","Explicaron precios",""],["minRespuesta","t","Minutos que tardó la primera respuesta","Minutos en responder",""],["dijeron","T","¿Qué te dijeron, con sus palabras?","Qué le dijeron",""]]],["En el local",[["nFachada","N","La fachada y el letrero se ven bien","Fachada y letrero",""],["nSaludo","N","Te saludaron al entrar","Saludo",""],["nLimpieza","N","El lugar está limpio y ordenado","Limpieza y orden",""],["nEscucha","N","Escucharon lo que necesitabas","Escucharon",""],["nConoce","N","Conocen lo que venden","Conocen el producto",""],["nPromesa","N","Lo que recibiste coincide con lo que publican","Coincide con lo publicado",""],["minEspera","t","Minutos de espera","Minutos de espera",""],["pedidoEspecial","T","Haz un pedido especial: ¿cómo lo resolvieron?","Pedido especial",""]]],["Al irte",[["nPago","N","Pagar fue rápido y claro","Pago",""],["nDespedida","N","Te despidieron bien","Despedida",""],["escribieron","1","¿Te escribieron después?","¿Escribieron después?",["Sí","No"]],["recomienda","R","Del 0 al 10, ¿qué tanto lo recomendarías?","Recomendación (0 a 10)",""],["loMejor","T","Lo mejor de la visita","Lo mejor",""],["corregir","T","Lo que debe corregirse primero","Qué corregir primero",""]]]]},
+            revredes: {"tipo":"REVISION_REDES","pre":"n_","txt":"Revisión de redes y Google","tiempo":"30–60 min","interno":1,"titulo":"Revisión de redes y Google","desc":"Usa las estadísticas reales de cada cuenta y siempre el mismo periodo. Si no tienes un dato, escribe “sin dato”.","confirma":"Los números salen de las estadísticas de cada cuenta.","pasos":[["Los números",[["marca","t","Cliente *","",""],["responsable","t","Quién hace la revisión *","",""],["periodo","t","Periodo revisado","Periodo","Ej. del 1 de octubre al 31 de diciembre"],["numFacebook","T","Facebook","Facebook","Seguidores, publicaciones, vistas, visitas al perfil, clics a WhatsApp"],["numInstagram","T","Instagram","Instagram","Seguidores, publicaciones, vistas, visitas al perfil, clics a WhatsApp"],["numTiktok","T","TikTok","TikTok","Seguidores, publicaciones, vistas, visitas al perfil, clics a WhatsApp"],["numGoogle","T","Google","Google","Nota, número de reseñas, llamadas, cómo llegar"]]],["El perfil",[["nNombre","N","El nombre y la foto se reconocen","Nombre y foto",""],["nBio","N","La biografía dice qué vende y dónde está","Biografía",""],["nEnlace","N","Hay un botón o enlace que lleva a WhatsApp","Enlace a WhatsApp",""],["nDatos","N","Dirección y horario están completos","Dirección y horario",""],["nDestacadas","N","Las destacadas responden dudas","Destacadas",""],["nMisma","N","Todas las cuentas se ven de la misma marca","Misma marca en todas",""]]],["El contenido",[["nConstancia","N","Publica con constancia","Constancia",""],["nGancho","N","Los primeros segundos enganchan","Gancho",""],["nClaro","N","Se entiende qué ofrece","Se entiende la oferta",""],["nAccion","N","Cada publicación dice qué hacer después","Llamado a la acción",""],["nResponde","N","Responde comentarios y mensajes","Responde",""],["mejores","T","Las publicaciones con mejor resultado y por qué funcionaron","Mejores publicaciones","Fecha, vistas y motivo. Una por línea"]]],["Conclusión",[["sePierde","1","¿Dónde se pierde la gente?","Dónde se pierde la gente",["No lo ven","Lo ven y no entran al perfil","Entran y no escriben","Escriben y no compran"]],["cambiosSemana","T","Cambios para esta semana","Cambios de esta semana",""],["cambiosMes","T","Cambios para este mes","Cambios de este mes",""]]]]},
+            revwsp: {"tipo":"REVISION_WHATSAPP","pre":"h_","txt":"Revisión de WhatsApp","tiempo":"20–30 min","interno":1,"titulo":"Revisión de WhatsApp","desc":"Haz tres consultas de prueba: una simple, una con un cambio y un pedido grande. Avisa antes al dueño.","confirma":"El dueño autorizó las consultas de prueba.","pasos":[["La cuenta y las pruebas",[["marca","t","Cliente *","",""],["responsable","t","Quién hace la revisión *","",""],["listo","M","Marca lo que ya está listo","Ya está listo",["WhatsApp Business","Foto y nombre de la marca","Horario","Dirección","Catálogo con precios","Mensaje de bienvenida","Mensaje fuera de horario","Respuestas rápidas","Etiquetas"]],["prueba1","T","Prueba 1: consulta simple","Consulta simple","Qué pediste, minutos que tardaron y si propusieron cerrar"],["prueba2","T","Prueba 2: consulta con un cambio","Consulta con un cambio",""],["prueba3","T","Prueba 3: pedido grande","Pedido grande",""]]],["La atención",[["nRapidez","N","Rapidez al responder","Rapidez",""],["nClaridad","N","Respuestas claras y completas","Claridad",""],["nTono","N","El tono es siempre el mismo","Tono",""],["nPregunta","N","Preguntan antes de dar el precio","Pregunta antes del precio",""],["nPaso","N","Proponen el siguiente paso","Propone el siguiente paso",""],["nSeguimiento","N","Hacen seguimiento a quien no contestó","Seguimiento",""],["nResena","N","Agradecen y piden reseña","Agradece y pide reseña",""]]],["Conclusión",[["seEnfria","T","¿En qué momento se enfría la conversación?","Dónde se enfría",""],["mensajes","T","Mensajes que hay que escribir o corregir","Mensajes por corregir","Bienvenida, cierre, seguimiento, agradecimiento"]]]]},
+            competencia: {"tipo":"COMPETENCIA","pre":"p_","txt":"Comparación con la competencia","tiempo":"40–60 min","interno":1,"titulo":"Comparación con la competencia","desc":"Tres competidores bastan. Usa solo información pública o la que darían a cualquier cliente.","confirma":"La información es pública y está verificada.","pasos":[["Quiénes son",[["marca","t","Cliente *","",""],["responsable","t","Quién hace la comparación *","",""],["propio","T","Tu cliente","Cliente","Precio parecido, seguidores, reseñas, cómo se compra, qué promete"],["rival1","T","Competidor 1","Competidor 1","Nombre, precio parecido, seguidores, reseñas, anuncios activos, qué promete"],["rival2","T","Competidor 2","Competidor 2","Nombre, precio parecido, seguidores, reseñas, anuncios activos, qué promete"],["rival3","T","Competidor 3","Competidor 3","Nombre, precio parecido, seguidores, reseñas, anuncios activos, qué promete"]]],["Cómo está tu cliente frente a ellos",[["nPrecio","N","Precio","Precio",""],["nCalidad","N","Calidad que muestra","Calidad que muestra",""],["nImagen","N","Imagen de marca","Imagen de marca",""],["nContenido","N","Contenido","Contenido",""],["nResenas","N","Reseñas","Reseñas",""],["nFacil","N","Facilidad para comprar","Facilidad para comprar",""]]],["Conclusión",[["comentan","T","¿Qué comentan los clientes de la competencia, bueno y malo?","Qué comentan de ellos",""],["nadieDice","T","¿Qué no está diciendo nadie?","Qué no dice nadie",""],["espacio","T","El espacio que puede ocupar tu cliente, en una frase","Espacio que puede ocupar",""],["aprenderEvitar","T","Una cosa que aprender y una que evitar","Qué aprender y qué evitar",""]]]]},
+            autoriza: {"tipo":"AUTORIZACION","txt":"Permiso para revisar el negocio","tiempo":"2 min","titulo":"Danos tu permiso para empezar","desc":"Antes de revisar tu negocio te decimos qué haremos y tú eliges qué autorizas.","confirma":"Soy el dueño o tengo su permiso, y autorizo a <strong>MAS Digital</strong> a hacer lo que marqué.","pasos":[["Tu permiso",[["marca","t","Marca o negocio *","",""],["responsable","t","Tu nombre completo *","",""],["cargo","t","Tu cargo","Cargo","Ej. dueño, administrador"],["celular","t","WhatsApp","",""],["autorizo","M","¿Qué nos autorizas a hacer?","Autoriza",["Visita de cliente incógnito","Consultas de prueba por WhatsApp","Encuesta a mis clientes","Encuesta anónima a mi equipo","Ver las estadísticas de mis redes"]],["periodo","t","¿Entre qué fechas?","Fechas","Ej. del 5 al 16 de enero"],["avisados","t","¿Quién más sabe de la revisión?","Quién lo sabe","El equipo no debe saberlo si hay visita incógnita"],["limites","T","¿Hay algo que no debamos hacer o preguntar?","Límites","",""]]]],"pre":"z1_"},
+            pladiag: {"tipo":"PLAN_DIAGNOSTICO","txt":"Propuesta de diagnóstico","tiempo":"20 min","titulo":"Propuesta de diagnóstico","desc":"Lo que vas a revisar, las fechas y lo que el cliente debe entregarte. Se la presentas antes de empezar.","pasos":[["Qué queremos saber",[["marca","t","Cliente *","",""],["responsable","t","Quién lo prepara *","",""],["objetivo","T","¿Qué queremos resolver con este diagnóstico?","Objetivo","",""],["causas","G","Lo que vamos a comprobar","Qué vamos a comprobar",["Posible causa","Cómo lo sabremos"],"Una causa por fila. Son sospechas, todavía no conclusiones."],["revisiones","M","¿Qué revisiones incluye?","Revisiones incluidas",["Entrevista al dueño","Redes y Google","WhatsApp","Página web","Encuesta a clientes","Encuesta al equipo","Cliente incógnito","Competencia"]]]],["Fechas y acuerdos",[["agenda","G","Reuniones y entregas","Reuniones y entregas",["Fecha","Qué hacemos","Quién participa"],""],["necesitamos","G","Lo que necesitamos del cliente","Lo que necesitamos de ti",["Información o acceso","Para cuándo"],""],["entrega","T","¿Qué recibe el cliente al final?","Qué recibes","Ej. informe con hallazgos, prioridades y plan de 90 días",""],["inversion","t","Inversión","Inversión","Ej. S/ 350, pago único"],["vigencia","t","Propuesta válida hasta","Válida hasta",""]]]],"pre":"z2_","interno":1,"doc":1},
+            informe: {"tipo":"INFORME_DIAGNOSTICO","txt":"Informe de diagnóstico","tiempo":"2–4 horas","titulo":"Informe de diagnóstico","desc":"Junta todo lo que encontraste y dile al cliente qué hacer primero. Escribe solo lo que puedas probar.","pasos":[["Resumen",[["marca","t","Cliente *","",""],["responsable","t","Quién lo prepara *","",""],["resumenProblema","T","El problema principal, en una o dos frases","El problema principal","",""],["resumenCausa","T","¿Por qué está pasando?","Por qué pasa","",""],["primeraAccion","T","¿Qué debe hacer primero?","Qué hacer primero","",""],["fuentes","T","¿De dónde sale la información?","De dónde sale la información","Ej. entrevista al dueño, 32 encuestas, 3 pruebas de WhatsApp","Di cuántas personas respondieron."]]],["Lo que encontramos",[["hallazgos","G","Hallazgos","Hallazgos",["Qué encontramos","La prueba","Urgencia","Qué hacer"],"Urgencia: alta, media o baja."],["brecha","G","Lo que se cree y lo que vimos","Lo que se cree y lo que vimos",["Tema","Lo que dice el dueño","Lo que vimos"],""],["recorrido","G","El camino del cliente hasta comprar","El camino del cliente",["Momento","Qué pasa hoy","Cómo está"],"Ej. nos encuentra, pregunta, decide, paga, vuelve."]]],["Notas por área",[["nMarca","N","Imagen de marca","Imagen de marca",""],["nRedes","N","Redes sociales","Redes sociales",""],["nWhatsapp","N","WhatsApp","WhatsApp",""],["nAtencion","N","Atención en el local","Atención en el local",""],["nWeb","N","Página web y Google","Página web y Google",""],["nCompetencia","N","Posición frente a la competencia","Frente a la competencia",""],["nOrden","N","Orden interno: citas, stock, pagos","Orden interno",""]]],["Fortalezas y riesgos",[["fortalezas","T","Fortalezas","Fortalezas","Una por línea",""],["debilidades","T","Debilidades","Debilidades","Una por línea",""],["oportunidades","T","Oportunidades","Oportunidades","Una por línea",""],["amenazas","T","Amenazas","Amenazas","Una por línea",""]]],["Plan de 90 días",[["dias30","T","Primeros 30 días","Primeros 30 días","Una acción por línea",""],["dias60","T","Del día 31 al 60","Del día 31 al 60","Una acción por línea",""],["dias90","T","Del día 61 al 90","Del día 61 al 90","Una acción por línea",""],["indicadores","G","Cómo vamos a medirlo","Cómo lo mediremos",["Qué medimos","Hoy","Meta","Fecha"],""],["siguiente","T","¿Qué le propones ahora?","Siguiente paso","El servicio de MAS Digital que resuelve lo más urgente",""]]]],"pre":"z3_","interno":1,"doc":1},
+            planmkt: {"tipo":"PLAN_MARKETING","txt":"Plan de marketing","tiempo":"2–3 horas","titulo":"Plan de marketing","desc":"A quién le vendes, qué le dices, dónde y cuándo. Con metas que se puedan medir.","pasos":[["A quién le vendemos",[["marca","t","Cliente *","",""],["responsable","t","Quién lo prepara *","",""],["clienteIdeal","T","El cliente ideal","El cliente ideal","Descríbelo como a una persona real",""],["objeciones","T","¿Qué lo hace dudar?","Qué lo hace dudar","",""],["dondeEsta","T","¿Dónde busca y dónde pregunta?","Dónde busca","",""]]],["Qué le ofrecemos",[["promesa","T","La promesa, en una frase","La promesa","",""],["diferencial","T","Razones para creerla","Razones para creerla","Una por línea, solo lo comprobable",""],["tonoVoz","T","¿Cómo habla la marca?","Cómo habla la marca","",""],["oferta","G","Productos o servicios que vamos a mover","Lo que vamos a mover",["Producto o servicio","Qué incluye","Precio"],""]]],["Metas",[["metas","G","Metas","Metas",["Meta","Hoy","A dónde llegamos","Fecha"],"De dos a cuatro metas. Más de cuatro no se cumplen."]]],["Contenido y canales",[["temas","G","Temas de contenido","Temas de contenido",["Tema","Para qué sirve","Ejemplo"],""],["canales","G","Canales","Canales",["Canal","Para qué lo usamos","Cada cuánto"],""]]],["Calendario y presupuesto",[["calendario","G","Primer mes","Primer mes",["Semana","Qué hacemos","Responsable"],""],["presupuesto","G","Presupuesto","Presupuesto",["Concepto","Monto al mes (S/)"],"Separa el saldo de anuncios del pago por servicio."],["riesgos","T","¿Qué puede salir mal y qué haríamos?","Riesgos y qué haríamos","",""]]]],"pre":"z4_","interno":1,"doc":1},
+            lanzamiento: {"tipo":"ESTRATEGIA_LANZAMIENTO","txt":"Estrategia de lanzamiento","tiempo":"1–2 horas","titulo":"Estrategia de lanzamiento","desc":"Para abrir un local, estrenar un producto o activar una tienda en línea.","pasos":[["La idea",[["marca","t","Cliente *","",""],["responsable","t","Quién lo prepara *","",""],["ideaCentral","T","La idea central, en una frase","Idea central","",""],["porQueFunciona","T","¿Por qué le importa a su cliente?","Por qué funciona","",""],["recursos","T","¿Con qué contamos?","Con qué contamos","Fotos, local, personas, base de clientes",""],["metas","G","Metas del lanzamiento","Metas",["Meta","Número","Fecha"],""]]],["La oferta",[["oferta","T","¿Qué ofrecemos por el lanzamiento?","La oferta","",""],["precio","t","Precio normal y precio de lanzamiento","Precios",""],["vigencia","t","¿Hasta cuándo o hasta agotar cuántos?","Vigencia y stock",""],["condiciones","T","Condiciones","Condiciones","",""]]],["Etapas y contenido",[["etapas","G","Etapas","Etapas",["Etapa","Fechas","Qué hacemos"],"Ej. aviso, estreno, últimos días."],["piezas","G","Piezas","Piezas",["Fecha","Pieza","Idea y gancho","Dónde se publica"],""]]],["Reglas y pendientes",[["reglas","T","Reglas para todo el lanzamiento","Reglas","Ej. no prometer entregas el mismo día",""],["riesgos","G","Riesgos","Riesgos",["Qué puede pasar","Qué haríamos"],""],["porAprobar","T","Decisiones que debe aprobar el cliente","Por aprobar","Una por línea",""]]]],"pre":"z5_","interno":1,"doc":1},
+            plancampana: {"tipo":"PLAN_CAMPANA","txt":"Plan de campaña","tiempo":"1–2 horas","titulo":"Plan de campaña","desc":"Navidad, Día de la Madre, matrículas o cualquier fecha: una sola idea en todas las piezas.","pasos":[["La campaña",[["marca","t","Cliente *","",""],["responsable","t","Quién lo prepara *","",""],["nombreCampana","t","Nombre de la campaña","Campaña",""],["fechas","t","Fechas","Fechas","Inicio y fin"],["mensaje","T","El mensaje, en una frase","El mensaje","",""],["publicos","G","Públicos","A quién le hablamos",["Público","Qué le decimos","Con qué lo probamos"],""]]],["Oferta y meta",[["oferta","T","La oferta","La oferta","Qué incluye, precio, condiciones y fecha límite",""],["metaVentas","t","Meta de ventas o inscritos","Meta","Ej. 20 matrículas"],["conversion","t","De cada 10 que preguntan, ¿cuántos compran?","Compran de cada 10",""],["consultas","t","Consultas necesarias","Consultas necesarias","Meta × 10 ÷ los que compran"]]],["Piezas y fechas",[["piezas","G","Piezas","Piezas",["Pieza","Idea","Gancho","Fecha"],""],["etapas","G","Etapas","Etapas",["Etapa","Fechas","Objetivo"],""]]],["Anuncios y WhatsApp",[["anuncios","G","Anuncios","Anuncios",["Público y zona","Mensaje","Presupuesto (S/)"],""],["mensajes","T","Mensajes de WhatsApp en orden","Mensajes de WhatsApp","Saludo, recomendación, prueba, dudas, cierre",""],["pendientes","T","Pendientes por confirmar","Pendientes","Uno por línea",""]]]],"pre":"z6_","interno":1,"doc":1},
+            ventas: {"tipo":"ESTRATEGIA_VENTAS","txt":"Estrategia de ventas por WhatsApp","tiempo":"1–2 horas","titulo":"Estrategia de ventas","desc":"El camino desde el primer mensaje hasta la segunda compra, con los textos listos.","pasos":[["El camino",[["marca","t","Cliente *","",""],["responsable","t","Quién lo prepara *","",""],["metaVentas","t","Meta de ventas al mes","Meta al mes",""],["tiempoRespuesta","t","Tiempo máximo para responder","Tiempo para responder","Ej. 15 minutos en horario de atención"],["camino","G","El camino del cliente","El camino del cliente",["Momento","Qué hace el cliente","Qué hacemos nosotros","Quién"],""],["ofertas","G","Qué ofrecer y en qué orden","Qué ofrecer y en qué orden",["Oferta","Para quién","Precio"],"Una para empezar, una principal y una adicional."]]],["Los mensajes",[["mSaludo","T","Saludo y primera pregunta","Saludo y pregunta","Pregunta qué necesita antes de dar el precio",""],["mRecomienda","T","Recomendación con precio","Recomendación con precio","",""],["mPrueba","T","Prueba: foto, video o reseña real","Prueba","",""],["dudas","G","Dudas frecuentes","Dudas y respuestas",["Si dice…","Respondemos…"],""],["mCierre","T","Cierre: cómo pagar o reservar","Cierre","",""]]],["El seguimiento",[["m24","T","A las 24 horas","A las 24 horas","",""],["m48","T","A las 48 horas","A las 48 horas","Un último mensaje, sin insistir más",""],["mGracias","T","Después de la compra","Después de la compra","Gracias y pedido de reseña",""],["mVuelve","T","Para que vuelva","Para que vuelva","",""],["etiquetas","t","Etiquetas de WhatsApp Business","Etiquetas","Ej. nuevo, cotizado, separado, pagado"]]]],"pre":"z7_","interno":1,"doc":1},
+            planads: {"tipo":"PLAN_PUBLICIDAD","txt":"Plan de publicidad digital","tiempo":"1 hora","titulo":"Plan de publicidad digital","desc":"Los anuncios de Facebook, Instagram o TikTok antes de activarlos.","pasos":[["Objetivo y presupuesto",[["marca","t","Cliente *","",""],["responsable","t","Quién lo prepara *","",""],["objetivoAds","1","¿Qué debe lograr?","Objetivo",["Mensajes a WhatsApp","Visitas al local","Ventas en la web","Que conozcan la marca"]],["oferta","T","¿Qué se anuncia?","Qué se anuncia","Producto, precio y condiciones",""],["fechas","t","Fechas","Fechas",""],["saldo","t","Saldo para anuncios","Saldo para anuncios","Lo paga el cliente con su tarjeta"],["cuenta","t","Cuenta publicitaria","Cuenta publicitaria","A nombre del cliente"]]],["Públicos y anuncios",[["publicos","G","Públicos","Públicos",["Público","Edad y zona","Saldo por día (S/)"],""],["anuncios","G","Anuncios","Anuncios",["Anuncio","Formato","Texto","Botón"],""]]],["Revisión y medición",[["revisado","M","Revisa antes de activar","Revisado",["Precio y fechas correctos","Enlace a WhatsApp probado","Alguien listo para responder","Permiso de quienes aparecen","Textos sin errores","Aprobado por el cliente"]],["medicion","G","Resultados","Resultados",["Fecha","Gastado (S/)","Mensajes","Ventas"],""],["decision","T","¿Qué se mantiene, qué se cambia y qué se apaga?","Qué decidimos","",""]]]],"pre":"z8_","interno":1,"doc":1},
+            contenidos: {"tipo":"ESTRATEGIA_CONTENIDO","txt":"Estrategia de contenido","tiempo":"1–2 horas","titulo":"Estrategia de contenido","desc":"Qué publicar y por qué, con ideas listas para grabar o diseñar.","pasos":[["La base",[["marca","t","Cliente *","",""],["responsable","t","Quién lo prepara *","",""],["periodo","t","Mes o periodo","Periodo",""],["objetivoRedes","T","¿Qué queremos lograr?","Objetivo","",""],["clienteIdeal","T","¿A quién le hablamos?","A quién le hablamos","",""],["tonoVoz","T","¿Cómo hablamos?","Cómo hablamos","",""],["temas","G","Temas","Temas",["Tema","Para qué sirve"],"Tres a cinco: enseñar, mostrar el trabajo, dar confianza, vender."]]],["Las ideas",[["ideas","G","Ideas","Ideas",["Objetivo","Formato","Idea","Gancho"],""]]],["El calendario",[["calendario","G","Calendario","Calendario",["Fecha","Red","Formato","Idea"],""],["grabacion","T","¿Qué hay que grabar o conseguir?","Qué hay que grabar","",""],["restricciones","T","¿Qué no se debe decir ni mostrar?","Qué evitar","",""]]]],"pre":"z9_","interno":1,"doc":1},
+            guion: {"tipo":"GUION_VIDEO","txt":"Guion de video","tiempo":"20 min","titulo":"Guion de video","desc":"Un video, una idea y un solo pedido al final.","pasos":[["El video",[["marca","t","Cliente *","",""],["responsable","t","Quién lo prepara *","",""],["tituloVideo","t","Título del video","Título",""],["duracion","t","Duración","Duración","Ej. 30 segundos"],["objetivoVideo","1","¿Para qué es?","Objetivo",["Que nos conozcan","Que confíen","Que escriban","Que compren"]],["gancho","t","Gancho: los primeros 3 segundos","Gancho",""]]],["Escenas y cierre",[["escenas","G","Escenas","Escenas",["Qué se ve","Qué se dice","Texto en pantalla"],""],["cierre","t","Cierre: qué le pedimos","Cierre","Ej. escríbenos por WhatsApp"],["necesario","T","Personas, lugar y cosas que se necesitan","Qué se necesita","",""],["permisos","M","Antes de publicar","Antes de publicar",["Permiso de quienes aparecen","Permiso escrito si hay menores","Música permitida","Precios verificados","Subtítulos"]]]]],"pre":"z10_","interno":1,"doc":1},
+            creadores: {"tipo":"FICHA_CREADORES","txt":"Selección de creadores","tiempo":"1–2 horas","titulo":"Selección de creadores","desc":"Compara creadores por lo que conversa su público, no solo por sus seguidores.","pasos":[["Comparación",[["marca","t","Cliente *","",""],["responsable","t","Quién lo prepara *","",""],["buscamos","T","¿Qué perfil buscamos?","Qué perfil buscamos","",""],["lista","G","Creadores","Creadores",["Nombre y red","Seguidores","Comentarios por video","Marcas anteriores","¿Encaja?"],""],["elegido","T","¿A quién elegimos y por qué?","A quién elegimos","",""]]],["Acuerdo y pedido",[["piezas","T","Piezas y fechas","Piezas y fechas","",""],["pago","t","Pago o canje","Pago o canje",""],["uso","t","¿Dónde y por cuánto tiempo se usará el video?","Uso del video",""],["pedido","T","Qué debe contar, sin quitarle su voz","Qué debe contar","",""],["noDecir","T","Qué no se puede decir","Qué no se puede decir","",""],["aviso","1","¿Avisará que es publicidad?","Avisa que es publicidad",["Sí","No"]]]]],"pre":"z11_","interno":1,"doc":1},
+            tablero: {"tipo":"TABLERO","txt":"Tablero de resultados","tiempo":"30 min","titulo":"Tablero de resultados","desc":"Lo que se prometió, lo que se hizo y cómo vamos. Uno por mes.","pasos":[["Acciones",[["marca","t","Cliente *","",""],["responsable","t","Quién lo prepara *","",""],["periodo","t","Mes","Mes",""],["acciones","G","Acciones","Acciones",["Objetivo","Acción","Responsable","Fecha","Estado"],"Estado: pendiente, en marcha o listo."]]],["Resultados",[["indicadores","G","Números del mes","Números del mes",["Qué medimos","Mes anterior","Este mes","Meta"],""],["funciono","T","¿Qué funcionó?","Qué funcionó","",""],["noFunciono","T","¿Qué no funcionó?","Qué no funcionó","",""],["proximo","T","¿Qué haremos el próximo mes?","Próximo mes","Una acción por línea",""]]]],"pre":"z12_","interno":1,"doc":1},
+            revweb: {"tipo":"REVISION_WEB","txt":"Revisión de la página web","tiempo":"30 min","titulo":"Revisión de la página web","desc":"Ábrela desde un celular, como lo haría un cliente, e intenta comprar o reservar.","confirma":"Probé la página desde un celular.","pasos":[["La página",[["marca","t","Cliente *","",""],["responsable","t","Quién hace la revisión *","",""],["webActual","t","Dirección de la página","Página",""],["segundos","t","Segundos que tarda en abrir","Segundos en abrir",""],["nEntiende","N","Se entiende qué vende al abrirla","Se entiende qué vende",""],["nCelular","N","Se ve bien en el celular","Se ve bien en celular",""],["nPreciosWeb","N","Precios e información están completos","Precios completos",""],["nContactoWeb","N","Es fácil escribir o llamar","Fácil de contactar",""],["nConfianza","N","Da confianza: fotos, reseñas y dirección","Da confianza",""]]],["La compra",[["nCompra","N","Comprar o reservar es fácil","Fácil de comprar",""],["nPagos","N","Las formas de pago y envío están claras","Pagos y envíos claros",""],["seTraba","T","¿Dónde se traba la compra?","Dónde se traba","",""],["errores","T","Errores encontrados","Errores","Enlaces rotos, textos cortados, fotos que no cargan",""],["cambiosSemana","T","Lo que hay que corregir primero","Qué corregir primero","Uno por línea",""]]]],"pre":"z13_","interno":1},
+            taller: {"tipo":"PLAN_TALLER","txt":"Plan de asesoría o taller","tiempo":"30 min","titulo":"Plan de asesoría o taller","desc":"Para capacitar al equipo del cliente o darle una asesoría con tareas claras.","pasos":[["La sesión",[["marca","t","Cliente *","",""],["responsable","t","Quién lo prepara *","",""],["tema","t","Tema","Tema",""],["fechaLugar","t","Fecha, hora y lugar","Fecha y lugar",""],["participantes","T","¿Quiénes participan y qué saben hoy?","Participantes","",""],["objetivo","T","Al terminar, ¿qué podrán hacer?","Qué podrán hacer","",""],["agenda","G","Agenda","Agenda",["Minutos","Tema","Actividad"],""]]],["Después de la sesión",[["materiales","T","Materiales que se entregan","Materiales","",""],["tareas","G","Tareas","Tareas",["Tarea","Responsable","Fecha"],""],["revision","t","¿Cuándo revisamos los avances?","Revisión de avances",""]]]],"pre":"z14_","interno":1,"doc":1}
+        };
+        const NV_MODOS = Object.keys(NV);
+        const NV_TXT = Object.fromEntries(NV_MODOS.map(m => [NV[m].tipo, NV[m].txt]));
+        const nvPor_ = f => Object.fromEntries(NV_MODOS.map(m => [m, f(NV[m], m)]));
+        const NV_BIB = [["Empezar con un cliente",["onboarding","kickoff"]],["Diagnóstico",["pladiag","autoriza","diagnostico","clientes","equipo","revredes","revwsp","revweb","incognito","competencia","informe"]],["Plan de marketing",["planmkt","lanzamiento","tablero"]],["Estrategia de ventas",["revwsp","ventas"]],["Publicidad digital",["ads","planads"]],["Campañas por fecha",["campana","plancampana"]],["Marketing de contenidos",["redes","mes","contenidos","video","guion","foto","creadores"]],["Marca e identidad",["identidad"]],["Apps web y sistemas",["web"]],["Asesorías y talleres",["taller"]],["Cerrar y pedir reseña",["conformidad","satisfaccion"]]];
+        const nvOps_ = c => c[1] === 'N' ? ['1', '2', '3', '4', '5'] : c[1] === 'R' ? Array.from({ length: 11 }, (_, i) => String(i)) : c[4];
+        (function () {
+            const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const campo = (q, c) => {
+                const [clave, tipo, preg, , ej, ayuda] = c, nom = q.pre + clave, id = 'nv-' + nom, corto = tipo === 't';
+                const lab = `class="block text-xs font-bold text-slate-700 mb-1.5"`, ay = ayuda ? `<p class="text-xs text-slate-500 mb-2">${esc(ayuda)}</p>` : '';
+                if (corto) return `<div${clave === 'marca' ? ' data-nv-marca' : ''}><label for="${id}" ${lab}>${esc(preg)}</label>${ay}<input type="${clave === 'celular' || clave === 'contacto' ? 'tel' : 'text'}" name="${nom}" id="${id}" class="studio-field" placeholder="${esc(ej)}"></div>`;
+                if (tipo === 'G') return `<div class="md:col-span-2"><label id="${id}-l" ${lab}>${esc(preg)}</label>${ay}<div class="nv-tabla" role="group" aria-labelledby="${id}-l" style="--n:${ej.length}" data-g="${nom}" data-cols="${esc(JSON.stringify(ej))}"></div><input type="hidden" name="${nom}" id="${id}" class="studio-field"></div>`;
+                if (tipo === 'T') return `<div class="md:col-span-2"><label for="${id}" ${lab}>${esc(preg)}</label>${ay}<textarea name="${nom}" id="${id}" class="studio-field" placeholder="${esc(ej)}"></textarea></div>`;
+                return `<div class="md:col-span-2${tipo === 'N' ? ' nv-nota' : ''}"><label id="${id}-l" ${lab}>${esc(preg)}</label>${ay}<div class="nv-ops" role="group" aria-labelledby="${id}-l">${nvOps_(c).map(o => `<button type="button" class="quick-chip" data-nv="${nom}" data-v="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join('')}</div><input type="hidden" name="${nom}" id="${id}" class="studio-field"></div>`;
+            };
+            const html = NV_MODOS.map(m => NV[m].pasos.map(([tit, campos], i) => {
+                const q = NV[m], fin = i === q.pasos.length - 1, notas = campos.some(c => c[1] === 'N');
+                return `<section class="brief-step-nv hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-9 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]" data-modo="${m}" data-nstep="${i + 1}"><div class="mb-7"><span>Paso ${i + 1} · ${esc(q.pub || q.txt)}</span><h2>${esc(tit)}</h2></div><div class="grid grid-cols-1 md:grid-cols-2 gap-5">${campos.map((c, k) => (c[1] === 'N' && (!k || campos[k - 1][1] !== 'N') ? '<p class="md:col-span-2 text-sm font-semibold text-slate-600">Del 1 al 5, donde 1 es muy malo y 5 es excelente.</p>' : '') + campo(q, c)).join('')}${fin && q.confirma ? `<div class="md:col-span-2 bg-slate-50 border border-slate-200 rounded-2xl p-4"><label class="flex items-start gap-3 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="nv-${m}-conformidad" checked class="w-4 h-4 mt-0.5 rounded text-blue-600"><span>${q.confirma}</span></label></div>` : ''}</div></section>`;
+            }).join('')).join('');
+            document.querySelector('#brief-form > .mobile-nav-safe').insertAdjacentHTML('beforebegin', html);
+            document.getElementById('brief-form').addEventListener('click', ev => {
+                const b = ev.target.closest('[data-nv]'); if (!b) return;
+                const el = document.getElementById('brief-form').elements[b.dataset.nv], v = b.dataset.v;
+                const varias = NV[briefMode].pasos.some(p => p[1].some(c => NV[briefMode].pre + c[0] === b.dataset.nv && c[1] === 'M'));
+                let p = el.value.split(',').map(s => s.trim()).filter(Boolean); const estaba = p.includes(v);
+                p = varias ? p.filter(x => x !== v) : []; if (!estaba) p.push(v);
+                el.value = p.join(', '); el.dataset.tocado = '1';
+                nvPintar_(); bfLlenos_(); guardarBorradorLocal();
+            });
+            document.getElementById('modo-switcher').insertAdjacentHTML('beforeend', NV_MODOS.map(m => `<button type="button" id="tab-modo-${m}" onclick="cambiarModoBrief('${m}')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600">${esc(NV[m].txt)}</button>`).join(''));
+        })();
+        function nvPintar_() {
+            document.querySelectorAll('#brief-form [data-nv]').forEach(b => {
+                const si = document.getElementById('brief-form').elements[b.dataset.nv].value.split(',').map(s => s.trim()).includes(b.dataset.v);
+                b.classList.toggle('selected', si); b.setAttribute('aria-pressed', si);
+            });
+            nvTablas_();
+            document.getElementById('btn-submit').textContent = (NV[briefMode] || {}).doc ? 'Guardar documento' : 'Enviar respuestas';
+            const el = document.getElementById('nv-elige'); if (el) el.value = briefMode;
+        }
+        function nvDatos_(campos) {
+            const q = NV[briefMode], d = { tipoBrief: q.tipo, idCliente: clientIdParam };
+            q.pasos.forEach(p => p[1].forEach(c => { d[c[0]] = campos[q.pre + c[0]] || ''; }));
+            if (d.responsable) d.nombreConfirmacion = d.responsable;
+            d.fechaConfirmacion = new Date().toLocaleDateString('sv-SE');
+            return d;
+        }
+        // ===== DOCUMENTOS CON MARCA: arma la hoja a partir de lo escrito =====
+        // pasos: [título, [[clave, tipo, título corto, columnas de la tabla o 'L' si es lista]]]
+        const nvFilas_ = v => String(v || '').split('\n').filter(f => f.replace(/[|\s]/g, '')).map(f => f.split('|').map(c => c.trim()));
+        // ---------- Portada, isotipo y franja de todos los documentos ----------
+        // Isotipo m+ con las medidas del manual de marca, en blanco translúcido (el cruce de los arcos se nota como en el original)
+        const MAS_ISO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="820" height="419" viewBox="0 0 656 335" fill="none" stroke="#fff" stroke-linecap="round"><path d="M42.75 291V172a91 91 0 0 1 182 0V291" stroke-width="85.5" stroke-opacity=".36"/><path d="M224.75 291V172a91 91 0 0 1 182 0V291" stroke-width="85.5" stroke-opacity=".36"/><path d="M569.5 32V139M517 86H623" stroke-width="64" stroke-opacity=".58"/></svg>');
+        const MAS_DEG = { vibrante: '#2563EB 0%,#8B5CF6 38%,#EC4899 72%,#F97316 100%', cyber: '#0E7490 0%,#2563EB 40%,#4F46E5 70%,#A855F7 100%', sunset: '#E11D48 0%,#F43F5E 38%,#F97316 100%' };
+        // Recibe textos ya preparados como HTML; "tema" es un nombre de MAS_DEG o los colores del degradado
+        const masPortada_ = (titulo, marca, linea, tema) => { const F = "font-family:'Montserrat',sans-serif;color:#FFFFFF;"; return `<div class="mas-portada pdf-avoid-break" style="display:flex;align-items:center;border-radius:26px;background:linear-gradient(100deg,${MAS_DEG[tema] || tema});padding:32px 36px;">
+                <div style="flex:1;min-width:0;padding-right:26px;"><h1 style="${F}font-weight:900;font-size:32px;line-height:1.1;letter-spacing:-.9px;margin:0;">${titulo}</h1>
+                <div style="${F}font-weight:700;font-size:17px;line-height:1.3;margin-top:10px;">${marca}</div>
+                <div style="${F}font-weight:600;font-size:12px;line-height:1.5;margin-top:4px;">${linea}</div></div>
+                <img class="mas-iso" src="${MAS_ISO}" width="204" height="104" alt="" style="flex:none;display:block;width:204px;height:104px;">
+            </div>`; };
+        // Franja superior del PDF: un solo degradado continuo, sin cortes entre colores
+        function masFranja_(colores) {
+            const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 2480; c.height = 8;
+            const g = x.createLinearGradient(0, 0, c.width, 0); colores.forEach((k, i) => g.addColorStop(i / (colores.length - 1), k));
+            x.fillStyle = g; x.fillRect(0, 0, c.width, c.height); return c.toDataURL('image/png');
+        }
+        function masDocHtml_(q, d) {
+            const e = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const F = "font-family:'Montserrat',sans-serif;", INK = '#0F172A', hay = k => String(d[k] || '').trim();
+            const sub = t => `<div style="${F}font-weight:800;font-size:13.5px;line-height:1.3;color:${INK};margin-bottom:7px;">${e(t)}</div>`;
+            const parrafo = t => `<div style="${F}font-weight:500;font-size:12.5px;line-height:1.62;color:#334155;white-space:pre-line;">${e(t)}</div>`;
+            const lista = t => String(t).split('\n').map(x => x.replace(/^\s*([-•+*]|\d+[.)])\s+/, '').trim()).filter(Boolean).map(x => `<div style="display:flex;margin-bottom:6px;"><div style="${F}flex:0 0 18px;font-weight:900;font-size:14px;line-height:1.35;color:#E11D48;">+</div><div style="${F}flex:1;font-weight:500;font-size:12.5px;line-height:1.55;color:#334155;">${e(x)}</div></div>`).join('');
+            const angosta = /^(fecha|fechas|urgencia|estado|precio|hoy|meta|formato|red|botón|semana|minutos|seguidores|para cuándo|cada cuánto|cómo está|responsable|quién|edad y zona|número|mensajes|ventas|este mes|mes anterior|a dónde llegamos|¿encaja\?)$|S\//i;
+            const tono = v => /^(alta|crítico|critico|pendiente|no)$/i.test(v) ? '#E11D48' : /^(media|en marcha|mejorable)$/i.test(v) ? '#C2410C' : /^(baja|listo|bueno|sí|si)$/i.test(v) ? '#047857' : '';
+            const tabla = (cols, v) => {
+                const w = cols.map(c => angosta.test(c) ? .72 : 1.5), celda = (t, i, est) => `<div style="${F}flex:${w[i]} 1 0;min-width:0;padding:9px 11px;overflow-wrap:break-word;${est}">${e(t)}</div>`;
+                return `<div class="pdf-avoid-break" style="display:flex;background:${INK};border-radius:12px 12px 0 0;">${cols.map((c, i) => celda(c, i, 'font-weight:700;font-size:11px;line-height:1.35;color:#FFFFFF;')).join('')}</div>`
+                    + nvFilas_(v).map((f, n) => `<div class="pdf-avoid-break" style="display:flex;background:${n % 2 ? '#FFFFFF' : '#FFF5F5'};">${cols.map((c, i) => { const x = f[i] || '', col = tono(x); return celda(x, i, `font-weight:${col ? 800 : i ? 500 : 700};font-size:11.5px;line-height:1.5;color:${col || (i ? '#334155' : INK)};`); }).join('')}</div>`).join('');
+            };
+            const nota = (t, n) => `<div class="pdf-avoid-break" style="display:flex;align-items:center;padding:6px 0;"><div style="${F}flex:0 0 240px;font-weight:600;font-size:12.5px;color:${INK};">${e(t)}</div><div style="flex:1;height:12px;border-radius:99px;background:#FFE4E6;overflow:hidden;"><div style="width:${Math.max(0, Math.min(5, +n || 0)) * 20}%;height:12px;border-radius:99px;background:linear-gradient(90deg,#E11D48,#F97316);"></div></div><div style="${F}flex:0 0 62px;text-align:right;font-weight:800;font-size:12.5px;color:${INK};">${e(n)} de 5</div></div>`;
+            let num = 0;
+            const cuerpo = q.pasos.map(([tit, campos]) => {
+                const c = campos.filter(x => hay(x[0])); if (!c.length) return '';
+                const cuatro = c.length === 4 && c.every(x => x[3] === 'L'), partes = [];
+                for (let i = 0; i < c.length; i++) {
+                    const [k, t, corto, op] = c[i];
+                    if (t === 't') { const g = []; while (i < c.length && c[i][1] === 't') g.push(c[i++]); i--; partes.push(`<div class="pdf-avoid-break" style="display:flex;flex-wrap:wrap;margin:0 -8px;">${g.map(x => `<div style="flex:0 0 50%;box-sizing:border-box;padding:0 8px 12px;"><div style="${F}font-weight:600;font-size:11px;color:#64748B;margin-bottom:2px;">${e(x[2])}</div><div style="${F}font-weight:700;font-size:13px;line-height:1.4;color:${INK};">${e(d[x[0]])}</div></div>`).join('')}</div>`); }
+                    else if (t === 'N') { const g = []; while (i < c.length && c[i][1] === 'N') g.push(c[i++]); i--; partes.push(g.map(x => nota(x[2], d[x[0]])).join('')); }
+                    else if (t === 'G') { const h = tabla(op, d[k]), corte = h.indexOf('</div></div>', h.indexOf('</div></div>') + 1) + 12; partes.push([`<div class="pdf-avoid-break">${sub(corto)}${h.slice(0, corte)}</div>`, h.slice(corte)]); }
+                    else partes.push(`<div class="pdf-avoid-break">${sub(corto)}${t === 'M' ? lista(String(d[k]).split(',').join('\n')) : op === 'L' ? lista(d[k]) : parrafo(d[k])}</div>`);
+                }
+                num++;
+                const titulo = `<div style="display:flex;align-items:baseline;margin-bottom:14px;"><div style="${F}font-weight:900;font-size:22px;line-height:1.15;color:#E11D48;margin-right:12px;">${String(num).padStart(2, '0')}</div><div style="${F}font-weight:900;font-size:22px;line-height:1.15;letter-spacing:-.4px;color:${INK};">${e(tit)}</div></div>`;
+                if (cuatro) return `<div class="pdf-avoid-break" style="padding-top:30px;">${titulo}<div style="display:flex;flex-wrap:wrap;margin:0 -8px;">${partes.map(p => `<div style="flex:0 0 50%;box-sizing:border-box;padding:0 8px 14px;"><div style="background:#FFF5F5;border-radius:16px;padding:16px;">${p}</div></div>`).join('')}</div></div>`;
+                // El título nunca queda solo al final de una hoja
+                const [p0, r0] = [].concat(partes[0]);
+                return `<div style="padding-top:30px;"><div class="pdf-avoid-break">${titulo}${p0.replace(/^<div class="pdf-avoid-break">/, '<div>')}</div>${r0 || ''}${partes.slice(1).map(p => `<div style="padding-top:20px;">${[].concat(p).join('')}</div>`).join('')}</div>`;
+            }).join('');
+            const f = String(d.fechaConfirmacion || '').split('-'), mes = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][+f[1] - 1];
+            return masPortada_(e(q.titulo || q.txt), e(d.marca), `${mes ? `${+f[2]} de ${mes} de ${f[0]}` : ''}${d.responsable ? `${mes ? ' · ' : ''}Preparado por ${e(d.responsable)}` : ''}`, 'sunset') + cuerpo;
+        }
+        const nvDoc_ = q => ({ txt: q.txt, titulo: q.titulo, pasos: q.pasos.map(p => [p[0], p[1].filter(c => c[3]).map(c => [c[0], c[1], c[3], c[1] === 'G' ? c[4] : c[1] === 'T' && /por línea/.test(c[4]) ? 'L' : ''])]) });
+        // Hojas A4 con pie de marca
+        // Cada hoja lleva la franja difuminada, el membrete y el pie de MAS Digital
+        async function nvDocA4_(hoja, tipo) {
+            const c4 = tipo === 'IDENTIDAD_VISUAL' ? ['#2563EB', '#8B5CF6', '#EC4899', '#F97316'] : tipo === 'WEB_SISTEMA' || tipo === 'REVISION_WEB' ? ['#06B6D4', '#2563EB', '#4F46E5', '#A855F7'] : ['#E11D48', '#F43F5E', '#F97316', '#FBBF24'], tinta = tipo === 'IDENTIDAD_VISUAL' ? '#7C3AED' : c4[0] === '#06B6D4' ? '#2563EB' : '#E11D48';
+            const txt = id => document.getElementById(id).textContent.replace(/[&<>]/g, ''), F = "font-family:'Montserrat',sans-serif;";
+            const caja = document.createElement('div'); caja.style.cssText = 'position:fixed;left:-10000px;top:0;';
+            caja.innerHTML = `<div style="width:794px;height:80px;box-sizing:border-box;padding:14px 36px 0;background:#FFFFFF;${F}">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;height:52px;">
+                    <div style="line-height:1;"><img src="${logoCorpBase64}" alt="" style="height:28px;width:204px;display:block;"><div style="font-weight:700;font-size:8.5px;color:#64748B;letter-spacing:.12em;text-transform:uppercase;margin-top:8px;">Agencia Digital · Huancayo, Perú</div></div>
+                    <div style="text-align:right;line-height:1;"><div style="display:inline-block;padding:5px 11px;border-radius:999px;background:${tinta === '#E11D48' ? '#FFF5F5' : '#F4F6FE'};color:${tinta};font-weight:900;font-size:9px;letter-spacing:.12em;text-transform:uppercase;">${txt('pdf-brief-badge')}</div><div style="font-weight:700;font-size:9.5px;color:#64748B;margin-top:6px;">${txt('pdf-brief-fecha')}</div></div>
+                </div>
+                <div style="height:3px;margin-top:9px;border-radius:99px;background:linear-gradient(90deg,#E2E8F0 0%,#E2E8F0 52%,${c4[0]} 74%,${c4[1]} 83%,${c4[2]} 92%,${c4[3]} 100%);"></div></div>`;
+            document.body.appendChild(caja);
+            const ocultos = [hoja.firstElementChild, hoja.children[1].firstElementChild, hoja.lastElementChild];
+            ocultos.forEach(x => x.classList.add('nv-oculto'));
+            hoja.children[1].style.paddingTop = '10px'; hoja.children[1].style.paddingBottom = '0';
+            try {
+                const cv = await html2pdf().set({ html2canvas: { scale: 3, useCORS: true, scrollY: 0, backgroundColor: '#FFFFFF' } }).from(caja.firstElementChild).toCanvas().get('canvas');
+                const membrete = cv.toDataURL('image/png'), alto = 210 * cv.height / cv.width, franja = masFranja_(c4);
+                const t = html2pdf().set({
+                    margin: [26, 0, 17, 0], image: { type: 'jpeg', quality: 0.97 },
+                    html2canvas: { scale: Math.min(2, 26000 / Math.max(1, hoja.scrollHeight)), useCORS: true, scrollY: 0, backgroundColor: '#FFFFFF' },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true }, pagebreak: { mode: ['css', 'legacy'], avoid: ['.pdf-avoid-break'] }
+                }).from(hoja).toPdf().get('pdf').then(pdf => {
+                    const n = pdf.internal.getNumberOfPages(), w = pdf.internal.pageSize.getWidth(), h = pdf.internal.pageSize.getHeight();
+                    for (let i = 1; i <= n; i++) {
+                        pdf.setPage(i); pdf.addImage(franja, 'PNG', 0, 0, w, 2.6, 'franja', 'FAST'); pdf.addImage(membrete, 'PNG', 0, 2.6, w, alto, 'membrete', 'FAST');
+                        pdf.setFillColor(15, 23, 42); pdf.rect(0, h - 11.5, w, 11.5, 'F');
+                        pdf.setFont('helvetica', 'bold'); pdf.setFontSize(9); pdf.setTextColor(255, 255, 255); pdf.text('MAS Digital', 14, h - 4.4); pdf.text(`${i} / ${n}`, w - 14, h - 4.4, { align: 'right' });
+                        pdf.setFont('helvetica', 'normal'); pdf.setTextColor(203, 213, 225); pdf.text('bit.ly/masdigitalpe   |   +51 929 389 268', w / 2, h - 4.4, { align: 'center' });
+                    }
+                });
+                return await t.outputPdf('blob');
+            } finally { caja.remove(); hoja.children[1].style.cssText = ''; ocultos.forEach(x => x.classList.remove('nv-oculto')); }
+        }
+        // ----- Tablas: cada fila se guarda como una línea "a | b | c"
+        const nvFilaHtml_ = (cols, f) => `<div class="nv-fila">${cols.map((c, i) => `<label><span>${c.replace(/</g, '&lt;')}</span><textarea rows="1" data-celda aria-label="${c.replace(/"/g, '&quot;')}">${String(f[i] || '').replace(/&/g, '&amp;').replace(/</g, '&lt;')}</textarea></label>`).join('')}<button type="button" class="nv-quita" aria-label="Quitar esta fila" title="Quitar esta fila">×</button></div>`;
+        const nvAlto_ = t => { if (window.CSS && CSS.supports('field-sizing', 'content')) return; t.style.height = 'auto'; if (t.scrollHeight) t.style.height = t.scrollHeight + 4 + 'px'; };
+        function nvTablas_() {
+            const form = document.getElementById('brief-form');
+            form.querySelectorAll('.nv-tabla').forEach(t => {
+                const v = form.elements[t.dataset.g].value, cols = JSON.parse(t.dataset.cols);
+                if (t.dataset.v !== v || !t.firstChild) {
+                    const f = nvFilas_(v); while (f.length < 2) f.push([]);
+                    t.innerHTML = `<div class="nv-cab" aria-hidden="true">${cols.map(c => `<b>${c.replace(/</g, '&lt;')}</b>`).join('')}<i></i></div>${f.map(x => nvFilaHtml_(cols, x)).join('')}<button type="button" class="nv-mas">+ Agregar fila</button>`;
+                    t.dataset.v = v;
+                }
+                if (t.offsetParent) t.querySelectorAll('textarea').forEach(nvAlto_);
+            });
+        }
+        if (document.fonts) document.fonts.ready.then(() => nvTablas_());
+        window.addEventListener('resize', () => nvTablas_());
+        function nvJunta_(t) {
+            const el = document.getElementById('brief-form').elements[t.dataset.g];
+            el.value = [...t.querySelectorAll('.nv-fila')].map(f => [...f.querySelectorAll('textarea')].map(x => x.value.replace(/\s*\n+\s*/g, ' ').replace(/\|/g, '/').trim())).filter(f => f.some(Boolean)).map(f => f.join(' | ')).join('\n');
+            el.dataset.tocado = '1'; t.dataset.v = el.value;
+        }
+        (function () {
+            const form = document.getElementById('brief-form');
+            form.addEventListener('input', ev => { if (!ev.target.matches('[data-celda]')) return; nvAlto_(ev.target); nvJunta_(ev.target.closest('.nv-tabla')); });
+            form.addEventListener('click', ev => {
+                const t = ev.target.closest('.nv-tabla'); if (!t) return;
+                if (ev.target.closest('.nv-mas')) { ev.target.closest('.nv-mas').insertAdjacentHTML('beforebegin', nvFilaHtml_(JSON.parse(t.dataset.cols), [])); const f = t.querySelectorAll('.nv-fila'); f[f.length - 1].querySelector('textarea').focus(); }
+                else if (ev.target.closest('.nv-quita')) { ev.target.closest('.nv-fila').remove(); if (!t.querySelector('.nv-fila')) t.querySelector('.nv-mas').insertAdjacentHTML('beforebegin', nvFilaHtml_(JSON.parse(t.dataset.cols), [])); nvJunta_(t); guardarBorradorLocal(); }
+            });
+            // Vista del equipo (?admin=1): todo ordenado por servicio en una sola lista
+            const caja = document.getElementById('modo-switcher'), nombre = m => NV[m] ? NV[m].txt : (document.getElementById('tab-modo-' + m) || {}).textContent || m;
+            const lista = document.createElement('label'); lista.className = 'nv-elige';
+            lista.innerHTML = `<b>Cuestionario o documento</b><select id="nv-elige" onchange="cambiarModoBrief(this.value)">${NV_BIB.map(([s, ms]) => `<optgroup label="${s}">${ms.map(m => `<option value="${m}">${nombre(m)}</option>`).join('')}</optgroup>`).join('')}</select>`;
+            caja.replaceChildren(lista);
+        })();
+        // Las encuestas son anónimas: quien responde no ve el PDF, el código ni los botones para el cliente
+        function nvCierre_() {
+            const q = NV[briefMode] || {}, enc = !!q.encuesta;
+            ['bf-pdf', 'success-code-badge', 'btn-success-wsp'].forEach(id => document.getElementById(id).classList.toggle('nv-oculto', enc));
+            const h = document.querySelector('#brief-success-screen h2'), p = document.querySelector('.bf-ok-tx > p');
+            if (enc) { h.textContent = '¡Gracias por tu opinión!'; p.textContent = 'Tus respuestas ya se enviaron. Puedes cerrar esta página.'; }
+            if (q.doc) {
+                h.textContent = 'Documento guardado'; p.textContent = 'Ya está en Content Studio. Descárgalo en PDF para enviárselo a tu cliente.';
+                document.querySelector('#bf-pdf h3').textContent = 'Tu documento en PDF'; document.getElementById('btn-success-wsp').classList.add('nv-oculto');
+            }
+            return enc;
+        }
+
         const STEP_LABELS = {
             identidad: ['Datos generales', 'Historia y propósito', 'Servicios y valor', 'Público objetivo', 'Competencia', 'Personalidad', 'Nombre y logo', 'Dirección visual', 'Usos de marca', 'Objetivos y plazos', 'Confirmación'],
             video: ['Marca y canales', 'Objetivos de video', 'Qué comunicar', 'Público y tono', 'Voceros y formatos', 'Logística de rodaje'],
@@ -1489,12 +1703,13 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
             foto: ['Tipo de sesión', 'Shotlist y estilo', 'Locación y fecha'],
             ads: ['Oferta gancho', 'Segmentación', 'Presupuesto Ads', 'Cuenta y cierre'],
             web: ['Proyecto digital', 'Secciones', 'Estilo y referencias', 'Dominio y plazos'],
-            kickoff: ['Contacto', 'Accesos digitales', 'Horarios y cierre'],
+            kickoff: ['Tus accesos', 'Carpeta y notas'],
             onboarding: ['Tu marca', 'Servicios y público', 'Estilo y meta 90d'],
             satisfaccion: ['Calificación', 'Experiencia', 'Testimonio'],
             conformidad: ['Datos del proyecto', 'Entregables', 'Conformidad'],
             mes: ['Qué movemos', 'Fechas y novedades', 'Material y grabación'],
-            campana: ['Tu campaña', 'La oferta', 'Público y material']
+            campana: ['Tu campaña', 'La oferta', 'Público y material'],
+            ...nvPor_(q => q.pasos.map(p => p[0]))
         };
         // Branding: el plan Logo Esencial usa la versión corta; Identidad Corporativa y Marca 360, la completa
         let identNivel = 'completo';
@@ -1567,8 +1782,10 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
             box.innerHTML = ESCALAS_CONFIG.map(sc => {
                 const val = escalasState[sc.id] || 0;
                 const b = (n, cls, txt) => `<button type="button" class="${cls}" data-esc="${sc.id}-${n}" aria-pressed="${val === n}" aria-label="${txt}" onclick="setEscala('${sc.id}', ${n})">${cls ? txt : ''}</button>`;
-                return `<div class="duelo" role="group" aria-label="${sc.a} o ${sc.b}">${b(1, 'lado', sc.a)}<div class="medio">${b(2, '', 'Más ' + sc.a)}${b(3, '', 'Al medio')}${b(4, '', 'Más ' + sc.b)}</div>${b(5, 'lado', sc.b)}</div>`;
+                return `<div class="duelo${val ? '' : ' falta'}" role="group" aria-label="${sc.a} o ${sc.b}">${b(1, 'lado', sc.a)}<div class="medio">${b(2, '', 'Más ' + sc.a)}${b(3, '', 'Al medio')}${b(4, '', 'Más ' + sc.b)}</div>${b(5, 'lado', sc.b)}</div>`;
             }).join('');
+            const n = ESCALAS_CONFIG.filter(sc => escalasState[sc.id]).length, t = ESCALAS_CONFIG.length, c = document.getElementById('escalas-cuenta');
+            if (c) { c.textContent = n === t ? `${t} de ${t} marcadas. ¡Listo!` : `${n} de ${t} marcadas`; c.style.color = n === t ? '#047857' : '#BE123C'; }
         }
 
         function setEscala(id, val) {
@@ -1596,7 +1813,7 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
         }
 
         function cambiarModoBrief(modo) {
-            const validModes = ['identidad', 'video', 'redes', 'foto', 'ads', 'web', 'kickoff', 'onboarding', 'satisfaccion', 'conformidad', 'mes', 'campana'];
+            const validModes = ['identidad', 'video', 'redes', 'foto', 'ads', 'web', 'kickoff', 'onboarding', 'satisfaccion', 'conformidad', 'mes', 'campana', ...NV_MODOS];
             briefMode = validModes.includes(modo) ? modo : 'identidad';
             currentStep = 1;
 
@@ -1615,12 +1832,13 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
                 foto: { tag: 'CUESTIONARIO AL CLIENTE · PRODUCCIÓN', sub: 'Cuestionario de Sesión Fotográfica', tiempo: '5–8 min', desc: 'Preparamos tu lista de tomas (shotlist), estilo visual, locación y fecha para aprovechar al máximo la sesión.' },
                 ads: { tag: 'CUESTIONARIO AL CLIENTE · ADS', sub: 'Cuestionario de Pauta Publicitaria', tiempo: '5–8 min', desc: 'Estructuramos tu oferta gancho, zona geográfica, público objetivo y presupuesto para campañas enfocadas en resultados.' },
                 web: { tag: 'CUESTIONARIO AL CLIENTE · WEB', sub: 'Cuestionario de Página Web / Sistema', tiempo: '8–12 min', desc: 'Definimos secciones, funcionalidades, referencias visuales y dominio para tu plataforma digital.' },
-                kickoff: { tag: 'CUESTIONARIO AL CLIENTE · ARRANQUE', sub: 'Cuestionario de Accesos & Kickoff', tiempo: '3–5 min', desc: 'Confirmamos tus accesos digitales, responsables de aprobación y horarios ideales para iniciar sin demoras.' },
+                kickoff: { tag: 'CUESTIONARIO AL CLIENTE · ARRANQUE', sub: 'Accesos para empezar', tiempo: '2 min', desc: 'Solo lo que necesitamos para entrar a trabajar: qué cuentas ya tienes y dónde están tus archivos.' },
                 onboarding: { tag: 'CUESTIONARIO AL CLIENTE · EXPRÉS', sub: 'Cuestionario Exprés de Marca', tiempo: '5 min', desc: 'Tres pasos rápidos para conocer tu historia, tus servicios estrella y tu meta a 90 días.' },
                 satisfaccion: { tag: 'ENCUESTA AL CLIENTE', sub: 'Encuesta de Satisfacción', tiempo: '2 min', desc: 'Tu opinión nos impulsa a seguir superando tus expectativas en cada proyecto.' },
                 conformidad: { tag: 'CIERRE DE PROYECTO · ACTA', sub: 'Acta de Conformidad de Entrega', tiempo: '2 min', desc: 'Confirma qué entregables recibiste y da tu conformidad. Al enviarlo podrás descargar tu acta en PDF.' },
                 mes: { tag: 'CADA MES', sub: 'Plan del mes', tiempo: '3 min', desc: 'Cuéntanos tus promociones, fechas y novedades. Con eso armamos tu contenido. Si algo no aplica, déjalo en blanco.' },
-                campana: { tag: 'FECHA ESPECIAL', sub: 'Campaña por fecha especial', tiempo: '3 min', desc: 'La oferta, la fecha y las condiciones de tu campaña, para que todas las piezas digan lo mismo.' }
+                campana: { tag: 'FECHA ESPECIAL', sub: 'Campaña por fecha especial', tiempo: '3 min', desc: 'La oferta, la fecha y las condiciones de tu campaña, para que todas las piezas digan lo mismo.' },
+                ...nvPor_(q => ({ tag: (q.pub || q.txt).toUpperCase(), sub: q.pub || q.txt, tiempo: q.tiempo, desc: q.desc }))
             }[briefMode];
             if (briefMode === 'identidad' && identNivel === 'esencial') {
                 meta.tag = 'CUESTIONARIO AL CLIENTE · LOGO';
@@ -1656,7 +1874,8 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
                 ['satisfaccion', '.brief-step-sat', 'data-sstep'],
                 ['conformidad', '.brief-step-conf', 'data-cstep'],
                 ['mes', '.brief-step-mes', 'data-mstep'],
-                ['campana', '.brief-step-campana', 'data-tstep']
+                ['campana', '.brief-step-campana', 'data-tstep'],
+                ...NV_MODOS.map(m => [m, `.brief-step-nv[data-modo="${m}"]`, 'data-nstep'])
             ];
             mapSelectors.forEach(([mode, sel, attr]) => {
                 document.querySelectorAll(sel).forEach(sec => {
@@ -1711,6 +1930,7 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
             document.body.classList.remove('bf-fin');
             bfLlenos_();
             pintarToques_();
+            nvPintar_();
             bfGuia_();
             document.getElementById('btn-prev').disabled = currentStep <= 1;
             document.getElementById('btn-next').classList.toggle('hidden', currentStep >= total);
@@ -1735,7 +1955,18 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
             });
         }
 
+        // Avisa una sola vez si quedaron filas del termómetro sin marcar; si vuelve a tocar Siguiente, avanza
+        let avisoTermo = false;
+        function faltaTermometro_() {
+            if (avisoTermo || briefMode !== 'identidad' || pasosIdentidad()[currentStep - 1] !== 6) return false;
+            const f = ESCALAS_CONFIG.filter(s => !escalasState[s.id]).length; if (!f) return false;
+            avisoTermo = true;
+            toast(f === 1 ? 'Te falta marcar 1 fila del termómetro' : `Te faltan ${f} filas del termómetro. Si estás entre los dos lados, toca el punto del medio.`, true);
+            document.querySelector('#escalas-container .duelo.falta')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            return true;
+        }
         function cambiarPaso(delta) {
+            if (delta > 0 && faltaTermometro_()) return;
             const total = getTotalSteps();
             currentStep = Math.min(total, Math.max(1, currentStep + delta));
             guardarBorradorLocal();
@@ -1763,14 +1994,13 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
             [3, "Quién responde", "¿Quién responde los mensajes y en cuánto tiempo?", ""]],
             "web": [[2, "Quién lo usará", "¿Quiénes lo van a usar y quién actualizará la información?", ""],
             [4, "Cómo trabajan hoy", "¿Cómo llevan hoy ese trabajo: cuaderno, Excel u otro sistema?", ""]],
-            "kickoff": [[2, "Quién administra las cuentas", "¿Quién administra hoy tus cuentas?", "Solo el nombre. No escribas contraseñas aquí."],
-            [3, "Horario, pagos y delivery", "Horario de atención, formas de pago y delivery", ""]],
+            "kickoff": [[1, "Quién administra las cuentas", "¿Quién administra hoy tus cuentas?", "Solo el nombre. No escribas contraseñas aquí."]],
             "onboarding": [[2, "Precios principales", "¿Qué precio tienen tus productos o servicios principales?", ""],
             [2, "Por dónde le compran", "¿Por dónde te compran hoy?", "Local, WhatsApp, redes, recomendación"]],
             "satisfaccion": [[2, "Qué quiere lograr ahora", "¿Qué te gustaría lograr en los próximos 3 meses?", ""],
             [3, "Referido", "¿Conoces a alguien a quien podamos ayudar?", "Con su nombre basta. Lo contactamos solo si tú nos presentas."]]};
         // --- Identidad visual: paleta e ilustración de cada cuestionario ---
-        const BF_TEMA = { video: 's', redes: 's', foto: 's', ads: 's', mes: 's', campana: 's', web: 'c' };
+        const BF_TEMA = { video: 's', redes: 's', foto: 's', ads: 's', mes: 's', campana: 's', web: 'c', ...nvPor_(() => 's') };
         const BF_PALETA = { v: ['#2563EB', '#8B5CF6', '#EC4899', '#F97316'], s: ['#E11D48', '#F43F5E', '#F97316', '#FBBF24'], c: ['#06B6D4', '#2563EB', '#4F46E5', '#A855F7'] };
         function bfColor_(p) {
             const c = BF_PALETA[document.body.dataset.tema] || BF_PALETA.v, x = p * 3, i = Math.min(2, Math.floor(x)), f = x - i;
@@ -1793,6 +2023,7 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
             const ISO = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke-linecap="round"><path d="M32 110V65A34 34 0 0 1 100 65V110" stroke="url(#bfm1)" stroke-width="32"/><path d="M100 110V65A34 34 0 0 1 168 65V110" stroke="url(#bfm2)" stroke-width="32" style="mix-blend-mode:multiply"/><path d="M229 13.2V53.2M209 33.2H249" stroke="url(#bfm3)" stroke-width="24"/></g>`;
             const T = '#0F172A', G = '#CBD5E1', B = '#fff';
             const D = {
+                diagnostico: R(196, 34, 260, 236, 28, B) + ['f1', 'f2', 'f3', 'f4'].map((c, k) => R(226 + k * 52, 178 - k * 32, 38, 64 + k * 32, 12, c)).join('') + `<circle cx="470" cy="150" r="52" fill="${B}" stroke="${T}" stroke-width="20"/>` + L('M508 190l38 40', T, 24) + MAS(470, 150, 20, 16, '#F97316'),
                 identidad: R(330, 24, 190, 250, 26, B, .35) + R(206, 40, 270, 240, 28, B) + ISO(238, 70, .72) + ['f1', 'f2', 'f3', 'f4'].map((c, k) => R(234 + k * 55, 180, 46, 70, 14, c)).join('') + MAS(528, 74, 24, 22, B),
                 video: R(196, 52, 330, 210, 30, B) + `<path d="M196 104V82a30 30 0 0 1 30-30h270a30 30 0 0 1 30 30v22z" fill="${T}"/>` + [0, 1, 2, 3].map(k => `<path d="M${232 + k * 76} 52h30l-22 52h-30z" fill="${B}"/>`).join('') + '<circle cx="361" cy="172" r="48" class="f1"/>' + `<path d="M348 150l36 22-36 22z" fill="${B}" stroke="${B}" stroke-width="8" stroke-linejoin="round"/>`,
                 redes: R(180, 72, 130, 190, 24, B, .35) + R(410, 72, 130, 190, 24, B, .35) + R(262, 22, 196, 250, 32, B) + R(280, 42, 160, 134, 18, 'f1') + ARCO(334, 122, 24, 34, 18, B) + ARCO(382, 122, 24, 34, 18, B) + '<path d="M300 222c-16-12-20-20-20-28a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 8-4 16-20 28z" class="f2"/>' + R(338, 190, 100, 12, 6, T) + R(338, 212, 68, 10, 5, G),
@@ -1806,7 +2037,7 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
                 mes: R(196, 40, 330, 236, 30, B) + `<path d="M196 92V70a30 30 0 0 1 30-30h270a30 30 0 0 1 30 30v22z" fill="${T}"/>` + R(262, 22, 16, 42, 8, B) + R(444, 22, 16, 42, 8, B) + ['', 'f1', '', 'f3', '', 'f4', '', 'f2', '', 'f1'].map((c, k) => { const x = 218 + (k % 5) * 59, y = 112 + Math.floor(k / 5) * 60; return R(x, y, 48, 48, 14, c || '#E9EDF6') + (k === 1 || k === 9 ? MAS(x + 24, y + 24, 9, 8, B) : k === 3 || k === 7 ? ARCO(x + 24, y + 24, 9, 8, 8, B) : k === 5 ? `<path d="M${x + 18} ${y + 14}l16 10-16 10z" fill="${T}"/>` : ''); }).join(''),
                 campana: R(222, 124, 278, 150, 22, B) + R(204, 86, 314, 58, 18, B) + R(338, 86, 46, 190, 0, 'f1') + `<path d="M361 84c-20-48-92-50-84-14 4 16 44 16 84 14zM361 84c20-48 92-50 84-14-4 16-44 16-84 14z" fill="none" stroke="${T}" stroke-width="16" stroke-linejoin="round"/>` + MAS(556, 66, 24, 22, B)
             };
-            return `<svg viewBox="160 0 420 240"><defs><linearGradient id="bfm1" x2="1" y2="1"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient><linearGradient id="bfm2" x2="1" y2="1"><stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#EC4899"/></linearGradient><linearGradient id="bfm3" gradientUnits="userSpaceOnUse" x1="209" y1="13" x2="249" y2="53"><stop stop-color="#EC4899"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs>${D[modo] || D.identidad}</svg>`;
+            return `<svg viewBox="160 0 420 240"><defs><linearGradient id="bfm1" x2="1" y2="1"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient><linearGradient id="bfm2" x2="1" y2="1"><stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#EC4899"/></linearGradient><linearGradient id="bfm3" gradientUnits="userSpaceOnUse" x1="209" y1="13" x2="249" y2="53"><stop stop-color="#EC4899"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs>${D[{ clientes: 'satisfaccion', equipo: 'onboarding', incognito: 'conformidad', revredes: 'redes', revwsp: 'onboarding', competencia: 'diagnostico', autoriza: 'conformidad', pladiag: 'diagnostico', informe: 'diagnostico', planmkt: 'diagnostico', lanzamiento: 'campana', plancampana: 'campana', ventas: 'onboarding', planads: 'ads', contenidos: 'redes', guion: 'video', creadores: 'redes', tablero: 'mes', revweb: 'web', taller: 'onboarding' }[modo] || modo] || D.identidad}</svg>`;
         }
 
         // ===== EMI: el personaje (la "m" de MAS Digital y su "+"). Para cambiarle el nombre, edita esta línea =====
@@ -1872,7 +2103,7 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
             const nom = ((campo && campo.value) || '').trim().split(/\s+/)[0].slice(0, 18);
             const total = getTotalSteps(), clave = briefMode + currentStep;
             // Emi solo habla al empezar y en el último paso; en el medio quedan solo las preguntas
-            const g = currentStep === total ? ['fiesta', 'Último paso{n}. Revisa, confirma y envía.']
+            const g = currentStep === total ? ['fiesta', (NV[briefMode] || {}).encuesta ? 'Última parte. Revisa y envía.' : 'Último paso{n}. Revisa, confirma y envía.']
                 : currentStep === 1 ? ['hola', `Hola{n}, soy ${EMI_NOMBRE}. ` + ({ satisfaccion: 'Cuéntanos con sinceridad: tu opinión nos ayuda a mejorar.', conformidad: 'Revisemos juntos lo que recibiste.' }[briefMode] || 'Si algo no aplica, déjalo en blanco. Tu avance se guarda solo.')] : null;
             document.getElementById('bf-guia').classList.toggle('sin', !g);
             if (!g) { guiaAntes = clave; return; }
@@ -2000,7 +2231,7 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
         }
 
         // ===== IMAGEN PARA COMPARTIR EN ESTADOS =====
-        const IMAGEN_TXT = { video: 'mi contenido', redes: 'mi contenido', foto: 'mis fotos', ads: 'mi campaña', web: 'mi web', mes: 'mi contenido', campana: 'mi campaña', satisfaccion: '', conformidad: '' };
+        const IMAGEN_TXT = { video: 'mi contenido', redes: 'mi contenido', foto: 'mis fotos', ads: 'mi campaña', web: 'mi web', mes: 'mi contenido', campana: 'mi campaña', satisfaccion: '', conformidad: '', ...nvPor_(() => '') };
         let imagenLista = null;
         async function prepararImagen_(marca) {
             const caja = document.getElementById('bf-compartir'), que = IMAGEN_TXT[briefMode] === '' ? '' : `Yo creo ${IMAGEN_TXT[briefMode] || 'mi marca'} con MAS\u00a0Digital.`;
@@ -2090,7 +2321,7 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
                     redesActuales: campos.r_redes || '', objetivoRedes: campos.r_objetivo || '', serviciosPrioritarios: campos.r_servicios || '',
                     fechasImportantes: campos.r_fechas || '', clienteIdeal: campos.r_publico || '', tonoVoz: campos.r_tono || '',
                     referenciasRedes: campos.r_referencias || '', restricciones: campos.r_restricciones || '', quienAprueba: campos.r_aprobador || '',
-                    pautaAds: campos.r_pauta || '', linkDrive: campos.r_drive || '',
+                    pautaAds: campos.r_pauta || '',
                     nombreConfirmacion: campos.r_responsable || '', fechaConfirmacion: new Date().toISOString().split('T')[0]
                 };
             }
@@ -2133,7 +2364,7 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
                     tipoBrief: 'KICKOFF_ACCESOS', idCliente: clientIdParam,
                     marca: campos.k_marca || '', responsable: campos.k_responsable || '', celular: campos.k_celular || '',
                     email: campos.k_email || '', accesosConfirmados: accesos, linkDrive: campos.k_drive || '',
-                    quienAprueba: campos.k_aprobador || '', horariosGrabacion: campos.k_horarios || '', ciudadDireccion: campos.k_direccion || '',
+                    
                     comentariosExtra: campos.k_notas || '',
                     nombreConfirmacion: campos.k_responsable || '', fechaConfirmacion: new Date().toISOString().split('T')[0]
                 };
@@ -2193,12 +2424,14 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
                 };
             }
 
+            if (NV[briefMode]) return nvDatos_(campos);
+
             const competidores = [1, 2, 3].map(i => ({
                 nombre: campos[`comp${i}_nom`] || '',
                 bien: campos[`comp${i}_bien`] || '',
                 falta: campos[`comp${i}_falta`] || '',
                 diferencial: campos[`comp${i}_dif`] || ''
-            })).filter(c => c.nombre || c.bien || c.falta);
+            })).filter(c => c.nombre || c.bien || c.falta || c.diferencial);
 
             const referencias = [1, 2, 3, 4, 5].map(i => ({
                 nombre: campos[`ref${i}_nom`] || '',
@@ -2216,14 +2449,14 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
 
             return {
                 tipoBrief: 'IDENTIDAD_VISUAL', idCliente: clientIdParam, nivelBrief: identNivel,
-                ...Object.fromEntries(Object.entries(campos).filter(([k]) => !/^[a-z]_/.test(k))),
+                ...Object.fromEntries(Object.entries(campos).filter(([k]) => !/^[a-z]\d*_/.test(k))),
                 escalas: { ...escalasState },
                 competidores, referencias, aplicaciones
             };
         }
 
         // ===== BORRADOR: se guarda al escribir y se recupera al volver a abrir el mismo enlace =====
-        const PREFIJO_MODO = { video: 'v_', redes: 'r_', foto: 'f_', ads: 'a_', web: 'w_', kickoff: 'k_', onboarding: 'o_', satisfaccion: 's_', conformidad: 'c_', mes: 'm_', campana: 't_' };
+        const PREFIJO_MODO = { video: 'v_', redes: 'r_', foto: 'f_', ads: 'a_', web: 'w_', kickoff: 'k_', onboarding: 'o_', satisfaccion: 's_', conformidad: 'c_', mes: 'm_', campana: 't_', ...nvPor_(q => q.pre) };
         let idEnvio = '', briefEnviado = false, enviandoBrief = false, borradorTocado = false, timerBorrador = null;
 
         function claveBorrador_() {
@@ -2355,6 +2588,7 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
 
         function mostrarFalloEnvio_(motivo) {
             document.getElementById('fallo-envio-motivo').innerText = motivo;
+            document.querySelector('#fallo-envio [onclick^="enviarRespuestasPorWsp"]').classList.toggle('nv-oculto', !!((NV[briefMode] || {}).encuesta || (NV[briefMode] || {}).doc));
             document.getElementById('fallo-envio').classList.replace('hidden', 'flex');
         }
         function cerrarFalloEnvio() { document.getElementById('fallo-envio').classList.replace('flex', 'hidden'); }
@@ -2377,7 +2611,8 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
             const chkIdMap = {
                 identidad: 'f-conformidad', video: 'fv-conformidad', redes: 'fr-conformidad',
                 foto: 'ff-conformidad', ads: 'fa-conformidad', web: 'fw-conformidad',
-                kickoff: 'fk-conformidad', onboarding: 'fo-conformidad', satisfaccion: 'fs-conformidad', conformidad: 'fcf-conformidad', mes: 'fm-conformidad', campana: 'ft-conformidad'
+                kickoff: 'fk-conformidad', onboarding: 'fo-conformidad', satisfaccion: 'fs-conformidad', conformidad: 'fcf-conformidad', mes: 'fm-conformidad', campana: 'ft-conformidad',
+                ...nvPor_((q, m) => 'nv-' + m + '-conformidad')
             };
             const chkOk = document.getElementById(chkIdMap[briefMode]);
             if (chkOk && !chkOk.checked) return toast('Marca la casilla de confirmación antes de enviar', true);
@@ -2389,8 +2624,14 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
                 return toast('Ingresa al menos el nombre de tu marca y tu nombre en el Paso 1', true);
             }
 
+            const nv = NV[briefMode];
+            if (nv && !datos.marca) return toast('Escribe el nombre del negocio en el Paso 1', true);
+            if (nv && !nv.pasos.some(p => p[1].some(c => !['marca', 'responsable', 'celular'].includes(c[0]) && datos[c[0]]))) return toast('Responde al menos una pregunta antes de enviar', true);
+
+            if (JSON.stringify(datos).length > 46000) return toast('El texto es demasiado largo para guardarse. Acorta las partes más extensas.', true);
+
             enviandoBrief = true;
-            toggleLoader(true, 'Enviando tus respuestas...');
+            toggleLoader(true, nv && nv.doc ? 'Guardando tu documento...' : 'Enviando tus respuestas...');
             const aviso = setTimeout(() => toggleLoader(true, 'Está tardando un poco más. Tus respuestas ya están guardadas en este equipo.'), 9000);
             let res = null, motivo = '';
             try {
@@ -2414,6 +2655,7 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
             document.getElementById('brief-form-container').classList.add('hidden');
             document.getElementById('brief-success-screen').classList.remove('hidden');
             document.body.classList.add('bf-fin');
+            const esEncuesta = nvCierre_();
             document.getElementById('bf-emi-fin').innerHTML = duo_();
             prepararImagen_(datos.marca);
             document.getElementById('success-code-badge').innerText = 'Código de registro: ' + codigo;
@@ -2424,20 +2666,21 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
                 SESION_FOTO: 'Brief de Sesión Fotográfica / Producción',
                 PAUTA_ADS: 'Brief de Pauta Publicitaria (Ads)',
                 WEB_SISTEMA: 'Brief de Página Web / Sistema',
-                KICKOFF_ACCESOS: 'Checklist de Accesos & Kickoff',
+                KICKOFF_ACCESOS: 'Accesos para empezar',
                 CUESTIONARIO_RAPIDO: 'Cuestionario Exprés de Marca',
                 SATISFACCION: 'Encuesta de Satisfacción & Feedback',
                 CONFORMIDAD_ENTREGA: 'Acta de Conformidad de Entrega',
                 PLAN_MES: 'Plan del mes',
                 CAMPANA_FECHA: 'Cuestionario de campaña',
-                IDENTIDAD_VISUAL: 'Brief de Identidad Visual'
+                IDENTIDAD_VISUAL: 'Brief de Identidad Visual',
+                ...NV_TXT
             };
             const msgWsp = `¡Hola, equipo de *MAS Digital*! 👋 Acabo de completar el *${tipoTxtMap[datos.tipoBrief] || 'Brief'}* de *${datos.marca || 'mi marca'}* (código: ${codigo}). Quedo atento para revisarlo juntos.`;
             document.getElementById('btn-success-wsp').href = `https://api.whatsapp.com/send?phone=${WSP_AGENCIA}&text=${encodeURIComponent(msgWsp)}`;
 
             window.scrollTo({ top: 0 });
             // Primero se ve el cierre completo; el PDF se prepara detrás y nunca se abre solo
-            setTimeout(descargarCopiaBriefPDF, 2600);
+            if (!esEncuesta) setTimeout(descargarCopiaBriefPDF, 2600);
         }
 
         let pdfListo = null, pdfUrl = '';
@@ -2458,6 +2701,81 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
         }
 
         // Crea el PDF y lo deja listo para los botones Descargar y Compartir
+        // ===== RESPUESTAS COMPLETAS: todas las preguntas de cada cuestionario, respondidas o no =====
+        // tipo: { t: título, p: [[número de paso, título del paso, [[clave, pregunta, formato]]]] }
+        const PREG = {
+            IDENTIDAD_VISUAL: {"t":"Identidad de marca","p":[[1,"Cuéntanos lo esencial de tu negocio",[["marca","Nombre de la marca o negocio","t"],["razonRuc","Razón social y RUC (si aplica)","t"],["rubro","Rubro o sector","t"],["responsable","Responsable / contacto principal","t"],["cargo","Cargo","t"],["celular","Celular / WhatsApp","t"],["email","Correo electrónico","t"],["ciudadDireccion","Ciudad y dirección del negocio","t"],["redesActuales","Redes sociales actuales (si tienes)","t"],["webActual","Página web (si tiene)","t"],["anioInicio","Año de inicio / colaboradores","t"],["tipoProyecto","¿La marca es nueva o es un rediseño?","t"]]],[2,"La historia y propósito detrás de tu marca",[["historia","¿Cómo nació tu negocio? Cuéntanos la historia detrás.","T"],["proposito","¿Por qué existe tu marca? ¿Qué problema resuelve o qué cambio quiere generar?","T"],["mision","Misión: ¿qué hace tu marca hoy, para quién y cómo?","T"],["vision","Visión: ¿dónde quieres que esté en 3 a 5 años?","T"],["valores","Valores: elige o escribe 3 a 5 principios que guían tu negocio","T"],["orgullo","¿Qué te hace sentir más orgulloso(a) de tu marca?","T"]]],[3,"Productos, servicios y por qué elegirte",[["serviciosLista","¿Qué productos o servicios ofreces? Ordénalos del más al menos importante.","T"],["servicioEstrella","¿Cuál es tu producto o servicio estrella y por qué?","T"],["precios","Rango de precios (económico, medio, premium) y precio promedio","T"],["diferencial","¿Por qué un cliente debería elegirte a ti y no a otro?","T"],["resenas","¿Qué dicen tus clientes actuales de ti? (frases o reseñas que repiten)","T"],["canalesVenta","¿Cómo vendes hoy?","t"]]],[4,"¿A quién le estamos hablando?",[["clienteIdeal","Describe a tu cliente ideal: edad, género, ciudad, ocupación, nivel socioeconómico.","T"],["problemaCliente","¿Qué problema, necesidad o deseo tiene cuando te busca?","T"],["objeciones","¿Qué le preocupa o lo frena antes de comprar?","T"],["dondeEsta","¿Dónde pasa su tiempo?","t"],["tipoPublico","¿Vendes a personas, empresas o ambos?","t"],["queValora","¿Qué valora más al elegir? (precio, calidad, rapidez, confianza, cercanía)","T"],["publicoNuevo","¿Hay algún público nuevo al que quieras llegar?","t"]]],[5,"Competencia y panorama actual",[["competidores","Tus 3 competidores principales","C"],["marcaAdmirada","¿Hay alguna marca (de tu rubro o de otro) que admires? ¿Por qué?","T"],["estadoMercado","¿Cómo ves tu mercado hoy? (crece, está saturado, hay oportunidades)","t"]]],[6,"Si tu marca cobrara vida, ¿cómo sería?",[["marcaPersona","Imagina que tu marca es una persona (edad, forma de vestir, hablar y actitud)","T"],["adjetivosSi","Elige 3 a 5 adjetivos que SÍ describan tu marca","t"],["adjetivosNo","3 adjetivos que NO quieres que se asocien","t"],["tonoVoz","¿Cómo le hablas a tus clientes? (tú/usted, tono)","t"],["primeraImpresion","¿Qué quieres que sienta una persona al ver tu marca por primera vez?","t"],["escalas","Termómetro de personalidad (1 al 5)","E"]]],[7,"Nombre, eslogan y elementos actuales",[["significadoNombre","¿Qué significa el nombre de tu marca o por qué lo elegiste?","T"],["estadoNombre","¿El nombre ya está definido o necesitas ayuda?","t"],["eslogan","¿Tienes un eslogan o frase de marca?","t"],["logoActual","¿Tienes logo actualmente? ¿Qué te gusta y qué no te gusta de él?","T"],["elementosMantener","¿Hay elementos que deban mantenerse?","t"],["indecopi","¿Está registrado en INDECOPI o en proceso?","t"]]],[8,"Colores, tipografía y referencias",[["coloresSi","¿Qué colores te gustaría usar? ¿Por qué?","T"],["coloresNo","¿Qué colores definitivamente NO quieres?","T"],["estiloLetra","Estilo de letra que prefieres","t"],["tipoLogo","Tipo de logo que imaginas","t"],["simbolosSi","Símbolos o elementos que te representen","T"],["simbolosNo","Símbolos o estilos que NO quieres","T"],["referencias","Referencias visuales (3 a 5 marcas o enlaces que te gusten)","R"]]],[9,"¿Dónde vivirá tu marca?",[["aplicaciones","¿Dónde usarás tu marca?","T"]]],[10,"Objetivos, fechas clave y aprobación",[["objetivoVisual","¿Qué quieres lograr con tu nueva identidad visual?","T"],["exitoProyecto","¿Cómo sabrás que el proyecto fue un éxito? (corto, mediano y largo plazo)","T"],["fechasImportantes","¿Tienes una fecha importante para tener la marca lista?","t"],["quienAprueba","¿Quién o quiénes aprueban las propuestas?","t"],["contactoCoordinacion","¿Quién será nuestro contacto para coordinaciones?","t"]]],[11,"Comentarios finales y confirmación",[["comentariosExtra","¿Hay algo más que debamos saber sobre tu marca o negocio?","T"],["preocupaciones","¿Qué es lo que más te preocupa de este proyecto?","T"],["nombreConfirmacion","Nombre de quien completó el brief","t"],["fechaConfirmacion","Fecha","t"]]]]},
+            CONTENIDO_VIDEO: {"t":"Contenido y video","p":[[1,"Tu marca y canales actuales",[["marca","Nombre de la marca / empresa","t"],["rubro","Rubro o sector","t"],["responsable","Responsable","t"],["celular","WhatsApp","t"],["email","Correo electrónico","t"],["ciudadDireccion","Dirección y horarios de atención","t"],["redesActuales","Redes sociales actuales (Instagram, TikTok, Facebook)","t"]]],[2,"¿A dónde quieren llegar con los videos?",[["objetivoVideo","Objetivo principal de los videos","T"],["metaPlazo","¿Qué resultado concreto te gustaría ver en 3 a 6 meses?","T"],["ctaPrincipal","Llamado a la acción principal (CTA)","t"],["pautaAds","¿Invertirán en pauta (anuncios pagados)?","t"]]],[3,"¿Qué queremos comunicar en cada video?",[["serviciosPrioritarios","Productos o servicios prioritarios a impulsar","T"],["mensajesClave","Mensajes clave o diferenciales que el público DEBE recordar","T"],["preguntasFrecuentes","Las 5 preguntas que más te hacen tus clientes","T"],["restricciones","Temas, palabras o escenas que NO debemos mostrar","T"],["x:Precios que se pueden decir","¿Qué precios o promociones sí podemos mencionar?","T"]]],[4,"Público y tono de comunicación",[["clienteIdeal","¿Quién ve los videos y quién toma la decisión de comprar o contratar?","T"],["objeciones","Principales dudas, miedos u objeciones antes de comprarte","T"],["tonoVoz","Tono deseado en cámara","t"]]],[5,"Voceros, formatos y referencias",[["voceros","¿Quiénes saldrán en cámara? (dueño, equipo, clientes)","T"],["formatosVideo","Formatos que más te gustan","t"],["referenciasVideo","Enlaces de 2 o 3 cuentas o Reels de referencia que te gusten","T"],["x:Cómo prefieren grabar","¿Prefieren hablar en cámara, responder preguntas o usar voz en off?","T"]]],[6,"Logística de grabación y confirmación",[["horariosGrabacion","Días y horarios ideales para grabar en local","t"],["quienAprueba","¿Quién aprueba guiones y videos finales?","t"],["manualMarca","Enlace a su manual de marca o logo actual (opcional)","t"],["nombreConfirmacion","Nombre de confirmación","t"],["x:Lugar de grabación","¿Hay ruido, poca luz o algún permiso que debamos prever?","T"]]]]},
+            GESTION_REDES: {"t":"Redes sociales","p":[[1,"Datos de marca y redes activas",[["marca","Nombre de la marca / empresa","t"],["rubro","Rubro / Especialidad","t"],["responsable","Responsable","t"],["celular","WhatsApp de coordinación y ventas","t"],["email","Correo electrónico","t"],["plataformas","Redes prioritarias","t"],["redesActuales","Usuarios o enlaces actuales","t"],["x:Horario de atención","¿En qué horario atiendes y quién responde el WhatsApp?","T"]]],[2,"Objetivos del mes y servicios a impulsar",[["objetivoRedes","¿Qué resultados quieres lograr en los próximos 90 días?","T"],["serviciosPrioritarios","¿Qué servicios, productos o promociones priorizaremos este mes?","T"],["fechasImportantes","Fechas importantes o campañas próximas","t"],["x:Más vendidos y precios","Tus 3 productos o servicios más vendidos, con precio","T"]]],[3,"Público, tono y estilo",[["clienteIdeal","¿Quién es tu cliente ideal y qué preguntas hace siempre?","T"],["tonoVoz","Tono de comunicación","t"],["referenciasRedes","Cuentas o marcas que te inspiran","t"],["restricciones","¿Qué temas, colores o estilos NO debemos usar?","T"],["x:Lo que ya funcionó","¿Qué publicación o promoción ya te trajo clientes?","T"]]],[4,"Flujo de aprobación y confirmación",[["quienAprueba","¿Quién aprueba la parrilla y diseños?","t"],["pautaAds","¿Incluirán inversión en pauta Ads?","t"],["x:Quién sale en cámara","¿Quién puede salir en cámara y qué día se puede grabar?","T"]]]]},
+            SESION_FOTO: {"t":"Sesión de fotos y video","p":[[1,"Datos de marca y tipo de producción",[["marca","Nombre de la marca / empresa","t"],["responsable","Responsable","t"],["celular","WhatsApp","t"],["tipoSesion","Tipo de producción","t"],["usosMaterial","¿Dónde se usarán estas fotos/videos?","t"]]],[2,"Lista de tomas (Shotlist) y estilo",[["shotlist","¿Qué productos, personas, equipos o espacios NO pueden faltar?","T"],["estiloVisual","Estilo visual deseado (luz natural, limpio, cálido, editorial)","t"],["referenciasFoto","Enlaces de referencia","T"],["x:Cantidad de productos","¿Cuántos productos o espacios vamos a fotografiar?","T"]]],[3,"Locación, fecha ideal y confirmación",[["locacion","Dirección de la locación","t"],["fechaIdeal","Fecha y horario sugerido","t"],["comentariosExtra","Notas de vestuario, utilería o permisos","T"],["x:Quién recibe al equipo","¿Quién nos recibe ese día? Nombre y celular","T"]]]]},
+            PAUTA_ADS: {"t":"Publicidad en redes","p":[[1,"Marca, objetivo y oferta gancho",[["marca","Nombre de la marca","t"],["rubro","Rubro","t"],["responsable","Responsable","t"],["celular","WhatsApp que recibirá los mensajes","t"],["objetivoCampana","Objetivo principal de la campaña","t"],["ofertaAnuncio","¿Qué servicio, promoción o gancho anunciaremos?","T"],["x:Precio de lo que se anuncia","¿Qué precio tiene lo que anunciaremos?","T"]]],[2,"Segmentación de público y zona",[["zonaSegmentacion","Ciudades, distritos o radio (km)","t"],["edadGenero","Rango de edad y género","t"],["perfilPublico","Perfil del comprador","T"],["experienciaPrevia","¿Has hecho anuncios antes? ¿Qué funcionó o qué no?","T"],["x:Capacidad de atención","¿Cuántos clientes nuevos puedes atender por semana?","T"]]],[3,"Presupuesto, plataformas y horarios",[["presupuestoAds","Presupuesto estimado para pauta","t"],["plataformasAds","Plataformas deseadas","t"],["fechasCampana","Fechas de inicio y duración","t"],["horarioAtencion","Horario en que responden WhatsApp","t"],["x:Quién responde","¿Quién responde los mensajes y en cuánto tiempo?","T"]]],[4,"Creativos, cuenta y confirmación",[["creativosAds","¿Ya tienes videos/fotos para los anuncios o los producimos nosotros?","t"],["tarjetaCuenta","¿Cuentas con tarjeta habilitada para compras online en Meta/TikTok?","t"],["comentariosExtra","Comentarios adicionales","T"]]]]},
+            WEB_SISTEMA: {"t":"Página web o sistema","p":[[1,"Datos generales y tipo de proyecto",[["marca","Nombre de la empresa / marca","t"],["rubro","Rubro","t"],["responsable","Responsable","t"],["celular","WhatsApp","t"],["email","Correo electrónico","t"],["tipoWeb","Tipo de solución","t"]]],[2,"Secciones y funcionalidades",[["objetivoWeb","Objetivo principal de la web o sistema","T"],["seccionesModulos","Secciones o módulos que necesitas","T"],["funcionesEspeciales","Funciones especiales (WhatsApp, reservas, pagos, reportes, usuarios)","T"],["x:Quién lo usará","¿Quiénes lo van a usar y quién actualizará la información?","T"]]],[3,"Estilo visual y referencias",[["referenciasWeb","2 o 3 páginas web de referencia que te gusten","T"],["materialActual","¿Tienes logo, textos y fotos listas?","t"],["estiloVisual","Estilo visual deseado","t"]]],[4,"Dominio, plazos y confirmación",[["dominioInfo","¿Ya tienes dominio (.pe / .com) y hosting?","t"],["plazoLanzamiento","Fecha ideal de lanzamiento","t"],["comentariosExtra","Comentarios adicionales","T"],["x:Cómo trabajan hoy","¿Cómo llevan hoy ese trabajo: cuaderno, Excel u otro sistema?","T"]]]]},
+            KICKOFF_ACCESOS: {"t":"Accesos para empezar","p":[[1,"Tus accesos",[["marca","Marca / Empresa","t"],["responsable","Responsable","t"],["celular","WhatsApp","t"],["accesosConfirmados","Accesos que ya tienes listos","T"],["x:Quién administra las cuentas","¿Quién administra hoy tus cuentas?","T"]]],[2,"Carpeta y pendientes",[["linkDrive","Enlace a tu carpeta de Google Drive","t"],["comentariosExtra","Accesos que te faltan o alguna nota","T"]]]]},
+            CUESTIONARIO_RAPIDO: {"t":"Cuestionario exprés","p":[[1,"Conocemos tu marca en 5 minutos",[["marca","Nombre de la marca","t"],["rubro","Rubro","t"],["responsable","Responsable","t"],["celular","WhatsApp","t"],["historia","¿Cómo nació tu negocio y cuál es su propósito?","T"]]],[2,"Servicios estrella y cliente ideal",[["serviciosLista","Tus 3 servicios o productos principales","T"],["clienteIdeal","Describe brevemente a tu cliente ideal","T"],["diferencial","¿Qué te diferencia de tu competencia?","T"],["x:Precios principales","¿Qué precio tienen tus productos o servicios principales?","T"],["x:Por dónde le compran","¿Por dónde te compran hoy?","T"]]],[3,"Estilo visual y meta a 90 días",[["referenciasVisuales","Colores, estilos o marcas que te inspiran","T"],["meta90","¿Cuál es tu meta principal en los próximos 90 días?","T"]]]]},
+            SATISFACCION: {"t":"Encuesta de satisfacción","p":[[1,"Tu opinión nos ayuda a mejorar",[["marca","Nombre de tu marca / empresa","t"],["responsable","Tu nombre","t"],["servicioContratado","Servicio contratado","t"],["calificacion","Calificación general (1 al 5)","t"]]],[2,"Lo mejor y oportunidades de mejora",[["loMejor","¿Qué es lo que más te ha gustado de trabajar con MAS Digital?","T"],["porMejorar","¿Qué podríamos mejorar para el próximo mes o proyecto?","T"],["resultadosPercibidos","¿Qué resultados o cambios positivos has notado?","T"],["x:Qué quiere lograr ahora","¿Qué te gustaría lograr en los próximos 3 meses?","T"]]],[3,"Testimonio y recomendación",[["testimonio","Si tuvieras que recomendar a MAS Digital en 1 o 2 frases, ¿qué dirías?","T"],["autorizaPublicar","¿Nos autorizas a compartir tu reseña en nuestra web o redes?","t"],["x:Referido","¿Conoces a alguien a quien podamos ayudar?","T"]]]]},
+            PLAN_MES: {"t":"Plan del mes","p":[[1,"¿Qué movemos este mes?",[["marca","Marca o negocio","t"],["responsable","Tu nombre","t"],["celular","WhatsApp","t"],["metaMes","¿Qué quieres lograr este mes?","t"],["impulsar","¿Qué producto o servicio quieres impulsar?","T"],["promociones","Promociones del mes","T"],["agotado","¿Algo que NO debemos publicar?","T"]]],[2,"Fechas y novedades",[["fechasMes","Fechas importantes del mes","T"],["novedades","¿Hay algo nuevo en tu negocio?","T"],["preguntasMes","¿Qué te preguntaron más tus clientes por WhatsApp?","T"],["gusto","¿Qué publicación del mes pasado te gustó o te trajo clientes?","T"]]],[3,"Material y grabación",[["materialMes","¿Qué fotos o videos tienes?","t"],["linkDrive","Enlace de la carpeta (opcional)","t"],["diasGrabar","Días y horas para grabar","t"],["camara","¿Quién puede salir en cámara?","t"],["quienAprueba","¿Quién da el visto bueno por WhatsApp?","t"],["comentariosExtra","¿Algo más que debamos saber?","T"]]]]},
+            CAMPANA_FECHA: {"t":"Campaña por fecha","p":[[1,"Tu campaña",[["marca","Marca o negocio","t"],["responsable","Tu nombre","t"],["celular","WhatsApp","t"],["fechaCampana","¿Qué día es la campaña?","t"],["motivo","¿Qué fecha o motivo es?","t"],["metaCampana","¿Qué quieres lograr?","t"]]],[2,"La oferta",[["ofertaCampana","¿Qué vas a ofrecer y a qué precio?","T"],["precioNormal","Precio normal","t"],["vigencia","¿Hasta cuándo vale?","t"],["stock","Stock o cupos","t"],["entrega","¿Cómo compran?","t"],["condiciones","Condiciones que debemos poner","T"]]],[3,"Público y material",[["clienteIdeal","¿A quién va dirigida?","t"],["canalAtencion","¿Quién responde los mensajes y en qué horario?","t"],["estiloCampana","Estilo que imaginas","t"],["materialMes","¿Qué fotos o videos tienes?","t"],["linkDrive","Enlace de la carpeta (opcional)","t"],["quienAprueba","¿Quién da el visto bueno por WhatsApp?","t"],["comentariosExtra","¿Algo más que debamos saber?","T"]]]]},
+            DIAGNOSTICO: {"t":"Diagnóstico del negocio","p":[[1,"Tu negocio",[["marca","Marca o negocio","t"],["responsable","Tu nombre","t"],["celular","WhatsApp","t"],["rubro","¿A qué se dedica?","t"],["ciudadDireccion","Dirección y sedes","t"],["horarioAtencion","Horario de atención","t"],["serviciosLista","Tus 3 productos o servicios más importantes, con precio","T"],["historia","¿Cómo empezó tu negocio?","T"]]],[2,"Tus clientes",[["clienteIdeal","¿Quién te compra más?","T"],["comoLlegan","¿Cómo llegan a ti?","T"],["preguntasFrecuentes","¿Qué te preguntan antes de comprar?","T"],["objeciones","Cuando alguien pregunta y no compra, ¿por qué crees que es?","T"],["diferencial","¿Por qué te eligen a ti y no a otro?","T"]]],[3,"Ventas y atención",[["masVendido","¿Qué es lo que más vendes y qué te deja más ganancia?","T"],["temporadas","¿En qué meses vendes más y en cuáles menos?","t"],["quienResponde","¿Quién responde los mensajes y en cuánto tiempo?","t"],["registro","¿Dónde anotas tus ventas, citas o pedidos?","T"],["seEscapa","¿Qué tarea te quita más tiempo o se te escapa seguido?","T"]]],[4,"Redes y competencia",[["redesActuales","Enlaces de tus redes, tu web y tu perfil de Google","T"],["publicidadPrevia","¿Qué publicidad ya probaste y qué pasó?","T"],["competencia","¿Con quién te comparan tus clientes?","T"]]],[5,"Tu meta",[["problema","¿Qué quieres resolver primero?","T"],["meta90","¿Qué resultado te dejaría contento en 3 meses?","T"],["presupuestoAds","¿Cuánto podrías invertir al mes en anuncios?","t"],["disponible","¿Qué nos puedes entregar?","T"],["quienAprueba","¿Quién da el visto bueno?","t"],["comentariosExtra","¿Algo más que debamos saber?","T"]]]]},
+            ENCUESTA_CLIENTES: {"t":"Encuesta a sus clientes","p":[[1,"Tu compra",[["marca","Negocio que visitaste","t"],["comoConociste","¿Cómo conociste este negocio?","t"],["desdeCuando","¿Desde cuándo compras aquí?","t"],["porQueElige","¿Por qué lo elegiste?","T"],["nAtencion","La atención","N"],["nEspera","El tiempo de espera","N"],["nInfo","La claridad de precios e información","N"],["nProducto","Lo que recibiste frente a lo que esperabas","N"]]],[2,"Tu opinión",[["recomienda","Del 0 al 10, ¿qué tanto lo recomendarías?","t"],["freno","¿Qué te hizo dudar antes de comprar?","T"],["mejorar","¿Qué debería mejorar primero?","T"],["edad","Tu edad","t"],["distrito","¿En qué distrito vives?","t"],["contacto","¿Quieres recibir novedades por WhatsApp? (opcional)","t"]]]]},
+            ENCUESTA_EQUIPO: {"t":"Encuesta a su equipo","p":[[1,"Lo que ves cada día",[["marca","Negocio donde trabajas","t"],["razonNoCompra","Cuando alguien pregunta y no compra, ¿qué razón te da?","T"],["reclamo","¿Qué reclamo escuchas más?","T"],["origen","¿De dónde llega la mayoría de clientes?","t"],["momento","¿En qué momento se complica la atención?","t"],["ayudas","¿Qué te ayudaría a atender mejor?","T"],["aMano","¿Qué anotas a mano que podría estar en un sistema?","T"]]],[2,"Cómo se trabaja",[["nComunicacion","La comunicación entre compañeros y turnos","N"],["nFunciones","La claridad de tus funciones","N"],["nLugar","Las condiciones del lugar de trabajo","N"],["nReconocimiento","El reconocimiento a tu trabajo","N"],["recomendarias","¿Le recomendarías este negocio a tu familia?","t"],["cambiaria","Si pudieras cambiar una sola cosa, ¿cuál sería?","T"]]]]},
+            CLIENTE_INCOGNITO: {"t":"Cliente incógnito","p":[[1,"Antes de ir",[["marca","Negocio visitado","t"],["responsable","Tu nombre (evaluador)","t"],["fechaVisita","Fecha y hora de la visita","t"],["compro","¿Qué compraste o pediste?","t"],["nContacto","Fue fácil encontrar cómo contactarlos","N"],["nRapidez","Respondieron rápido","N"],["nPrecios","Explicaron precios y condiciones","N"],["minRespuesta","Minutos que tardó la primera respuesta","t"],["dijeron","¿Qué te dijeron, con sus palabras?","T"]]],[2,"En el local",[["nFachada","La fachada y el letrero se ven bien","N"],["nSaludo","Te saludaron al entrar","N"],["nLimpieza","El lugar está limpio y ordenado","N"],["nEscucha","Escucharon lo que necesitabas","N"],["nConoce","Conocen lo que venden","N"],["nPromesa","Lo que recibiste coincide con lo que publican","N"],["minEspera","Minutos de espera","t"],["pedidoEspecial","Haz un pedido especial: ¿cómo lo resolvieron?","T"]]],[3,"Al irte",[["nPago","Pagar fue rápido y claro","N"],["nDespedida","Te despidieron bien","N"],["escribieron","¿Te escribieron después?","t"],["recomienda","Del 0 al 10, ¿qué tanto lo recomendarías?","t"],["loMejor","Lo mejor de la visita","T"],["corregir","Lo que debe corregirse primero","T"]]]]},
+            REVISION_REDES: {"t":"Revisión de redes y Google","p":[[1,"Los números",[["marca","Cliente","t"],["responsable","Quién hace la revisión","t"],["periodo","Periodo revisado","t"],["numFacebook","Facebook","T"],["numInstagram","Instagram","T"],["numTiktok","TikTok","T"],["numGoogle","Google","T"]]],[2,"El perfil",[["nNombre","El nombre y la foto se reconocen","N"],["nBio","La biografía dice qué vende y dónde está","N"],["nEnlace","Hay un botón o enlace que lleva a WhatsApp","N"],["nDatos","Dirección y horario están completos","N"],["nDestacadas","Las destacadas responden dudas","N"],["nMisma","Todas las cuentas se ven de la misma marca","N"]]],[3,"El contenido",[["nConstancia","Publica con constancia","N"],["nGancho","Los primeros segundos enganchan","N"],["nClaro","Se entiende qué ofrece","N"],["nAccion","Cada publicación dice qué hacer después","N"],["nResponde","Responde comentarios y mensajes","N"],["mejores","Las publicaciones con mejor resultado y por qué funcionaron","T"]]],[4,"Conclusión",[["sePierde","¿Dónde se pierde la gente?","t"],["cambiosSemana","Cambios para esta semana","T"],["cambiosMes","Cambios para este mes","T"]]]]},
+            REVISION_WHATSAPP: {"t":"Revisión de WhatsApp","p":[[1,"La cuenta y las pruebas",[["marca","Cliente","t"],["responsable","Quién hace la revisión","t"],["listo","Marca lo que ya está listo","T"],["prueba1","Prueba 1: consulta simple","T"],["prueba2","Prueba 2: consulta con un cambio","T"],["prueba3","Prueba 3: pedido grande","T"]]],[2,"La atención",[["nRapidez","Rapidez al responder","N"],["nClaridad","Respuestas claras y completas","N"],["nTono","El tono es siempre el mismo","N"],["nPregunta","Preguntan antes de dar el precio","N"],["nPaso","Proponen el siguiente paso","N"],["nSeguimiento","Hacen seguimiento a quien no contestó","N"],["nResena","Agradecen y piden reseña","N"]]],[3,"Conclusión",[["seEnfria","¿En qué momento se enfría la conversación?","T"],["mensajes","Mensajes que hay que escribir o corregir","T"]]]]},
+            COMPETENCIA: {"t":"Comparación con la competencia","p":[[1,"Quiénes son",[["marca","Cliente","t"],["responsable","Quién hace la comparación","t"],["propio","Tu cliente","T"],["rival1","Competidor 1","T"],["rival2","Competidor 2","T"],["rival3","Competidor 3","T"]]],[2,"Cómo está tu cliente frente a ellos",[["nPrecio","Precio","N"],["nCalidad","Calidad que muestra","N"],["nImagen","Imagen de marca","N"],["nContenido","Contenido","N"],["nResenas","Reseñas","N"],["nFacil","Facilidad para comprar","N"]]],[3,"Conclusión",[["comentan","¿Qué comentan los clientes de la competencia, bueno y malo?","T"],["nadieDice","¿Qué no está diciendo nadie?","T"],["espacio","El espacio que puede ocupar tu cliente, en una frase","T"],["aprenderEvitar","Una cosa que aprender y una que evitar","T"]]]]},
+            AUTORIZACION: {"t":"Permiso para revisar el negocio","p":[[1,"Tu permiso",[["marca","Marca o negocio","t"],["responsable","Tu nombre completo","t"],["cargo","Tu cargo","t"],["celular","WhatsApp","t"],["autorizo","¿Qué nos autorizas a hacer?","T"],["periodo","¿Entre qué fechas?","t"],["avisados","¿Quién más sabe de la revisión?","t"],["limites","¿Hay algo que no debamos hacer o preguntar?","T"]]]]},
+            REVISION_WEB: {"t":"Revisión de la página web","p":[[1,"La página",[["marca","Cliente","t"],["responsable","Quién hace la revisión","t"],["webActual","Dirección de la página","t"],["segundos","Segundos que tarda en abrir","t"],["nEntiende","Se entiende qué vende al abrirla","N"],["nCelular","Se ve bien en el celular","N"],["nPreciosWeb","Precios e información están completos","N"],["nContactoWeb","Es fácil escribir o llamar","N"],["nConfianza","Da confianza: fotos, reseñas y dirección","N"]]],[2,"La compra",[["nCompra","Comprar o reservar es fácil","N"],["nPagos","Las formas de pago y envío están claras","N"],["seTraba","¿Dónde se traba la compra?","T"],["errores","Errores encontrados","T"],["cambiosSemana","Lo que hay que corregir primero","T"]]]]}
+        };
+        const PREG_ESCALAS = [['clasica_moderna', 'Clásica', 'Moderna'], ['seria_divertida', 'Seria', 'Divertida'], ['accesible_exclusiva', 'Accesible', 'Exclusiva'], ['femenina_masculina', 'Femenina', 'Masculina'], ['tradicional_innovadora', 'Tradicional', 'Innovadora'], ['minimalista_expresiva', 'Minimalista', 'Expresiva'], ['corporativa_cercana', 'Corporativa', 'Cercana'], ['sobria_colorida', 'Sobria', 'Colorida'], ['local_global', 'Local', 'Global']];
+        // Preguntas que ya no se hacen en un cuestionario: si una respuesta antigua las trae, salen con su nombre
+        const PREG_ANTES = { quienAprueba: '¿Quién aprueba el contenido?', horariosGrabacion: 'Días y horarios para grabar', ciudadDireccion: 'Dirección del local', linkDrive: 'Enlace a fotos, videos o logo' };
+        // Termómetro: acepta la respuesta como objeto o como texto y devuelve solo lo marcado (1 a 5)
+        function escalas_(v) {
+            if (typeof v === 'string') { try { v = JSON.parse(v); } catch (_) { v = Object.fromEntries(v.split(/[\n,;|]+/).map(x => x.split(/[:=]/)).filter(x => x.length > 1)); } }
+            const o = {}; if (!v || typeof v !== 'object') return o;
+            Object.keys(v).forEach(k => { const n = +((/[1-5]/.exec(String(v[k])) || [])[0] || 0), id = k.trim().toLowerCase().replace(/[-\s]+/g, '_'); if (n && PREG_ESCALAS.some(e => e[0] === id)) o[id] = n; });
+            return o;
+        }
+        const escalaTxt_ = (e, n) => ['Sin marcar', 'Muy ' + e[1].toLowerCase(), 'Más ' + e[1].toLowerCase(), 'Al medio', 'Más ' + e[2].toLowerCase(), 'Muy ' + e[2].toLowerCase()][n || 0];
+        function masRespHtml_(tipo, d) {
+            const def = PREG[tipo] || PREG.IDENTIDAD_VISUAL, e = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const F = "font-family:'Montserrat',sans-serif;", INK = '#0F172A', VACIO = '#FFE1E6';
+            const tema = tipo === 'IDENTIDAD_VISUAL' ? ['#2563EB 0%,#8B5CF6 38%,#EC4899 72%,#F97316 100%', '#7C3AED'] : tipo === 'WEB_SISTEMA' || tipo === 'REVISION_WEB' ? ['#0E7490 0%,#2563EB 40%,#4F46E5 70%,#A855F7 100%', '#2563EB'] : ['#E11D48 0%,#F43F5E 38%,#F97316 100%', '#E11D48'];
+            // El cuestionario corto de logo solo pregunta algunos pasos: los otros no cuentan como vacíos
+            const pasos = def.p.filter(p => tipo !== 'IDENTIDAD_VISUAL' || d.nivelBrief !== 'esencial' || [1, 3, 4, 6, 7, 8, 11].includes(p[0]));
+            const usadas = new Set(['tipoBrief', 'idCliente', 'nivelBrief', 'idEnvio', 'extras', 'marca', 'responsable', 'celular', 'email', 'nombreConfirmacion', 'fechaConfirmacion']);
+            const val = k => k.startsWith('x:') ? (d.extras || {})[k.slice(2)] : d[k];
+            const lleno = k => { const v = val(k); if (k === 'escalas') return Object.keys(escalas_(v)).length > 0; return Array.isArray(v) ? v.length > 0 : v && typeof v === 'object' ? Object.values(v).some(Number) : !!String(v == null ? '' : v).trim(); };
+            const hueco = `<div style="height:26px;border-radius:8px;background:${VACIO};"></div>`, celda = (t, f) => `<div style="${F}flex:${f} 1 0;min-width:0;margin-right:6px;min-height:20px;padding:7px 9px;border-radius:8px;background:${String(t || '').trim() ? '#F4F6FE' : VACIO};font-weight:500;font-size:11.5px;line-height:1.45;color:#334155;overflow-wrap:break-word;">${e(t)}</div>`;
+            const tabla = (cab, filas) => `<div style="display:flex;margin-bottom:4px;">${cab.map(c => `<div style="${F}flex:1 1 0;margin-right:6px;padding:0 9px;font-weight:700;font-size:10.5px;color:#64748B;">${c}</div>`).join('')}</div>${filas.map(f => `<div style="display:flex;margin-bottom:6px;">${f.map(x => celda(x, 1)).join('')}</div>`).join('')}`;
+            const cuerpo = (k, t) => {
+                const v = val(k);
+                if (t === 'C') return tabla(['Competidor', 'Qué hace bien', 'Qué le falta', 'En qué te diferencias'], [0, 1, 2].map(i => { const c = (v || [])[i] || {}; return [c.nombre, c.bien, c.falta, c.diferencial]; }));
+                if (t === 'R') return tabla(['Marca o enlace', 'Qué le gusta'], Array.from({ length: Math.max(3, (v || []).length) }, (_, i) => { const r = (v || [])[i] || {}; return [r.nombre, r.gusto]; }));
+                if (t === 'E') {
+                    const m = escalas_(v), hechas = Object.keys(m).length;
+                    return `<div style="${F}font-weight:700;font-size:11.5px;color:#475569;margin-bottom:6px;">${hechas} de ${PREG_ESCALAS.length} marcadas</div>` + PREG_ESCALAS.map(x => { const n = m[x[0]] || 0; return `<div style="display:flex;align-items:center;margin-bottom:5px;padding:5px 10px;border-radius:8px;background:${n ? '#F4F6FE' : hechas ? '#F8FAFC' : VACIO};"><div style="${F}flex:1;font-weight:600;font-size:11.5px;color:#334155;">${x[1]}</div>${[1, 2, 3, 4, 5].map(p => `<div style="width:14px;height:14px;margin:0 5px;border-radius:99px;background:${p === n ? tema[1] : '#D5DCEF'};"></div>`).join('')}<div style="${F}flex:1;text-align:right;font-weight:600;font-size:11.5px;color:#334155;">${x[2]}</div><div style="${F}width:128px;text-align:right;font-weight:700;font-size:11.5px;color:${n ? tema[1] : '#64748B'};">${escalaTxt_(x, n)}</div></div>`; }).join('');
+                }
+                if (!lleno(k)) return hueco;
+                const txt = Array.isArray(v) ? v.map(x => typeof x === 'string' ? '+ ' + x : Object.values(x).join(' · ')).join('\n') : t === 'N' ? v + ' de 5' : /^\d{4}-\d\d-\d\d$/.test(v) ? v.split('-').reverse().join('/') : v;
+                return `<div style="${F}font-weight:500;font-size:12.5px;line-height:1.58;color:#334155;white-space:pre-line;overflow-wrap:break-word;">${e(txt)}</div>`;
+            };
+            let total = 0, resp = 0;
+            const secciones = pasos.map(([n, tit, preg]) => {
+                const ok = preg.filter(p => lleno(p[0])).length; total += preg.length; resp += ok;
+                const bloques = preg.map(([k, q, t], i) => { usadas.add(k); return [t === 't' || t === 'N', `<div style="${F}display:flex;font-weight:700;font-size:12.5px;line-height:1.4;color:${INK};margin-bottom:5px;"><span style="flex:0 0 34px;color:${tema[1]};">${n}.${i + 1}</span><span style="flex:1;">${e(q)}</span></div><div style="padding-left:34px;">${cuerpo(k, t)}</div>`]; });
+                // Las respuestas cortas van de dos en dos
+                const filas = [];
+                for (let i = 0; i < bloques.length; i++) filas.push(bloques[i][0] && bloques[i + 1] && bloques[i + 1][0] ? `<div style="display:flex;"><div style="flex:1 1 0;min-width:0;padding-right:16px;">${bloques[i][1]}</div><div style="flex:1 1 0;min-width:0;">${bloques[++i][1]}</div></div>` : bloques[i][1]);
+                const cab = `<div style="display:flex;align-items:baseline;margin-bottom:14px;"><div style="${F}flex:1;font-weight:900;font-size:20px;line-height:1.2;letter-spacing:-.4px;color:${INK};"><span style="color:${tema[1]};margin-right:10px;">${String(n).padStart(2, '0')}</span>${e(tit)}</div><div style="${F}font-weight:700;font-size:11.5px;color:${ok === preg.length ? '#047857' : '#BE123C'};margin-left:14px;">${ok} de ${preg.length}</div></div>`;
+                return `<div style="padding-top:28px;"><div class="pdf-avoid-break">${cab}${filas[0]}</div>${filas.slice(1).map(f => `<div class="pdf-avoid-break" style="padding-top:15px;">${f}</div>`).join('')}</div>`;
+            }).join('');
+            // Nada de lo que el cliente escribió se pierde, aunque la pregunta ya no exista en el cuestionario
+            const enPreg = new Set(def.p.flatMap(p => p[2].map(x => x[0])));
+            const sueltos = Object.keys(d).filter(k => !usadas.has(k) && ['string', 'number'].includes(typeof d[k]) && String(d[k]).trim() && !/conformidad$|^(comp|ref)\d_/i.test(k)).map(k => [PREG_ANTES[k] || k.replace(/([A-Z])/g, ' $1').toLowerCase(), d[k]]).concat(Object.entries(d.extras || {}).filter(([k]) => !enPreg.has('x:' + k)));
+            const otros = sueltos.length ? `<div style="padding-top:28px;">${sueltos.map(([k, v], i) => `<div class="pdf-avoid-break" style="padding-top:${i ? 15 : 0}px;">${i ? '' : `<div style="${F}font-weight:900;font-size:20px;color:${INK};margin-bottom:14px;">Otras respuestas</div>`}<div style="${F}font-weight:700;font-size:12.5px;color:${INK};margin-bottom:5px;">${e(k)}</div><div style="${F}font-weight:500;font-size:12.5px;line-height:1.58;color:#334155;white-space:pre-line;">${e(v)}</div></div>`).join('')}</div>` : '';
+            return `${masPortada_(e(def.t), e(d.marca), e([d.responsable, d.celular, d.email].filter(Boolean).join(' · ')), tema[0])}
+            <div class="pdf-avoid-break" style="display:flex;align-items:center;padding-top:16px;"><div style="${F}flex:1;font-weight:800;font-size:14px;color:${INK};">${resp} de ${total} preguntas respondidas</div>${resp < total ? `<div style="width:26px;height:14px;border-radius:5px;background:${VACIO};margin-right:8px;"></div><div style="${F}font-weight:600;font-size:11.5px;color:#475569;">Sin respuesta</div>` : ''}</div>${secciones}${otros}`;
+        }
         async function descargarCopiaBriefPDF() {
             pdfListo = null; estadoPDF_('La estamos preparando…', false);
             try {
@@ -2476,128 +2794,44 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
                 CONFORMIDAD_ENTREGA: 'Acta de Conformidad',
                 PLAN_MES: 'Plan del mes',
                 CAMPANA_FECHA: 'Campaña por fecha',
-                IDENTIDAD_VISUAL: 'Brief Identidad Visual'
+                IDENTIDAD_VISUAL: 'Brief Identidad Visual',
+                ...NV_TXT
             };
             document.getElementById('pdf-brief-badge').innerText = tipoNombreMap[d.tipoBrief] || 'Brief Oficial';
             document.getElementById('pdf-brief-fecha').innerText = 'Emitido el ' + new Date().toLocaleDateString('es-PE');
 
             const seg = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-            const cardBox = (num, titulo, pairs, accent = '#2563EB') => {
+            const cardBox = (num, titulo, pairs) => {
                 const valid = pairs.filter(([, v]) => v);
                 if (!valid.length) return '';
                 return `
-                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white">
-                    <div class="px-4 py-2 text-white font-bold text-[11px] uppercase tracking-wider" style="background:#0B1120;border-left:4px solid ${accent};">${num} · ${titulo}</div>
-                    <div class="p-3.5 grid grid-cols-2 gap-2.5">
-                        ${valid.map(([k, v, full]) => `<div class="${full ? 'col-span-2' : ''} bg-slate-50 border border-slate-200 rounded-xl p-2.5"><p class="text-[9px] font-extrabold uppercase text-slate-400 mb-0.5">${k}</p><div class="text-[11px] text-slate-800 whitespace-pre-line">${seg(v)}</div></div>`).join('')}
+                <div class="pdf-avoid-break" style="padding-top:18px;">
+                    <h3 style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:20px;line-height:1.2;letter-spacing:-.4px;color:#0F172A;margin-bottom:12px;"><span style="color:#E11D48;margin-right:10px;">${num}</span>${titulo}</h3>
+                    <div class="grid grid-cols-2 gap-x-7 gap-y-4">
+                        ${valid.map(([k, v, full]) => `<div class="${full ? 'col-span-2' : ''}"><p class="text-[12.5px] font-bold text-slate-900 mb-0.5">${k}</p><div class="text-[12.5px] leading-relaxed text-slate-700 whitespace-pre-line">${seg(v)}</div></div>`).join('')}
                     </div>
                 </div>`;
             };
 
-            const resumenTop = `
-            <div class="grid grid-cols-3 gap-3 bg-slate-50 border border-slate-200 rounded-2xl p-4">
-                <div><span class="block text-[9px] font-bold uppercase text-slate-400">Marca / Empresa</span><strong class="text-sm text-slate-900">${seg(d.marca) || 'Sin especificar'}</strong></div>
-                <div><span class="block text-[9px] font-bold uppercase text-slate-400">Responsable</span><strong class="text-xs text-slate-800">${seg(d.responsable) || '—'}</strong></div>
-                <div><span class="block text-[9px] font-bold uppercase text-slate-400">Contacto</span><strong class="text-xs text-blue-700">${seg([d.celular, d.email].filter(Boolean).join(' · ')) || '—'}</strong></div>
-            </div>`;
+            const resumenTop = masPortada_('Conformidad de entrega', seg(d.marca), seg([d.responsable, d.celular, d.email].filter(Boolean).join(' · ')), 'sunset');
 
             let html = resumenTop;
-            if (d.tipoBrief === 'CONTENIDO_VIDEO') {
-                html += [
-                    cardBox('01', 'Marca y Canales', [['Rubro', d.rubro], ['Dirección / Horarios', d.ciudadDireccion], ['Redes Actuales', d.redesActuales, true]], '#2563EB'),
-                    cardBox('02', 'Objetivos de Video', [['Objetivo Principal', d.objetivoVideo, true], ['Meta 3–6 Meses', d.metaPlazo, true], ['CTA Principal', d.ctaPrincipal], ['Pauta Ads', d.pautaAds]], '#8B5CF6'),
-                    cardBox('03', 'Qué Comunicar', [['Servicios Prioritarios', d.serviciosPrioritarios, true], ['Mensajes Clave', d.mensajesClave, true], ['Preguntas Frecuentes', d.preguntasFrecuentes, true], ['Restricciones', d.restricciones, true]], '#EC4899'),
-                    cardBox('04', 'Público, Voceros y Grabación', [['Público Ideal', d.clienteIdeal, true], ['Objeciones', d.objeciones, true], ['Tono', d.tonoVoz], ['Voceros', d.voceros], ['Formatos', d.formatosVideo, true], ['Referencias', d.referenciasVideo, true], ['Horarios Grabación', d.horariosGrabacion], ['Aprobador', d.quienAprueba]], '#F97316')
-                ].join('');
-            } else if (d.tipoBrief === 'GESTION_REDES') {
-                html += [
-                    cardBox('01', 'Marca y Redes Activas', [['Rubro', d.rubro], ['Plataformas Prioritarias', d.plataformas], ['Redes Actuales', d.redesActuales, true]], '#E11D48'),
-                    cardBox('02', 'Objetivos y Servicios del Mes', [['Objetivos 90 Días', d.objetivoRedes, true], ['Servicios / Promos', d.serviciosPrioritarios, true], ['Fechas Clave', d.fechasImportantes, true]], '#8B5CF6'),
-                    cardBox('03', 'Público, Tono y Aprobación', [['Cliente Ideal', d.clienteIdeal, true], ['Tono', d.tonoVoz], ['Referencias', d.referenciasRedes], ['Restricciones', d.restricciones, true], ['Quién Aprueba', d.quienAprueba], ['Pauta Ads', d.pautaAds], ['Enlace Drive', d.linkDrive, true]], '#F97316')
-                ].join('');
-            } else if (d.tipoBrief === 'SESION_FOTO') {
-                html += [
-                    cardBox('01', 'Producción', [['Tipo de Sesión', d.tipoSesion, true], ['Dónde se usará', d.usosMaterial, true]], '#0F766E'),
-                    cardBox('02', 'Shotlist y Estilo', [['Lista de Tomas (Shotlist)', d.shotlist, true], ['Estilo Visual', d.estiloVisual, true], ['Referencias', d.referenciasFoto, true]], '#2563EB'),
-                    cardBox('03', 'Logística', [['Locación', d.locacion], ['Fecha Ideal', d.fechaIdeal], ['Notas / Vestuario', d.comentariosExtra, true]], '#10B981')
-                ].join('');
-            } else if (d.tipoBrief === 'PAUTA_ADS') {
-                html += [
-                    cardBox('01', 'Campaña y Oferta', [['Rubro', d.rubro], ['Objetivo', d.objetivoCampana], ['Oferta Gancho', d.ofertaAnuncio, true]], '#F97316'),
-                    cardBox('02', 'Segmentación', [['Zona', d.zonaSegmentacion], ['Edad y Género', d.edadGenero], ['Perfil Comprador', d.perfilPublico, true], ['Experiencia Previa', d.experienciaPrevia, true]], '#8B5CF6'),
-                    cardBox('03', 'Presupuesto y Cuenta', [['Presupuesto', d.presupuestoAds], ['Plataformas', d.plataformasAds], ['Fechas', d.fechasCampana], ['Horario Atención', d.horarioAtencion], ['Creativos', d.creativosAds, true], ['Tarjeta / Cuenta', d.tarjetaCuenta, true], ['Notas', d.comentariosExtra, true]], '#2563EB')
-                ].join('');
-            } else if (d.tipoBrief === 'WEB_SISTEMA') {
-                html += [
-                    cardBox('01', 'Proyecto Digital', [['Rubro', d.rubro], ['Tipo Solución', d.tipoWeb], ['Objetivo', d.objetivoWeb, true]], '#2563EB'),
-                    cardBox('02', 'Estructura y Funciones', [['Secciones / Módulos', d.seccionesModulos, true], ['Funciones Especiales', d.funcionesEspeciales, true]], '#8B5CF6'),
-                    cardBox('03', 'Diseño, Dominio y Plazos', [['Referencias', d.referenciasWeb, true], ['Material Actual', d.materialActual], ['Estilo', d.estiloVisual], ['Dominio / Hosting', d.dominioInfo], ['Plazo Lanzamiento', d.plazoLanzamiento], ['Notas', d.comentariosExtra, true]], '#EC4899')
-                ].join('');
-            } else if (d.tipoBrief === 'KICKOFF_ACCESOS') {
-                html += [
-                    cardBox('01', 'Accesos Confirmados', [['Plataformas Listas', (d.accesosConfirmados || []).join('\n'), true], ['Enlace Drive / Logo', d.linkDrive, true]], '#2563EB'),
-                    cardBox('02', 'Aprobaciones y Horarios', [['Quién Aprueba', d.quienAprueba], ['Horarios Grabación', d.horariosGrabacion], ['Dirección del Local', d.ciudadDireccion, true], ['Notas', d.comentariosExtra, true]], '#F97316')
-                ].join('');
-            } else if (d.tipoBrief === 'CUESTIONARIO_RAPIDO') {
-                html += [
-                    cardBox('01', 'Tu Marca', [['Rubro', d.rubro], ['Historia y Propósito', d.historia, true]], '#2563EB'),
-                    cardBox('02', 'Servicios y Cliente', [['Servicios Estrella', d.serviciosLista, true], ['Cliente Ideal', d.clienteIdeal, true], ['Diferencial', d.diferencial, true]], '#8B5CF6'),
-                    cardBox('03', 'Estilo y Meta 90 Días', [['Referencias Visuales', d.referenciasVisuales, true], ['Meta 90 Días', d.meta90, true]], '#EC4899')
-                ].join('');
-            } else if (d.tipoBrief === 'CONFORMIDAD_ENTREGA') {
+            if (d.tipoBrief === 'CONFORMIDAD_ENTREGA') {
                 const lista = (arr, ok) => (arr || []).map(t => `${ok ? '✓' : '○'}  ${t}`).join('\n');
                 html += [
-                    cardBox('01', 'Proyecto entregado', [['Servicio', d.servicioContratado], ['Plan', d.planContratado], ['Fecha de recepción', d.fechaRecepcion], ['Cargo', d.cargo]], '#E11D48'),
-                    cardBox('02', 'Entregables', [['Recibidos', lista(d.entregablesRecibidos, true), true], ['Pendientes', lista(d.entregablesPendientes, false), true], ['Observaciones', d.observaciones, true]], '#F97316'),
-                    cardBox('03', 'Conformidad y firma', [['Conformidad', d.conformidad, true], ['Firma (nombre completo)', d.firma], ['DNI / RUC', d.documento], ['Reseña en Google', d.resenaGoogle], ['Fecha', d.fechaConfirmacion]], '#059669')
-                ].join('');
-            } else if (d.tipoBrief === 'PLAN_MES') {
-                html += [
-                    cardBox('01', 'Qué movemos', [['Meta del mes', d.metaMes, true], ['Impulsar', d.impulsar, true], ['Promociones', d.promociones, true], ['No publicar', d.agotado, true]], '#E11D48'),
-                    cardBox('02', 'Fechas y novedades', [['Fechas importantes', d.fechasMes, true], ['Novedades', d.novedades, true], ['Preguntas de clientes', d.preguntasMes, true], ['Mes pasado', d.gusto, true]], '#F97316'),
-                    cardBox('03', 'Material y grabación', [['Material', d.materialMes, true], ['Enlace', d.linkDrive, true], ['Días para grabar', d.diasGrabar], ['En cámara', d.camara], ['Visto bueno', d.quienAprueba], ['Notas', d.comentariosExtra, true]], '#FBBF24')
-                ].join('');
-            } else if (d.tipoBrief === 'CAMPANA_FECHA') {
-                html += [
-                    cardBox('01', 'Campaña', [['Fecha', d.fechaCampana.split('-').reverse().join('/')], ['Motivo', d.motivo], ['Meta', d.metaCampana, true]], '#E11D48'),
-                    cardBox('02', 'Oferta', [['Oferta', d.ofertaCampana, true], ['Precio normal', d.precioNormal], ['Vigencia', d.vigencia], ['Stock o cupos', d.stock], ['Cómo compran', d.entrega], ['Condiciones', d.condiciones, true]], '#F97316'),
-                    cardBox('03', 'Público y material', [['Dirigida a', d.clienteIdeal, true], ['Atención', d.canalAtencion, true], ['Estilo', d.estiloCampana], ['Material', d.materialMes], ['Enlace', d.linkDrive, true], ['Visto bueno', d.quienAprueba], ['Notas', d.comentariosExtra, true]], '#FBBF24')
-                ].join('');
-            } else if (d.tipoBrief === 'SATISFACCION') {
-                html += [
-                    cardBox('01', 'Evaluación General', [['Servicio Evaluado', d.servicioContratado], ['Calificación', d.calificacion]], '#059669'),
-                    cardBox('02', 'Experiencia y Testimonio', [['Lo que más gustó', d.loMejor, true], ['Oportunidades de Mejora', d.porMejorar, true], ['Resultados Percibidos', d.resultadosPercibidos, true], ['Testimonio', d.testimonio, true], ['Autoriza Publicar', d.autorizaPublicar]], '#2563EB')
-                ].join('');
-            } else {
-                const escTxt = ESCALAS_CONFIG.map(sc => d.escalas && d.escalas[sc.id] ? `${sc.a} [${d.escalas[sc.id]}/5] ${sc.b}` : '').filter(Boolean).join(' · ');
-                const compTxt = (d.competidores || []).map((c, i) => `${i + 1}. ${c.nombre} — Bien: ${c.bien || '-'} | Falta: ${c.falta || '-'} | Tu diferencial: ${c.diferencial || '-'}`).join('\n');
-                const refTxt = (d.referencias || []).map((r, i) => `${i + 1}. ${r.nombre}: ${r.gusto || ''}`).join('\n');
-                html += [
-                    cardBox('01', 'Datos Generales', [['Razón Social / RUC', d.razonRuc], ['Rubro', d.rubro], ['Cargo', d.cargo], ['Ciudad / Dirección', d.ciudadDireccion], ['Redes Actuales', d.redesActuales], ['Web / Inicio', [d.webActual, d.anioInicio].filter(Boolean).join(' · ')], ['Tipo de Proyecto', d.tipoProyecto]], '#2563EB'),
-                    cardBox('02', 'Historia y Propósito', [['Historia', d.historia, true], ['Propósito', d.proposito, true], ['Misión', d.mision], ['Visión', d.vision], ['Valores', d.valores], ['Orgullo de Marca', d.orgullo]], '#7C3AED'),
-                    cardBox('03', 'Servicios y Propuesta de Valor', [['Productos / Servicios', d.serviciosLista, true], ['Servicio Estrella', d.servicioEstrella, true], ['Precios', d.precios], ['Canales de Venta', d.canalesVenta], ['Diferencial', d.diferencial, true], ['Reseñas Actuales', d.resenas, true]], '#EC4899'),
-                    cardBox('04', 'Público y Competencia', [['Cliente Ideal', d.clienteIdeal, true], ['Problema que Busca Resolver', d.problemaCliente, true], ['Objeciones', d.objeciones], ['Dónde Está', d.dondeEsta], ['Qué Valora Más', d.queValora], ['Tipo Público / Nuevo', [d.tipoPublico, d.publicoNuevo].filter(Boolean).join(' · ')], ['Competidores', compTxt, true], ['Marca Admirada / Mercado', [d.marcaAdmirada, d.estadoMercado].filter(Boolean).join(' · '), true]], '#F97316'),
-                    cardBox('05', 'Personalidad y Visual', [['Marca como Persona', d.marcaPersona, true], ['Adjetivos SÍ', d.adjetivosSi], ['Adjetivos NO', d.adjetivosNo], ['Primera Impresión', d.primeraImpresion], ['Tono de Voz', d.tonoVoz], ['Escalas 1–5', escTxt, true], ['Colores SÍ', d.coloresSi], ['Colores NO', d.coloresNo], ['Tipografía / Logo', [d.estiloLetra, d.tipoLogo].filter(Boolean).join(' · ')], ['Símbolos SÍ / NO', [d.simbolosSi, d.simbolosNo].filter(Boolean).join(' | ')], ['Referencias', refTxt, true], ['Aplicaciones', (d.aplicaciones || []).join(', '), true]], '#2563EB'),
-                    cardBox('06', 'Objetivos y Cierre', [['Objetivo Visual', d.objetivoVisual, true], ['Éxito del Proyecto', d.exitoProyecto, true], ['Fechas Clave', d.fechasImportantes], ['Aprobador / Contacto', [d.quienAprueba, d.contactoCoordinacion].filter(Boolean).join(' · ')], ['Comentarios / Preocupaciones', [d.comentariosExtra, d.preocupaciones].filter(Boolean).join('\n'), true]], '#059669')
+                    cardBox('01', 'Proyecto entregado', [['Servicio', d.servicioContratado], ['Plan', d.planContratado], ['Fecha de recepción', d.fechaRecepcion], ['Cargo', d.cargo]]),
+                    cardBox('02', 'Entregables', [['Recibidos', lista(d.entregablesRecibidos, true), true], ['Pendientes', lista(d.entregablesPendientes, false), true], ['Observaciones', d.observaciones, true]]),
+                    cardBox('03', 'Conformidad y firma', [['Conformidad', d.conformidad, true], ['Firma (nombre completo)', d.firma], ['DNI / RUC', d.documento], ['Reseña en Google', d.resenaGoogle], ['Fecha', d.fechaConfirmacion]])
                 ].join('');
             }
-
-            if (d.extras) html += cardBox('+', 'Más información', Object.entries(d.extras).map(([k, v]) => [k, v, true]), '#F97316');
-
+            if (d.tipoBrief !== 'CONFORMIDAD_ENTREGA') html = (NV[briefMode] || {}).doc ? masDocHtml_(nvDoc_(NV[briefMode]), d) : masRespHtml_(d.tipoBrief, d);
             document.getElementById('pdf-brief-content').innerHTML = html;
             const sheet = document.getElementById('pdf-brief-sheet');
             await new Promise(r => setTimeout(r, 200));
 
-            const h = Math.max(1080, sheet.scrollHeight + 24);
             const nom = (d.marca || 'Cliente').replace(/[^a-z0-9]/gi, '_');
             // La hoja se arma fuera de la vista: si el PDF falla, la pantalla de confirmación sigue visible
-            const escala = Math.min(2, Math.sqrt(15000000 / (794 * h)));
-            const blob = await html2pdf().set({
-                margin: [0, 0, 0, 0],
-                                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: escala, useCORS: true, scrollY: 0 },
-                jsPDF: { unit: 'px', format: [794, h], orientation: 'portrait' }
-            }).from(sheet).outputPdf('blob');
+                const blob = await nvDocA4_(sheet, d.tipoBrief);
             pdfListo = new File([blob], `${d.tipoBrief}_${nom}_MASDigital.pdf`, { type: 'application/pdf' });
             if (pdfUrl) URL.revokeObjectURL(pdfUrl);
             pdfUrl = URL.createObjectURL(pdfListo);
@@ -2669,7 +2903,20 @@ Menú familiar a S/ 60, todo el mes"></textarea></div>
                 });
             }
 
+            if (marcaParam && clienteParam) document.getElementById('fk-datos').classList.add('hidden');
+
+            const nvUrl = NV[tipoParam];
+            if (nvUrl) {
+                const pon = (k, v) => { const el = document.getElementById('nv-' + nvUrl.pre + k); if (el && v && !el.value) el.value = v; };
+                pon('marca', marcaParam);
+                if (nvUrl.tipo === 'DIAGNOSTICO' || nvUrl.tipo === 'AUTORIZACION') { pon('responsable', clienteParam); pon('celular', celParam); }
+                // En las encuestas el negocio ya viene en el enlace: no se pregunta
+                if (nvUrl.encuesta && marcaParam) document.querySelector(`.brief-step-nv[data-modo="${tipoParam}"] [data-nv-marca]`).classList.add('nv-oculto');
+                document.getElementById('welcome-title').innerText = tipoParam === 'diagnostico' && clienteParam ? `¡Hola ${clienteParam}! ${nvUrl.titulo}` : nvUrl.titulo.replace('{m}', marcaParam || 'este negocio');
+            }
+
             const mapUrlTipo = {
+                ...nvPor_((q, m) => m),
                 video: 'video', contenido: 'video',
                 redes: 'redes', rrss: 'redes',
                 foto: 'foto', fotografia: 'foto',
