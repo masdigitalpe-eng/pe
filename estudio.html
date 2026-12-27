@@ -545,6 +545,25 @@
         @media (max-width: 640px) { .mk-arcos { gap: 4px; } .mk-kpi { min-height: 138px; padding: 30px 4px 14px; } .mk-kpi b { font-size: 26px; } .mk-kpi span { font-size: 11.5px; margin-top: 5px; } .mk-kpi small { display: none; } }
         :is(#studio-app, [id^="modal-"]) :is(.rs-eyebrow, .uppercase, .tracking-wider, .tracking-widest):not(.w-\[794px\] *) { letter-spacing: 0 !important; }
         #sview-resumen .grid.xl\:grid-cols-12:not(.mk-hero) { align-items: start; }
+
+        /* Agenda confidencial: solo aparece si el servidor la envió */
+        body:not(.con-mup) .solo-mup { display: none !important; }
+        /* Equipo: cada persona es un arco de su color */
+        .eq-av { display: inline-grid; place-items: center; width: 20px; height: 22px; flex-shrink: 0; border-radius: 10px 10px 5px 5px; color: #fff; font-size: 8.5px; font-weight: 900; line-height: 1; padding-top: 1px; }
+        .eq-av.m { width: 30px; height: 33px; border-radius: 15px 15px 7px 7px; font-size: 11.5px; padding-top: 2px; }
+        .eq-avs { display: inline-flex; gap: 2px; flex-shrink: 0; }
+        .eq-fila { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 3px; margin: -3px; } .eq-fila::-webkit-scrollbar { display: none; }
+        .eq-p { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 4px 14px 4px 6px; border-radius: 999px; background: #F4F6FE; color: #0F172A; font-size: 12.5px; font-weight: 700; white-space: nowrap; flex-shrink: 0; transition: background-color .15s ease; }
+        .eq-p.solo { padding-left: 14px; } .eq-p:hover { background: #E8EDFC; } .eq-p[aria-pressed="true"] { background: var(--c, #0F172A); color: #fff; }
+        .eq-p[aria-pressed="true"] .eq-av { background: rgba(255, 255, 255, .24) !important; }
+        .eq-p:focus-visible, .eq-check:focus-visible, .eq-color:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
+        .eq-suelto .eq-p { background: #fff; } .eq-suelto .eq-p:hover { background: #E8EDFC; } .eq-suelto .eq-p[aria-pressed="true"] { background: var(--c, #0F172A); }
+        .eq-quien { background: #F4F6FE; border-radius: 20px; padding: 14px; } .eq-quien .eq-p { background: #fff; } .eq-quien .eq-p:hover { background: #E8EDFC; } .eq-quien .eq-p[aria-pressed="true"] { background: var(--c); }
+        .eq-ficha { border-radius: 28px; color: #fff; padding: 20px; display: flex; flex-direction: column; min-height: 218px; }
+        .eq-ficha .mk-arco { background: rgba(255, 255, 255, .2); } .eq-ficha p, .eq-ficha h3 { color: #fff; }
+        .eq-b { min-height: 40px; padding: 8px 13px; border-radius: 999px; font-size: 12px; font-weight: 800; background: #fff; color: #0F172A; } .eq-b:hover { background: #F1F5F9; } .eq-b.b2 { background: rgba(255, 255, 255, .18); color: #fff; } .eq-b.b2:hover { background: rgba(255, 255, 255, .3); }
+        .eq-check { display: inline-grid; place-items: center; width: 32px; height: 35px; flex-shrink: 0; border-radius: 16px 16px 8px 8px; border: 2.5px solid var(--c); background: #fff; color: #fff; } .eq-check[aria-pressed="true"] { background: var(--c); } .eq-check:hover { color: var(--c); } .eq-check[aria-pressed="true"]:hover { color: #fff; }
+        .eq-color { width: 44px; height: 48px; border-radius: 22px 22px 10px 10px; display: grid; place-items: center; color: #fff; font-weight: 900; }
 </style>
 </head>
 <body class="antialiased h-screen flex items-center justify-center relative auth-bg-studio">
@@ -553,7 +572,7 @@
 
     <script>
         // Backend sincronizado con Panel Administrador MAS Digital
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbw00d4YvzxZ5UmcKZ4XEXPswbsVf3ikftUldpdQeOhFieAUErJ2w9Baw-zVDpYK-YBCvw/exec";
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbzmohmLdUBhUEYmcDWEZJo7tbVECxDZui2I1L-HmF0_x1NP30tNhaPVxczlj18zzHFdeA/exec";
     </script>
 
     <!-- LOADER GLOBAL -->
@@ -658,6 +677,11 @@
                 <button onclick="switchStudioView('grabaciones')" id="snav-grabaciones" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all">
                     <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
                     Grabaciones y visitas
+                </button>
+
+                <button onclick="switchStudioView('equipo')" id="snav-equipo" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all">
+                    <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="7" r="3"/><path d="M3 20v-3.5a5.5 5.5 0 0 1 11 0V20zM15.5 4.4a3 3 0 0 1 0 5.2M17.5 12.2A5.5 5.5 0 0 1 21 17v3h-3"/></svg>
+                    Equipo y tareas<span id="eq-badge" class="ux-badge hidden ml-auto"></span>
                 </button>
 
                 <p class="mk-grupo">Clientes</p>
@@ -775,6 +799,7 @@
                         </div>
                     </section>
 
+                    <section id="eq-mio" class="rs-card p-5 hidden"></section>
                     <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
                         <section class="rs-card p-5 xl:col-span-7 min-w-0">
                             <div class="flex items-end justify-between gap-3 mb-4">
@@ -811,7 +836,7 @@
                         </section>
                     </div>
 
-                    <details class="rs-card group/mu">
+                    <details class="solo-mup rs-card group/mu">
                         <summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer select-none list-none">
                             <h3 class="rs-h text-[15px] leading-none"><span class="mk-num n5">5</span> Agenda de edición · Meta UP</h3>
                             <span class="flex items-center gap-3"><span class="rs-eyebrow text-[9px] text-[#94A3B8] hidden sm:inline">Ver bloques</span><span class="text-[#94A3B8] text-xs font-black group-open/mu:rotate-180 transition-transform">▾</span></span>
@@ -849,15 +874,16 @@
                                 <select id="hor-filtro-cliente" onchange="renderHorariosSemanales()" class="ui-input text-xs font-semibold w-44 py-2">
                                     <option value="ALL">Todos los clientes</option>
                                 </select>
-                                <button type="button" onclick="refrescarMetaUpStudio()" title="Sincronizar Google Sheets de Meta UP" class="px-3.5 py-2 bg-[#FAF6F3] hover:bg-orange-50 text-stone-700 border border-[#EFE9E5] rounded-full text-xs font-semibold">Sync Meta UP</button>
+                                <button type="button" onclick="refrescarMetaUpStudio()" title="Sincronizar Google Sheets de Meta UP" class="solo-mup px-3.5 py-2 bg-[#FAF6F3] hover:bg-orange-50 text-stone-700 border border-[#EFE9E5] rounded-full text-xs font-semibold">Sync Meta UP</button>
                                 <a id="hor-mup-sheet-link" href="#" target="_blank" class="hidden px-3 py-2 bg-white hover:bg-stone-50 text-stone-600 border border-[#EFE9E5] rounded-full text-xs font-semibold">Sheets ↗</a>
                                 <button type="button" onclick="switchStudioView('calendario')" class="px-3.5 py-2 bg-white hover:bg-[#FAF6F3] text-stone-800 border border-[#EFE9E5] rounded-full text-xs font-semibold">Calendario</button>
                                 <button type="button" onclick="abrirModalActividad(null, 'GRABACION')" class="px-4 py-2 grad-sunset hover:opacity-95 text-white rounded-full text-xs font-bold">+ Agendar</button>
                             </div>
                         </div>
+                        <div class="eq-filtro eq-fila"></div>
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-stone-100 text-[10.5px] font-semibold text-stone-500">
                             <div class="flex flex-wrap items-center gap-3.5">
-                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#4F46E5]"></span> Meta UP</span>
+                                <span class="solo-mup flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#4F46E5]"></span> Meta UP</span>
                                 <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#2563EB]"></span> Reunión Meet</span>
                                 <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#06B6D4]"></span> Visita Empresa</span>
                                 <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#F97316]"></span> Grabación Studio</span>
@@ -896,6 +922,7 @@
                             </select>
                             <button type="button" onclick="abrirModalActividad(null, 'PUBLICACION')" class="px-4 py-2 grad-sunset text-white rounded-full text-xs font-bold">+ Agendar</button>
                         </div>
+                        <div class="eq-filtro eq-fila w-full"></div>
                     </div>
 
                     <div class="studio-card overflow-hidden">
@@ -975,6 +1002,7 @@
                         </div>
                     </div>
 
+                    <div class="eq-filtro eq-fila eq-suelto mb-4"></div>
                     <div id="parrilla-tabla-wrap" class="modern-table-container">
                         <table class="modern-table">
                             <thead>
@@ -1006,7 +1034,26 @@
                             <button onclick="abrirModalActividad(null, 'VISITA')" class="px-4 py-2.5 bg-white border-[1.5px] border-[#0F172A] text-[#0F172A] hover:bg-[#0F172A] hover:text-white rounded-xl text-xs font-bold transition-colors">+ Agendar visita</button>
                         </div>
                     </div>
+                    <div class="eq-filtro eq-fila eq-suelto mb-4"></div>
                     <div id="grabaciones-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+                </div>
+
+                <!-- ==================== EQUIPO Y TAREAS ==================== -->
+                <div id="sview-equipo" class="hidden max-w-7xl mx-auto space-y-5">
+                    <div class="flex flex-wrap justify-between items-center gap-3">
+                        <h2 class="rs-h text-[24px] md:text-[28px] leading-[1.05]">Equipo y tareas</h2>
+                        <button type="button" onclick="tarAbrir()" class="st-btn lleno grande">Nueva tarea</button>
+                    </div>
+                    <div id="eq-aviso"></div>
+                    <div id="eq-fichas" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+                    <section class="rs-card p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                            <h3 class="rs-h text-[19px] leading-none">Tareas</h3>
+                            <div class="flex gap-1.5"><button type="button" id="tar-f-pend" class="eq-p solo" onclick="tarVer('PENDIENTE')">Por hacer</button><button type="button" id="tar-f-hecha" class="eq-p solo" onclick="tarVer('HECHA')">Hechas</button></div>
+                        </div>
+                        <div class="eq-filtro eq-fila mb-1"></div>
+                        <div id="tar-lista"></div>
+                    </section>
                 </div>
 
                 <!-- ==================== VISTA 6: SEGMENTACIÓN DE CLIENTES ==================== -->
@@ -1455,7 +1502,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-stone-600 mb-1">Tipo de Actividad</label>
-                        <select id="act-tipo" onchange="onCambioTipoAct()" class="ui-input text-xs font-bold">
+                        <select id="act-tipo" onchange="onCambioTipoAct(); eqPintarAct()" class="ui-input text-xs font-bold">
                             <option value="PUBLICACION">Publicación en Redes</option>
                             <option value="GRABACION">Día de Grabación / Rodaje</option>
                             <option value="VISITA">Visita Presencial</option>
@@ -1478,8 +1525,13 @@
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
-                    <div><label class="block text-xs font-semibold text-stone-600 mb-1">Fecha</label><input type="date" id="act-fecha" class="ui-input text-xs font-semibold"></div>
-                    <div><label class="block text-xs font-semibold text-stone-600 mb-1">Hora</label><input type="time" id="act-hora" class="ui-input text-xs font-semibold" value="18:00"></div>
+                    <div><label class="block text-xs font-semibold text-stone-600 mb-1">Fecha</label><input type="date" id="act-fecha" onchange="eqPintarAct()" class="ui-input text-xs font-semibold"></div>
+                    <div><label class="block text-xs font-semibold text-stone-600 mb-1">Hora</label><input type="time" id="act-hora" onchange="eqPintarAct()" class="ui-input text-xs font-semibold" value="18:00"></div>
+                </div>
+                <div class="eq-quien">
+                    <p class="text-[14px] font-black text-[#0F172A]">¿Quién lo hace?</p>
+                    <div id="act-equipo" class="space-y-2.5 mt-2"></div>
+                    <label class="flex items-center gap-2.5 text-[12.5px] font-semibold text-[#0F172A] mt-3 cursor-pointer"><input type="checkbox" id="act-avisar" checked class="w-4 h-4 rounded"> <span id="act-avisar-txt"></span></label>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
@@ -1559,6 +1611,7 @@
                     <span class="block text-[9.5px] font-bold uppercase text-stone-400 mb-0.5">Ubicación / Responsable</span>
                     <p id="st-det-ubicacion" class="text-xs font-semibold text-stone-900"></p>
                 </div>
+                <div id="st-det-equipo" class="hidden"></div>
                 <div id="st-det-cruce-wrap" class="hidden bg-rose-50 border border-rose-200 rounded-xl p-3">
                     <span class="block text-[9.5px] font-bold uppercase text-rose-700 mb-0.5">Se superpone con:</span>
                     <p id="st-det-cruce-txt" class="text-xs font-semibold text-rose-900 whitespace-pre-line"></p>
@@ -1569,6 +1622,42 @@
                 </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stone-100" id="st-det-acciones"></div>
+        </div>
+    </div>
+
+    <!-- TAREA DEL EQUIPO -->
+    <div id="modal-tarea" class="fixed inset-0 bg-stone-950/50 backdrop-blur-[2px] z-[345] hidden items-center justify-center p-4">
+        <div class="bg-white p-6 w-full max-w-lg modal-enter max-h-[92vh] overflow-y-auto">
+            <h3 id="tar-tit" class="rs-h text-[21px] mb-4">Nueva tarea</h3>
+            <input type="hidden" id="tar-id">
+            <fieldset id="tar-campos" class="space-y-3.5">
+                <label class="st-lbl">¿Qué hay que hacer?<input type="text" id="tar-titulo" maxlength="160" class="ui-input" placeholder="Ej. Editar el reel del lunes"></label>
+                <div><p class="st-lbl mb-1.5">¿Quién la hará?</p><div id="tar-para" class="flex flex-wrap gap-1.5"></div></div>
+                <div class="grid grid-cols-2 gap-3">
+                    <label class="st-lbl">Para cuándo<input type="date" id="tar-fecha" class="ui-input"></label>
+                    <label class="st-lbl">Hora (opcional)<input type="time" id="tar-hora" class="ui-input"></label>
+                </div>
+                <label class="st-lbl">Cliente (opcional)<select id="tar-cliente" class="ui-input"></select></label>
+                <label class="st-lbl">Detalles (opcional)<textarea id="tar-nota" maxlength="1500" class="ui-input h-24" placeholder="Enlaces, medidas, textos o lo que necesite saber"></textarea></label>
+                <label id="tar-avisar-w" class="flex items-center gap-2.5 text-[12.5px] font-semibold text-[#0F172A] cursor-pointer"><input type="checkbox" id="tar-avisar" checked class="w-4 h-4 rounded"> Avisar por correo</label>
+            </fieldset>
+            <div class="flex flex-wrap gap-2 mt-5">
+                <button type="button" id="tar-borrar" onclick="tarEliminar()" class="st-btn mr-auto">Eliminar</button>
+                <button type="button" onclick="cerrarModal('modal-tarea')" class="st-btn ml-auto">Cerrar</button>
+                <button type="button" id="tar-guardar" onclick="tarGuardar()" class="st-btn lleno">Guardar tarea</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- COLOR Y FUNCIONES DE UNA PERSONA -->
+    <div id="modal-persona" class="fixed inset-0 bg-stone-950/50 backdrop-blur-[2px] z-[345] hidden items-center justify-center p-4">
+        <div class="bg-white p-6 w-full max-w-md modal-enter max-h-[92vh] overflow-y-auto">
+            <h3 id="per-tit" class="rs-h text-[21px]"></h3>
+            <p class="st-lbl mt-4 mb-2">Su color en el calendario</p>
+            <div id="per-colores" class="flex flex-wrap gap-2"></div>
+            <p class="st-lbl mt-5 mb-2">Qué hace en el equipo</p>
+            <div id="per-funciones" class="flex flex-wrap gap-1.5"></div>
+            <div class="flex justify-end gap-2 mt-6"><button type="button" onclick="cerrarModal('modal-persona')" class="st-btn">Cancelar</button><button type="button" onclick="perGuardar()" class="st-btn lleno">Guardar</button></div>
         </div>
     </div>
 
@@ -1854,6 +1943,8 @@
         let globalBrandKits = [];
         let globalBriefs = [];
         let globalReuniones = [];
+        let globalEquipo = null; // null = el código de Google todavía no envía colores y funciones
+        let globalTareas = [], eqFiltro = 'ALL', actEq = [];
         let globalMetaUp = { success: false, items: [], sheetUrl: '', ultimaSync: '', error: '' };
         let activeBriefDatos = null;
         let globalIdeas = [];
@@ -2342,7 +2433,7 @@
         }
 
         function switchStudioView(view) {
-            const views = ['resumen', 'horarios', 'calendario', 'parrilla', 'grabaciones', 'clientes', 'creativo', 'brandkit', 'documentos', 'reporte', 'entregas', 'contratos'];
+            const views = ['equipo', 'resumen', 'horarios', 'calendario', 'parrilla', 'grabaciones', 'clientes', 'creativo', 'brandkit', 'documentos', 'reporte', 'entregas', 'contratos'];
             const titles = {
                 entregas: 'Entregas & Checklist por Servicio',
                 contratos: 'Contratos de Servicio',
@@ -2376,6 +2467,7 @@
             else if (view === 'calendario') renderCalendarioVisual();
             else if (view === 'parrilla') renderParrillaYKanban();
             else if (view === 'grabaciones') renderGrabaciones();
+            else if (view === 'equipo') renderEquipo();
             else if (view === 'clientes') renderSegmentacionClientes();
             else if (view === 'creativo') renderIdeasCreativas();
             else if (view === 'documentos') { generarLogoCorporativoCanvas(); renderExpedienteClienteDocs(); renderDocEstrategico(); }
@@ -2411,7 +2503,7 @@
 
         function cargarDatosStudio() {
             if (!currentSession || !currentSession.user) return;
-            const suave = window._refrescoSuave || window._studioCargado && ['resumen', 'horarios', 'calendario', 'parrilla', 'grabaciones', 'clientes'].includes(uxVistaActual());
+            const suave = window._refrescoSuave || window._studioCargado && ['resumen', 'horarios', 'calendario', 'parrilla', 'grabaciones', 'clientes', 'equipo'].includes(uxVistaActual());
             window._refrescoSuave = false;
             toggleLoader(!suave, 'Cargando Content Studio...'); uxSync(suave);
             fetch(URL_BACKEND, {
@@ -2451,7 +2543,12 @@
                 globalMetaUp = (res.metaUp && typeof res.metaUp === 'object')
                     ? res.metaUp
                     : { success: false, items: [], sheetUrl: '', ultimaSync: '', error: '' };
+                document.body.classList.toggle('con-mup', !!res.metaUp);
                 if (res.promo) dataPromo = res.promo;
+                globalEquipo = Array.isArray(res.equipo) && res.equipo.every(p => p.color) ? res.equipo : null;
+                globalTareas = Array.isArray(res.tareas) ? res.tareas : [];
+                if (eqFiltro !== 'ALL' && eqFiltro !== 'SIN' && !eqPers_(eqFiltro)) eqFiltro = 'ALL';
+                eqPintarFiltros(); renderEquipo();
 
                 const brBadge = document.getElementById('briefs-count-badge');
                 if (brBadge) brBadge.innerText = globalBriefs.length;
@@ -2488,7 +2585,7 @@
                 const el = document.getElementById(id);
                 if (!el) return;
                 const prev = el.value || 'ALL';
-                const extraMetaUp = (id === 'global-cliente-focus' || id === 'hor-filtro-cliente' || id === 'cal-filtro-cliente')
+                const extraMetaUp = document.body.classList.contains('con-mup') && (id === 'global-cliente-focus' || id === 'hor-filtro-cliente' || id === 'cal-filtro-cliente')
                     ? '<option value="META_UP">Meta UP</option>'
                     : '';
                 el.innerHTML = '<option value="ALL">Todos los clientes</option>' +
@@ -2510,6 +2607,182 @@
                     el.value = globalCRM[0].id;
                 }
             });
+        }
+
+        // =====================================================
+        // EQUIPO: colores, funciones, quién hace cada actividad y tareas
+        // =====================================================
+        const EQ_COLORES = { '#2563EB': 'Azul', '#DB2777': 'Rosado', '#7C3AED': 'Violeta', '#C2410C': 'Naranja', '#0F766E': 'Turquesa', '#B91C1C': 'Rojo', '#15803D': 'Verde', '#4338CA': 'Índigo', '#A16207': 'Mostaza', '#0E7490': 'Celeste' };
+        const EQ_FUNCIONES = ['Coordina', 'Graba', 'Edita', 'Diseña', 'Escribe', 'Publica', 'Visita'];
+        const EQ_POR_TIPO = { GRABACION: ['Coordina', 'Graba', 'Edita'], VISITA: ['Visita', 'Graba'], REUNION_CREATIVA: ['Participa'], PUBLICACION: ['Escribe', 'Diseña', 'Edita', 'Publica'] };
+        const EQ_SIN_CODIGO = 'Falta publicar la nueva versión del código de Google.';
+        const eqLista = () => globalEquipo || [];
+        const eqPers_ = u => eqLista().find(p => p.usuario === String(u));
+        const eqYo_ = () => String((currentSession && currentSession.user && currentSession.user.usuario) || '');
+        const eqSuper_ = () => ((currentSession && currentSession.user) || {}).rol === 'SuperAdmin';
+        const eqCorto_ = p => { const t = String(p.nombre || '').trim().split(/\s+/)[0]; return t.charAt(0).toUpperCase() + t.slice(1).toLowerCase(); };
+        function eqIni_(p) { const t = (String(p.nombre || '').match(/[A-Za-zÀ-ÿ0-9]+/g) || ['?']); return (t[0][0] + (t.length > 1 ? t[t.length > 2 ? t.length - 2 : 1][0] : '')).toUpperCase(); }
+        function eqAv_(p, m) { return `<span class="eq-av ${m || ''}" title="${entEsc(p.nombre)}" style="background:${p.color}">${entEsc(eqIni_(p))}</span>`; }
+        function eqAvs_(us) { const l = us.map(eqPers_).filter(Boolean); return l.length ? `<span class="eq-avs">${l.slice(0, 4).map(p => eqAv_(p)).join('')}</span>` : ''; }
+        const eqDe_ = it => [...new Set((it.equipo || []).map(x => x.u))].filter(eqPers_);
+        const eqDeTipo_ = (lista, tipo) => lista.filter(x => (EQ_POR_TIPO[tipo] || EQ_POR_TIPO.PUBLICACION).includes(x.f) && eqPers_(x.u));
+        function eqPersonas_(ev) {
+            const r = ev.raw || {};
+            if (ev.source === 'MAS') return eqDe_(r);
+            if (ev.source === 'TAREA') return eqPers_(r.para) ? [r.para] : [];
+            if (ev.source === 'MEET') return (r.tipo === 'EQUIPO' ? (r.participantes || []).map(x => x.usuario) : [r.creadoPor]).filter(u => u && eqPers_(u));
+            const n = String(ev.responsable || '').toLowerCase(), p = eqLista().find(x => eqCorto_(x).toLowerCase() === n); return p ? [p.usuario] : [];
+        }
+        const eqPasa_ = us => eqFiltro === 'ALL' || (eqFiltro === 'SIN' ? !us.length : us.includes(eqFiltro));
+        function eqColorEv_(ev) { const p = eqPers_(ev.personas.includes(eqFiltro) ? eqFiltro : ev.personas[0]); return p ? p.color : ''; }
+        function eqTinte_(hex) { return '#' + [1, 3, 5].map(i => Math.round(255 - (255 - parseInt(hex.slice(i, i + 2), 16)) * .15).toString(16).padStart(2, '0')).join(''); }
+        // Una fila por persona con todo lo que hace en esa actividad
+        function eqHacen_(ev) {
+            const r = ev.raw || ev, m = {};
+            if (ev.source === 'MAS' || !ev.source) (r.equipo || []).forEach(x => { (m[x.u] = m[x.u] || []).push(x.f); });
+            else ev.personas.forEach(u => { m[u] = [ev.source === 'META_UP' ? 'Edita' : (r.tipo === 'EQUIPO' ? 'Participa' : 'Atiende')]; });
+            return Object.keys(m).map(u => ({ p: eqPers_(u), f: m[u].join(', ') })).filter(x => x.p);
+        }
+        function eqHacenHtml_(it) {
+            const l = eqHacen_(it);
+            if (!l.length) return eqLista().length ? `<button type="button" onclick="abrirModalActividad('${it.id}')" class="mt-3 text-[12.5px] font-bold text-[#C2410C] hover:underline">Nadie asignado. Elegir quién va</button>` : '';
+            return `<div class="mt-3 space-y-1.5">${l.map(x => `<div class="flex items-center gap-2">${eqAv_(x.p, 'm')}<span class="text-[12.5px] font-bold text-[#0F172A]">${entEsc(eqCorto_(x.p))}</span><span class="text-[12px] text-[#475569]">${entEsc(x.f)}</span></div>`).join('')}</div>`;
+        }
+
+        // ---------- Filtro por persona (el mismo en todas las pantallas) ----------
+        function eqPintarFiltros() {
+            const b = (v, t, p) => `<button type="button" class="eq-p ${p ? '' : 'solo'}" ${p ? `style="--c:${p.color}"` : ''} aria-pressed="${eqFiltro === v}" data-v="${entEsc(v)}" onclick="eqFiltrar(this.dataset.v)">${p ? eqAv_(p) : ''}${entEsc(t)}</button>`;
+            document.querySelectorAll('.eq-filtro').forEach(c => {
+                c.classList.toggle('hidden', !eqLista().length);
+                c.innerHTML = b('ALL', 'Todo el equipo') + eqLista().map(p => b(p.usuario, eqCorto_(p) + (p.usuario === eqYo_() ? ' (tú)' : ''), p)).join('') + (c.closest('#sview-equipo') ? '' : b('SIN', 'Sin asignar'));
+            });
+        }
+        function eqFiltrar(v) {
+            eqFiltro = v; eqPintarFiltros();
+            renderHorariosSemanales(); renderCalendarioVisual(); renderParrillaYKanban(); renderGrabaciones(); tarPintar();
+        }
+        function eqVerCalendario(u, vista) { eqFiltrar(u); switchStudioView(vista || 'horarios'); }
+
+        // ---------- Quién hace la actividad ----------
+        function eqPintarAct() {
+            const caja = document.getElementById('act-equipo'), tipo = document.getElementById('act-tipo').value; if (!caja) return;
+            const hay = eqLista().length > 0;
+            document.getElementById('act-avisar').closest('label').classList.toggle('hidden', !hay);
+            document.getElementById('act-avisar-txt').innerText = tipo === 'PUBLICACION' ? 'Avisarles por correo' : 'Avisarles por correo y en su calendario';
+            if (!hay) { caja.innerHTML = `<p class="text-[12.5px] text-[#475569]">${EQ_SIN_CODIGO}</p>`; return; }
+            caja.innerHTML = (EQ_POR_TIPO[tipo] || EQ_POR_TIPO.PUBLICACION).map(f => {
+                const gente = eqLista().slice().sort((a, b) => (b.funciones.includes(f) ? 1 : 0) - (a.funciones.includes(f) ? 1 : 0)); // primero quienes tienen esa función
+                return `<div><p class="text-[12px] font-bold text-[#475569] mb-1">${f}</p><div class="flex flex-wrap gap-1.5">${gente.map(p => `<button type="button" class="eq-p" style="--c:${p.color}" aria-pressed="${actEq.some(x => x.u === p.usuario && x.f === f)}" data-u="${entEsc(p.usuario)}" data-f="${f}" onclick="eqMarcar(this.dataset.u, this.dataset.f)">${eqAv_(p)}${entEsc(eqCorto_(p))}</button>`).join('')}</div></div>`;
+            }).join('') + eqOcupados_(tipo);
+        }
+        function eqMarcar(u, f) { const i = actEq.findIndex(x => x.u === u && x.f === f); if (i < 0) actEq.push({ u, f }); else actEq.splice(i, 1); eqPintarAct(); }
+        // Avisa si alguien ya tiene otra cosa a esa hora
+        function eqOcupados_(tipo) {
+            const fecha = document.getElementById('act-fecha').value, id = document.getElementById('act-id').value, us = [...new Set(eqDeTipo_(actEq, tipo).map(x => x.u))];
+            if (!fecha || !us.length || tipo === 'PUBLICACION') return '';
+            const a = horaAMinutos_(document.getElementById('act-hora').value || '18:00'), b = a + (tipo === 'REUNION_CREATIVA' ? 60 : 90), prev = eqFiltro;
+            eqFiltro = 'ALL'; const evs = obtenerEventosUnificadosDia_(fecha, 'ALL'); eqFiltro = prev;
+            const l = []; evs.filter(e => e.source !== 'TAREA' && e.etiqueta !== 'Publicación' && String(e.rawId) !== id && e.startMin < b && e.endMin > a).forEach(e => us.filter(u => e.personas.includes(u)).forEach(u => l.push(`${eqCorto_(eqPers_(u))} ya tiene «${e.titulo}» de ${e.bloqueLabel.replace('-', ' a ')}.`)));
+            return l.length ? `<p class="text-[12.5px] font-bold text-[#B91C1C]">${l.map(entEsc).join('<br>')}</p>` : '';
+        }
+
+        // ---------- Sección Equipo ----------
+        const eqSemana_ = u => (globalCronograma || []).filter(it => { const d = calcularDiasRestantes(it.fechaPub); return d !== null && d >= 0 && d <= 7 && it.estado !== 'PUBLICADO' && eqDe_(it).includes(u); });
+        const tarDe_ = u => globalTareas.filter(t => t.para === u && t.estado !== 'HECHA');
+        const eqN_ = (n, uno, varios) => n ? `${n} ${n === 1 ? uno : varios}` : '';
+        function renderEquipo() {
+            const caja = document.getElementById('eq-fichas'); if (!caja) return;
+            const mias = tarDe_(eqYo_()).length, bad = document.getElementById('eq-badge'); bad.innerText = mias; bad.classList.toggle('hidden', !mias);
+            renderMio_();
+            if (!eqLista().length) { document.getElementById('eq-aviso').innerHTML = `<p class="rs-card p-5 text-[13.5px] font-semibold text-[#0F172A]">${EQ_SIN_CODIGO}</p>`; caja.innerHTML = ''; tarPintar(); return; }
+            const sin = (globalCronograma || []).filter(it => { const d = calcularDiasRestantes(it.fechaPub); return d !== null && d >= 0 && d <= 14 && it.estado !== 'PUBLICADO' && !eqDe_(it).length; }).length;
+            document.getElementById('eq-aviso').innerHTML = sin ? `<div class="flex flex-wrap items-center justify-between gap-3 rounded-[24px] px-5 py-4" style="background:#FBBF24;"><p class="text-[14px] font-bold text-[#0F172A]">${sin === 1 ? 'Hay 1 actividad sin responsable' : `Hay ${sin} actividades sin responsable`} en los próximos 14 días.</p><button type="button" class="eq-b" onclick="eqVerCalendario('SIN','calendario')">Asignar</button></div>` : '';
+            caja.innerHTML = eqLista().map(p => {
+                const s = eqSemana_(p.usuario), c = t => s.filter(x => (x.tipoActividad || 'PUBLICACION') === t).length, u = entEsc(p.usuario);
+                const carga = [eqN_(c('GRABACION'), 'grabación', 'grabaciones'), eqN_(c('VISITA'), 'visita', 'visitas'), eqN_(c('REUNION_CREATIVA'), 'planificación', 'planificaciones'), eqN_(c('PUBLICACION'), 'publicación', 'publicaciones'), eqN_(tarDe_(p.usuario).length, 'tarea', 'tareas')].filter(Boolean);
+                return `<article class="eq-ficha" style="background:${p.color}">
+                    <div class="flex items-center gap-3"><span class="mk-arco" data-grande>${entEsc(eqIni_(p))}</span><div class="min-w-0"><h3 class="text-[18px] font-black leading-tight break-words">${entEsc(p.nombre)}</h3><p class="text-[13px] font-semibold mt-0.5">${p.funciones.length ? entEsc(p.funciones.join(', ')) : 'Sin funciones todavía'}</p></div></div>
+                    <p class="text-[13.5px] font-semibold leading-snug mt-4 mb-4">${carga.length ? 'Próximos 7 días: ' + carga.join(', ') + '.' : 'Libre los próximos 7 días.'}</p>
+                    <div class="flex flex-wrap gap-1.5 mt-auto"><button type="button" class="eq-b" data-u="${u}" onclick="eqVerCalendario(this.dataset.u)">Ver calendario</button><button type="button" class="eq-b b2" data-u="${u}" onclick="tarAbrir('', this.dataset.u)">Dar tarea</button>${eqSuper_() ? `<button type="button" class="eq-b b2" data-u="${u}" onclick="perAbrir(this.dataset.u)">Editar</button>` : ''}</div>
+                </article>`;
+            }).join('');
+            tarPintar();
+        }
+        function renderMio_() {
+            const caja = document.getElementById('eq-mio'), yo = eqYo_(); if (!caja) return;
+            const l = eqSemana_(yo).map(it => ({ f: it.fechaPub, h: normalizarHoraInput(it.horaPub || '18:00'), html: rsFilaAgenda_({ ...it, diff: calcularDiasRestantes(it.fechaPub) }, (eqPers_(yo) || {}).color || '#E11D48') }))
+                .concat(tarDe_(yo).filter(t => calcularDiasRestantes(t.fecha) <= 7).map(t => ({ f: t.fecha, h: t.hora || '00:00', html: tarFila_(t) }))).sort((a, b) => (a.f + a.h).localeCompare(b.f + b.h));
+            caja.classList.toggle('hidden', !l.length);
+            caja.innerHTML = l.length ? `<div class="flex items-end justify-between gap-3 mb-2"><h3 class="rs-h text-[17px] leading-none">Lo tuyo esta semana</h3><button type="button" onclick="eqVerCalendario(eqYo_())" class="text-[12px] font-bold text-[#475569] hover:text-[#E11D48]">Ver mi calendario</button></div>` + l.slice(0, 6).map(x => x.html).join('') + (l.length > 6 ? `<p class="text-[12px] font-semibold text-[#475569] pt-2">Y ${l.length - 6} más.</p>` : '') : '';
+        }
+
+        // ---------- Persona ----------
+        const per = { u: '', color: '', funciones: [] };
+        function eqAbrirModal_(id) { const m = document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function perAbrir(u) { const p = eqPers_(u); if (!p) return; Object.assign(per, { u, color: p.color, funciones: p.funciones.slice() }); document.getElementById('per-tit').innerText = p.nombre; perPintar(); eqAbrirModal_('modal-persona'); }
+        function perPintar() {
+            document.getElementById('per-colores').innerHTML = Object.keys(EQ_COLORES).map(c => { const de = eqLista().find(p => p.color === c && p.usuario !== per.u); return `<button type="button" class="eq-color" style="background:${c}${de ? ';opacity:.3' : ''}" title="${EQ_COLORES[c]}${de ? ', lo usa ' + entEsc(eqCorto_(de)) : ''}" aria-label="${EQ_COLORES[c]}" aria-pressed="${per.color === c}" ${de ? 'disabled' : ''} onclick="per.color='${c}';perPintar()">${per.color === c ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4 8-9"/></svg>' : ''}</button>`; }).join('');
+            document.getElementById('per-funciones').innerHTML = EQ_FUNCIONES.map(f => `<button type="button" class="eq-p solo" style="--c:${per.color}" aria-pressed="${per.funciones.includes(f)}" onclick="perFuncion('${f}')">${f}</button>`).join('');
+        }
+        function perFuncion(f) { per.funciones = per.funciones.includes(f) ? per.funciones.filter(x => x !== f) : EQ_FUNCIONES.filter(x => x === f || per.funciones.includes(x)); perPintar(); }
+        function eqEnviar_(accion, extra, txt, ok) {
+            toggleLoader(true, txt);
+            return entPost(accion, extra).then(res => { toggleLoader(false); if (res && res.success) ok(res); else toast(stNoExiste_(res) ? EQ_SIN_CODIGO : ((res && res.message) || 'No se pudo guardar'), true); }).catch(() => { toggleLoader(false); toast('No hay conexión. Intenta otra vez.', true); });
+        }
+        function perGuardar() {
+            eqEnviar_('guardarPersonaEquipo', { persona: { usuario: per.u, color: per.color, funciones: per.funciones } }, 'Guardando...', () => {
+                Object.assign(eqPers_(per.u), { color: per.color, funciones: per.funciones.slice() }); cerrarModal('modal-persona'); renderEquipo(); eqFiltrar(eqFiltro); toast('Guardado');
+            });
+        }
+
+        // ---------- Tareas ----------
+        let tarModo = 'PENDIENTE', tarPara = '';
+        const tarManda_ = t => !t || eqSuper_() || t.creadoPor === eqYo_();
+        function tarVer(m) { tarModo = m; tarPintar(); }
+        function tarFila_(t) {
+            const p = eqPers_(t.para) || { nombre: 'Sin asignar', color: '#475569' }, hecha = t.estado === 'HECHA', d = calcularDiasRestantes(t.fecha), cli = globalCRM.find(c => String(c.id) === String(t.idCliente));
+            const cuando = d === 0 ? 'Hoy' : d === 1 ? 'Mañana' : d < 0 ? `Venció hace ${-d} día${d === -1 ? '' : 's'}` : formatearFechaBonita(t.fecha), puede = tarManda_(t) || t.para === eqYo_();
+            return `<div class="rs-row flex items-center gap-3">
+                <button type="button" class="eq-check" style="--c:${p.color}" aria-pressed="${hecha}" aria-label="${hecha ? 'Marcar como pendiente' : 'Marcar como hecha'}: ${entEsc(t.titulo)}" ${puede ? '' : 'disabled'} onclick="tarMarcar('${t.id}')"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4 8-9"/></svg></button>
+                <button type="button" onclick="tarAbrir('${t.id}')" class="min-w-0 flex-1 text-left"><span class="block text-[13.5px] font-bold text-[#0F172A] break-words">${entEsc(t.titulo)}</span><span class="block text-[12px] text-[#475569]">${entEsc(eqCorto_(p))}${cli ? ', ' + entEsc(cli.empresa) : ''}</span></button>
+                <span class="shrink-0 text-right text-[12px] font-bold ${!hecha && d < 0 ? 'text-[#B91C1C]' : 'text-[#0F172A]'}">${hecha ? 'Hecha' : cuando}${!hecha && t.hora ? `<span class="block font-semibold text-[#475569]">${formatearHoraBonita(t.hora)}</span>` : ''}</span>
+            </div>`;
+        }
+        function tarPintar() {
+            const caja = document.getElementById('tar-lista'); if (!caja) return;
+            [['tar-f-pend', 'PENDIENTE'], ['tar-f-hecha', 'HECHA']].forEach(x => document.getElementById(x[0]).setAttribute('aria-pressed', tarModo === x[1]));
+            const l = globalTareas.filter(t => (t.estado === 'HECHA') === (tarModo === 'HECHA') && (eqFiltro === 'ALL' || eqFiltro === 'SIN' || t.para === eqFiltro));
+            l.sort((a, b) => tarModo === 'HECHA' ? String(b.hecha).localeCompare(String(a.hecha)) : (a.fecha + (a.hora || '99')).localeCompare(b.fecha + (b.hora || '99')));
+            caja.innerHTML = l.map(tarFila_).join('') || (tarModo === 'HECHA' ? '<p class="text-[13px] text-[#475569] py-6 text-center">Aún no hay tareas terminadas.</p>' : rsVacio_('Sin tareas pendientes', 'Crea una con «Nueva tarea».'));
+        }
+        function tarAbrir(id, para) {
+            if (!eqLista().length) return toast(EQ_SIN_CODIGO, true);
+            const t = id ? globalTareas.find(x => x.id === id) : null; if (id && !t) return;
+            const v = (k, x) => { document.getElementById('tar-' + k).value = x || ''; }, manda = tarManda_(t);
+            document.getElementById('tar-cliente').innerHTML = '<option value="">Ninguno</option>' + globalCRM.map(c => `<option value="${entEsc(c.id)}">${entEsc(c.empresa)}</option>`).join('');
+            v('id', id); v('titulo', t && t.titulo); v('nota', t && t.nota); v('fecha', t ? t.fecha : dateToYMD(new Date())); v('hora', t && t.hora); v('cliente', t && t.idCliente);
+            tarPara = t ? t.para : (para || (eqPers_(eqFiltro) ? eqFiltro : '')); document.getElementById('tar-avisar').checked = true;
+            document.getElementById('tar-tit').innerText = t ? 'Tarea' : 'Nueva tarea'; document.getElementById('tar-campos').disabled = !manda;
+            document.getElementById('tar-borrar').classList.toggle('hidden', !t || !manda); document.getElementById('tar-guardar').classList.toggle('hidden', !manda); document.getElementById('tar-avisar-w').classList.toggle('hidden', !manda);
+            tarPintarPara(); eqAbrirModal_('modal-tarea'); if (!t && window.innerWidth >= 768) document.getElementById('tar-titulo').focus();
+        }
+        function tarPintarPara() { document.getElementById('tar-para').innerHTML = eqLista().map(p => `<button type="button" class="eq-p" style="--c:${p.color}" aria-pressed="${tarPara === p.usuario}" data-u="${entEsc(p.usuario)}" onclick="tarPara=this.dataset.u;tarPintarPara()">${eqAv_(p)}${entEsc(eqCorto_(p))}</button>`).join(''); }
+        function tarRecibir_(t) { const i = globalTareas.findIndex(x => x.id === t.id); if (i < 0) globalTareas.push(t); else globalTareas[i] = t; renderEquipo(); renderHorariosSemanales(); renderCalendarioVisual(); }
+        function tarGuardar() {
+            const v = k => document.getElementById('tar-' + k).value.trim(), prev = globalTareas.find(x => x.id === v('id'));
+            const tarea = { id: v('id'), titulo: v('titulo'), nota: v('nota'), para: tarPara, fecha: v('fecha'), hora: v('hora'), idCliente: v('cliente'), estado: prev ? prev.estado : 'PENDIENTE', avisar: document.getElementById('tar-avisar').checked };
+            if (!tarea.titulo) return toast('Escribe qué hay que hacer', true);
+            if (!tarea.para) return toast('Elige quién la hará', true);
+            if (!tarea.fecha) return toast('Elige para cuándo es', true);
+            eqEnviar_('guardarTareaEquipo', { tarea }, 'Guardando tarea...', res => { cerrarModal('modal-tarea'); tarRecibir_(res.tarea); toast(res.message); });
+        }
+        function tarMarcar(id) {
+            const t = globalTareas.find(x => x.id === id); if (!t) return;
+            eqEnviar_('guardarTareaEquipo', { tarea: { id, soloEstado: true, estado: t.estado === 'HECHA' ? 'PENDIENTE' : 'HECHA' } }, 'Guardando...', res => { tarRecibir_(res.tarea); toast(res.tarea.estado === 'HECHA' ? 'Tarea terminada' : 'Tarea pendiente otra vez'); });
+        }
+        function tarEliminar() {
+            const id = document.getElementById('tar-id').value;
+            showConfirm('¿Eliminar esta tarea? No se puede deshacer.', () => eqEnviar_('eliminarTareaEquipo', { id }, 'Eliminando...', () => { globalTareas = globalTareas.filter(x => x.id !== id); cerrarModal('modal-tarea'); renderEquipo(); renderHorariosSemanales(); renderCalendarioVisual(); toast('Tarea eliminada'); }));
         }
 
         let rsAgenda = 'pubs';
@@ -2760,7 +3033,7 @@
                         durMin,
                         titulo: r.titulo || 'Reunión Meet',
                         cliente: r.clienteNombre || 'Google Meet',
-                        ubicacion: 'Google Meet (Virtual)',
+                        ubicacion: r.lugar || 'Google Meet (Virtual)',
                         notas: r.notas || '',
                         celular: r.clienteCelular || '',
                         linkMeet: r.linkMeet || '',
@@ -2809,6 +3082,15 @@
                 });
             }
 
+            // 4. Tareas con fecha (sin hora se muestran como del día)
+            if (incluirMAS) globalTareas.forEach(t => {
+                if (t.fecha !== ymd || t.estado === 'HECHA') return;
+                if (cliFiltro !== 'ALL' && String(t.idCliente) !== String(cliFiltro)) return;
+                const cli = globalCRM.find(c => String(c.id) === String(t.idCliente)), ini = t.hora || '07:00', a = horaAMinutos_(ini);
+                list.push({ uid: `TAR-${t.id}`, source: 'TAREA', rawId: t.id, categoria: 'plan', etiqueta: 'Tarea', todoDia: !t.hora, fecha: ymd, startMin: a, endMin: a + 30, bloqueLabel: t.hora ? `${ini}-${minutosAHora_(a + 30)}` : 'Tarea', durMin: 30, titulo: t.titulo, cliente: cli ? cli.empresa : 'MAS Digital', ubicacion: '', notas: t.nota || '', celular: '', linkMeet: '', raw: t });
+            });
+            list.forEach(ev => { ev.personas = eqPersonas_(ev); });
+
             // Detectar cruces reales (> 1 min) entre tus bloques del día
             list.forEach((a, idxA) => {
                 a.hayCruce = false;
@@ -2816,6 +3098,9 @@
                 for (let idxB = 0; idxB < list.length; idxB++) {
                     if (idxA === idxB) continue;
                     const b = list[idxB];
+                    // Dos personas distintas pueden trabajar a la misma hora: solo es cruce si comparten a alguien
+                    if (a.source === 'TAREA' || b.source === 'TAREA') continue;
+                    if (a.personas.length && b.personas.length && !a.personas.some(u => b.personas.includes(u))) continue;
                     const overlapMin = Math.min(a.endMin, b.endMin) - Math.max(a.startMin, b.startMin);
                     if (overlapMin > 1) {
                         a.hayCruce = true;
@@ -2824,7 +3109,7 @@
                 }
             });
 
-            return list.sort((a, b) => a.startMin - b.startMin);
+            return list.filter(ev => eqPasa_(ev.personas)).sort((a, b) => a.startMin - b.startMin);
         }
 
         function renderBannerTiempoRealHorario_() {
@@ -2836,7 +3121,7 @@
 
             const cliFiltro = document.getElementById('hor-filtro-cliente')?.value || 'ALL';
             const hoyEventos = obtenerEventosUnificadosDia_(hoyYmd, cliFiltro);
-            const pendientesHoy = hoyEventos.filter(ev => ev.endMin > nowMin);
+            const pendientesHoy = hoyEventos.filter(ev => ev.endMin > nowMin && !ev.todoDia);
 
             if (!pendientesHoy.length) {
                 box.classList.add('hidden');
@@ -2854,7 +3139,7 @@
                 const mins = faltan % 60;
                 const tiempoTxt = hrs > 0 ? `${hrs}h ${mins}m` : `${mins} min`;
                 const nextTxt = siguiente
-                    ? `Siguiente (${siguiente.bloqueLabel}): <strong>${siguiente.cliente}</strong> · ${siguiente.titulo}`
+                    ? `Siguiente (${siguiente.bloqueLabel}): <strong>${entEsc(siguiente.cliente)}</strong> · ${entEsc(siguiente.titulo)}`
                     : 'Último bloque programado del día.';
 
                 box.innerHTML = `
@@ -2867,7 +3152,7 @@
                                 <span class="text-xs font-bold text-orange-300">Faltan ${tiempoTxt} para pasar a la siguiente etapa</span>
                                 ${crucesHoy.length ? `<span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/40 text-[10px] font-bold">${crucesHoy.length} cruce hoy</span>` : ''}
                             </div>
-                            <p class="text-xs md:text-sm font-bold text-white mt-0.5 truncate">${act.cliente} · ${act.titulo}</p>
+                            <p class="text-xs md:text-sm font-bold text-white mt-0.5 truncate">${entEsc(act.cliente)} · ${entEsc(act.titulo)}</p>
                             <p class="text-[11px] text-stone-400 truncate mt-0.5">${nextTxt}</p>
                         </div>
                     </div>
@@ -2890,7 +3175,7 @@
                             <span class="text-xs font-bold text-stone-900">Inicia en ${tiempoTxt}</span>
                             ${crucesHoy.length ? `<span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">${crucesHoy.length} cruce hoy</span>` : ''}
                         </div>
-                        <p class="text-xs font-semibold text-stone-600 truncate mt-0.5">${siguiente.cliente} · ${siguiente.titulo}</p>
+                        <p class="text-xs font-semibold text-stone-600 truncate mt-0.5">${entEsc(siguiente.cliente)} · ${entEsc(siguiente.titulo)}</p>
                     </div>
                     <span class="text-[11px] font-bold text-stone-500 shrink-0">${pendientesHoy.length} pendiente${pendientesHoy.length === 1 ? '' : 's'} hoy</span>
                 </div>`;
@@ -3055,13 +3340,14 @@
             thead.innerHTML = `<div class="py-2.5 px-2 text-left bg-stone-950 text-[10px] uppercase tracking-wider flex items-center justify-center">Hora</div>` + fechas.map((d, i) => {
                 const ymd = dateToYMD(d);
                 const isHoy = ymd === hoyStr;
-                const countDia = (mapDia[ymd] || []).length;
+                const countDia = (mapDia[ymd] || []).filter(e => !e.todoDia).length, delDia = (mapDia[ymd] || []).filter(e => e.todoDia);
                 return `<div class="py-2 px-1.5 border-l border-stone-800 ${isHoy ? 'bg-[#E11D48] text-white' : ''}">
                     <div class="flex items-center justify-center gap-1">
                         <span class="text-[10px] uppercase opacity-80">${diasNombres[i]}</span>
                         <span class="text-xs font-black">${String(d.getDate()).padStart(2, '0')}</span>
                     </div>
                     <div class="text-[9.5px] font-medium ${isHoy ? 'text-rose-100' : 'text-stone-400'} mt-0.5">${countDia ? `${countDia} bloq.` : 'Libre'}</div>
+                    ${delDia.map(e => `<button type="button" onclick="tarAbrir('${e.rawId}')" title="${entEsc(e.titulo)}" class="block w-full mt-1 px-1.5 py-1 rounded-md text-left text-[9.5px] font-bold text-white truncate" style="background:${eqColorEv_(e) || '#475569'}">${entEsc(e.titulo)}</button>`).join('')}
                 </div>`;
             }).join('');
 
@@ -3097,7 +3383,7 @@
             const dayColsHtml = fechas.map(d => {
                 const ymd = dateToYMD(d);
                 const isHoy = ymd === hoyStr;
-                const items = (mapDia[ymd] || []).filter(ev => ev.endMin > START_MIN && ev.startMin < END_MIN);
+                const items = (mapDia[ymd] || []).filter(ev => !ev.todoDia && ev.endMin > START_MIN && ev.startMin < END_MIN);
 
                 let gridLinesHtml = '';
                 for (let h = START_HOUR; h < END_HOUR; h++) {
@@ -3177,6 +3463,7 @@
                     const isLive = (isHoy && nowMin >= ev.startMin && nowMin < ev.endMin);
                     const faltanMin = isLive ? Math.max(1, ev.endMin - nowMin) : 0;
                     const st = catStyles[ev.categoria] || catStyles.studio;
+                    const colEq = ev.hayCruce ? '' : eqColorEv_(ev), tono = colEq ? `background:${eqTinte_(colEq)};border-color:${colEq};` : '';
                     const cardCls = ev.hayCruce ? 'bg-rose-50 border-rose-400 text-rose-950' : st.box;
                     const isCompact = heightPx < 44;
 
@@ -3186,24 +3473,26 @@
 
                     if (isCompact) {
                         return `
-                        <div onclick="event.stopPropagation(); abrirDetalleBloqueStudio('${ev.uid}')" title="${ev.bloqueLabel} · ${ev.titulo} (${ev.cliente})" style="top:${topPx}px;height:${heightPx}px;left:calc(${leftPct}% + 2px);width:calc(${widthPct}% - 4px);" class="absolute z-10 cursor-pointer px-2 py-1 rounded-lg border ${cardCls} ${isLive ? 'ring-2 ring-rose-500' : ''} shadow-2xs hover:z-20 hover:shadow-md transition-all overflow-hidden flex items-center justify-between gap-1 text-left">
+                        <div onclick="event.stopPropagation(); abrirDetalleBloqueStudio('${ev.uid}')" title="${ev.bloqueLabel} · ${entEsc(ev.titulo)} (${entEsc(ev.cliente)})" style="top:${topPx}px;height:${heightPx}px;left:calc(${leftPct}% + 2px);width:calc(${widthPct}% - 4px);${tono}" class="absolute z-10 cursor-pointer px-2 py-1 rounded-lg border ${cardCls} ${isLive ? 'ring-2 ring-rose-500' : ''} shadow-2xs hover:z-20 hover:shadow-md transition-all overflow-hidden flex items-center justify-between gap-1 text-left">
                             <span class="text-[9.5px] font-extrabold truncate flex items-center gap-1 min-w-0">
                                 <span class="w-1.5 h-1.5 rounded-full ${ev.hayCruce ? 'bg-rose-600' : st.dot} shrink-0"></span>
                                 <span>${ev.bloqueLabel.split('-')[0]}</span>
-                                <span class="font-bold truncate">· ${ev.titulo}</span>
+                                <span class="font-bold truncate">· ${entEsc(ev.titulo)}</span>
                             </span>
-                            ${badgeRight}
+                            ${eqAvs_(ev.personas.slice(0, 2))}
+                            ${ev.hayCruce || isLive ? badgeRight : ''}
                         </div>`;
                     }
 
                     return `
-                    <div onclick="event.stopPropagation(); abrirDetalleBloqueStudio('${ev.uid}')" title="${ev.bloqueLabel} · ${ev.titulo} (${ev.cliente})" style="top:${topPx}px;height:${heightPx}px;left:calc(${leftPct}% + 2px);width:calc(${widthPct}% - 4px);" class="absolute z-10 cursor-pointer px-2 py-1.5 rounded-xl border ${cardCls} ${isLive ? 'ring-2 ring-rose-500' : ''} shadow-2xs hover:z-20 hover:shadow-md transition-all overflow-hidden flex flex-col justify-start text-left">
+                    <div onclick="event.stopPropagation(); abrirDetalleBloqueStudio('${ev.uid}')" title="${ev.bloqueLabel} · ${entEsc(ev.titulo)} (${entEsc(ev.cliente)})" style="top:${topPx}px;height:${heightPx}px;left:calc(${leftPct}% + 2px);width:calc(${widthPct}% - 4px);${tono}" class="absolute z-10 cursor-pointer px-2 py-1.5 rounded-xl border ${cardCls} ${isLive ? 'ring-2 ring-rose-500' : ''} shadow-2xs hover:z-20 hover:shadow-md transition-all overflow-hidden flex flex-col justify-start text-left">
                         <div class="flex items-center justify-between gap-1 text-[9px] leading-none">
                             <span class="font-extrabold flex items-center gap-1 truncate"><span class="w-1.5 h-1.5 rounded-full ${ev.hayCruce ? 'bg-rose-600' : st.dot} shrink-0"></span>${ev.bloqueLabel}</span>
                             ${badgeRight}
                         </div>
-                        <p class="text-[10.5px] font-bold leading-tight truncate mt-1">${ev.titulo}</p>
-                        ${heightPx >= 62 ? `<p class="text-[9.5px] opacity-80 leading-tight truncate mt-0.5">${ev.cliente}</p>` : ''}
+                        <p class="text-[10.5px] font-bold leading-tight truncate mt-1">${entEsc(ev.titulo)}</p>
+                        ${heightPx >= 62 ? `<p class="text-[9.5px] opacity-80 leading-tight truncate mt-0.5">${entEsc(ev.cliente)}</p>` : ''}
+                        ${ev.personas.length ? `<span class="mt-auto pt-1">${eqAvs_(ev.personas)}</span>` : ''}
                     </div>`;
                 }).join('');
 
@@ -3266,7 +3555,8 @@
 
                 const badges = dayEvents.slice(0, 4).map(ev => {
                     const cls = ev.hayCruce ? 'bg-rose-50 text-rose-900 border-rose-300' : (pillCls[ev.categoria] || pillCls.studio);
-                    return `<div onclick="event.stopPropagation(); abrirDetalleBloqueStudio('${ev.uid}')" class="cursor-pointer px-1.5 py-0.5 rounded-md border text-[9.5px] font-bold truncate mb-1 ${cls}" title="${ev.bloqueLabel} · ${ev.titulo}">${ev.bloqueLabel.split('-')[0]} · ${ev.titulo}</div>`;
+                    const col = ev.hayCruce ? '' : eqColorEv_(ev);
+                    return `<div onclick="event.stopPropagation(); abrirDetalleBloqueStudio('${ev.uid}')" class="cursor-pointer px-1.5 py-0.5 rounded-md border text-[9.5px] font-bold mb-1 flex items-center gap-1 ${cls}"${col ? ` style="background:${eqTinte_(col)};border-color:${eqTinte_(col)};color:#0F172A"` : ''} title="${ev.bloqueLabel} · ${entEsc(ev.titulo)}">${eqAvs_(ev.personas.slice(0, 2))}<span class="truncate min-w-0">${ev.bloqueLabel.split('-')[0]} · ${entEsc(ev.titulo)}</span></div>`;
                 }).join('');
 
                 const extra = dayEvents.length > 4 ? `<div class="text-[9px] font-extrabold text-rose-600">+${dayEvents.length - 4} más</div>` : '';
@@ -3289,6 +3579,10 @@
                 ev = todayList.find(x => String(x.uid) === String(uid));
             }
             if (!ev) return;
+            if (ev.source === 'TAREA') return tarAbrir(ev.rawId);
+            const eqDet = document.getElementById('st-det-equipo'), quienes = eqHacen_(ev);
+            eqDet.classList.toggle('hidden', !quienes.length);
+            eqDet.innerHTML = quienes.map(q => `<div class="flex items-center gap-2.5 py-1">${eqAv_(q.p, 'm')}<span class="text-[13px] font-bold text-[#0F172A]">${entEsc(q.p.nombre)}</span><span class="text-[12px] text-[#475569] ml-auto">${entEsc(q.f)}</span></div>`).join('');
 
             const badgeMap = {
                 metaup: { txt: 'Meta UP', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
@@ -3347,7 +3641,8 @@
                 accHtml += `<a href="${ev.linkMeet}" target="_blank" class="px-4 py-2 bg-[#E11D48] hover:bg-rose-700 text-white text-xs font-bold rounded-full">${lblLink}</a>`;
             }
             if (ev.celular) {
-                const wsp = buildWhatsAppUrl(ev.celular, `¡Hola! 😊 Te confirmamos nuestra actividad: *${ev.titulo}* el *${formatearFechaBonita(ev.fecha)}* (${ev.bloqueLabel}). ¡Nos vemos! 🙌`);
+                const wsp = buildWhatsAppUrl(ev.celular, `¡Hola! 😊 Te confirmamos nuestra actividad: *${ev.titulo}* el *${formatearFechaBonita(ev.fecha)}* (${ev.bloqueLabel}). ¡Nos vemos! 🙌` +
+                    (ev.source === 'MEET' && /^\S+@\S+\.\S+$/.test(String((ev.raw || {}).clienteEmail || '').trim()) ? '\n\n📩 *También te enviamos la invitación a tu correo.* ¿No lo ves? *Busca en Spam o Correo no deseado* y marca «No es spam».' : ''));
                 accHtml += `<a href="${wsp}" target="_blank" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-full">WhatsApp</a>`;
             }
             if (ev.source === 'MAS') {
@@ -3425,6 +3720,7 @@
                 if (proyId !== 'ALL' && String(it.idProyecto) !== String(proyId)) return false;
                 if (tipoVal !== 'ALL' && (it.tipoActividad || 'PUBLICACION') !== tipoVal) return false;
                 if (estVal !== 'ALL' && it.estado !== estVal) return false;
+                if (!eqPasa_(eqDe_(it))) return false;
                 if (modo === 'MENSUAL' && mesVal && !String(it.fechaPub || '').startsWith(mesVal)) return false;
                 if (modo === 'SEMANAL' && semIni && semFin) {
                     const dIt = new Date(String(it.fechaPub || '').split('T')[0] + 'T12:00:00');
@@ -3459,16 +3755,17 @@
                                 <p class="text-[11px] text-stone-500">${formatearHoraBonita(it.horaPub)}</p>
                             </td>
                             <td>
-                                <p class="text-xs font-bold text-stone-900">${cli ? cli.empresa : 'Sin cliente'}</p>
+                                <p class="text-xs font-bold text-stone-900">${cli ? entEsc(cli.empresa) : 'Sin cliente'}</p>
                                 <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-100 inline-block mt-1">${it.tipoActividad || 'PUBLICACION'}</span>
+                                ${eqDe_(it).length ? `<div class="mt-1.5">${eqAvs_(eqDe_(it))}</div>` : ''}
                             </td>
                             <td>
                                 <p class="text-xs font-semibold text-stone-800">${it.redSocial || ''}</p>
                                 <p class="text-[11px] text-stone-500">${it.formato}</p>
                             </td>
                             <td>
-                                <p class="text-xs font-bold text-stone-900">${it.tema}</p>
-                                ${it.copy ? `<p class="text-[11px] text-stone-500 mt-0.5 line-clamp-2">${it.copy}</p>` : ''}
+                                <p class="text-xs font-bold text-stone-900">${entEsc(it.tema)}</p>
+                                ${it.copy ? `<p class="text-[11px] text-stone-500 mt-0.5 line-clamp-2">${entEsc(it.copy)}</p>` : ''}
                                 ${it.observacionCliente ? `<p class="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded px-2 py-0.5 mt-1">Cliente: ${it.observacionCliente}</p>` : ''}
                             </td>
                             <td class="text-center">
@@ -3512,8 +3809,9 @@
                                     <div class="flex justify-between text-[10px] font-bold text-stone-500">
                                         <span>${formatearFechaBonita(it.fechaPub)}</span><span>${it.formato}</span>
                                     </div>
-                                    <p class="text-xs font-bold text-stone-900 mt-1 leading-snug">${it.tema}</p>
-                                    <p class="text-[10px] text-rose-600 font-semibold mt-1">${cli ? cli.empresa : 'Cliente'} · ${it.redSocial}</p>
+                                    <p class="text-xs font-bold text-stone-900 mt-1 leading-snug">${entEsc(it.tema)}</p>
+                                    <p class="text-[10px] text-rose-600 font-semibold mt-1">${cli ? entEsc(cli.empresa) : 'Cliente'} · ${it.redSocial}</p>
+                                    ${eqDe_(it).length ? `<div class="mt-2">${eqAvs_(eqDe_(it))}</div>` : ''}
                                 </div>`;
                             }).join('') : '<p class="text-[11px] text-stone-400 text-center py-6">Sin piezas</p>'}
                         </div>
@@ -3663,7 +3961,7 @@
                 const t = it.tipoActividad || 'PUBLICACION';
                 if (t !== 'GRABACION' && t !== 'VISITA' && t !== 'REUNION_CREATIVA') return false;
                 if (focusCli !== 'ALL' && String(it.idCliente) !== String(focusCli)) return false;
-                return true;
+                return eqPasa_(eqDe_(it));
             }).sort((a, b) => (a.fechaPub + normalizarHoraInput(a.horaPub)).localeCompare(b.fechaPub + normalizarHoraInput(b.horaPub)));
 
             if (!lista.length) {
@@ -3674,17 +3972,18 @@
             grid.innerHTML = lista.map(it => {
                 const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
                 const nomCli = cli ? cli.empresa : 'Cliente';
-                const wsp = (cli && cli.celular) ? buildWhatsAppUrl(cli.celular, `${EM.hola} ¡Hola ${cli.responsable || nomCli}! ${EM.sonrisa}\n\nTe confirmamos nuestra jornada de *${it.tipoActividad === 'VISITA' ? 'Visita Presencial' : 'Grabación de Contenido'}* con *MAS Digital*:\n\n${EM.fecha} *Fecha:* ${formatearFechaBonita(it.fechaPub)}\n${EM.hora} *Hora:* ${formatearHoraBonita(it.horaPub)}\n${EM.lugar} *Lugar:* ${it.ubicacion || 'Tu local'}\n${EM.claqueta} *Agenda:* ${it.tema}\n\n¡Nos vemos con toda la energía! ${EM.cohete}${EM.manos}`) : '';
+                const wsp = (cli && cli.celular) ? buildWhatsAppUrl(cli.celular, `${EM.hola} ¡Hola ${cli.responsable || nomCli}! ${EM.sonrisa}\n\nTe confirmamos nuestra jornada de *${it.tipoActividad === 'VISITA' ? 'Visita Presencial' : 'Grabación de Contenido'}* con *MAS Digital*:\n\n${EM.fecha} *Fecha:* ${formatearFechaBonita(it.fechaPub)}\n${EM.hora} *Hora:* ${formatearHoraBonita(it.horaPub)}\n${EM.lugar} *Lugar:* ${entEsc(it.ubicacion || 'Tu local')}\n${EM.claqueta} *Agenda:* ${entEsc(it.tema)}\n\n¡Nos vemos con toda la energía! ${EM.cohete}${EM.manos}`) : '';
                 return `<div class="studio-card p-5 flex flex-col justify-between">
                     <div>
                         <div class="flex justify-between items-center gap-2 mb-2">
                             <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-lg ${it.tipoActividad === 'VISITA' ? 'bg-amber-100 text-amber-800' : 'bg-orange-100 text-orange-800'}">${it.tipoActividad}</span>
                             <span class="text-xs font-bold text-stone-700">${formatearFechaBonita(it.fechaPub)} · ${formatearHoraBonita(it.horaPub)}</span>
                         </div>
-                        <h4 class="font-bold text-sm text-stone-900">${it.tema}</h4>
+                        <h4 class="font-bold text-sm text-stone-900">${entEsc(it.tema)}</h4>
                         <p class="text-xs font-semibold text-rose-600 mt-0.5">${nomCli}</p>
-                        ${it.ubicacion ? `<p class="text-[11px] text-stone-500 mt-1">Lugar: ${it.ubicacion}</p>` : ''}
-                        ${it.copy ? `<p class="text-[11px] text-stone-600 mt-2 bg-[#FAF8F6] p-2.5 rounded-xl border border-[#EFE9E5] whitespace-pre-line">${it.copy}</p>` : ''}
+                        ${it.ubicacion ? `<p class="text-[11px] text-stone-500 mt-1">Lugar: ${entEsc(it.ubicacion)}</p>` : ''}
+                        ${eqHacenHtml_(it)}
+                        ${it.copy ? `<p class="text-[11px] text-stone-600 mt-2 bg-[#FAF8F6] p-2.5 rounded-xl border border-[#EFE9E5] whitespace-pre-line">${entEsc(it.copy)}</p>` : ''}
                     </div>
                     <div class="flex items-center gap-2 mt-4 pt-3 border-t border-stone-100">
                         ${wsp ? `<a href="${wsp}" target="_blank" class="flex-1 text-center py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl">Confirmar por WSP</a>` : ''}
@@ -4058,6 +4357,9 @@
                 document.getElementById('act-calendar').checked = true;
                 onCambioTipoAct();
             }
+            const itEq = id ? globalCronograma.find(x => String(x.id) === String(id)) : null;
+            actEq = itEq ? (itEq.equipo || []).map(x => ({ u: x.u, f: x.f })) : [];
+            document.getElementById('act-avisar').checked = true; eqPintarAct();
             const m = document.getElementById('modal-actividad');
             m.classList.remove('hidden'); m.classList.add('flex');
         }
@@ -4078,6 +4380,7 @@
                 copy: document.getElementById('act-copy').value.trim(),
                 agendarCalendar: document.getElementById('act-calendar').checked
             };
+            if (eqLista().length) { item.equipo = eqDeTipo_(actEq, item.tipoActividad); item.avisarEquipo = document.getElementById('act-avisar').checked; }
             if (!item.idCliente || !item.fechaPub || !item.tema) return toast('Selecciona cliente, fecha y tema', true);
 
             toggleLoader(true, 'Guardando actividad...');
@@ -9088,7 +9391,7 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
         // =====================================================
         const UX_VISTAS = {
             resumen: ['Resumen', 'Lo importante de hoy'], horarios: ['Horarios semanales', 'Tu semana hora por hora'], calendario: ['Calendario', 'Publicaciones y rodajes del mes'],
-            parrilla: ['Parrilla y Kanban', 'Todas las piezas y su estado'], grabaciones: ['Grabaciones y visitas', 'Rodajes y visitas por confirmar'], entregas: ['Entregas y checklist', 'Qué entregar a cada cliente y cuándo'],
+            parrilla: ['Parrilla y Kanban', 'Todas las piezas y su estado'], grabaciones: ['Grabaciones y visitas', 'Rodajes y visitas por confirmar'], equipo: ['Equipo y tareas', 'Quién hace qué'], entregas: ['Entregas y checklist', 'Qué entregar a cada cliente y cuándo'],
             contratos: ['Contratos', 'Generar, enviar y controlar firmas'], clientes: ['Clientes', 'Cuentas con servicio activo'], creativo: ['Ideas y guiones', 'Banco creativo'], documentos: ['Cuestionarios y briefs', 'Enviar formularios y ver respuestas']
         };
         const uxCargadas = { ok: false };
@@ -9209,6 +9512,7 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
             const todos = [
                 { g: 'Crear', t: 'Nueva publicación', s: 'Programar una pieza', f: () => abrirModalActividad(null, 'PUBLICACION') },
                 { g: 'Crear', t: 'Agendar rodaje', s: 'Día de grabación', f: () => abrirModalActividad(null, 'GRABACION') },
+                { g: 'Crear', t: 'Nueva tarea', s: 'Asignarla a alguien del equipo', f: () => tarAbrir() },
                 { g: 'Crear', t: 'Agendar visita', s: 'Visita presencial', f: () => abrirModalActividad(null, 'VISITA') },
                 { g: 'Crear', t: 'Importar Excel', s: 'Subir un cronograma', f: () => abrirModalExcel() }
             ].concat(Object.keys(UX_VISTAS).map(k => ({ g: 'Ir a', t: UX_VISTAS[k][0], s: UX_VISTAS[k][1], f: () => switchStudioView(k) })));
