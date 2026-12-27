@@ -361,7 +361,9 @@
         .mk-fondo i { flex: 1; max-width: 300px; border-radius: 999px 999px 0 0; } body.dentro .mk-fondo { display: none; }
         @media (pointer: coarse) { #main-content :is(button, a, select):is(.font-bold, .font-semibold):not(.a4-page *, .w-\[794px\] *, #admin-cal-grid-body *, #admin-hor-timeline *) { min-height: 38px; } #main-content a.font-bold:not(.a4-page *, .w-\[794px\] *) { display: inline-flex; align-items: center; justify-content: center; } }
         @media (max-width: 640px) { .mk-arcos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .mk-kpi { min-height: 132px; padding: 34px 6px 14px; } .mk-kpi b { font-size: 28px; } .mk-kpi b.soles { font-size: min(20px, 16cqw); line-height: 28px; } }
-    </style>
+            /* Agenda confidencial: solo aparece si el servidor la envió */
+        body:not(.con-mup) .solo-mup { display: none !important; }
+</style>
 </head>
 <body class="antialiased h-screen flex items-center justify-center relative auth-bg-pattern">
 
@@ -369,7 +371,7 @@
 
     <script>
         // URL DEL BACKEND DE GOOGLE APPS SCRIPT
-        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbyjZCh7OQMDaNc8WKjXSVtzzutGcHCIYJTr42_P1ulE3ytovuZIWI057T7qvFs4kjl8mw/exec";
+        const URL_BACKEND = "https://script.google.com/macros/s/AKfycbzmohmLdUBhUEYmcDWEZJo7tbVECxDZui2I1L-HmF0_x1NP30tNhaPVxczlj18zzHFdeA/exec";
     </script>
 
     <!-- LOADER GLOBAL -->
@@ -699,7 +701,7 @@
                                 <select id="admin-hor-cliente" onchange="renderHorarioSemanalAdmin()" class="ui-input text-xs font-semibold w-44 py-2">
                                     <option value="ALL">Todos los clientes</option>
                                 </select>
-                                <button type="button" onclick="refrescarMetaUpAdmin()" class="px-3.5 py-2 bg-[#F4F6FE] hover:bg-blue-100/60 text-[#0F172A] border border-[#E2E8F0] rounded-full text-xs font-semibold">Sync Meta UP</button>
+                                <button type="button" onclick="refrescarMetaUpAdmin()" class="solo-mup px-3.5 py-2 bg-[#F4F6FE] hover:bg-blue-100/60 text-[#0F172A] border border-[#E2E8F0] rounded-full text-xs font-semibold">Sync Meta UP</button>
                                 <button type="button" onclick="switchView('calendario')" class="px-3.5 py-2 bg-white hover:bg-[#F4F6FE] text-[#0F172A] border border-[#E2E8F0] rounded-full text-xs font-semibold">Calendario</button>
                                 <button type="button" onclick="abrirModalActividadGeneral()" class="px-4 py-2 grad-mas hover:opacity-95 text-white rounded-full text-xs font-bold">+ Agendar</button>
                             </div>
@@ -707,7 +709,7 @@
 
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-100 text-[10.5px] font-semibold text-[#475569]">
                             <div class="flex flex-wrap items-center gap-3.5">
-                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#4F46E5]"></span> Meta UP</span>
+                                <span class="solo-mup flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#4F46E5]"></span> Meta UP</span>
                                 <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#2563EB]"></span> Reuniones</span>
                                 <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#06B6D4]"></span> Visita Empresa / Sistemas</span>
                                 <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#F97316]"></span> Grabación Studio</span>
@@ -2898,6 +2900,7 @@
                 globalMetaUp = (res.metaUp && typeof res.metaUp === 'object')
                     ? res.metaUp
                     : { success: false, items: [], sheetUrl: '', ultimaSync: '', error: '' };
+                document.body.classList.toggle('con-mup', !!res.metaUp);
                 if (res.promo) dataPromo = res.promo;
 
                 llenarFiltrosVendedores();
@@ -2934,7 +2937,7 @@
                 if (!el) return;
                 const prev = el.value || 'ALL';
                 el.innerHTML = '<option value="ALL">Todos los clientes</option>' +
-                    '<option value="META_UP">Meta UP</option>' +
+                    (document.body.classList.contains('con-mup') ? '<option value="META_UP">Meta UP</option>' : '') +
                     globalCRM.map(c => `<option value="${c.id}">${escapeHtml(c.empresa)}</option>`).join('');
                 el.value = Array.from(el.options).some(o => o.value === prev) ? prev : 'ALL';
             });
@@ -3519,7 +3522,8 @@
                 accHtml += `<a href="${escapeHtml(ev.linkMeet)}" target="_blank" class="px-4 py-2 bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold rounded-full">${lblLink}</a>`;
             }
             if (ev.celular) {
-                const wsp = buildWhatsAppUrl(ev.celular, `¡Hola! 😊 Te confirmamos nuestra actividad: *${ev.titulo}* el *${formatearFechaBonita(ev.fecha)}* (${ev.bloqueLabel}). ¡Nos vemos! 🙌`);
+                const wsp = buildWhatsAppUrl(ev.celular, `¡Hola! 😊 Te confirmamos nuestra actividad: *${ev.titulo}* el *${formatearFechaBonita(ev.fecha)}* (${ev.bloqueLabel}). ¡Nos vemos! 🙌` +
+                    (ev.source === 'reunion' ? avisoSpamWsp((globalReuniones.find(r => String(r.id) === String(ev.rawId)) || {}).clienteEmail, 'También te enviamos la invitación a tu correo.') : ''));
                 accHtml += `<a href="${wsp}" target="_blank" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-full">WhatsApp</a>`;
             }
             if (ev.source === 'cronograma') {
@@ -3766,7 +3770,7 @@
                     boxLeads.innerHTML = '<p class="text-xs text-slate-400 py-4 text-center">Todos los leads han sido atendidos.</p>';
                 } else {
                     boxLeads.innerHTML = leadsNuevos.slice(0, 6).map(l => {
-                        const wsp = l.celular ? buildWhatsAppUrl(l.celular, `¡Hola ${l.nombre}! 😊 Te saludamos de *MAS Digital* respecto a tu consulta sobre *${l.requerimiento || 'nuestros servicios'}*.`) : '';
+                        const wsp = l.celular ? buildWhatsAppUrl(l.celular, mensajeLead(l)) : '';
                         return `
                         <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
                             ${mkArco_(l.nombre, l.id)}
@@ -4351,7 +4355,7 @@
             }
             globalLeads.forEach(l => {
                 const celClean = formatWspPhone(l.celular);
-                const wspUrl = celClean ? buildWhatsAppUrl(l.celular, `¡Hola ${l.nombre}! 😊 Te saludamos de *MAS Digital*. Recibimos tu consulta sobre *${l.requerimiento || 'nuestros servicios'}*.`) : '';
+                const wspUrl = celClean ? buildWhatsAppUrl(l.celular, mensajeLead(l)) : '';
                 const estCls = {
                     'Nuevo': 'bg-purple-50 text-purple-700 border-purple-200',
                     'Contactado': 'bg-blue-50 text-blue-700 border-blue-200',
@@ -5796,29 +5800,17 @@
         }
 
         function construirMensajeRecordatorioReal(r) {
-            const info = calcularTiempoRestanteReunion(r.fechaReunion, r.horaReunion);
-            const fechaTxt = formatearFechaBonita(r.fechaReunion);
-            const horaTxt = formatearHoraBonita(r.horaReunion);
-            const link = r.linkMeet || '';
-
-            if (info.diffMin === null) {
-                return `¡Hola *${r.clienteNombre}*! 😊✨ Te recordamos nuestra reunión sobre *${r.titulo}* 🚀.\n🔗 ${link}\n\n¡Nos vemos pronto! 🙌`;
-            }
-            if (info.diffMin <= 1) {
-                return `¡Hola *${r.clienteNombre}*! 🚀✨ ¡Ya estamos listos y en sala para empezar nuestra reunión sobre *${r.titulo}*!\n\nIngresa aquí al toque:\n🔗 ${link}\n\n¡Te esperamos! 😊🙌`;
-            }
-            if (info.diffMin < 60) {
-                return `¡Hola *${r.clienteNombre}*! ⏳😊 En exactamente *${info.diffMin} minutos* arrancamos nuestra reunión sobre *${r.titulo}* 🚀.\n\nProcuremos ser puntuales para aprovechar cada minuto al máximo:\n🔗 ${link}\n\n¡Nos vemos en un ratito! ✨🙌`;
-            }
-            const horas = Math.floor(info.diffMin / 60);
-            const mins = info.diffMin % 60;
-            if (horas < 24) {
-                const tiempoTxt = `${horas} hora${horas === 1 ? '' : 's'}${mins > 0 ? ` y ${mins} min` : ''}`;
-                return `¡Hola *${r.clienteNombre}*! 😊✨ Te recordamos con mucho gusto que hoy en *${tiempoTxt}* (a las *${horaTxt}*) tenemos nuestra reunión por Google Meet sobre *${r.titulo}* 🚀.\n\nTe dejo el enlace a la mano:\n🔗 ${link}\n\n¡Nos vemos más tardecito! 🙌`;
-            }
-            const dias = Math.ceil(horas / 24);
-            const cuandoTxt = dias === 1 ? `mañana (*${fechaTxt}*)` : `en *${dias} días* (*${fechaTxt}*)`;
-            return `¡Hola *${r.clienteNombre}*! 😊✨ Te recordamos amigablemente que ${cuandoTxt} a las *${horaTxt}* tenemos agendada nuestra reunión sobre *${r.titulo}* 🚀.\n\n🔗 *Enlace Meet:* ${link}\n\n¡Cualquier cosita nos escribes por aquí! Un saludo de *MAS Digital* 🙌`;
+            const min = calcularTiempoRestanteReunion(r.fechaReunion, r.horaReunion).diffMin;
+            const nombre = String(r.clienteNombre || '').trim();
+            const hola = `¡Hola${nombre ? `, *${nombre}*` : ''}! `;
+            const cierre = avisoSpamWsp(r.clienteEmail, 'También te enviamos la invitación a tu correo.') + FIRMA_WSP;
+            const enlace = r.linkMeet ? `\n\n🔗 ${r.linkMeet}` : '';
+            if (min !== null && min <= 1) return `${hola}Ya estamos en la sala para empezar nuestra reunión *${r.titulo}*. Entra aquí:${enlace}${cierre}`;
+            if (min !== null && min < 60) return `${hola}⏰ En *${min} minutos* empieza nuestra reunión *${r.titulo}*.${enlace}${cierre}`;
+            const d = new Date(`${String(r.fechaReunion).split('T')[0]}T12:00:00`), hoy = new Date(); hoy.setHours(12, 0, 0, 0);
+            const dias = Math.round((d - hoy) / 86400000);
+            const cuando = min === null || isNaN(dias) ? '' : dias === 0 ? ' es *hoy*' : dias === 1 ? ' es *mañana*' : ` es en *${dias} días*`;
+            return `${hola}Te recordamos que nuestra reunión${cuando || ' ya está agendada'}.\n\n${datosReunionWsp(r).trimEnd()}${cierre}`;
         }
 
         function abrirRecordatorioDinamicoWsp(idReunion) {
@@ -6158,7 +6150,7 @@
                 const horaTxt = formatearHoraBonita(r.horaReunion);
                 const celClean = formatWspPhone(r.clienteCelular);
                 const tiempoInfo = calcularTiempoRestanteReunion(r.fechaReunion, r.horaReunion);
-                const msgInv = `¡Hola *${r.clienteNombre}*! 😊 Qué gusto saludarte ✨\n\nYa tenemos todo listo para nuestra reunión por *Google Meet* sobre *${r.titulo}* 🚀:\n📅 *Fecha:* ${fechaTxt}\n⏰ *Hora:* ${horaTxt}\n🔗 *Link de ingreso:* ${r.linkMeet}\n\n¡Nos va a encantar conversar contigo! Un abrazo del equipo de *MAS Digital* 🙌`;
+                const msgInv = mensajeClienteReunion(r, !!r.clienteEmail);
 
                 list.innerHTML += `
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
@@ -6283,11 +6275,35 @@
             renderEquipoReunion();
         }
 
+        function datosReunionWsp(r) {
+            const d = new Date(`${String(r.fechaReunion).split('T')[0]}T12:00:00`);
+            const f = isNaN(d) ? formatearFechaBonita(r.fechaReunion) : d.toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' });
+            return `*${r.titulo}*\n📅 ${f.charAt(0).toUpperCase() + f.slice(1)}\n⏰ ${formatearHoraBonita(r.horaReunion)} (${r.duracionMin || 45} min, hora de Perú)\n` +
+                (r.lugar ? `📍 ${r.lugar}\n` : (r.linkMeet ? `🔗 ${r.linkMeet}\n` : '')) + (r.notas ? `\n*Temas:*\n${r.notas}\n` : '');
+        }
+
+        const FIRMA_WSP = '\n\n*Equipo MAS Digital*\n_Siempre dar el extra._';
+
         function mensajeGrupoReunion(r) {
-            return `*Reunión de equipo* 📅\n\n*${r.titulo}*\n*Fecha:* ${formatearFechaBonita(r.fechaReunion)}\n*Hora:* ${formatearHoraBonita(r.horaReunion)} (${r.duracionMin || 45} min)\n` +
-                (r.lugar ? `*Lugar:* ${r.lugar}\n` : (r.linkMeet ? `*Enlace:* ${r.linkMeet}\n` : '')) +
-                `*Participan:* ${(r.participantes || []).map(p => p.nombre).join(', ')}\n` + (r.notas ? `*Temas:* ${r.notas}\n` : '') +
-                `\nYa les llegó la invitación a su correo y a su calendario. Confirmen ahí su asistencia.\n\n*Equipo MAS Digital*\n_Siempre dar el extra._`;
+            return `¡Equipo, ya tenemos reunión!\n\n${datosReunionWsp(r)}\n📩 *Revisen su correo.* ` +
+                (r.calendarEventId ? 'Les llegarán dos mensajes: la invitación de Google Calendar y los detalles de la reunión.' : 'Ahí están los detalles y el evento para su calendario.') +
+                `\n\n*¿No los ven? Busquen en Spam o Correo no deseado* y marquen «No es spam».` + (r.calendarEventId ? '\n\nEn la invitación respondan «Sí» para confirmar que vienen.' : '') + FIRMA_WSP;
+        }
+
+        // Aviso de Spam para todo WhatsApp que acompaña a un correo. Sin correo válido no agrega nada.
+        function avisoSpamWsp(email, texto) {
+            return /^\S+@\S+\.\S+$/.test(String(email || '').trim()) ? `\n\n📩 *${texto}* ¿No lo ves? *Busca en Spam o Correo no deseado* y marca «No es spam».` : '';
+        }
+
+        function mensajeLead(l) {
+            return `¡Hola, ${l.nombre}! 👋 Te saludamos de *MAS Digital*. Recibimos tu consulta sobre *${l.requerimiento || 'nuestros servicios'}*.` +
+                avisoSpamWsp(l.email, 'También te escribimos a tu correo.') + FIRMA_WSP;
+        }
+
+        function mensajeClienteReunion(r, conCorreo) {
+            const nombre = String(r.clienteNombre || '').trim();
+            return `¡Hola${nombre ? `, *${nombre}*` : ''}! Tu reunión con MAS Digital ya está agendada.\n\n${datosReunionWsp(r)}` +
+                (conCorreo ? `\n📩 *Revisa tu correo:* te enviamos la invitación con todos los detalles.\n\n*¿No la ves? Busca en Spam o Correo no deseado* y marca «No es spam».` : '\nSi necesitas cambiar la hora, escríbenos por aquí.') + FIRMA_WSP;
         }
 
         function enlaceGrupoReunion(r) { return 'https://wa.me/?text=' + encodeURIComponent(mensajeGrupoReunion(r)); }
@@ -6461,7 +6477,7 @@
             `;
 
             const celClean = formatWspPhone(r.clienteCelular);
-            const msgInv = `¡Hola *${r.clienteNombre}*! 😊 Qué gusto saludarte ✨\n\nYa quedó agendada nuestra reunión virtual por *Google Meet* sobre *${r.titulo}* 🚀:\n\n📅 *Fecha:* ${fechaTxt}\n⏰ *Hora:* ${formatearHoraBonita(r.horaReunion)} (${durTxt})\n🔗 *Enlace Meet:* ${r.linkMeet}${r.notas ? `\n📝 *Agenda:* ${r.notas}` : ''}\n\nTambién te enviamos la invitación a tu correo y calendario para que te avise antes de empezar. ¡Nos vemos pronto! Un saludo del equipo de *MAS Digital* 🙌`;
+            const msgInv = mensajeClienteReunion(r, !!res.correoEnviado);
             const urlInv = buildWhatsAppUrl(r.clienteCelular, msgInv);
 
             const accionesEl = document.getElementById('reu-ok-acciones');
