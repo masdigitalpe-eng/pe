@@ -397,6 +397,22 @@
 @media (max-width: 700px) { .fk, .fk-r { grid-template-columns: minmax(0, 1fr); } .fk-top img { width: 84px; height: 43px; } }#ent-falta { margin-bottom: 18px; } .ps-bar + * #ent-falta, .ps-cuerpo > #ent-falta { margin-top: 14px; } #ent-falta .st-btn { min-height: 46px; padding: 8px 20px; font-size: 13.5px; } #ent-falta .st-btn.wsp { background: #047857; border-color: #047857; color: #fff; } #ent-falta .st-btn.wsp:hover { background: #065F46; }
 @media (min-width: 640px) and (max-width: 1000px) { .doc-barra button, .doc-barra summary { padding: 8px 11px; font-size: 12.5px; } .doc-barra { gap: 6px; flex-wrap: nowrap; } .doc-barra button { white-space: nowrap; } }
 #ent-falta { margin-top: 16px; }
+
+/* Documentos del cliente: puntos numerados, sin cuadros de fondo */
+#doc-estrategico-body > * + *, .doc-gr > * + * { margin-top: 15px !important; } #doc-estrategico-body > .doc-cap, #doc-estrategico-body > .doc-gr { margin-top: 24px !important; } .doc-gr > .doc-cap { margin-top: 0 !important; } .doc-cap { padding-top: 0 !important; } .doc-cap h3 { font-size: 18px !important; }
+.bp-fila { gap: 15px 26px; } .bp-uno, .bp-par { grid-template-columns: minmax(0, 1fr); } .bp-dos { grid-template-columns: 150px minmax(0, 1fr); }
+.bp-caja { display: grid; grid-template-columns: 34px 186px minmax(0, 1fr); align-items: baseline; min-height: 0; padding: 0; border-radius: 0; background: none; } .bp-n { grid-column: 1; font-style: normal; font-weight: 900; font-size: 14px; line-height: 1.5; color: #2563EB; -webkit-user-select: none; user-select: none; } .bp-t { grid-column: 2; display: block; padding-right: 18px; font-size: 13px; font-weight: 800; line-height: 1.5; color: #0F172A; } .bp-x { grid-column: 3; min-width: 0; margin: 0; font-size: 13px; line-height: 1.55; }
+:is(.bp-tres, .bp-cuatro, .bp-pila) > .bp-caja { grid-template-columns: minmax(0, 1fr); align-content: start; } :is(.bp-tres, .bp-cuatro, .bp-pila) > .bp-caja > * { grid-column: 1; } :is(.bp-tres, .bp-cuatro, .bp-pila) .bp-n { line-height: 1.3; } :is(.bp-tres, .bp-cuatro, .bp-pila) .bp-x { margin-top: 2px; }
+.bp-mini { padding: 0; border-radius: 0; background: none; } .bp-mini > span { font-size: 11px; font-weight: 600; color: #64748B; } .bp-mini > div { margin-top: 1px; }
+.bp-mensaje { padding: 6px 0 0 34px; border-radius: 0; background: none; color: #0F172A; } .bp-mensaje strong { font-size: 13px; font-weight: 800; color: #7C3AED; } .bp-mensaje > div { margin-top: 2px; font-size: 19px; font-weight: 800; line-height: 1.35; letter-spacing: -.3px; } .bp-mensaje > div strong { font-size: inherit; color: inherit; }
+.bp-cara { justify-content: center; padding: 14px 10px; border-radius: 75px 75px 22px 22px; } .bp-cara img { width: 84px; height: 84px; margin-bottom: 8px; } .bp-cara strong { font-size: 15px; } .bp-cara > span { font-size: 11.5px; } .bp-pila { gap: 14px; align-content: center; grid-template-rows: auto auto; }
+.bp-tabla { border-collapse: collapse; border-spacing: 0; font-size: 12.5px; } .bp-tabla th { padding: 0 14px 5px 0; font-size: 11.5px; color: #64748B; } .bp-tabla td { padding: 7px 14px 7px 0; border-top: 1px solid #E2E8F0; border-radius: 0 !important; line-height: 1.5; }
+.bp-chk { margin-top: 4px; } .bp-chk > i { width: 13px; height: 13px; border-width: 1.5px; border-radius: 4px; } .bp-colores { gap: 14px; } .bp-colores i { width: 34px; height: 34px; border: 0; border-radius: 10px; }
+#pdf-crono-sheet table { border-collapse: collapse !important; border-spacing: 0; } #pdf-crono-sheet tbody td { border-top: 1px solid #E2E8F0; border-radius: 0 !important; padding-top: 7px; padding-bottom: 7px; }
+.doc-hoja:not(.doc-pdf) .doc-sel, .doc-hoja:not(.doc-pdf) .bp-caja.doc-sel, .doc-hoja:not(.doc-pdf) .bp-caja.doc-nuevo { border-radius: 8px; outline-offset: 6px; } .doc-hoja:not(.doc-pdf):not(.doc-ver) [data-termo] .bp-t::after { display: block; margin: 2px 0 0; font-size: 11.5px; line-height: 1.35; }
+.bp-caja[data-termo] > .bp-t, .bp-caja[data-termo] > .bp-x { grid-column: 2 / -1; } .bp-caja[data-termo] > .bp-x { margin-top: 5px; } #doc-estrategico-body > .bp-mensaje { margin-top: 20px !important; } #doc-estrategico-body > .bp-fila:has(> .bp-mini) + .bp-fila { margin-top: 24px !important; }
+.bp-caja:has(.bp-tabla) > .bp-t, .bp-caja:has(.bp-tabla) > .bp-x { grid-column: 2 / -1; } .bp-x .bp-tabla { margin-top: 5px; } .bp-x .bp-tabla th { width: auto !important; }
+@media (max-width: 639px) { .doc-hoja:not(.doc-pdf) .bp-caja { grid-template-columns: 32px minmax(0, 1fr) !important; } .doc-hoja:not(.doc-pdf) .bp-caja > .bp-n { grid-column: 1 !important; } .doc-hoja:not(.doc-pdf) .bp-caja > :is(.bp-t, .bp-x) { grid-column: 2 !important; } .doc-hoja:not(.doc-pdf) .bt-f { flex: 0 0 100% !important; } .doc-hoja:not(.doc-pdf) .bt-t { display: block; } .doc-hoja:not(.doc-pdf) .bt-i { flex-basis: 78px !important; font-size: 12px !important; } .doc-hoja:not(.doc-pdf) .bp-tabla tr { padding: 10px 0 !important; margin: 0; border-top: 1px solid #E2E8F0 !important; border-radius: 0; } .doc-hoja:not(.doc-pdf) .bp-tabla td { padding: 2px 0 !important; } .doc-hoja:not(.doc-pdf) .bp-mensaje { padding-left: 32px; } .doc-hoja:not(.doc-pdf) .bp-mensaje > div, .doc-hoja:not(.doc-pdf) .bp-mensaje > div span { font-size: 18px !important; } .doc-hoja:not(.doc-pdf) .bp-cara { max-width: 170px; } }
 .lib-b:focus-visible, #lib-nav button:focus-visible { outline: 3px solid #E11D48; outline-offset: 2px; }
         @media (max-width: 1180px) { .lib-top { grid-template-columns: 1fr; } .lib { grid-template-columns: minmax(0, 1fr); gap: 14px; } .lib-lado { position: static; } #lib-nav { flex-direction: row; flex-wrap: wrap; gap: 8px; } #lib-nav button { background: #fff; border-radius: 99px; padding: 8px 16px; } }
         @media (max-width: 900px) { .lib-ctl label { flex: 1 1 240px; } .lib-ctl select { width: 100%; } }
@@ -1170,7 +1186,7 @@
                                     <div data-pdf-topbar class="w-full h-2.5 grad-mas-vibrante"></div>
                                     <div class="px-11 pt-8 pb-8">
                                         <!-- Membrete (el PDF lo repite en cada hoja) -->
-                                        <div data-pdf-header class="mb-7">
+                                        <div data-pdf-header class="mb-6">
                                             <div class="flex justify-between items-center gap-4">
                                                 <div><img data-logo="color" src="" width="204" height="28" alt="MAS Digital" style="display:block;width:204px;height:28px;">
                                                 <p class="text-[8.5px] font-bold text-slate-500 uppercase tracking-[0.12em] mt-2">Agencia Digital · Huancayo, Perú</p></div>
@@ -1178,73 +1194,73 @@
                                             </div>
                                             <div style="height:3px;margin-top:12px;border-radius:99px;background:linear-gradient(90deg,#E2E8F0 0%,#E2E8F0 52%,#2563EB 74%,#8B5CF6 83%,#EC4899 92%,#F97316 100%);"></div>
                                         </div>
-                                        <div class="mas-portada pdf-avoid-break" style="display:flex;align-items:center;border-radius:26px;background:linear-gradient(100deg,#2563EB 0%,#8B5CF6 38%,#EC4899 72%,#F97316 100%);padding:32px 36px;">
-                                            <div style="flex:1;min-width:0;padding-right:26px;"><h2 style="font-family:'Montserrat',sans-serif;color:#FFFFFF;font-weight:900;font-size:32px;line-height:1.1;letter-spacing:-.9px;">Informe mensual de resultados</h2>
-                                            <div style="font-family:'Montserrat',sans-serif;color:#FFFFFF;font-weight:700;font-size:17px;line-height:1.3;margin-top:10px;"><span id="rep-out-cliente">Empresa</span></div>
-                                            <div style="font-family:'Montserrat',sans-serif;color:#FFFFFF;font-weight:600;font-size:12px;line-height:1.5;margin-top:4px;"><span id="rep-out-mes" style="text-transform:capitalize;"></span> · Emitido el <span id="rep-out-fecha"></span></div></div>
-                                            <img class="mas-iso" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22820%22%20height=%22419%22%20viewBox=%220%200%20656%20335%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-linecap=%22round%22%3E%3Cpath%20d=%22M42.75%20291V172a91%2091%200%200%201%20182%200V291%22%20stroke-width=%2285.5%22%20stroke-opacity=%22.36%22/%3E%3Cpath%20d=%22M224.75%20291V172a91%2091%200%200%201%20182%200V291%22%20stroke-width=%2285.5%22%20stroke-opacity=%22.36%22/%3E%3Cpath%20d=%22M569.5%2032V139M517%2086H623%22%20stroke-width=%2264%22%20stroke-opacity=%22.58%22/%3E%3C/svg%3E" width="204" height="104" alt="" style="flex:none;display:block;width:204px;height:104px;">
+                                        <div class="mas-portada pdf-avoid-break" style="display:flex;align-items:center;border-radius:22px;background:linear-gradient(100deg,#2563EB 0%,#8B5CF6 38%,#EC4899 72%,#F97316 100%);padding:18px 28px;">
+                                            <div style="flex:1;min-width:0;padding-right:26px;"><h2 style="font-family:'Montserrat',sans-serif;color:#FFFFFF;font-weight:900;font-size:27px;line-height:1.1;letter-spacing:-.9px;">Informe mensual de resultados</h2>
+                                            <div style="font-family:'Montserrat',sans-serif;color:#FFFFFF;font-weight:700;font-size:15px;line-height:1.3;margin-top:6px;"><span id="rep-out-cliente">Empresa</span></div>
+                                            <div style="font-family:'Montserrat',sans-serif;color:#FFFFFF;font-weight:600;font-size:11.5px;line-height:1.5;margin-top:1px;"><span id="rep-out-mes" style="text-transform:capitalize;"></span> · Emitido el <span id="rep-out-fecha"></span></div></div>
+                                            <img class="mas-iso" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22820%22%20height=%22419%22%20viewBox=%220%200%20656%20335%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-linecap=%22round%22%3E%3Cpath%20d=%22M42.75%20291V172a91%2091%200%200%201%20182%200V291%22%20stroke-width=%2285.5%22%20stroke-opacity=%22.36%22/%3E%3Cpath%20d=%22M224.75%20291V172a91%2091%200%200%201%20182%200V291%22%20stroke-width=%2285.5%22%20stroke-opacity=%22.36%22/%3E%3Cpath%20d=%22M569.5%2032V139M517%2086H623%22%20stroke-width=%2264%22%20stroke-opacity=%22.58%22/%3E%3C/svg%3E" width="140" height="71" alt="" style="flex:none;display:block;width:140px;height:71px;">
                                         </div>
-                                        <p class="text-[14px] text-slate-700 leading-relaxed mt-5 mb-7 pdf-avoid-break" id="rep-out-resumen"></p>
+                                        <p class="text-[14px] text-slate-700 leading-relaxed mt-5 mb-6 pdf-avoid-break" id="rep-out-resumen"></p>
 
                                         <!-- 01 KPIs estilo lámina de proporciones Manual v5 (pág. 6) -->
-                                        <div class="mb-7 pdf-avoid-break">
-                                            <div class="mb-4"><div class="pdf-avoid-break" style="display:flex;align-items:baseline;"><h3 class="font-display font-black text-slate-900" style="flex:1;font-size:20px;line-height:1.2;letter-spacing:-.4px;"><span style="display:flex;align-items:center;"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22104%22%20height%3D%22116%22%20viewBox%3D%220%200%2052%2058%22%3E%3Cpath%20d%3D%22M0%2026a26%2026%200%200%201%2052%200v20a12%2012%200%200%201-12%2012H12A12%2012%200%200%201%200%2046Z%22%20fill%3D%22%232563EB%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M17%2042v-8M26%2042V21M35%2042V28%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="26" height="29" alt="" style="display:block;width:26px;height:29px;margin-right:9px;">Indicadores del mes</span></h3></div></div>
-                                            <div class="grid grid-cols-3 gap-3">
-                                                <div class="bg-[#EEF4FF] rounded-[22px] p-4">
+                                        <div class="mb-6 pdf-avoid-break">
+                                            <div class="mb-4"><div class="pdf-avoid-break" style="display:flex;align-items:baseline;"><h3 class="font-display font-black text-slate-900" style="flex:1;font-size:17px;line-height:1.2;letter-spacing:-.4px;"><span style="display:flex;align-items:baseline;"><span style="flex:0 0 32px;color:#2563EB;">01</span>Indicadores del mes</span></h3></div></div>
+                                            <div class="grid grid-cols-3 gap-x-6 gap-y-4 pl-8">
+                                                <div class="">
                                                     <p class="text-[11px] font-semibold text-slate-600">Alcance Total</p>
                                                     <p class="font-display text-2xl font-black text-[#2563EB] mt-1 leading-none" id="rep-out-alcance">24,850</p>
                                                     <p class="text-[11px] font-bold text-slate-600 mt-1.5" id="rep-out-alcance-var"></p>
                                                 </div>
-                                                <div class="bg-[#F5F1FF] rounded-[22px] p-4">
+                                                <div class="">
                                                     <p class="text-[11px] font-semibold text-slate-600">Seguidores Nuevos</p>
                                                     <p class="font-display text-2xl font-black text-[#8B5CF6] mt-1 leading-none" id="rep-out-seguidores">+285</p>
                                                     <p class="text-[11px] font-bold text-slate-600 mt-1.5" id="rep-out-seg-var"></p>
                                                 </div>
-                                                <div class="bg-[#FFF0F7] rounded-[22px] p-4">
+                                                <div class="">
                                                     <p class="text-[11px] font-semibold text-slate-600">Mensajes WhatsApp</p>
                                                     <p class="font-display text-2xl font-black text-[#EC4899] mt-1 leading-none" id="rep-out-mensajes">112</p>
                                                     <p class="text-[11px] font-bold text-slate-600 mt-1.5" id="rep-out-msg-var"></p>
                                                 </div>
-                                                <div class="bg-[#F1F5F9] rounded-[22px] p-4">
+                                                <div class="">
                                                     <p class="text-[11px] font-semibold text-slate-600">Interacciones</p>
                                                     <p class="font-display text-xl font-black text-slate-900 mt-1 leading-none" id="rep-out-interacciones">1,640</p>
                                                 </div>
-                                                <div class="bg-[#F1F5F9] rounded-[22px] p-4">
+                                                <div class="">
                                                     <p class="text-[11px] font-semibold text-slate-600">Piezas Publicadas</p>
                                                     <p class="font-display text-xl font-black text-slate-900 mt-1 leading-none" id="rep-out-piezas">16</p>
                                                 </div>
-                                                <div class="bg-[#FFF4EC] rounded-[22px] p-4">
+                                                <div class="">
                                                     <p class="text-[11px] font-semibold text-slate-600">Pauta Ads & Eficiencia</p>
-                                                    <p class="font-display text-xs font-black text-[#F97316] mt-1.5 leading-snug" id="rep-out-ads">S/ 250.00</p>
+                                                    <p class="font-display text-xs font-black text-[#C2410C] mt-1.5 leading-snug" id="rep-out-ads">S/ 250.00</p>
                                                 </div>
                                             </div>
                                         </div>
 
                                         <!-- 02 Canales + 03 Top 3 Contenidos -->
-                                        <div class="grid grid-cols-12 gap-5 mb-7 pdf-avoid-break">
-                                            <div class="col-span-5 bg-[#EEF4FF] rounded-[22px] p-5">
-                                                <div class="mb-3"><div class="pdf-avoid-break" style="display:flex;align-items:baseline;"><h3 class="font-display font-black text-slate-900" style="flex:1;font-size:16px;line-height:1.2;letter-spacing:-.4px;"><span style="display:flex;align-items:center;color:#2563EB;"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22104%22%20height%3D%22116%22%20viewBox%3D%220%200%2052%2058%22%3E%3Cpath%20d%3D%22M0%2026a26%2026%200%200%201%2052%200v20a12%2012%200%200%201-12%2012H12A12%2012%200%200%201%200%2046Z%22%20fill%3D%22%232563EB%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13%2020h26v17H13ZM21%2044h10%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="26" height="29" alt="" style="display:block;width:26px;height:29px;margin-right:9px;">Resultados por red</span></h3></div></div>
-                                                <div class="space-y-2.5 text-xs">
-                                                    <div class="flex items-center justify-between py-2"><span class="font-bold text-slate-700">Instagram</span><strong class="font-display font-black text-[#EC4899]" id="rep-out-ig">10,400</strong></div>
-                                                    <div class="flex items-center justify-between py-2"><span class="font-bold text-slate-700">Facebook</span><strong class="font-display font-black text-[#2563EB]" id="rep-out-fb">6,250</strong></div>
-                                                    <div class="flex items-center justify-between py-2"><span class="font-bold text-slate-700">TikTok</span><strong class="font-display font-black text-slate-900" id="rep-out-tt">8,200</strong></div>
+                                        <div class="grid grid-cols-12 gap-8 mb-6 pdf-avoid-break">
+                                            <div class="col-span-5 ">
+                                                <div class="mb-3"><div class="pdf-avoid-break" style="display:flex;align-items:baseline;"><h3 class="font-display font-black text-slate-900" style="flex:1;font-size:16px;line-height:1.2;letter-spacing:-.4px;"><span style="display:flex;align-items:baseline;"><span style="flex:0 0 32px;color:#7C3AED;">02</span>Resultados por red</span></h3></div></div>
+                                                <div class="space-y-1 text-xs pl-8">
+                                                    <div class="flex items-center justify-between py-0.5"><span class="font-bold text-slate-700">Instagram</span><strong class="font-display font-black text-[#EC4899]" id="rep-out-ig">10,400</strong></div>
+                                                    <div class="flex items-center justify-between py-0.5"><span class="font-bold text-slate-700">Facebook</span><strong class="font-display font-black text-[#2563EB]" id="rep-out-fb">6,250</strong></div>
+                                                    <div class="flex items-center justify-between py-0.5"><span class="font-bold text-slate-700">TikTok</span><strong class="font-display font-black text-slate-900" id="rep-out-tt">8,200</strong></div>
                                                 </div>
                                             </div>
-                                            <div class="col-span-7 rounded-[22px] p-5 bg-[#F5F1FF]">
-                                                <div class="mb-3"><div class="pdf-avoid-break" style="display:flex;align-items:baseline;"><h3 class="font-display font-black text-slate-900" style="flex:1;font-size:16px;line-height:1.2;letter-spacing:-.4px;"><span style="display:flex;align-items:center;color:#7C3AED;"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22104%22%20height%3D%22116%22%20viewBox%3D%220%200%2052%2058%22%3E%3Cpath%20d%3D%22M0%2026a26%2026%200%200%201%2052%200v20a12%2012%200%200%201-12%2012H12A12%2012%200%200%201%200%2046Z%22%20fill%3D%22%237C3AED%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M26%2041%2015.500%2030a6.700%206.700%200%200%201%2010.500-8%206.700%206.700%200%200%201%2010.500%208Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="26" height="29" alt="" style="display:block;width:26px;height:29px;margin-right:9px;">Los 3 mejores contenidos</span></h3></div></div>
-                                                <div class="space-y-2 text-[11px]" id="rep-out-top-list"></div>
+                                            <div class="col-span-7 ">
+                                                <div class="mb-3"><div class="pdf-avoid-break" style="display:flex;align-items:baseline;"><h3 class="font-display font-black text-slate-900" style="flex:1;font-size:16px;line-height:1.2;letter-spacing:-.4px;"><span style="display:flex;align-items:baseline;"><span style="flex:0 0 32px;color:#B032A8;">03</span>Los 3 mejores contenidos</span></h3></div></div>
+                                                <div class="space-y-2 text-[11px] pl-8" id="rep-out-top-list"></div>
                                             </div>
                                         </div>
 
                                         <!-- 04 Logros y 05 Plan Próximo Mes -->
-                                        <div class="grid grid-cols-2 gap-5 pdf-avoid-break">
-                                            <div class="rounded-[22px] p-5 bg-[#FFF0F7]">
-                                                <div class="mb-3"><div class="pdf-avoid-break" style="display:flex;align-items:baseline;"><h3 class="font-display font-black text-slate-900" style="flex:1;font-size:16px;line-height:1.2;letter-spacing:-.4px;"><span style="display:flex;align-items:center;color:#DB2777;"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22104%22%20height%3D%22116%22%20viewBox%3D%220%200%2052%2058%22%3E%3Cpath%20d%3D%22M0%2026a26%2026%200%200%201%2052%200v20a12%2012%200%200%201-12%2012H12A12%2012%200%200%201%200%2046Z%22%20fill%3D%22%23DB2777%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m16%2031%207%207%2014-15%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="26" height="29" alt="" style="display:block;width:26px;height:29px;margin-right:9px;">Logros y aprendizajes</span></h3></div></div>
-                                                <p class="text-[12.5px] text-slate-700 leading-relaxed whitespace-pre-line" id="rep-out-logros"></p>
+                                        <div class="grid grid-cols-2 gap-8 pdf-avoid-break">
+                                            <div class="">
+                                                <div class="mb-3"><div class="pdf-avoid-break" style="display:flex;align-items:baseline;"><h3 class="font-display font-black text-slate-900" style="flex:1;font-size:16px;line-height:1.2;letter-spacing:-.4px;"><span style="display:flex;align-items:baseline;"><span style="flex:0 0 32px;color:#DB2777;">04</span>Logros y aprendizajes</span></h3></div></div>
+                                                <p class="text-[12.5px] text-slate-700 leading-relaxed whitespace-pre-line pl-8" id="rep-out-logros"></p>
                                             </div>
-                                            <div class="rounded-[22px] p-5 bg-[#FFF4EC]">
-                                                <div class="mb-3"><div class="pdf-avoid-break" style="display:flex;align-items:baseline;"><h3 class="font-display font-black text-slate-900" style="flex:1;font-size:16px;line-height:1.2;letter-spacing:-.4px;"><span style="display:flex;align-items:center;color:#C2410C;"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22104%22%20height%3D%22116%22%20viewBox%3D%220%200%2052%2058%22%3E%3Cpath%20d%3D%22M0%2026a26%2026%200%200%201%2052%200v20a12%2012%200%200%201-12%2012H12A12%2012%200%200%201%200%2046Z%22%20fill%3D%22%23C2410C%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%2023h22v19H15ZM15%2031h22M21%2018v5M31%2018v5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="26" height="29" alt="" style="display:block;width:26px;height:29px;margin-right:9px;">Plan del próximo mes</span></h3></div></div>
-                                                <p class="text-[12.5px] text-slate-700 leading-relaxed whitespace-pre-line" id="rep-out-plan"></p>
+                                            <div class="">
+                                                <div class="mb-3"><div class="pdf-avoid-break" style="display:flex;align-items:baseline;"><h3 class="font-display font-black text-slate-900" style="flex:1;font-size:16px;line-height:1.2;letter-spacing:-.4px;"><span style="display:flex;align-items:baseline;"><span style="flex:0 0 32px;color:#D9480F;">05</span>Plan del próximo mes</span></h3></div></div>
+                                                <p class="text-[12.5px] text-slate-700 leading-relaxed whitespace-pre-line pl-8" id="rep-out-plan"></p>
                                             </div>
                                         </div>
                                     </div>
@@ -1299,9 +1315,9 @@
                                 <button type="button" id="doc-pend" class="edita" title="Ir al siguiente espacio por llenar" onclick="docSiguienteFalta()"></button>
                                 <details id="doc-menu-bloque"><summary>Agregar bloque</summary>
                                     <div>
-                                        <button type="button" onclick="insertarBloqueDoc('cuadro')">Un cuadro</button>
-                                        <button type="button" onclick="insertarBloqueDoc('tarjetas')">Dos cuadros</button>
-                                        <button type="button" onclick="insertarBloqueDoc('tres')">Tres cuadros</button>
+                                        <button type="button" onclick="insertarBloqueDoc('cuadro')">Un punto</button>
+                                        <button type="button" onclick="insertarBloqueDoc('tarjetas')">Dos puntos</button>
+                                        <button type="button" onclick="insertarBloqueDoc('tres')">Tres columnas</button>
                                         <button type="button" onclick="insertarBloqueDoc('texto')">Texto</button>
                                         <button type="button" onclick="insertarBloqueDoc('seccion')">Título de sección</button>
                                         <button type="button" onclick="insertarBloqueDoc('tabla')">Tabla</button>
@@ -1318,7 +1334,7 @@
                             </div>
                             <div id="doc-lienzo">
                                 <div id="doc-bloque-bar" class="hidden">
-                                    <button type="button" onclick="docMover(-1)">Subir</button><button type="button" onclick="docMover(1)">Bajar</button><button type="button" id="doc-b-color" onclick="docColor()">Color</button><button type="button" onclick="docDuplicar()">Duplicar</button><button type="button" onclick="docQuitar()">Quitar</button>
+                                    <button type="button" onclick="docMover(-1)">Subir</button><button type="button" onclick="docMover(1)">Bajar</button><button type="button" onclick="docDuplicar()">Duplicar</button><button type="button" onclick="docQuitar()">Quitar</button>
                                 </div>
                                 <div id="doc-zoom">
                                 <div id="doc-estrategico-pdf-sheet" class="doc-hoja min-h-[1123px] bg-white text-slate-900 flex flex-col justify-between">
@@ -1741,16 +1757,16 @@
                     </div>
 
                     <div class="grid grid-cols-12 gap-3.5 mb-6 pdf-avoid-break">
-                        <div class="col-span-12"><div class="mas-portada pdf-avoid-break" style="display:flex;align-items:center;border-radius:26px;background:linear-gradient(100deg,#2563EB 0%,#8B5CF6 38%,#EC4899 72%,#F97316 100%);padding:32px 36px;">
-                                            <div style="flex:1;min-width:0;padding-right:26px;"><h2 style="font-family:'Montserrat',sans-serif;color:#FFFFFF;font-weight:900;font-size:32px;line-height:1.1;letter-spacing:-.9px;">Cronograma de contenidos</h2>
-                                            <div style="font-family:'Montserrat',sans-serif;color:#FFFFFF;font-weight:700;font-size:17px;line-height:1.3;margin-top:10px;"><span id="pdf-st-cliente">Cliente</span></div>
-                                            <div style="font-family:'Montserrat',sans-serif;color:#FFFFFF;font-weight:600;font-size:12px;line-height:1.5;margin-top:4px;"><span id="pdf-st-periodo" style="text-transform:capitalize;"></span></div></div>
-                                            <img class="mas-iso" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22820%22%20height=%22419%22%20viewBox=%220%200%20656%20335%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-linecap=%22round%22%3E%3Cpath%20d=%22M42.75%20291V172a91%2091%200%200%201%20182%200V291%22%20stroke-width=%2285.5%22%20stroke-opacity=%22.36%22/%3E%3Cpath%20d=%22M224.75%20291V172a91%2091%200%200%201%20182%200V291%22%20stroke-width=%2285.5%22%20stroke-opacity=%22.36%22/%3E%3Cpath%20d=%22M569.5%2032V139M517%2086H623%22%20stroke-width=%2264%22%20stroke-opacity=%22.58%22/%3E%3C/svg%3E" width="204" height="104" alt="" style="flex:none;display:block;width:204px;height:104px;">
+                        <div class="col-span-12"><div class="mas-portada pdf-avoid-break" style="display:flex;align-items:center;border-radius:22px;background:linear-gradient(100deg,#2563EB 0%,#8B5CF6 38%,#EC4899 72%,#F97316 100%);padding:18px 28px;">
+                                            <div style="flex:1;min-width:0;padding-right:26px;"><h2 style="font-family:'Montserrat',sans-serif;color:#FFFFFF;font-weight:900;font-size:27px;line-height:1.1;letter-spacing:-.9px;">Cronograma de contenidos</h2>
+                                            <div style="font-family:'Montserrat',sans-serif;color:#FFFFFF;font-weight:700;font-size:15px;line-height:1.3;margin-top:6px;"><span id="pdf-st-cliente">Cliente</span></div>
+                                            <div style="font-family:'Montserrat',sans-serif;color:#FFFFFF;font-weight:600;font-size:11.5px;line-height:1.5;margin-top:1px;"><span id="pdf-st-periodo" style="text-transform:capitalize;"></span></div></div>
+                                            <img class="mas-iso" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22820%22%20height=%22419%22%20viewBox=%220%200%20656%20335%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-linecap=%22round%22%3E%3Cpath%20d=%22M42.75%20291V172a91%2091%200%200%201%20182%200V291%22%20stroke-width=%2285.5%22%20stroke-opacity=%22.36%22/%3E%3Cpath%20d=%22M224.75%20291V172a91%2091%200%200%201%20182%200V291%22%20stroke-width=%2285.5%22%20stroke-opacity=%22.36%22/%3E%3Cpath%20d=%22M569.5%2032V139M517%2086H623%22%20stroke-width=%2264%22%20stroke-opacity=%22.58%22/%3E%3C/svg%3E" width="140" height="71" alt="" style="flex:none;display:block;width:140px;height:71px;">
                                         </div></div>
                         <div class="col-span-12 grid grid-cols-3 gap-3">
-                            <div class="bg-[#F1F5F9] rounded-2xl p-3 text-center flex flex-col justify-center"><p class="font-display text-xl font-black text-[#7C3AED] leading-none" id="pdf-st-tot">0</p><p class="text-[11px] font-semibold text-slate-600 mt-1">Piezas</p></div>
-                            <div class="bg-[#F1F5F9] rounded-2xl p-3 text-center flex flex-col justify-center"><p class="font-display text-xl font-black text-[#7C3AED] leading-none" id="pdf-st-graf">0</p><p class="text-[11px] font-semibold text-slate-600 mt-1">Gráficos</p></div>
-                            <div class="bg-[#F1F5F9] rounded-2xl p-3 text-center flex flex-col justify-center"><p class="font-display text-xl font-black text-[#7C3AED] leading-none" id="pdf-st-vid">0</p><p class="text-[11px] font-semibold text-slate-600 mt-1">Videos</p></div>
+                            <div><p class="font-display text-xl font-black text-[#7C3AED] leading-none" id="pdf-st-tot">0</p><p class="text-[11px] font-semibold text-slate-600 mt-1">Piezas</p></div>
+                            <div><p class="font-display text-xl font-black text-[#7C3AED] leading-none" id="pdf-st-graf">0</p><p class="text-[11px] font-semibold text-slate-600 mt-1">Gráficos</p></div>
+                            <div><p class="font-display text-xl font-black text-[#7C3AED] leading-none" id="pdf-st-vid">0</p><p class="text-[11px] font-semibold text-slate-600 mt-1">Videos</p></div>
                         </div>
                     </div>
 
@@ -3587,11 +3603,11 @@
 
             document.getElementById('pdf-st-tbody').innerHTML = items.map((it, idx) => `
                 <tr class="pdf-avoid-break">
-                    <td style="background:${BP_TONO[BP_COL[idx % 4]][1]};" class="py-3 px-2.5 align-top"><div class="text-[12px] font-bold text-slate-900">${formatearFechaBonita(it.fechaPub)}</div><div class="text-[11px] text-slate-600">${formatearHoraBonita(it.horaPub)}</div></td>
-                    <td style="background:${BP_TONO[BP_COL[idx % 4]][1]};" class="py-3 px-2.5 align-top text-[11.5px] font-semibold text-slate-700">${it.redSocial || ''}</td>
-                    <td style="background:${BP_TONO[BP_COL[idx % 4]][1]};" class="py-3 px-2.5 align-top"><span style="color:${BP_TONO[BP_COL[idx % 4]][0]};font-size:11px;font-weight:700;">${it.formato || ''}</span></td>
-                    <td style="background:${BP_TONO[BP_COL[idx % 4]][1]};" class="py-3 px-2.5 align-top"><div class="text-[12px] font-bold text-slate-900">${it.tema || ''}</div>${it.copy ? `<div class="text-[11px] text-slate-600 mt-1 leading-relaxed">${it.copy}</div>` : ''}</td>
-                    <td style="background:${BP_TONO[BP_COL[idx % 4]][1]};" class="py-3 px-2.5 align-top text-center text-[11px] font-bold text-slate-700">${(it.estado || 'BORRADOR').replace('_', ' ')}</td>
+                    <td class="py-3 px-2.5 align-top"><div class="text-[12px] font-bold text-slate-900">${formatearFechaBonita(it.fechaPub)}</div><div class="text-[11px] text-slate-600">${formatearHoraBonita(it.horaPub)}</div></td>
+                    <td class="py-3 px-2.5 align-top text-[11.5px] font-semibold text-slate-700">${it.redSocial || ''}</td>
+                    <td class="py-3 px-2.5 align-top"><span style="color:#7C3AED;font-size:11px;font-weight:700;">${it.formato || ''}</span></td>
+                    <td class="py-3 px-2.5 align-top"><div class="text-[12px] font-bold text-slate-900">${it.tema || ''}</div>${it.copy ? `<div class="text-[11px] text-slate-600 mt-1 leading-relaxed">${it.copy}</div>` : ''}</td>
+                    <td class="py-3 px-2.5 align-top text-center text-[11px] font-bold text-slate-700">${(it.estado || 'BORRADOR').replace('_', ' ')}</td>
                 </tr>`).join('');
 
             toggleLoader(true, 'Generando Cronograma en hoja A4...');
@@ -3848,10 +3864,10 @@
                 ${masPortada_('Propuesta de guiones', marca, `${lista.length} guion${lista.length === 1 ? '' : 'es'} · ${new Date().toLocaleDateString('es-PE')}`, 'vibrante')}
                 <div class="space-y-4">
                     ${lista.map((g, idx) => `
-                        <div class="pdf-avoid-break p-5 space-y-2" style="border-radius:22px;background:${BP_TONO[BP_COL[idx % 4]][1]};">
+                        <div class="pdf-avoid-break space-y-1" style="padding:0 0 8px 34px;position:relative;">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="font-display font-black text-[17px] leading-tight text-slate-900"><span style="display:flex;align-items:center;color:${BP_TONO[BP_COL[idx % 4]][0]};"><img src="${bpIcono_('camara', BP_TONO[BP_COL[idx % 4]][0])}" width="28" height="31" alt="" style="display:block;width:28px;height:31px;margin-right:10px;">${g.titulo}</span></span>
-                                <span class="px-2.5 py-0.5 rounded-full bg-white text-slate-700 text-[11px] font-bold">${g.formato}</span>
+                                <span class="font-display font-black text-[17px] leading-tight text-slate-900"><span style="position:absolute;left:0;top:0;color:${bxCol_(idx, lista.length)};">${bxNN_(idx)}</span>${g.titulo}</span>
+                                <span class=" text-slate-700 text-[11px] font-bold">${g.formato}</span>
                             </div>
                             ${g.hook ? `<p class="text-xs font-bold text-slate-600">Gancho (0–3s): <span class="text-slate-900 font-semibold">“${g.hook}”</span></p>` : ''}
                             ${g.guion ? `<p class="text-[12.5px] text-slate-700 leading-relaxed whitespace-pre-line">${g.guion}</p>` : ''}
@@ -4199,12 +4215,12 @@
                     met: document.getElementById(`rep-top${n}-met`)?.value.trim() || ''
                 })).filter(x => x.tit);
                 topBox.innerHTML = tops.map(t => `
-                    <div class="flex items-center justify-between gap-2 py-2 border-b border-slate-100 last:border-b-0">
-                        <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="flex items-center justify-between gap-2 py-0.5">
+                        <div class="flex items-baseline gap-2.5 min-w-0">
                             <span class="font-display font-black text-xs text-blue-600 shrink-0">0${t.n}</span>
-                            <span class="font-bold text-slate-900 truncate">${t.tit}</span>
+                            <span class="font-bold text-slate-900 leading-snug">${t.tit}</span>
                         </div>
-                        <span class="text-[10px] font-bold text-slate-600 bg-[#F4F6FE] px-2.5 py-0.5 rounded-full shrink-0">${t.met}</span>
+                        <span class="text-[10px] font-bold text-slate-600 shrink-0">${t.met}</span>
                     </div>`).join('');
             }
         }
@@ -4264,11 +4280,11 @@
         const MAS_ISO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="820" height="419" viewBox="0 0 656 335" fill="none" stroke="#fff" stroke-linecap="round"><path d="M42.75 291V172a91 91 0 0 1 182 0V291" stroke-width="85.5" stroke-opacity=".36"/><path d="M224.75 291V172a91 91 0 0 1 182 0V291" stroke-width="85.5" stroke-opacity=".36"/><path d="M569.5 32V139M517 86H623" stroke-width="64" stroke-opacity=".58"/></svg>');
         const MAS_DEG = { vibrante: '#2563EB 0%,#8B5CF6 38%,#EC4899 72%,#F97316 100%', cyber: '#0E7490 0%,#2563EB 40%,#4F46E5 70%,#A855F7 100%', sunset: '#E11D48 0%,#F43F5E 38%,#F97316 100%' };
         // Recibe textos ya preparados como HTML; "tema" es un nombre de MAS_DEG o los colores del degradado
-        const masPortada_ = (titulo, marca, linea, tema) => { const F = "font-family:'Montserrat',sans-serif;color:#FFFFFF;"; return `<div class="mas-portada pdf-avoid-break" style="display:flex;align-items:center;border-radius:26px;background:linear-gradient(100deg,${MAS_DEG[tema] || tema});padding:32px 36px;">
-                <div style="flex:1;min-width:0;padding-right:26px;"><h1 style="${F}font-weight:900;font-size:32px;line-height:1.1;letter-spacing:-.9px;margin:0;">${titulo}</h1>
-                <div style="${F}font-weight:700;font-size:17px;line-height:1.3;margin-top:10px;">${marca}</div>
-                <div style="${F}font-weight:600;font-size:12px;line-height:1.5;margin-top:4px;">${linea}</div></div>
-                <img class="mas-iso" src="${MAS_ISO}" width="204" height="104" alt="" style="flex:none;display:block;width:204px;height:104px;">
+        const masPortada_ = (titulo, marca, linea, tema) => { const F = "font-family:'Montserrat',sans-serif;color:#FFFFFF;"; return `<div class="mas-portada pdf-avoid-break" style="display:flex;align-items:center;border-radius:22px;background:linear-gradient(100deg,${MAS_DEG[tema] || tema});padding:18px 28px;">
+                <div style="flex:1;min-width:0;padding-right:26px;"><h1 style="${F}font-weight:900;font-size:27px;line-height:1.1;letter-spacing:-.9px;margin:0;">${titulo}</h1>
+                <div style="${F}font-weight:700;font-size:15px;line-height:1.3;margin-top:6px;">${marca}</div>
+                <div style="${F}font-weight:600;font-size:11.5px;line-height:1.5;margin-top:1px;">${linea}</div></div>
+                <img class="mas-iso" src="${MAS_ISO}" width="140" height="71" alt="" style="flex:none;display:block;width:140px;height:71px;">
             </div>`; };
         // Franja superior del PDF: un solo degradado continuo, sin cortes entre colores
         function masFranja_(colores) {
@@ -4279,38 +4295,38 @@
         function masDocHtml_(q, d) {
             const e = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
             const F = "font-family:'Montserrat',sans-serif;", INK = '#0F172A', hay = k => String(d[k] || '').trim();
-            let nC = 0;
-            const tono_ = () => BP_TONO[BP_COL[nC++ % 4]];
-            const rotulo = (t, c) => `<div style="display:flex;align-items:center;margin-bottom:10px;"><img src="${bpIcono_(bxIcono_(t), c)}" width="26" height="29" alt="" style="flex:none;display:block;width:26px;height:29px;margin-right:9px;"><div style="${F}font-weight:900;font-size:14px;line-height:1.2;color:${c};">${e(t)}</div></div>`;
-            const caja = (t, html) => { const c = tono_(); return `<div style="flex:1 1 0;min-width:0;box-sizing:border-box;border-radius:22px;padding:15px 18px;background:${c[1]};">${rotulo(t, c[0])}${html}</div>`; };
-            const fila = l => `<div class="pdf-avoid-break" style="display:flex;gap:12px;padding-top:12px;">${l.join('')}</div>`;
+            // Cada punto deja una marca y al final se reemplaza por su número y su color
+            const MC = '@@col' + 'or@@', MN = '@@num' + 'ero@@';
+            const num = () => `<div style="${F}flex:0 0 34px;font-weight:900;font-size:14px;line-height:1.45;color:${MC};">${MN}</div>`;
+            const punto = (t, html) => `<div class="pdf-avoid-break" style="display:flex;padding-top:12px;">${num()}<div style="${F}flex:0 0 186px;box-sizing:border-box;padding-right:18px;font-weight:800;font-size:13px;line-height:1.5;color:${INK};overflow-wrap:anywhere;">${e(t)}</div><div style="flex:1;min-width:0;">${html}</div></div>`;
             const parrafo = t => `<div style="${F}font-weight:500;font-size:12.5px;line-height:1.55;color:#334155;white-space:pre-line;overflow-wrap:anywhere;">${e(t)}</div>`;
-            const lista = t => String(t).split('\n').map(x => x.replace(/^\s*([-•+*]|\d+[.)])\s+/, '').trim()).filter(Boolean).map(x => `<div style="display:flex;margin-bottom:5px;"><div style="${F}flex:0 0 18px;font-weight:900;font-size:14px;line-height:1.35;color:${INK};">+</div><div style="${F}flex:1;min-width:0;font-weight:500;font-size:12.5px;line-height:1.5;color:#334155;overflow-wrap:anywhere;">${e(x)}</div></div>`).join('');
+            const lista = t => String(t).split('\n').map(x => x.replace(/^\s*([-•+*]|\d+[.)])\s+/, '').trim()).filter(Boolean).map(x => `<div style="display:flex;margin-bottom:3px;"><div style="${F}flex:0 0 16px;font-weight:800;font-size:12.5px;line-height:1.5;color:#7C3AED;">+</div><div style="${F}flex:1;min-width:0;font-weight:500;font-size:12.5px;line-height:1.5;color:#334155;overflow-wrap:anywhere;">${e(x)}</div></div>`).join('');
             const angosta = /^(fecha|fechas|urgencia|estado|precio|hoy|meta|formato|red|botón|semana|minutos|seguidores|para cuándo|cada cuánto|cómo está|responsable|quién|edad y zona|número|mensajes|ventas|este mes|mes anterior|a dónde llegamos|¿encaja\?)$|S\//i;
             const tono = v => /^(alta|crítico|critico|pendiente|no)$/i.test(v) ? '#BE123C' : /^(media|en marcha|mejorable)$/i.test(v) ? '#C2410C' : /^(baja|listo|bueno|sí|si)$/i.test(v) ? '#047857' : '';
             const tabla = (tit, cols, v) => {
-                const w = cols.map(c => angosta.test(c) ? .72 : 1.5), celda = (t, i, est) => `<div style="${F}flex:${w[i]} 1 0;min-width:0;padding:10px 12px;overflow-wrap:break-word;${est}">${e(t)}</div>`;
-                const filas = nvFilas_(v).map((f, n) => `<div class="pdf-avoid-break" style="display:flex;border-radius:16px;margin-bottom:6px;background:${BP_TONO[BP_COL[n % 4]][1]};">${cols.map((c, i) => { const x = f[i] || '', col = tono(x); return celda(x, i, `font-weight:${col ? 800 : i ? 500 : 800};font-size:11.5px;line-height:1.5;color:${col || (i ? '#334155' : INK)};`); }).join('')}</div>`);
+                const w = cols.map(c => angosta.test(c) ? .72 : 1.5), celda = (t, i, est) => `<div style="${F}flex:${w[i]} 1 0;min-width:0;padding:7px 14px 7px 0;overflow-wrap:break-word;${est}">${e(t)}</div>`;
+                const filas = nvFilas_(v).map(f => `<div class="pdf-avoid-break" style="display:flex;border-top:1px solid #E2E8F0;">${cols.map((c, i) => { const x = f[i] || '', col = tono(x); return celda(x, i, `font-weight:${col ? 800 : i ? 500 : 700};font-size:11.5px;line-height:1.5;color:${col || (i ? '#334155' : INK)};`); }).join('')}</div>`);
                 // El título y los encabezados viajan con la primera fila
-                return `<div style="padding-top:16px;"><div class="pdf-avoid-break">${rotulo(tit, tono_()[0])}<div style="display:flex;">${cols.map((c, i) => celda(c, i, 'padding-top:0;padding-bottom:6px;font-weight:700;font-size:11px;line-height:1.35;color:#475569;')).join('')}</div>${filas[0] || ''}</div>${filas.slice(1).join('')}</div>`;
+                return `<div style="padding-top:14px;"><div class="pdf-avoid-break"><div style="display:flex;">${num()}<div style="${F}flex:1;font-weight:800;font-size:13px;line-height:1.5;color:${INK};">${e(tit)}</div></div><div style="display:flex;padding-left:34px;">${cols.map((c, i) => celda(c, i, 'padding-bottom:5px;font-weight:700;font-size:11px;line-height:1.35;color:#64748B;')).join('')}</div>${filas[0] ? `<div style="padding-left:34px;">${filas[0]}</div>` : ''}</div><div style="padding-left:34px;">${filas.slice(1).join('')}</div></div>`;
             };
-            const nota = (t, n) => `<div style="display:flex;align-items:center;padding:6px 0;"><div style="${F}flex:0 0 220px;font-weight:600;font-size:12.5px;color:${INK};">${e(t)}</div><div style="flex:1;height:12px;border-radius:99px;background:#FFFFFF;overflow:hidden;"><div style="width:${Math.max(0, Math.min(5, +n || 0)) * 20}%;height:12px;border-radius:99px;background:${TERMO_DEG};"></div></div><div style="${F}flex:0 0 62px;text-align:right;font-weight:800;font-size:12.5px;color:${INK};">${e(n)} de 5</div></div>`;
-            const cuerpo = q.pasos.map(([tit, campos]) => {
+            const nota = (t, n) => `<div style="display:flex;align-items:center;padding:3px 0;"><div style="${F}flex:0 0 220px;font-weight:600;font-size:12.5px;color:${INK};">${e(t)}</div><div style="flex:1;height:6px;border-radius:99px;background:#E2E8F0;overflow:hidden;"><div style="width:${Math.max(0, Math.min(5, +n || 0)) * 20}%;height:6px;border-radius:99px;background:${TERMO_DEG};"></div></div><div style="${F}flex:0 0 62px;text-align:right;font-weight:800;font-size:12px;color:${INK};">${e(n)} de 5</div></div>`;
+            let cuerpo = q.pasos.map(([tit, campos]) => {
                 const c = campos.filter(x => hay(x[0])); if (!c.length) return '';
-                const partes = [], esTxt = x => x && x[1] !== 't' && x[1] !== 'N' && x[1] !== 'G', html = x => x[1] === 'M' ? lista(String(d[x[0]]).split(',').join('\n')) : x[3] === 'L' ? lista(d[x[0]]) : parrafo(d[x[0]]), corto = x => String(d[x[0]]).length <= 300;
+                const partes = [], html = x => x[1] === 'M' ? lista(String(d[x[0]]).split(',').join('\n')) : x[3] === 'L' ? lista(d[x[0]]) : parrafo(d[x[0]]);
                 for (let i = 0; i < c.length; i++) {
                     const x = c[i];
-                    if (x[1] === 't') { const g = []; while (i < c.length && c[i][1] === 't' && g.length < 3) g.push(c[i++]); i--; partes.push(fila(g.map(y => `<div style="flex:1 1 0;min-width:0;box-sizing:border-box;border-radius:18px;padding:12px 15px;background:#F1F5F9;"><div style="${F}font-weight:700;font-size:11.5px;color:#475569;margin-bottom:3px;">${e(y[2])}</div><div style="${F}font-weight:700;font-size:13px;line-height:1.35;color:${INK};overflow-wrap:anywhere;">${e(d[y[0]])}</div></div>`))); }
-                    else if (x[1] === 'N') { const g = []; while (i < c.length && c[i][1] === 'N') g.push(c[i++]); i--; partes.push(fila([`<div style="flex:1;border-radius:22px;padding:13px 18px;background:#F1F5F9;">${g.map(y => nota(y[2], d[y[0]])).join('')}</div>`])); }
+                    if (x[1] === 't') { const g = []; while (i < c.length && c[i][1] === 't' && g.length < 3) g.push(c[i++]); i--; partes.push(`<div class="pdf-avoid-break" style="display:flex;padding-top:10px;">${g.map(y => `<div style="flex:0 0 33.33%;min-width:0;box-sizing:border-box;padding-right:18px;"><div style="${F}font-weight:600;font-size:11px;line-height:1.35;color:#64748B;">${e(y[2])}</div><div style="${F}font-weight:700;font-size:13px;line-height:1.4;color:${INK};overflow-wrap:anywhere;">${e(d[y[0]])}</div></div>`).join('')}</div>`); }
+                    else if (x[1] === 'N') { const g = []; while (i < c.length && c[i][1] === 'N') g.push(c[i++]); i--; partes.push(`<div class="pdf-avoid-break" style="padding-top:10px;">${g.map(y => nota(y[2], d[y[0]])).join('')}</div>`); }
                     else if (x[1] === 'G') partes.push(tabla(x[2], x[3], d[x[0]]));
-                    else if (esTxt(c[i + 1]) && corto(x) && corto(c[i + 1])) { i++; partes.push(fila([caja(x[2], html(x)), caja(c[i][2], html(c[i]))])); }
-                    else partes.push(fila([caja(x[2], html(x))]));
+                    else partes.push(punto(x[2], html(x)));
                 }
                 // El título nunca queda solo al final de una hoja
-                const titulo = `<div style="${F}font-weight:900;font-size:20px;line-height:1.2;letter-spacing:-.4px;color:${INK};">${e(tit)}</div>`;
-                const corte = partes[0].startsWith('<div style="padding-top:16px;">') ? partes[0].replace('<div class="pdf-avoid-break">', '<div class="pdf-avoid-break">' + titulo.replace('style="', 'style="margin-bottom:14px;')) : `<div class="pdf-avoid-break">${titulo}${partes[0].replace('class="pdf-avoid-break" ', '')}</div>`;
-                return `<div style="padding-top:26px;">${corte}${partes.slice(1).join('')}</div>`;
+                const titulo = `<div style="${F}font-weight:900;font-size:18px;line-height:1.2;letter-spacing:-.4px;color:${INK};">${e(tit)}</div>`;
+                const corte = partes[0].startsWith('<div style="padding-top:14px;">') ? partes[0].replace('<div class="pdf-avoid-break">', () => '<div class="pdf-avoid-break">' + titulo.replace('style="', 'style="margin-bottom:12px;')) : `<div class="pdf-avoid-break">${titulo}${partes[0].replace('class="pdf-avoid-break" ', '')}</div>`;
+                return `<div style="padding-top:22px;">${corte}${partes.slice(1).join('')}</div>`;
             }).join('');
+            const cor = cuerpo.split(MC); cuerpo = cor.map((x, i) => i < cor.length - 1 ? x + bxCol_(i, cor.length - 1) : x).join('');
+            cuerpo = cuerpo.split(MN).map((x, i, l) => i < l.length - 1 ? x + bxNN_(i) : x).join('');
             const f = String(d.fechaConfirmacion || '').split('-'), mes = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][+f[1] - 1];
             return masPortada_(e(q.titulo || q.txt), e(d.marca), `${mes ? `${+f[2]} de ${mes} de ${f[0]}` : ''}${d.responsable ? `${mes ? ' · ' : ''}Preparado por ${e(d.responsable)}` : ''}`, 'vibrante') + cuerpo;
         }
@@ -4700,20 +4716,55 @@
         // El ícono se elige por lo que dice el título
         const BX_REGLA = [['meta', /^(reglas|acta|declaración)/], ['no', /no debemos|no es\b|^no |evitar|pierde|se va la gente|no funcion|no se puede/], ['freno', /no compran|frena|dudar|debilidad|amenaza|riesgo|problema|se escapa|enfría/], ['duda', /pregunt|dudas|por qué pasa/], ['persona', /cliente|público|quién|persona|equipo|humano|participantes|creador|perfil|elegimos/], ['fecha', /fecha|mes\b|semana|cronograma|calendario|agenda|\bdías|etapa|plazo|vigencia/], ['reloj', /histori|naci[óo]|empez|espera/], ['producto', /producto|ofrece|vende|oferta|servicio|incluye|entregable|piezas|materiales/], ['camara', /foto|video|graba|cámara|escena|toma/], ['grafico', /alcance|resultado|número|puntaje|guardados|retención|presupuesto|inversión|precio|pago|indicador|mediremos|medimos/], ['color', /estilo|color/], ['letra', /letra|nombre|frase/], ['chat', /mensaje|habla|tono|llamado|coment|redes|contar|idea|gancho/], ['valor', /valor|eligen|fortaleza|diferen|confianza|promesa|por qué/], ['lugar', /lugar|zona|local|dónde/], ['pantalla', /web|módulo|construye|canal|sistema/], ['meta', /meta|objetivo|misión|visión|espacio|haremos|siguiente|haremos|necesit|cómo|regla|acta|declaración|prepara|lleva|pendiente|oportunidad/]];
         const bxIcono_ = t => { const s = String(t).replace(/<[^>]*>/g, ' ').trim().toLowerCase(); return (BX_REGLA.find(r => r[1].test(s)) || ['nuevo'])[0]; };
+        // ---------- Numeración: del azul al naranja de la marca, según el avance del documento ----------
+        const BX_NUM = [[37, 99, 235], [124, 58, 237], [219, 39, 119], [217, 72, 15]];
+        const bxCol_ = (i, n) => { const x = n > 1 ? i / (n - 1) * 3 : 0, k = Math.min(2, Math.floor(x)), f = x - k; return `rgb(${BX_NUM[k].map((v, j) => Math.round(v + (BX_NUM[k + 1][j] - v) * f)).join(',')})`; };
+        const bxNN_ = i => String(i + 1).padStart(2, '0');
         // ---------- Termómetro de personalidad: una barra por par, con el punto donde se ubica la marca ----------
         const TERMO_DEG = 'linear-gradient(90deg,#2563EB 0%,#8B5CF6 36%,#EC4899 70%,#F97316 100%)';
         function termoFila_(x, n, falta) {
-            const F = "font-family:'Montserrat',sans-serif;", lado = si => `font-weight:${si ? 800 : 600};color:${si ? '#0F172A' : '#64748B'};`;
-            return `<div class="bt-f" data-esc="${x[0]}" data-n="${n || 0}" style="display:flex;align-items:center;padding:5px 0;"><div class="bt-i" style="${F}flex:0 0 122px;text-align:right;font-size:12.5px;line-height:1.25;${lado(n === 1 || n === 2)}">${x[1]}</div><div class="bt-p" style="position:relative;flex:1;height:26px;margin:0 14px;"><div style="position:absolute;left:0;right:0;top:7px;height:12px;border-radius:99px;background:${n ? TERMO_DEG : '#E2E8F0'};"></div>${n ? `<div class="bt-k" style="position:absolute;top:0;left:${['-2px', '22.5%', '45%', '67.5%', 'calc(100% - 24px)'][n - 1]};width:26px;height:26px;box-sizing:border-box;border-radius:99px;background:#0F172A;border:6px solid #FFFFFF;"></div>` : ''}</div><div class="bt-i" style="${F}flex:0 0 122px;font-size:12.5px;line-height:1.25;${lado(n > 3)}">${x[2]}</div><div class="bt-t" style="${F}flex:0 0 118px;text-align:right;font-weight:700;font-size:11.5px;line-height:1.3;color:${n ? '#7C3AED' : '#64748B'};">${n ? escalaTxt_(x, n) : falta || 'Sin marcar'}</div></div>`;
+            const F = "font-family:'Montserrat',sans-serif;font-size:12px;line-height:1.2;flex:0 0 84px;", lado = si => `font-weight:${si ? 800 : 500};color:${si ? '#0F172A' : '#64748B'};`;
+            return `<div class="bt-f" data-esc="${x[0]}" data-n="${n || 0}" style="box-sizing:border-box;flex:0 0 calc(50% - 16px);display:flex;flex-wrap:wrap;align-items:center;padding:4px 0;"><div class="bt-i" style="${F}${lado(n === 1 || n === 2)}">${x[1]}</div><div class="bt-p" style="position:relative;flex:1;min-width:0;height:20px;margin:0 12px 0 0;"><div style="position:absolute;left:0;right:0;top:7px;height:6px;border-radius:99px;background:${n ? TERMO_DEG : '#E2E8F0'};"></div>${n ? `<div class="bt-k" style="position:absolute;top:0;left:${['-3px', 'calc(25% - 6px)', 'calc(50% - 10px)', 'calc(75% - 14px)', 'calc(100% - 17px)'][n - 1]};width:20px;height:20px;box-sizing:border-box;border-radius:99px;background:#0F172A;border:4px solid #FFFFFF;"></div>` : ''}</div><div class="bt-i" style="${F}${lado(n > 3)}">${x[2]}</div>${!n && falta ? `<div class="bt-t" style="flex:0 0 100%;text-align:center;">${falta}</div>` : ''}</div>`;
         }
         // Con "todas" también salen los pares sin marcar
-        const termoHtml_ = (m, todas, falta) => PREG_ESCALAS.filter(x => todas || m[x[0]]).map(x => termoFila_(x, m[x[0]] || 0, falta && falta(x))).join('');        const BP_GENTE = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="396" height="396" viewBox="0 0 132 132"><path d="M18 132V96a48 48 0 0 1 96 0v36Z" fill="#fff" fill-opacity=".42"/><circle cx="66" cy="42" r="27" fill="#fff" fill-opacity=".9"/><path d="M112 14v22M101 25h22" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="9" stroke-linecap="round"/></svg>');
-        const bxCaja_ = (color, icono, titulo, html, cls) => `<div data-doc-block data-ic="${icono}" class="bp-caja ${cls || ''}" style="background:${BP_TONO[color][1]};"><strong class="bp-t" style="color:${BP_TONO[color][0]};"><img src="${bpIcono_(icono, BP_TONO[color][0])}" width="26" height="29" alt=""><span>${titulo}</span></strong><div class="bp-x">${html}</div></div>`;
+        const termoHtml_ = (m, todas, falta) => `<div class="bt-g" style="display:flex;flex-wrap:wrap;justify-content:space-between;">${PREG_ESCALAS.filter(x => todas || m[x[0]]).map(x => termoFila_(x, m[x[0]] || 0, falta && falta(x))).join('')}</div>`;
+        const BP_GENTE = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="396" height="396" viewBox="0 0 132 132"><path d="M18 132V96a48 48 0 0 1 96 0v36Z" fill="#fff" fill-opacity=".42"/><circle cx="66" cy="42" r="27" fill="#fff" fill-opacity=".9"/><path d="M112 14v22M101 25h22" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="9" stroke-linecap="round"/></svg>');
+        const bxCaja_ = (color, icono, titulo, html, cls) => `<div data-doc-block class="bp-caja ${cls || ''}"><i class="bp-n" contenteditable="false"></i><strong class="bp-t"><span>${titulo}</span></strong><div class="bp-x">${html}</div></div>`;
         const bxMini_ = (rotulo, html) => `<div class="bp-mini"><span>${rotulo}</span><div>${html}</div></div>`;
         const bxFila_ = l => `<div class="bp-fila ${['bp-uno', 'bp-par', 'bp-tres', 'bp-cuatro'][Math.min(l.length, 4) - 1]} pdf-avoid-break">${l.join('')}</div>`;
         const bxLista_ = l => l.map(t => `<div class="bp-chk"><i></i><span>${t}</span></div>`).join('');
         // Termómetro dentro del documento: se toca la barra para mover el punto
-        const bxTermo_ = (v, ref, todas) => `<div data-doc-block data-termo data-ic="termo" class="bp-caja pdf-avoid-break" style="background:#F8FAFC;"><strong class="bp-t" style="color:#7C3AED;"><img src="${bpIcono_('termo', '#7C3AED')}" width="26" height="29" alt=""><span>Termómetro de personalidad</span></strong><div class="bp-x" contenteditable="false"${ref ? ` data-r="${entEsc(ref)}"` : ''}>${termoHtml_(escalas_(v), todas, x => docFalta_(x[1] + ' o ' + x[2].toLowerCase()))}</div></div>`;
+        const bxTermo_ = (v, ref, todas) => `<div data-doc-block data-termo class="bp-caja pdf-avoid-break"><i class="bp-n" contenteditable="false"></i><strong class="bp-t"><span>Termómetro de personalidad</span></strong><div class="bp-x" contenteditable="false"${ref ? ` data-r="${entEsc(ref)}"` : ''}>${termoHtml_(escalas_(v), todas, x => docFalta_(x[1] + ' o ' + x[2].toLowerCase()))}</div></div>`;
+        // Los puntos se numeran solos: al agregar, mover o quitar uno, los demás se acomodan
+        function docNumerar_() {
+            const l = [...docBody_().querySelectorAll('.bp-n')];
+            l.forEach((n, i) => { const t = bxNN_(i), c = bxCol_(i, l.length); if (n.textContent !== t) n.textContent = t; if (n.style.color.replace(/\s/g, '') !== c) n.style.color = c; });
+        }
+        // Documentos guardados con cuadros de color: mismo contenido, ahora numerado y sin fondo
+        function docSinCajas_(r) {
+            let n = 0;
+            r.querySelectorAll('.bp-caja').forEach(c => {
+                if (c.querySelector(':scope > .bp-n')) return; n++;
+                c.removeAttribute('style'); c.removeAttribute('data-ic');
+                const t = c.querySelector('.bp-t'); if (t) { t.removeAttribute('style'); t.querySelectorAll('img').forEach(x => x.remove()); }
+                c.insertAdjacentHTML('afterbegin', '<i class="bp-n" contenteditable="false"></i>');
+                if (!c.hasAttribute('data-termo')) return;
+                const m = {}, l = [...c.querySelectorAll('.bt-f')], x = c.querySelector('.bp-x'); l.forEach(f => { if (+f.dataset.n) m[f.dataset.esc] = +f.dataset.n; });
+                if (x) x.innerHTML = termoHtml_(m, l.some(f => !+f.dataset.n), y => docFalta_(y[1] + ' o ' + y[2].toLowerCase()));
+            });
+            if (n) r.querySelectorAll('.bp-tabla td').forEach(x => x.style.removeProperty('background'));
+            r.querySelectorAll('[data-doc-block][style*="0F172A"], [data-doc-block][style*="15, 23, 42"]').forEach(x => { n++; x.removeAttribute('style'); x.className = 'bp-mensaje pdf-avoid-break'; });
+            // Un termómetro escrito como texto pasa a barras
+            r.querySelectorAll('.bp-caja:not([data-termo])').forEach(c => {
+                const m = escalasTxt_((c.querySelector('.bp-x') || c).textContent), k = Object.keys(m).length;
+                if (!k || !(k > 1 || /termómetro/i.test(c.textContent))) return; n++;
+                const ref = (c.querySelector('[data-r]') || { dataset: {} }).dataset.r || '', f = c.parentElement, fila = f.classList.contains('bp-fila');
+                if (r.querySelector('[data-termo]')) c.remove();
+                else { const t = document.createElement('div'); t.innerHTML = bxTermo_(m, ref); if (fila) { f.after(t.firstChild); c.remove(); } else c.replaceWith(t.firstChild); }
+                if (fila) docReparte_(f);
+            });
+            return n;
+        }
         function docTermoTocar_(p, clientX) {
             const f = p.closest('.bt-f'), r = p.getBoundingClientRect(), x = PREG_ESCALAS.find(k => k[0] === f.dataset.esc); if (!x) return;
             const n = Math.min(5, Math.max(1, Math.floor((clientX - r.left) / r.width * 5) + 1)); if (n === +f.dataset.n) return;
@@ -4725,7 +4776,7 @@
         const docHash_ = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; return h.toString(36); };
         const docLimpio_ = s => String(s).replace(/\u00a0/g, ' ').replace(/\[\s*\]/g, ' ').replace(/\s+/g, ' ').trim();
         function docModernizar_(html) {
-            if (/mas-portada/.test(html) && /class="bp-(caja|fila)/.test(html) && !/bp-ini/.test(html)) return { html };
+            if (/mas-portada/.test(html) && /class="bp-(caja|fila)/.test(html) && !/bp-ini/.test(html)) { const c = document.createElement('div'); c.innerHTML = html; return docSinCajas_(c) ? { html: c.innerHTML, pasado: true } : { html }; }
             const t = document.createElement('div'), body = docBody_(); t.innerHTML = html;
             const nuevo = docLimpio_(body.textContent).toLowerCase();
             const datos = [...DOC_DATOS.map(docV_), ...Object.values((docEd.datosViejos || {}))].map(x => docLimpio_(x).toLowerCase()).filter(x => x.length > 1).sort((a, b) => b.length - a.length);
@@ -4758,6 +4809,8 @@
                 const d = document.createElement('div');
                 d.innerHTML = docCap_('', 'Lo que ya tenías escrito', '') + sueltos.map(([tt, l, h], i) => bxCaja_(BP_COL[i % 4], bxIcono_(tt), entEsc(tt), h || l.map(x => pone(null, x).outerHTML).join(''), 'pdf-avoid-break')).join('');
                 const fin = body.querySelector(':scope > .bp-mensaje:last-child'); if (fin) fin.before(...d.childNodes); else body.append(...d.childNodes);
+                docSinCajas_(body);
+                const cap = [...body.querySelectorAll(':scope > .doc-cap')].pop(), sig = cap && cap.nextElementSibling; if (cap && /Lo que ya tenías/.test(cap.textContent) && (!sig || sig.classList.contains('bp-mensaje'))) cap.remove();
             }
             return { fresco: true, propio: true };
         }
@@ -4855,9 +4908,9 @@
                     cap('El negocio', 'Qué resuelve y qué ofrece') + grid(2, card('Problema que resuelve', V('problemaCliente proposito', 'problema que resuelve'), 1), card('Qué ofrece', V('serviciosLista servicioEstrella serviciosPrioritarios', 'productos o servicios') + O('precios', 'Precios'))) +
                     cap('A quién le habla', 'Su cliente') + grid(2, card('Cliente ideal', V('clienteIdeal perfilPublico', 'cliente ideal'), 1), card('Qué valora', V('queValora', 'qué valora más') + O('objeciones', 'Qué lo frena'))) +
                     cap('Propósito y diferencia', 'Qué, cómo y por qué') + grid(3, card('Qué', V('servicioEstrella serviciosLista', 'producto estrella'), 1), card('Cómo', V('diferencial', 'qué lo hace diferente'), 1), card('Por qué', V('proposito', 'propósito'), 1)) +
-                    cap('Posicionamiento', 'Cómo quiere ser recordada') + `<div class="rounded-[22px] p-6 pdf-avoid-break" data-doc-block style="background:#0F172A;color:#FFFFFF;"><p class="font-display text-[14px] font-bold leading-relaxed">${marca}, ${rubro} en ${zona}.</p><p class="text-[13px] leading-relaxed mt-2">${V('diferencial', 'qué la hace diferente')}</p></div>` +
+                    cap('Posicionamiento', 'Cómo quiere ser recordada') + `<div class="bp-mensaje pdf-avoid-break" data-doc-block><strong>${marca}, ${rubro} en ${zona}</strong><div>${V('diferencial', 'qué la hace diferente')}</div></div>` +
                     cap('Misión, visión y valores', 'Lo que la guía') + grid(3, card('Misión', V('mision', 'misión')), card('Visión', V('vision', 'visión')), card('Valores', V('valores', 'valores'), 1)) +
-                    cap('Nombre y frase', 'Cómo se escribe') + `<div class="rounded-2xl p-6 text-center pdf-avoid-break" style="background:var(--dsoft);"><p class="font-display font-black text-2xl text-slate-900 tracking-tight">${marca}</p><p class="text-[14px] text-slate-600 mt-2">${D('tagline')}</p>${docBusca_('significadoNombre') ? `<div class="text-[13px] text-slate-600">${O('significadoNombre', 'Qué significa')}</div>` : ''}</div>` +
+                    cap('Nombre y frase', 'Cómo se escribe') + grid(2, card('Nombre', marca + O('significadoNombre', 'Qué significa')), card('Frase', D('tagline'))) +
                     cap('Personalidad', 'Cómo es y cómo habla') + grid(3, card('Sí es', V('adjetivosSi', 'adjetivos que la describen'), 1), card('No es', V('adjetivosNo', 'adjetivos que no quiere')), card('Cómo habla', V('tonoVoz', 'tono de voz'), 1)) + (docBusca_('escalas') ? bxTermo_(docBusca_('escalas').v, docBusca_('escalas').ref) : '') +
                     cap('Guía visual', 'Logo, color y letra') +
                     tabla(['Elemento', 'Decisión'], [['Logo', V('tipoLogo logoActual', 'tipo de logo') + O('simbolosSi', 'Símbolos') + O('simbolosNo', 'Evitar')], ['Colores', V('coloresSi', 'colores') + O('coloresNo', 'Evitar')], ['Letra', V('estiloLetra', 'estilo de letra')], ['Fotos y video', V('estiloVisual', 'estilo de fotos')], ['Dónde se usará', V('aplicaciones', 'aplicaciones')]].map(f => [`<strong class="text-slate-900">${f[0]}</strong>`, f[1]]), [24, 76]) +
@@ -4892,7 +4945,7 @@
             return bxCaja_(BP_COL[(docBody_().querySelectorAll('.bp-caja').length + (+n || 0)) % 4], bxIcono_(titulo), titulo, html, cls == null ? 'pdf-avoid-break' : cls);
         }
         function docTabla_(cab, filas, anchos) {
-            return `<table class="bp-tabla w-full${filas.length < 7 ? ' pdf-avoid-break' : ''}"><thead><tr>${cab.map((c, i) => `<th style="${i < cab.length - 1 ? `width:${Math.round(7.06 * anchos[i])}px;` : ''}">${c}</th>`).join('')}</tr></thead><tbody>${filas.map((f, n) => `<tr class="pdf-avoid-break">${f.map(c => `<td style="background:${BP_TONO[BP_COL[n % 4]][1]};">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+            return `<table class="bp-tabla w-full${filas.length < 7 ? ' pdf-avoid-break' : ''}"><thead><tr>${cab.map((c, i) => `<th style="${i < cab.length - 1 ? `width:${Math.round(7.06 * anchos[i])}px;` : ''}">${c}</th>`).join('')}</tr></thead><tbody>${filas.map((f, n) => `<tr class="pdf-avoid-break">${f.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
         }
 
         // Datos de portada: se cambian en su sitio, sin volver a armar el documento
@@ -4972,7 +5025,7 @@
             const bar = document.getElementById('doc-bloque-bar'), b = docEd.bloque && docEd.bloque.isConnected && docEd.bloque; if (!bar) return;
             docBody_().querySelectorAll('.doc-sel').forEach(x => x !== b && x.classList.remove('doc-sel'));
             bar.classList.toggle('hidden', !b); if (!b) return;
-            b.classList.add('doc-sel'); document.getElementById('doc-b-color').classList.toggle('hidden', !b.dataset.ic || b.hasAttribute('data-termo'));
+            b.classList.add('doc-sel');
             const c = bar.parentElement.getBoundingClientRect(), r = b.getBoundingClientRect();
             bar.style.top = Math.max(0, r.top - c.top - bar.offsetHeight - 4) + 'px'; bar.style.right = Math.max(6, c.right - r.right) + 'px';
         }
@@ -4987,11 +5040,6 @@
             const c = b.cloneNode(true), f = docFilaLibre_(b.parentElement); c.classList.remove('doc-sel');
             if (f && f.children.length < 3) { b.after(c); docReparte_(f); } else { docFila_(b).after(c); if (b.parentElement !== docBody_()) c.classList.add('pdf-avoid-break'); }
             docElegir_(c); docTocado_(); docRefrescar_(); toast('Bloque duplicado');
-        }
-        function docColor() {
-            const b = docEd.bloque; if (!b || !b.dataset.ic) return; docFoto_();
-            const t = b.querySelector('.bp-t'), actual = BP_COL.findIndex(k => bpIcono_(b.dataset.ic, BP_TONO[k][0]) === t.querySelector('img').getAttribute('src')), c = BP_TONO[BP_COL[(actual + 1) % 4]];
-            b.style.background = c[1]; t.style.color = c[0]; t.querySelector('img').src = bpIcono_(b.dataset.ic, c[0]); docTocado_();
         }
         // Muestra la hoja como la recibirá el cliente, sin avisos ni herramientas
         function docVista(si) {
@@ -5099,6 +5147,7 @@
             docRefrescar_();
         }
         function docRefrescar_() {
+            docNumerar_();
             const body = docBody_(); if (!body) return;
             const en = new Set([...body.querySelectorAll('[data-r]')].filter(x => x.textContent.trim()).map(x => x.dataset.r));
             document.querySelectorAll('#doc-resp-lista .doc-r').forEach(li => li.classList.toggle('on', en.has(li.dataset.ref)));
@@ -5236,14 +5285,14 @@
         }
         function exportarDocEstrategicoPDF() { docRevisar_(docExportar_); }
         async function docExportar_() {
-            generarLogoCorporativoCanvas();
+            generarLogoCorporativoCanvas(); docNumerar_();
             toggleLoader(true, 'Generando el PDF...');
             const el = document.getElementById('doc-estrategico-pdf-sheet'), z = document.getElementById('doc-zoom'), zoom = z.style.zoom;
             const tipo = document.getElementById('doc-tipo-actual')?.value || 'DOC', marca = docV_('marca') || 'Cliente';
             el.classList.add('doc-pdf'); z.style.zoom = '';
             // Cada título viaja con lo que le sigue, para que no quede solo al final de una hoja
             const grupos = [...docBody_().children].filter(x => x.classList.contains('doc-cap') && x.nextElementSibling && !x.nextElementSibling.classList.contains('doc-cap') && x.nextElementSibling.offsetHeight < 640).map(x => {
-                const g = document.createElement('div'), s = x.nextElementSibling; g.className = 'space-y-6 pdf-avoid-break'; x.before(g); g.append(x, s); return g;
+                const g = document.createElement('div'), s = x.nextElementSibling; g.className = 'doc-gr pdf-avoid-break'; x.before(g); g.append(x, s); return g;
             });
             try {
                 await exportarHojaA4ConMembrete_(el, `${tipo}_MASDigital_${marca.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/gi, '_')}_A4.pdf`, document.getElementById('doc-tema-actual')?.value || 'vibrante', (DOC_TITULO[tipo] || 'Documento').slice(0, 35), { membrete: true, badge: DOC_TITULO[tipo] || 'Documento', meta: document.getElementById('doc-out-meta').innerText });
@@ -5406,10 +5455,16 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
         // Preguntas que ya no se hacen en un cuestionario: si una respuesta antigua las trae, salen con su nombre
         const PREG_ANTES = { quienAprueba: '¿Quién aprueba el contenido?', horariosGrabacion: 'Días y horarios para grabar', ciudadDireccion: 'Dirección del local', linkDrive: 'Enlace a fotos, videos o logo' };
         // Termómetro: acepta la respuesta como objeto o como texto y devuelve solo lo marcado (1 a 5)
+        // Termómetro escrito como texto ("Clásica – Moderna: 5 de 5"): se lee igual que las barras
+        function escalasTxt_(s) {
+            const o = {}; s = String(s || '');
+            PREG_ESCALAS.forEach(e => { const r = new RegExp(e[1] + '\\s*[-–—/]\\s*' + e[2] + '\\s*[:=(][^0-9]{0,30}([1-5])(?![0-9])', 'i').exec(s); if (r) o[e[0]] = +r[1]; });
+            return o;
+        }
         function escalas_(v) {
-            if (typeof v === 'string') { try { v = JSON.parse(v); } catch (_) { v = Object.fromEntries(v.split(/[\n,;|]+/).map(x => x.split(/[:=]/)).filter(x => x.length > 1)); } }
+            if (typeof v === 'string') { const m = escalasTxt_(v); if (Object.keys(m).length) return m; try { v = JSON.parse(v); } catch (_) { v = Object.fromEntries(v.split(/[\n,;|]+/).map(x => x.split(/[:=]/)).filter(x => x.length > 1)); } }
             const o = {}; if (!v || typeof v !== 'object') return o;
-            Object.keys(v).forEach(k => { const n = +((/[1-5]/.exec(String(v[k])) || [])[0] || 0), id = k.trim().toLowerCase().replace(/[-\s]+/g, '_'); if (n && PREG_ESCALAS.some(e => e[0] === id)) o[id] = n; });
+            Object.keys(v).forEach(k => { const n = +((/[1-5]/.exec(String(v[k])) || [])[0] || 0), id = k.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]+/g, '_'); if (n && PREG_ESCALAS.some(e => e[0] === id)) o[id] = n; });
             return o;
         }
         const escalaTxt_ = (e, n) => ['Sin marcar', 'Muy ' + e[1].toLowerCase(), 'Más ' + e[1].toLowerCase(), 'Al medio', 'Más ' + e[2].toLowerCase(), 'Muy ' + e[2].toLowerCase()][n || 0];
@@ -5422,8 +5477,8 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
             const usadas = new Set(['tipoBrief', 'idCliente', 'nivelBrief', 'idEnvio', 'extras', 'marca', 'responsable', 'celular', 'email', 'nombreConfirmacion', 'fechaConfirmacion']);
             const val = k => k.startsWith('x:') ? (d.extras || {})[k.slice(2)] : d[k];
             const lleno = k => { const v = val(k); if (k === 'escalas') return Object.keys(escalas_(v)).length > 0; return Array.isArray(v) ? v.length > 0 : v && typeof v === 'object' ? Object.values(v).some(Number) : !!String(v == null ? '' : v).trim(); };
-            const hueco = `<div style="height:16px;"></div>`, celda = (t, f) => `<div style="${F}flex:${f} 1 0;min-width:0;margin-right:6px;min-height:20px;padding:7px 9px;border-radius:8px;background:${String(t || '').trim() ? '#FFFFFF' : VACIO};font-weight:500;font-size:11.5px;line-height:1.45;color:#334155;overflow-wrap:break-word;">${e(t)}</div>`;
-            const tabla = (cab, filas) => `<div style="display:flex;margin-bottom:4px;">${cab.map(c => `<div style="${F}flex:1 1 0;margin-right:6px;padding:0 9px;font-weight:700;font-size:10.5px;color:#64748B;">${c}</div>`).join('')}</div>${filas.map(f => `<div style="display:flex;margin-bottom:6px;">${f.map(x => celda(x, 1)).join('')}</div>`).join('')}`;
+            const hueco = `<div style="width:150px;height:12px;border-radius:4px;background:${VACIO};"></div>`, celda = (t, f) => `<div style="${F}flex:${f} 1 0;min-width:0;margin-right:6px;min-height:14px;padding:3px 6px;border-radius:4px;background:${String(t || '').trim() ? '#FFFFFF' : VACIO};font-weight:500;font-size:11.5px;line-height:1.45;color:#334155;overflow-wrap:break-word;">${e(t)}</div>`;
+            const tabla = (cab, filas) => `<div style="display:flex;margin-bottom:4px;">${cab.map(c => `<div style="${F}flex:1 1 0;margin-right:6px;padding:0 6px;font-weight:700;font-size:10.5px;color:#64748B;">${c}</div>`).join('')}</div>${filas.map(f => `<div style="display:flex;margin-bottom:6px;">${f.map(x => celda(x, 1)).join('')}</div>`).join('')}`;
             const cuerpo = (k, t) => {
                 const v = val(k);
                 if (t === 'C') return tabla(['Competidor', 'Qué hace bien', 'Qué le falta', 'En qué te diferencias'], [0, 1, 2].map(i => { const c = (v || [])[i] || {}; return [c.nombre, c.bien, c.falta, c.diferencial]; }));
@@ -5434,23 +5489,23 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
                 }
                 if (!lleno(k)) return hueco;
                 const txt = Array.isArray(v) ? v.map(x => typeof x === 'string' ? '+ ' + x : Object.values(x).join(' · ')).join('\n') : t === 'N' ? v + ' de 5' : /^\d{4}-\d\d-\d\d$/.test(v) ? v.split('-').reverse().join('/') : v;
-                return `<div style="${F}font-weight:500;font-size:12.5px;line-height:1.58;color:#334155;white-space:pre-line;overflow-wrap:break-word;">${e(txt)}</div>`;
+                return `<div style="${F}font-weight:500;font-size:12.5px;line-height:1.5;color:#334155;white-space:pre-line;overflow-wrap:break-word;">${e(txt)}</div>`;
             };
             let total = 0, resp = 0;
             const secciones = pasos.map(([n, tit, preg], iS) => {
-                const ts = BP_TONO[['azul', 'violeta', 'naranja'][iS % 3]];
+                const ts = bxCol_(iS, pasos.length);
                 const ok = preg.filter(p => lleno(p[0])).length; total += preg.length; resp += ok;
-                const bloques = preg.map(([k, q, t], i) => { usadas.add(k); return [t === 't' || t === 'N', `<div style="box-sizing:border-box;height:100%;padding:12px 16px;border-radius:18px;background:${lleno(k) ? ts[1] : VACIO};"><div style="${F}display:flex;font-weight:800;font-size:12.5px;line-height:1.4;color:${INK};margin-bottom:5px;"><span style="flex:0 0 34px;color:${ts[0]};">${n}.${i + 1}</span><span style="flex:1;">${e(q)}</span></div><div style="${t === 'E' ? '' : 'padding-left:34px;'}">${cuerpo(k, t)}</div></div>`]; });
+                const bloques = preg.map(([k, q, t], i) => { usadas.add(k); return [t === 't' || t === 'N', `<div style="display:flex;"><div style="${F}flex:0 0 38px;font-weight:800;font-size:12px;line-height:1.5;color:${ts};">${n}.${i + 1}</div><div style="flex:1;min-width:0;"><div style="${F}font-weight:700;font-size:12px;line-height:1.5;color:${INK};margin-bottom:2px;">${e(q)}</div>${cuerpo(k, t)}</div></div>`]; });
                 // Las respuestas cortas van de dos en dos
                 const filas = [];
                 for (let i = 0; i < bloques.length; i++) filas.push(bloques[i][0] && bloques[i + 1] && bloques[i + 1][0] ? `<div style="display:flex;align-items:stretch;"><div style="flex:1 1 0;min-width:0;padding-right:10px;">${bloques[i][1]}</div><div style="flex:1 1 0;min-width:0;">${bloques[++i][1]}</div></div>` : bloques[i][1]);
-                const cab = `<div style="display:flex;align-items:center;margin-bottom:12px;"><div style="${F}flex:none;width:32px;height:36px;margin-right:11px;border-radius:16px 16px 9px 9px;background:${ts[0]};color:#FFFFFF;text-align:center;font-weight:900;font-size:14px;line-height:36px;">${n}</div><div style="${F}flex:1;font-weight:900;font-size:19px;line-height:1.2;letter-spacing:-.4px;color:${INK};">${e(tit)}</div><div style="${F}font-weight:700;font-size:11.5px;color:${ok === preg.length ? '#047857' : '#BE123C'};margin-left:14px;">${ok} de ${preg.length}</div></div>`;
-                return `<div style="padding-top:28px;"><div class="pdf-avoid-break">${cab}${filas[0]}</div>${filas.slice(1).map(f => `<div class="pdf-avoid-break" style="padding-top:9px;">${f}</div>`).join('')}</div>`;
+                const cab = `<div style="display:flex;align-items:baseline;margin-bottom:10px;"><div style="${F}flex:0 0 38px;font-weight:900;font-size:18px;line-height:1.2;color:${ts};">${n}</div><div style="${F}flex:1;font-weight:900;font-size:18px;line-height:1.2;letter-spacing:-.4px;color:${INK};">${e(tit)}</div><div style="${F}font-weight:700;font-size:11.5px;color:${ok === preg.length ? '#047857' : '#BE123C'};margin-left:14px;">${ok} de ${preg.length}</div></div>`;
+                return `<div style="padding-top:22px;"><div class="pdf-avoid-break">${cab}${filas[0]}</div>${filas.slice(1).map(f => `<div class="pdf-avoid-break" style="padding-top:9px;">${f}</div>`).join('')}</div>`;
             }).join('');
             // Nada de lo que el cliente escribió se pierde, aunque la pregunta ya no exista en el cuestionario
             const enPreg = new Set(def.p.flatMap(p => p[2].map(x => x[0])));
             const sueltos = Object.keys(d).filter(k => !usadas.has(k) && ['string', 'number'].includes(typeof d[k]) && String(d[k]).trim() && !/conformidad$|^(comp|ref)\d_/i.test(k)).map(k => [PREG_ANTES[k] || k.replace(/([A-Z])/g, ' $1').toLowerCase(), d[k]]).concat(Object.entries(d.extras || {}).filter(([k]) => !enPreg.has('x:' + k)));
-            const otros = sueltos.length ? `<div style="padding-top:28px;">${sueltos.map(([k, v], i) => `<div class="pdf-avoid-break" style="padding-top:${i ? 15 : 0}px;">${i ? '' : `<div style="${F}font-weight:900;font-size:20px;color:${INK};margin-bottom:14px;">Otras respuestas</div>`}<div style="${F}font-weight:700;font-size:12.5px;color:${INK};margin-bottom:5px;">${e(k)}</div><div style="${F}font-weight:500;font-size:12.5px;line-height:1.58;color:#334155;white-space:pre-line;">${e(v)}</div></div>`).join('')}</div>` : '';
+            const otros = sueltos.length ? `<div style="padding-top:22px;">${sueltos.map(([k, v], i) => `<div class="pdf-avoid-break" style="padding-top:${i ? 15 : 0}px;">${i ? '' : `<div style="${F}font-weight:900;font-size:20px;color:${INK};margin-bottom:14px;">Otras respuestas</div>`}<div style="${F}font-weight:700;font-size:12.5px;color:${INK};margin-bottom:5px;">${e(k)}</div><div style="${F}font-weight:500;font-size:12.5px;line-height:1.5;color:#334155;white-space:pre-line;">${Object.keys(escalasTxt_(v)).length > 1 ? termoHtml_(escalasTxt_(v)) : e(v)}</div></div>`).join('')}</div>` : '';
             return `${masPortada_(e(def.t), e(d.marca), e([d.responsable, d.celular, d.email].filter(Boolean).join(' · ')), tema[0])}
             <div class="pdf-avoid-break" style="display:flex;align-items:center;padding-top:16px;"><div style="${F}flex:1;font-weight:800;font-size:14px;color:${INK};">${resp} de ${total} preguntas respondidas</div>${resp < total ? `<div style="width:26px;height:14px;border-radius:5px;background:${VACIO};margin-right:8px;"></div><div style="${F}font-weight:600;font-size:11.5px;color:#475569;">Sin respuesta</div>` : ''}</div>${secciones}${otros}`;
         }
@@ -6804,16 +6859,16 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
 
         // ---------- Documentos PDF A4 (reutiliza el exportador oficial MAS Digital) ----------
         function entPdfBloque(num, titulo, sub, inner) {
-            const c = BP_TONO[BP_COL[(+num - 1) % 4]], larga = (inner.match(/pdf-avoid-break/g) || []).length > 16;
-            return `<div class="bp-caja ${larga ? '' : 'pdf-avoid-break'}" style="background:${c[1]};padding:18px 20px;"><div style="display:flex;align-items:center;margin-bottom:12px;"><img src="${bpIcono_(bxIcono_(titulo), c[0])}" width="28" height="31" alt="" style="flex:none;display:block;width:28px;height:31px;margin-right:10px;"><h3 class="font-display font-black" style="flex:1;font-size:17px;line-height:1.2;letter-spacing:-.3px;color:${c[0]};">${titulo}</h3><span class="text-[11.5px] font-bold text-slate-600" style="margin-left:14px;">${sub}</span></div>${inner}</div>`;
+            const larga = (inner.match(/pdf-avoid-break/g) || []).length > 16;
+            return `<div class="${larga ? '' : 'pdf-avoid-break'}"><div style="display:flex;align-items:baseline;margin-bottom:7px;"><strong class="font-display" style="flex:0 0 34px;font-size:17px;font-weight:900;color:${bxCol_(num - 1, 7)};">${num}</strong><h3 class="font-display font-black text-slate-900" style="flex:1;font-size:17px;line-height:1.2;letter-spacing:-.3px;">${titulo}</h3><span class="text-[11.5px] font-semibold text-slate-500" style="margin-left:14px;">${sub}</span></div><div style="padding-left:34px;">${inner}</div></div>`;
         }
         function entPdfLista(items, exp, modo) {
-            return `<div class="grid grid-cols-1 gap-1.5">${items.map(it => {
+            return `<div class="grid ${items.length > 3 ? 'grid-cols-2' : 'grid-cols-1'}" style="gap:2px 26px;">${items.map(it => {
                 const ok = exp.checks[it.id];
                 let marca = '<span style="display:inline-block;width:13px;height:13px;border:1.5px solid #94A3B8;border-radius:4px;background:#FFFFFF;"></span>';
                 if (modo === 'estado' && ok) marca = '<span style="display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;background:#10B981;border-radius:3px;color:#fff;font-size:9px;font-weight:900;">✓</span>';
-                if (modo === 'incluye') marca = '<span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;background:#FFFFFF;border-radius:99px;color:#E11D48;font-size:9px;font-weight:900;">✓</span>';
-                return `<div class="flex items-start gap-2.5 text-[12.5px] text-slate-700 py-1"><span class="shrink-0 mt-[1px]">${marca}</span><span class="${modo === 'estado' && ok ? 'text-slate-500' : ''}">${entEsc(it.txt)}${modo === 'estado' && ok && typeof ok === 'string' ? ` <span class="text-[9px] text-emerald-700 font-bold">(${formatearFechaBonita(ok)})</span>` : ''}${modo === 'recibido' && ok ? ' <span class="text-[9px] text-emerald-700 font-bold">· Recibido</span>' : ''}</span></div>`;
+                if (modo === 'incluye') marca = '<span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;background:#FFFFFF;border-radius:99px;color:#7C3AED;font-size:9px;font-weight:900;">✓</span>';
+                return `<div class="flex items-start gap-2.5 text-[12.5px] text-slate-700 py-0.5"><span class="shrink-0 mt-[1px]">${marca}</span><span class="${modo === 'estado' && ok ? 'text-slate-500' : ''}">${entEsc(it.txt)}${modo === 'estado' && ok && typeof ok === 'string' ? ` <span class="text-[9px] text-emerald-700 font-bold">(${formatearFechaBonita(ok)})</span>` : ''}${modo === 'recibido' && ok ? ' <span class="text-[9px] text-emerald-700 font-bold">· Recibido</span>' : ''}</span></div>`;
             }).join('')}</div>`;
         }
         function entPdfCabecera(exp, titulo, eyebrow, desc) {
@@ -6823,7 +6878,7 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
                 ` + `<div class="bp-fila bp-cuatro pdf-avoid-break">${bxMini_('Cliente', entEsc(cli ? cli.empresa : 'Cliente'))}${bxMini_('Plan', `${entEsc(pl.nombre)}<br><span class="text-[11px] font-semibold text-slate-600">${precio}</span>`)}${bxMini_(svc.cobro === 'mensual' ? 'Inicio del ciclo' : 'Inicio del plazo', formatearFechaBonita(exp.inicio))}${bxMini_(svc.cobro === 'mensual' ? 'Cierre del ciclo' : 'Entrega estimada', `${formatearFechaBonita(exp.entrega)}<br><span class="text-[11px] font-semibold text-slate-600">${entEsc(pl.plazoTxt)}</span>`)}</div>`;
         }
         function entPdfCronograma(s) {
-            return `<div>${s.proceso.map((p, i) => `<div class="text-[12.5px]" style="display:flex;align-items:center;padding:9px 14px;margin-bottom:5px;border-radius:14px;background:#FFFFFF;"><strong style="flex:0 0 28px;color:#C2410C;">${i + 1}</strong><span class="text-slate-800" style="flex:1;">${entEsc(p.txt)}</span><strong class="text-slate-900" style="margin-left:14px;">${formatearFechaBonita(p.fecha)}</strong></div>`).join('')}</div>`;
+            return `<div>${s.proceso.map((p, i) => `<div class="text-[12.5px]" style="display:flex;align-items:center;padding:5px 0;${i ? 'border-top:1px solid #E2E8F0;' : ''}"><strong style="flex:0 0 24px;color:#7C3AED;">${i + 1}</strong><span class="text-slate-800" style="flex:1;">${entEsc(p.txt)}</span><strong class="text-slate-900" style="margin-left:14px;">${formatearFechaBonita(p.fecha)}</strong></div>`).join('')}</div>`;
         }
         async function entPdfCliente(expId) {
             const exp = entGet(expId); if (!exp) return;
@@ -6835,9 +6890,9 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
                 entPdfCabecera(exp, 'Plan de trabajo', entEsc(svc.nombre), `Este documento resume todo lo que incluye tu <strong>${entEsc(pl.nombre)}</strong>, lo que necesitamos de ti para empezar, las fechas de cada etapa y las reglas del servicio. Así ambos sabemos exactamente qué se entrega y cuándo.`),
                 entPdfBloque('01', 'Qué incluye tu plan', 'Entregables', entPdfLista(s.entregables, exp, 'incluye')),
                 entPdfBloque('02', 'Lo que necesitamos de ti', 'Insumos para iniciar', entPdfLista(s.necesita, exp, 'recibido') + `<p class="text-[12px] text-slate-500 mt-2">${svc.cobro === 'mensual' ? 'Envíanos estos insumos al inicio de cada mes para mantener la constancia de publicaciones.' : '<strong>Importante:</strong> el plazo de entrega empieza a contar cuando recibimos todos estos insumos.'}</p>`),
-                forms.length ? entPdfBloque('03', 'Formularios para completar', 'Desde tu celular', `<div class="space-y-1.5 text-[12px]">${forms.map(f => `<div class="rounded-xl bg-white px-3 py-2"><strong class="text-slate-900">${entEsc(f.label)}</strong> <span class="text-slate-500">· ${entEsc(f.momento)}</span><br><span class="text-[#2563EB] break-all">${entEsc(construirUrlRecurso(f.tipo))}</span></div>`).join('')}</div>`) : '',
+                forms.length ? entPdfBloque('03', 'Formularios para completar', 'Desde tu celular', `<div class="space-y-1.5 text-[12px]">${forms.map(f => `<div class="py-0.5"><strong class="text-slate-900">${entEsc(f.label)}</strong> <span class="text-slate-500">· ${entEsc(f.momento)}</span><br><span class="text-[#2563EB] break-all">${entEsc(construirUrlRecurso(f.tipo))}</span></div>`).join('')}</div>`) : '',
                 entPdfBloque('04', 'Cronograma de trabajo', 'Etapas y fechas', entPdfCronograma(s)),
-                entPdfBloque('05', 'Reglas del servicio', 'Para trabajar sin retrasos', `<div class="rounded-2xl p-4 bg-white space-y-1.5 text-[12.5px] text-slate-700">${ENT_REGLAS[svc.cobro].map((r, i) => `<p><strong style="color:#7C3AED;">${i + 1}.</strong> ${entEsc(r)}</p>`).join('')}</div>`),
+                entPdfBloque('05', 'Reglas del servicio', 'Para trabajar sin retrasos', `<div class="space-y-1.5 text-[12.5px] text-slate-700">${ENT_REGLAS[svc.cobro].map((r, i) => `<p><strong style="color:#7C3AED;">${i + 1}.</strong> ${entEsc(r)}</p>`).join('')}</div>`),
                 entPdfBloque('06', 'No incluye', 'Para evitar malentendidos', `<p class="text-[12.5px] text-slate-600 ">${svc.noIncluye.map(entEsc).join(' · ')}</p>`),
                 entPdfBloque('07', 'Acta de conformidad de entrega', 'Firma al cerrar', `${entPdfLista(s.entregables, exp, 'acta')}<div class="grid grid-cols-2 gap-8 mt-8 text-[12px] text-slate-600"><div class="border-t border-slate-400 pt-1.5">Conforme · ${entEsc(cli ? (cli.responsable || cli.empresa) : 'Cliente')}<br>Fecha: ____ / ____ / ________</div><div class="border-t border-slate-400 pt-1.5">Entregado por · MAS Digital Perú<br>Fecha: ____ / ____ / ________</div></div>`)
             ].join('');
@@ -6860,8 +6915,8 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
                 entPdfBloque('02', `Proceso (${cnt(s.proceso)})`, 'Etapas y fechas', `<div class="grid grid-cols-1 gap-1.5">${s.proceso.map(p => { const ok = exp.checks[p.id]; return `<div class="flex items-center gap-2.5 text-[12.5px] py-1"><span>${ok ? '<span style="display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;background:#10B981;border-radius:3px;color:#fff;font-size:9px;font-weight:900;">✓</span>' : '<span style="display:inline-block;width:13px;height:13px;border:1.5px solid #94A3B8;border-radius:3px;"></span>'}</span><span class="flex-1 text-slate-700">${entEsc(p.txt)}</span><span class="font-bold text-slate-900">${formatearFechaBonita(p.fecha)}</span></div>`; }).join('')}</div>`),
                 entPdfBloque('03', `Entregables del plan (${cnt(s.entregables)})`, 'Producción', entPdfLista(s.entregables, exp, 'estado')),
                 entPdfBloque('04', `Control de calidad (${cnt(s.calidad)})`, 'Antes de entregar', entPdfLista(s.calidad, exp, 'estado')),
-                exp.notas ? entPdfBloque('05', 'Notas internas', 'Equipo', `<p class="text-[12.5px] text-slate-700 whitespace-pre-line rounded-2xl p-4 bg-white">${entEsc(exp.notas)}</p>`) : '',
-                entPdfBloque(exp.notas ? '06' : '05', 'Reglas y no incluye', 'Recordatorio', `<div class="grid grid-cols-2 gap-4 text-[12px]"><div class="rounded-2xl p-4 bg-white space-y-1">${ENT_REGLAS[svc.cobro].map(r => `<p>• ${entEsc(r)}</p>`).join('')}</div><div class=" space-y-1">${svc.noIncluye.map(r => `<p>✕ ${entEsc(r)}</p>`).join('')}</div></div>`)
+                exp.notas ? entPdfBloque('05', 'Notas internas', 'Equipo', `<p class="text-[12.5px] text-slate-700 whitespace-pre-line">${entEsc(exp.notas)}</p>`) : '',
+                entPdfBloque(exp.notas ? '06' : '05', 'Reglas y no incluye', 'Recordatorio', `<div class="grid grid-cols-2 gap-4 text-[12px]"><div class="space-y-1">${ENT_REGLAS[svc.cobro].map(r => `<p>• ${entEsc(r)}</p>`).join('')}</div><div class=" space-y-1">${svc.noIncluye.map(r => `<p>✕ ${entEsc(r)}</p>`).join('')}</div></div>`)
             ].join('');
             toggleLoader(true, 'Generando checklist interno...');
             try {
@@ -6996,34 +7051,34 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
             const conf = entBriefRespondido(exp.idCliente, 'CONFORMIDAD_ENTREGA');
             const okBox = '<span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;background:#10B981;border-radius:4px;color:#fff;font-size:9px;font-weight:900;">✓</span>';
             const penBox = '<span style="display:inline-block;width:14px;height:14px;border:1.5px solid #94A3B8;border-radius:4px;"></span>';
-            const filaDato = (k, v) => `<div class="py-1.5 flex justify-between gap-3 text-[12.5px]"><span class="text-slate-500 font-semibold">${k}</span><strong class="text-slate-900 text-right">${v}</strong></div>`;
-            const body = [
+            const filaDato = (k, v) => `<div class="flex gap-3 text-[12.5px]" style="padding:2px 0;"><span class="text-slate-500 font-semibold" style="flex:0 0 92px;">${k}</span><strong class="text-slate-900">${v}</strong></div>`;
+            const body = `<div class="space-y-4">`+[
                 masPortada_('Acta de entrega y conformidad', entEsc(cli ? cli.empresa : 'Cliente'), `N.º ${nro} · ${formatearFechaBonita(fechaEnt)} · ${mensual ? 'Cierre del ciclo mensual' : 'Cierre de proyecto'}`, 'vibrante'),
-                `<div class="grid grid-cols-2 gap-4 pdf-avoid-break">
-                    <div class="bp-caja" style="background:#EEF4FF;"><strong class="bp-t mb-2" style="color:#2563EB;"><img src="${bpIcono_('persona', '#2563EB')}" width="26" height="29" alt=""><span>El cliente</span></strong>
+                `<div class="grid grid-cols-2 gap-10 pdf-avoid-break">
+                    <div><h3 class="font-display font-black text-slate-900 mb-1" style="font-size:15px;">El cliente</h3>
                         ${filaDato('Empresa', entEsc(cli ? cli.empresa : 'Cliente'))}${filaDato('RUC', entEsc(cli && cli.ruc ? cli.ruc : '—'))}${filaDato('Responsable', entEsc(cli ? (cli.responsable || '—') : '—'))}${filaDato('Contacto', entEsc(cli ? [cli.celular, cli.email].filter(Boolean).join(' · ') || '—' : '—'))}</div>
-                    <div class="bp-caja" style="background:#F5F1FF;"><strong class="bp-t mb-2" style="color:#7C3AED;"><img src="${bpIcono_('producto', '#7C3AED')}" width="26" height="29" alt=""><span>El servicio</span></strong>
+                    <div><h3 class="font-display font-black text-slate-900 mb-1" style="font-size:15px;">El servicio</h3>
                         ${filaDato('Proveedor', 'MAS Digital Perú')}${filaDato('Servicio', entEsc(svc.nombre))}${filaDato('Plan', entEsc(pl.nombre))}${filaDato(mensual ? 'Ciclo' : 'Periodo', formatearFechaBonita(exp.inicio) + ' → ' + formatearFechaBonita(fechaEnt))}</div>
                 </div>`,
                 `<p class="text-[13px] text-slate-700 leading-relaxed pdf-avoid-break">Por medio de la presente, <strong>MAS Digital Perú</strong> hace entrega formal al cliente <strong>${entEsc(cli ? cli.empresa : '')}</strong> de los entregables correspondientes al servicio <strong>${entEsc(svc.nombre)} · ${entEsc(pl.nombre)}</strong>, según el detalle siguiente:</p>`,
-                entPdfBloque('01', 'Entregables', 'Detalle de lo entregado', `<div class="grid grid-cols-1 gap-1">${s.entregables.map((it, i) => { const ok = exp.checks[it.id]; return `<div class="pdf-avoid-break flex items-start gap-2.5 text-[12.5px] py-1.5"><span class="shrink-0 mt-[1px]">${ok ? okBox : penBox}</span><span class="flex-1 text-slate-800">${entEsc(it.txt)}</span><span class="text-[9.5px] font-bold ${ok ? 'text-emerald-700' : 'text-amber-700'} shrink-0">${ok ? 'Entregado' : 'Pendiente'}</span></div>`; }).join('')}</div>`),
-                entPdfBloque('02', 'Estado de pago', 'Liquidación del servicio', `<div class="grid grid-cols-3 gap-3 text-center">
-                    <div class="rounded-2xl p-3.5 bg-white"><span class="block text-[11px] font-semibold text-slate-500">Inversión total</span><strong class="font-display font-black text-lg text-slate-900">${pg.total ? entSoles(pg.total) : 'Según cotización'}</strong></div>
-                    <div class="rounded-2xl p-3.5" style="background:#FFFFFF;"><span class="block text-[11px] font-semibold text-emerald-700">Pagado</span><strong class="font-display font-black text-lg text-emerald-700">${entSoles(pg.pagado)}</strong></div>
-                    <div class="rounded-2xl p-3.5" style="background:${pg.saldo > 0 ? '#FFFFFF' : '#FFFFFF'};"><span class="block text-[11px] font-semibold ${pg.saldo > 0 ? 'text-rose-700' : 'text-emerald-700'}">Saldo</span><strong class="font-display font-black text-lg ${pg.saldo > 0 ? 'text-rose-600' : 'text-emerald-700'}">${pg.saldo > 0 ? entSoles(pg.saldo) : 'Cancelado'}</strong></div>
+                entPdfBloque('01', 'Entregables', 'Detalle de lo entregado', `<div class="grid grid-cols-2" style="gap:2px 26px;">${s.entregables.map((it, i) => { const ok = exp.checks[it.id]; return `<div class="pdf-avoid-break flex items-start gap-2.5 text-[12.5px] py-0.5"><span class="shrink-0 mt-[1px]">${ok ? okBox : penBox}</span><span class="flex-1 text-slate-800">${entEsc(it.txt)}</span><span class="text-[9.5px] font-bold ${ok ? 'text-emerald-700' : 'text-amber-700'} shrink-0">${ok ? 'Entregado' : 'Pendiente'}</span></div>`; }).join('')}</div>`),
+                entPdfBloque('02', 'Estado de pago', 'Liquidación del servicio', `<div class="grid grid-cols-3 gap-3">
+                    <div class=""><span class="block text-[11px] font-semibold text-slate-500">Inversión total</span><strong class="font-display font-black text-lg text-slate-900">${pg.total ? entSoles(pg.total) : 'Según cotización'}</strong></div>
+                    <div ><span class="block text-[11px] font-semibold text-emerald-700">Pagado</span><strong class="font-display font-black text-lg text-emerald-700">${entSoles(pg.pagado)}</strong></div>
+                    <div ><span class="block text-[11px] font-semibold ${pg.saldo > 0 ? 'text-rose-700' : 'text-emerald-700'}">Saldo</span><strong class="font-display font-black text-lg ${pg.saldo > 0 ? 'text-rose-600' : 'text-emerald-700'}">${pg.saldo > 0 ? entSoles(pg.saldo) : 'Cancelado'}</strong></div>
                 </div>${pg.saldo > 0 ? '<p class="text-[12px] text-slate-500 mt-2">El saldo pendiente se cancela a la firma de la presente acta.</p>' : ''}`),
-                entPdfBloque('03', 'Declaración de conformidad', 'Cierre', `<div class="rounded-2xl p-4 bg-white space-y-1.5 text-[12.5px] text-slate-700 leading-relaxed">
+                entPdfBloque('03', 'Declaración de conformidad', 'Cierre', `<div class="space-y-1.5 text-[12.5px] text-slate-700 leading-relaxed">
                     <p><strong style="color:#7C3AED;">1.</strong> El cliente declara haber recibido los entregables marcados como <strong>Entregado</strong> y los encuentra conformes.</p>
                     <p><strong style="color:#7C3AED;">2.</strong> Las cuentas, archivos y accesos entregados son propiedad del cliente${exp.servicio === 'branding' ? ', incluida la cesión de derechos de uso del logotipo' : ''}.</p>
                     <p><strong style="color:#7C3AED;">3.</strong> ${mensual ? 'Con esta acta se cierra el ciclo mensual indicado; el siguiente ciclo se rige por su propia parrilla aprobada.' : 'Con esta acta el proyecto se considera cerrado. Cualquier cambio o pieza adicional se cotiza por separado.'}</p>
                 </div>
-                <div class="mt-3"><p class="text-[11px] font-semibold text-slate-500 mb-1">Observaciones</p><div class="rounded-2xl bg-white" style="height:54px;"></div></div>
-                ${conf ? `<div class="mt-3 rounded-xl px-3.5 py-2.5 text-[12px] font-bold text-emerald-800" style="background:#FFFFFF;">✓ Conformidad digital recibida el ${entEsc(String(conf.fecha || '').slice(0, 10))} por ${entEsc(conf.responsable || '')} (código ${entEsc(conf.id || '')}).</div>` : ''}`),
-                `<div class="grid grid-cols-2 gap-10 pt-12 text-[12px] text-slate-600 pdf-avoid-break">
+                <div class="mt-3"><p class="text-[11px] font-semibold text-slate-500 mb-1">Observaciones</p><div style="height:42px;border:1px solid #CBD5E1;border-radius:10px;"></div></div>
+                ${conf ? `<div class="mt-3 text-[12px] font-bold text-emerald-800" style="background:#FFFFFF;">✓ Conformidad digital recibida el ${entEsc(String(conf.fecha || '').slice(0, 10))} por ${entEsc(conf.responsable || '')} (código ${entEsc(conf.id || '')}).</div>` : ''}`),
+                `<div class="grid grid-cols-2 gap-10 pt-9 text-[12px] text-slate-600 pdf-avoid-break">
                     <div><div class="border-t-2 border-slate-800 pt-2"><strong class="text-slate-900 block">${entEsc(cli ? (cli.responsable || cli.empresa) : 'Cliente')}</strong>${entEsc(cli ? cli.empresa : '')}<br>DNI / RUC: ______________________<br>Fecha: ____ / ____ / ________</div></div>
                     <div><div class="border-t-2 border-slate-800 pt-2"><strong class="text-slate-900 block">MAS Digital Perú</strong>Content Studio · Entregado por<br>Firma y sello<br>Fecha: ${formatearFechaBonita(fechaEnt)}</div></div>
                 </div>`
-            ].join('');
+            ].join('') + '</div>';
             toggleLoader(true, 'Generando Acta de Entrega...');
             try {
                 await exportarHtmlOffscreenA4_('ACTA DE ENTREGA Y CONFORMIDAD', `${nro} · ${formatearFechaBonita(fechaEnt)}`, getThemeConfig('vibrante').divSub, `Acta ${nro} · ${cli ? cli.empresa : ''}`, body, `Acta_Entrega_${nro}_${(cli ? cli.empresa : 'Cliente').replace(/[^a-z0-9]/gi, '_')}.pdf`, 'vibrante', { membrete: true, sub: 'Agencia Digital · Huancayo, Perú' });
