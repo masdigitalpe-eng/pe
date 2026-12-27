@@ -1,4 +1,4 @@
-/* Notificaciones de Punto MAS. Solo recibe avisos y los muestra: no guarda páginas ni datos. */
+/* Notificaciones de Punto MAS. Solo recibe avisos y los muestra: no guarda páginas ni datos. Versión 1 */
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
