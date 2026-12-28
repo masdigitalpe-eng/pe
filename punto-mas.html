@@ -534,6 +534,7 @@ async function abreFB() {
   return {
     entrar: t => U.signInWithCustomToken(au, t), salir: () => U.signOut(au), cierra: () => A.deleteApp(app), id: () => F.doc(F.collection(db, 'x')).id,
     oye: (p, o, cb, mal) => par(p) ? F.onSnapshot(F.doc(db, p), d => cb(uno(d)), mal) : F.onSnapshot(q(p, o), { includeMetadataChanges: true }, s => cb(s.docs.map(d => Object.assign(uno(d), { pend: d.metadata.hasPendingWrites })), s.metadata.fromCache), mal),
+    revive: async () => { await F.disableNetwork(db); await F.enableNetwork(db); }, late: p => F.getDocFromServer(F.doc(db, p)).then(uno),
     trae: (p, o) => par(p) ? F.getDoc(F.doc(db, p)).then(uno) : F.getDocs(q(p, o || {})).then(s => s.docs.map(uno)),
     lote: ops => { const l = F.writeBatch(db); ops.forEach(x => { const r = F.doc(db, x.p); if (x.o === 'set') l.set(r, pon(x.d), { merge: !!x.junto }); else if (x.o === 'del') l.delete(r); else l.update(r, ...x.d.flatMap(z => [new F.FieldPath(...z[0]), pon(z[1])])); }); return l.commit(); }
   };
@@ -629,7 +630,7 @@ function vigila() {
 }
 /* al volver la red o la ventana, se conecta sola */
 const repone = () => { if (D && CH.st === 'error' && !CH.va && !document.hidden && navigator.onLine !== false && Date.now() - (CH.ten || 0) > 2e4) { CH.ten = Date.now(); CH.caidas = 0; chatEntra(); } };
-addEventListener('online', () => { CH.ten = 0; if (!D) cargar(); else repone(); }); setInterval(repone, 3e4);
+addEventListener('online', () => { CH.ten = 0; if (!D) cargar(); else { repone(); revive(1); } }); setInterval(repone, 3e4);
 function chatEntra() {
   if (!S || !D) return Promise.resolve(); if (CH.va) return CH.va;
   const yo = D.yo, mia = CH; CH.de = yo;
@@ -649,6 +650,28 @@ function chatSale() { CH.un.concat(Object.values(CH.uns).flat(), (CH.hil && CH.h
 function cae(e) { console.warn('Punto MAS:', e && e.code || e); if (CH.st !== 'ok' || CH.rec) return; CH.rec = 1; suelta(); CH.caidas = (CH.caidas || 0) + 1; if (CH.caidas > 4) { CH.rec = 0; CH.st = 'error'; CH.err = /resource-exhausted/.test(e && e.code) ? porque(e) : 'Se cortó la conexión del chat.'; CH.cod = (e && e.code) || ''; pintar(1); return; } const c = CH; setTimeout(() => { CH.rec = 0; if (c === CH) chatEntra().then(() => { if (CH.st === 'ok') pintaChat(); }); }, 1500 * CH.caidas); }
 const revisaPase = () => { if (D && CH.st === 'ok' && (CH.hasta - Date.now() < 20 * 6e4 || CH.jefe !== D.jefe)) chatEntra(); };
 setInterval(revisaPase, 6e4);
+/* La conexión en vivo puede quedarse dormida sin avisar: al bloquear el celular, al cambiar de wifi a datos o por la red.
+   Aquí se comprueba y se repone sola. Al reponerse llegan los mensajes que faltaban. */
+let revU = 0, revT = 0;
+function revive(ya) {
+  if (!D || CH.st !== 'ok' || !FB || !FB.revive || !CH.un.length || CH.rec || navigator.onLine === false) return; const t = Date.now(); if (!ya && t - revU < 4000) return; revU = t;
+  const c = CH; tope(FB.revive(), 8000, 'sin respuesta').then(() => { if (c === CH) c.lat = 0; }).catch(() => { if (c === CH) reabre(); });
+}
+/* pregunta al servidor por el canal abierto: si no contesta, la conexión está caída aunque parezca viva */
+function late() {
+  if (!D || CH.st !== 'ok' || !CH.vio || !FB || !FB.late || document.hidden || !innerWidth || CH.lat || CH.rec || navigator.onLine === false) return;
+  const c = CH, s = sala && CH.can[sala] ? sala : CH.can.general ? 'general' : ''; if (!s) return; c.lat = 1;
+  if (listaM('C').concat(listaM('D')).some(x => x.pend && Date.now() - x.h > 8000)) { c.lat = 0; return falloV(); }
+  tope(FB.late('canales/' + s), 7000, 'sin respuesta').then(d => {
+    c.lat = 0; if (c !== CH || !d) return; c.fv = 0; const m = CH.msg[s], u = m && m.l[m.l.length - 1];
+    if (m && d.ult && d.ult.h > (u ? u.h : 0) + 1500 && (CH.reo = CH.reo || {})[s] !== d.ult.h) setTimeout(() => { const z = CH.msg[s], w = z && z.l[z.l.length - 1]; if (c === CH && z && d.ult.h > (w ? w.h : 0) + 1500) { CH.reo[s] = d.ult.h; oyeSala(s, z.lim); } }, 1200);
+  }).catch(e => { c.lat = 0; if (c !== CH) return; /permission|unauthenticated/.test((e && e.code) || '') ? chatEntra() : falloV(); });
+}
+/* la primera vez se repone; si vuelve a pasar enseguida, usa la ruta que atraviesa casi todas las redes */
+function falloV() { CH.fv = (CH.fv || 0) + 1; console.warn('Punto MAS: conexión dormida', CH.fv); if (CH.fv < 2) { revive(1); clearTimeout(revT); revT = setTimeout(late, 4000); } else { CH.fv = 0; reabre(true); } }
+setInterval(late, 2e4);
+/* llegó una notificación: si el mensaje todavía no está en pantalla, la conexión se quedó atrás */
+function llego(id) { const c = CH, x = String(id || ''); if (x[0] !== '!') return cargar(true); setTimeout(() => { if (c === CH && CH.st === 'ok' && !(CH.avi || []).some(a => a.id === x.slice(1))) revive(1); }, 900); }
 function suscribe() {
   const yo = D.yo, junta = () => { CH.can = Object.assign({}, CH.a, CH.b); if (CH.entra && CH.can[CH.entra]) { const c = CH.entra; CH.entra = ''; return entrar(c); } if (sala && !CH.can[sala] && !esDir(sala)) { sala = ''; if (v === 'canales') return pintar(1); } if (!abreYa()) pintaChat(); };
   const mapa = l => Object.fromEntries(l.map(c => [c.id, c]));
@@ -912,7 +935,7 @@ function vaAviso(id) {
   const a = (CH.avi || []).find(x => x.id === id);
   if (!a || (!CH.can[a.c] && !CH.vio)) { const z = CH; if (z.abre === id) return; z.abre = id; v = 'canales'; ab = modo = sel = edi = ''; if (movil()) sala = ''; pintar(); if (CH.st !== 'ok') chatEntra(); setTimeout(() => { if (z === CH && z.abre === id) { z.abre = ''; aviso('Ese mensaje ya no está.'); } }, 15000); return; }
   CH.abre = ''; if (!a.v) { a.v = true; FB.lote([vistoA(a)]).catch(() => {}); } if (!CH.can[a.c]) return aviso('Ese canal ya no está.'); v = 'canales'; irA(a.c, a.m, a.hi); }
-const volvio = () => { if (D && !document.hidden) { revisaPase(); repone(); pintaChat(); } }; document.addEventListener('visibilitychange', volvio); addEventListener('focus', volvio); try { if (parent !== window) parent.addEventListener('focus', volvio); } catch (_) {}
+let fuera = 0; const volvio = () => { if (D && !document.hidden) { revisaPase(); repone(); if (fuera && Date.now() - fuera > 3000) revive(); fuera = 0; pintaChat(); } }; document.addEventListener('visibilitychange', () => { if (document.hidden) fuera = Date.now(); volvio(); }); addEventListener('pageshow', e => { if (e.persisted) { fuera = 1; volvio(); } }); addEventListener('focus', volvio); try { if (parent !== window) parent.addEventListener('focus', volvio); } catch (_) {}
 
 /* ---------- Pintar ---------- */
 function pintar(quieto) {
@@ -1065,7 +1088,8 @@ function guardaCargo(x, dice) { const antes = D.cargo, vent = !!$('capa').innerH
 /* ---------- Conversación con Content Studio ---------- */
 addEventListener('message', e => {
   if (e.source !== parent || !e.data || !e.data.puntoMas) return; const m = e.data;
-  if (m.que === 'ver') { if (ocioso()) cargar(true); else if (D) pintaChat(); }
+  if (m.que === 'llego') llego(m.id);
+  else if (m.que === 'ver') { if (ocioso()) cargar(true); else if (D) pintaChat(); }
   else if (m.que === 'servicios') { serv = Array.isArray(m.lista) ? m.lista : []; if (D && v === 'avances' && ocioso()) pintar(1); else if (D && v === 'canales') pintaChat(); }
   else if (m.que === 'abrir') { const id = String(m.id), f = () => { if (id === '*yo') return perfilV(); if (id[0] === '!') return vaAviso(id.slice(1)); cerrar(); v = id[0] === '@' ? 'dia' : 'trabajos'; ab = modo = ''; pintar(); abrir(id); }; if (D && (id[0] === '!' || id === '*yo' || tr(id))) f(); else cargar(true).then(() => { if (D) f(); }); }
   else if (m.que === 'cel') { cel = String(m.st); if (D && (v === 'dia' || v === 'avisos') && ocioso()) pintar(1); }

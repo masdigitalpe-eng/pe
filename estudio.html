@@ -10856,7 +10856,7 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
     if (/^#punto=/.test(location.hash)) { try { celLlega = decodeURIComponent(location.hash.slice(7)); } catch (_) { celLlega = ''; } history.replaceState(null, '', location.pathname + location.search); }
     if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', ev => {
         const d = ev.data || {}; if (d.masTono) { const pt = ev.ports[0]; celSuena_().then(ok => pt && pt.postMessage(ok)); return; } if (d.masAbrir !== undefined) return celVe_(String(d.masAbrir)); if (!d.masPush || !currentSession) return; const di = ok => ev.ports[0] && ev.ports[0].postMessage(ok && (celIOS || document.hasFocus()));
-        const punto = uxVistaActual() === 'punto', chat = String(d.masPush.id || '')[0] === '!'; if (punto && chat) return di(!!celCtx && celCtx.state === 'running'); // el chat ya lo muestra y pone el tono
+        const punto = uxVistaActual() === 'punto', chat = String(d.masPush.id || '')[0] === '!'; if (chat) pmDecir_({ que: 'llego', id: d.masPush.id }); if (punto && chat) return di(!!celCtx && celCtx.state === 'running'); // el chat ya lo muestra y pone el tono
         celSuena_().then(di); toast(`${d.masPush.ti}: ${d.masPush.tx}`.slice(0, 160)); if (punto) pmDecir_({ que: 'ver' });
     });
     (function () { const ini = iniciarAppStudio; iniciarAppStudio = function () { ini(); celEntra_(); }; })();
