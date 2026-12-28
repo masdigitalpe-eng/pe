@@ -548,9 +548,14 @@ function marca() {
     const u = CH.msg[sala].l.filter(x => x.u !== D.yo).pop(), y2 = CH.vst = CH.vst || {};
     if (u && u.h > (CH.vis[sala][D.yo] || 0) && y2[sala] !== u.id) { y2[sala] = u.id; FB.lote([{ o: 'set', p: 'canales/' + sala + '/vistos/' + D.yo, d: { h: { $h: 1 } } }]).catch(e => console.warn('Vistos:', e.code || e)); }
   }
-  (CH.avi || []).forEach(a => { if (!a.v && viendo(a)) { a.v = true; ops.push(vistoA(a)); } });
+  (CH.avi || []).forEach(a => { if (!a.v && viendo(a)) { a.v = true; ops.push(vistoA(a)); } }); leidos();
   if (ops.length) FB.lote(ops).catch(e => console.warn(e));
 }
+/* lo leído, aquí o en otro equipo, se quita del centro de notificaciones */
+let leiY = ''; function leidos() { const l = (CH.avi || []).filter(a => a.v).map(a => '!' + a.id), k = l.join(); if (l.length && k !== leiY) { leiY = k; padre({ que: 'leidos', ids: l }); } }
+addEventListener('focus', () => { leiY = ''; if (D) leidos(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden && D) { leiY = ''; leidos(); } });
+/* en iPhone y iPad el sonido se habilita con un toque: se le pasa a Content Studio */
+['touchend', 'click', 'keydown'].forEach(t => addEventListener(t, () => { try { if (parent !== window) parent.celDespierta(); } catch (_) {} }, { capture: true, passive: true }));
 const vistoA = a => ({ o: 'upd', p: 'personas/' + D.yo + '/avisos/' + a.id, d: [[['v'], true]] });
 
 /* a quién le suena */
