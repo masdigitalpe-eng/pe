@@ -298,6 +298,7 @@ html.ios .sala > header, html.ios .det > header { padding-top: 9px; } html.ios .
   .hola { min-height: 96px; padding: 4px 0; } .hola h1 { font-size: 34px; letter-spacing: -1.4px; max-width: 72%; } .hola p { font-size: 15px; max-width: 68%; } .hola .masc { height: 88px; right: 0; } .cab h1 { font-size: 34px; letter-spacing: -1.4px; } .centro { padding: 14px 16px 24px; } .det > header { padding: 6px 10px 6px 14px; min-height: 62px; } .barra .on { color: #2563EB; }
 }
 @media (prefers-reduced-motion: reduce) { .capa.ios, .capa.ios .emo, .capa.ios .mnu { animation: none; } .m .cu.hun { transform: none; } }
+.nvo { position: sticky; bottom: 8px; display: block; margin: 8px auto 0; min-height: 40px; padding: 0 18px; border-radius: 99px; background: var(--k, #2563EB); color: var(--kt, #fff); font-size: 13.5px; font-weight: 800; }
 </style>
 </head>
 <body>
@@ -383,17 +384,20 @@ function cargar(suave) {
   if (!D) { error = ''; pintar(); }
   /* la llave del chat se pide a la vez que los datos: los mensajes aparecen antes */
   if (!D && !CH.st && !CH.va && !LLA) { const l = LLA = { u: String(S.user.usuario), h: Date.now(), p: pedir('puntoLlave') }; l.p.catch(() => {}); abreYaFB().catch(() => {}); }
-  const n = ++pedido;
-  return pedir('obtenerPuntoMas', { fotos: D ? Object.fromEntries(D.equipo.filter(p => esCara(p.foto) && p.fv).map(p => [p.usuario, p.fv])) : {} }).then(r => { if (n !== pedido) return; r.equipo.forEach(p => { if (p.foto === '=') p.foto = (D && (D.equipo.find(z => z.usuario === p.usuario) || {}).foto) || ''; }); D = r; const nuevaCara = caras(); error = ''; if (ab && !(ab[0] === '#' ? hc() : ab[0] === '@' ? act(ab.slice(1)) : tr(ab))) ab = ''; if (CH.de && CH.de !== D.yo) chatSale(); if (suave && enChat() && !nuevaCara) pintaChat(); else pintar(suave); if (!CH.st) chatEntra(); }).catch(e => { if (n !== pedido) return; if (D) { if (!suave) aviso(e.message); } else { error = e.message; pintar(); } });
+  const n = vuelo = ++pedido, t0 = Date.now(), ab0 = ab;
+  return pedir('obtenerPuntoMas', { fotos: D ? Object.fromEntries(D.equipo.filter(p => esCara(p.foto) && p.fv).map(p => [p.usuario, p.fv])) : {} }).then(r => { if (n !== pedido) return; r.equipo.forEach(p => { if (p.foto === '=') p.foto = (D && (D.equipo.find(z => z.usuario === p.usuario) || {}).foto) || ''; }); r.t0 = t0; D = r; const nuevaCara = caras(); error = ''; if (ab && !(ab[0] === '#' ? hc() : ab[0] === '@' ? act(ab.slice(1)) : tr(ab))) ab = ''; if (CH.de && CH.de !== D.yo) chatSale(); if (suave && enChat() && !nuevaCara && (!ab0 || ab)) pintaChat(); else pintar(suave); if (!CH.st) chatEntra(); }).catch(e => { if (n !== pedido) return; if (D) { if (!suave) aviso(e.message); } else { error = e.message; pintar(); } }).finally(() => { if (vuelo === n) vuelo = 0; });
 }
 const ocioso = () => !$('capa').innerHTML && !document.querySelector('.menu:not([hidden])') && !ocupado && !modo && !(document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
-const enChat = () => !$('capa').innerHTML && !document.querySelector('.menu:not([hidden])') && !ocupado && !modo && /^tx-/.test((document.activeElement || {}).id || ''); // escribiendo en el chat: se actualiza sin tocar el texto
+const enChat = () => !$('capa').innerHTML && !document.querySelector('.menu:not([hidden])') && !ocupado && !modo && /^(tx-|msj$)/.test((document.activeElement || {}).id || ''); // escribiendo en el chat: se actualiza sin tocar el texto
 setInterval(() => { if (D && !document.hidden && innerWidth && (ocioso() || enChat())) cargar(true); }, 90000);
+/* trae los datos apenas se pueda, sin molestar a quien está escribiendo o eligiendo algo */
+let vuelo = 0, refT = 0;
+function refresca(ms) { clearTimeout(refT); refT = setTimeout(() => { if (!D || document.hidden || !innerWidth) return; if (ocioso() || enChat()) cargar(true); else refresca(2500); }, ms || 300); }
 /* cambia algo de un trabajo: primero se ve, luego se confirma con la hoja */
 function cambia(id, que, extra, antes, listo) {
   const o = tr(id); if (!o || ocupado) return; const copia = JSON.stringify(o); ocupado = id; pedido++;
   if (antes) antes(o); pintar(1);
-  return pedir('puntoTrabajo', Object.assign({ id, que }, extra)).then(r => { ocupado = ''; const i = D.trabajos.findIndex(x => x.id === id); if (r.trabajo && i >= 0) D.trabajos[i] = r.trabajo; if (listo) listo(r); pintar(1); if (que !== 'comentar' && que !== 'borrar' && que !== 'editar' && que !== 'avance') padre({ que: 'cambio' }); }).catch(e => { ocupado = ''; const i = D.trabajos.findIndex(x => x.id === id); if (i >= 0) D.trabajos[i] = JSON.parse(copia); pintar(1); aviso(e.message); });
+  return pedir('puntoTrabajo', Object.assign({ id, que }, extra)).then(r => { ocupado = ''; const i = D.trabajos.findIndex(x => x.id === id); if (r.trabajo && i >= 0) D.trabajos[i] = r.trabajo; if (listo) listo(r); pintar(1); if (vuelo) { vuelo = 0; refresca(1500); } if (que !== 'comentar' && que !== 'borrar' && que !== 'editar' && que !== 'avance') cambio(); else senal(id); }).catch(e => { ocupado = ''; const i = D.trabajos.findIndex(x => x.id === id); if (i >= 0) D.trabajos[i] = JSON.parse(copia); pintar(1); aviso(e.message); });
 }
 
 /* ---------- Piezas ---------- */
@@ -490,14 +494,59 @@ const idT = x => x.h + '|' + x.u, PREG = /(en cuanto|porcentaje|como) (vas?|llev
 /* respuesta de un toque a "¿en cuánto vas?" */
 const rapida = o => `<div class="rap" role="group" aria-label="Responder en cuánto vas">${(revisa(o) ? [25, 50, 80, 100] : [25, 50, 75, 100]).map(p => `<button onclick="avance(${j(o.id)},${p},1)">${p} %</button>`).join('')}<button onclick="const i=document.querySelector('.det .exa input');if(i){i.scrollIntoView({block:'center'});i.focus()}">Otro</button></div>`;
 function charla(o) {
-  if (!o.m.length) return '<p class="sis">Aún no hay mensajes. Escribe el primero.</p>'; let ant = '';
-  return o.m.map(x => {
+  const l = mens(o); if (!l.length) return '<p class="sis">Aún no hay mensajes. Escribe el primero.</p>'; let ant = '';
+  return l.map(x => {
     if (x.k && x.k !== 'cambios' && x.k !== 'ayuda' && x.k !== 'va') { ant = ''; return `<div class="sis">${x.u === D.yo ? { empezo: 'Empezaste', entrego: 'Lo enviaste a revisión', aprobo: 'Lo aprobaste', reabrio: 'Lo volviste a abrir', hecho: 'Lo terminaste', resuelto: 'Marcaste la ayuda como resuelta' }[x.k] : esc(corto(x.u)) + ' ' + (QUE[x.k] || '')}, ${cuando(x.h).toLowerCase()}</div>`; }
     const m = x.u === D.yo, seg = ant === x.u; ant = x.u;
     if (x.k === 'va') return `<div class="m ${m ? 'yo' : ''} ${seg ? 'seg' : ''}">${m ? '' : av(x.u)}<div class="cu"><div class="glo vab">${m || seg ? '' : `<h3 style="--c:${pers(x.u).color}">${esc(completo(x.u))}</h3>`}<p>${m ? 'Voy' : 'Va'} en <b>${+x.p || 0} %</b></p>${barraP(x.p)}<small>${cuando(x.h)}</small></div></div></div>`;
-    return `<div class="m ${m ? 'yo' : ''} ${seg ? 'seg' : ''} ${edi === 'T' + idT(x) ? 'edi' : ''}" data-m="${esc(idT(x))}">${m ? '' : av(x.u)}<div class="cu"><div class="glo txt">${m || seg ? '' : `<h3 style="--c:${pers(x.u).color}">${esc(completo(x.u))}</h3>`}${x.k ? `<p class="pide">${x.k === 'ayuda' ? (m ? 'Pediste ayuda' : 'Necesita ayuda') : 'Pidió cambios'}</p>` : ''}<p>${texto(x.t)}</p><small>${x.ed ? 'Editado, ' : ''}${cuando(x.h)}</small></div><div class="hov"><button title="Más opciones" aria-label="Más opciones" onclick="toca('T',${j(idT(x))})">⋯</button></div></div></div>${o.q && o.q.h === x.h && o.e === 'curso' && sonMios(o) ? rapida(o) : ''}`;
+    return `<div class="m ${m ? 'yo' : ''} ${seg ? 'seg' : ''} ${edi === 'T' + idT(x) ? 'edi' : ''}"${x.viv ? '' : ` data-m="${esc(idT(x))}"`}>${m ? '' : av(x.u)}<div class="cu"><div class="glo txt">${m || seg ? '' : `<h3 style="--c:${pers(x.u).color}">${esc(completo(x.u))}</h3>`}${x.k ? `<p class="pide">${x.k === 'ayuda' ? (m ? 'Pediste ayuda' : 'Necesita ayuda') : 'Pidió cambios'}</p>` : ''}<p>${texto(x.t)}</p><small>${x.mia ? 'Enviando' : (x.ed ? 'Editado, ' : '') + cuando(x.h)}</small></div>${x.viv ? '' : `<div class="hov"><button title="Más opciones" aria-label="Más opciones" onclick="toca('T',${j(idT(x))})">⋯</button></div>`}</div></div>${o.q && o.q.h === x.h && o.e === 'curso' && sonMios(o) ? rapida(o) : ''}`;
   }).join('');
 }
+/* ---------- Lo que se escribe en un trabajo aparece al instante ----------
+   La hoja de Google guarda el mensaje, pero tarda unos segundos. Mientras tanto viaja por la conexión en vivo del chat;
+   cuando la hoja lo confirma, esa copia se vacía y sirve de señal para que los demás traigan el dato guardado. */
+let VIV = [], enCola = 0, NV = { k: '', n: 0, p: 0 }, alf = 0;
+const VP = 'canales/general/mensajes/trabajos/resp', MIOS = new Set(), enVivo = () => CH.st === 'ok' && FB && CH.can.general;
+const mens = o => o.m.concat(vivos(o));
+function vivos(o) {
+  const us = new Set(); VIV = VIV.filter(x => x.mia || Date.now() - x.r < 12e4);
+  return VIV.filter(x => x.o === o.id).filter(x => { if (x.mia) return true; const i = o.m.findIndex((m, n) => !us.has(n) && !m.k && m.u === x.u && m.t === x.t && new Date(m.h).getTime() >= x.h - 5000); if (i < 0) return !(x.fin && D.t0 > x.fin); us.add(i); return false; });
+}
+function lanza(o, t) { const id = FB.id(); MIOS.add(id); return { id, s: FB.lote([{ o: 'set', p: VP + '/' + id, d: { u: D.yo, h: { $h: 1 }, t, del: false, fij: false, re: {}, o: String(o) } }]).then(() => 1, e => { console.warn('En vivo:', e.code || e); }) }; }
+/* avisa a las demás pantallas que algo cambió */
+const senal = id => { if (enVivo()) lanza(id, ''); }, cambio = () => { padre({ que: 'cambio' }); senal(''); };
+function enviaT(id, t) { const x = { viv: 1, mia: 1, o: id, u: D.yo, t, h: Date.now() }; if (enVivo()) x.e = lanza(id, t); VIV.push(x); pintaT(); abajo(); saleT(); }
+/* uno por uno y en orden: se puede seguir escribiendo mientras se guardan */
+function saleT() {
+  const x = !enCola && VIV.find(z => z.mia); if (!x) return; enCola = 1; const yo = D && D.yo;
+  pedir('puntoTrabajo', { id: x.o, que: 'comentar', texto: x.t }).then(r => { if (!D || D.yo !== yo) return; const i = D.trabajos.findIndex(z => z.id === x.o); pedido++; if (r.trabajo && i >= 0) D.trabajos[i] = r.trabajo; if (vuelo) { vuelo = 0; refresca(1500); } }, e => {
+    if (!D || D.yo !== yo) return; const c = $('msj'), t = [x.t, borra[x.o]].filter(Boolean).join(' '); borra[x.o] = t; if (c && ab === x.o && !edi) c.value = t; aviso(e.message);
+  }).finally(() => {
+    enCola = 0; VIV = VIV.filter(z => z !== x); if (x.e) x.e.s.then(ok => { if (ok && FB) FB.lote([{ o: 'upd', p: VP + '/' + x.e.id, d: [[['del'], true], [['t'], '']] }]).catch(() => {}); });
+    if (D && D.yo === yo) { const c = document.activeElement; if (c && c.id === 'msj' || !ocioso()) pintaT(); else pintar(1); } saleT();
+  });
+}
+/* lo que llega de los demás */
+function oyeT(l, cache) {
+  if (cache) return; const ini = !CH.tv, z = CH.tv = CH.tv || {}; let ver = 0;
+  l.forEach(x => {
+    const e = x.del ? 2 : 1; if (z[x.id] === e) return; z[x.id] = e; if (MIOS.has(x.id)) return;
+    if (x.t && !x.del) { if (Date.now() - x.h < 9e4) { VIV.push({ viv: 1, id: x.id, o: x.o, u: x.u, t: x.t, h: x.h, r: Date.now() }); setTimeout(() => { if (VIV.some(y => y.id === x.id && !y.fin)) refresca(); }, 15e3); } }
+    else { const y = VIV.find(y => y.id === x.id); if (y) y.fin = Date.now(); if (!ini) ver = 1; }
+  });
+  if (ver) refresca(); pintaT();
+}
+function pintaT() { const h = $('hilT'), o = h && tr(ab), c = document.querySelector('.cuerpo'); if (!o || !c) return; const f = alPie(c), n = charla(o); if (h._h !== n) { h.innerHTML = n; h._h = n; } novedad(f); }
+/* si estabas al final, sigues al final aunque se abra el teclado; si estabas leyendo más arriba, sale el botón */
+const alPie = e => e._ab !== undefined ? e._ab : e.scrollHeight - e.scrollTop - e.clientHeight < 60;
+function novedad(f) {
+  if (!ab) { NV.k = ''; return; } const c = document.querySelector('.cuerpo'), o = tr(ab), l = o ? mens(o) : CH.hil && CH.hil.l; if (!c || !l) return;
+  const n = l.filter(x => x.u !== D.yo && !x.del).length, mas = NV.k === ab && n > NV.n; NV = { k: ab, n, p: NV.k === ab && NV.p || mas && !f };
+  if (mas && f) c.scrollTop = 1e7; else if (NV.p && !c.querySelector('.nvo')) c.insertAdjacentHTML('beforeend', '<button type="button" class="nvo" onclick="abajo()">Mensaje nuevo</button>');
+}
+document.addEventListener('scroll', e => { const c = e.target; if (!c.matches || !c.matches('.cuerpo,.hilo')) return; c._ab = c.scrollHeight - c.scrollTop - c.clientHeight < 60; if (c._ab && NV.p && c.matches('.cuerpo')) { NV.p = 0; const b = c.querySelector('.nvo'); if (b) b.remove(); } }, true);
+const mide = window.ResizeObserver ? new ResizeObserver(l => l.forEach(x => { const e = x.target; if (e._ab && !e.contains(document.activeElement)) e.scrollTop = 1e7; })) : null;
+document.addEventListener('focusin', e => { const i = e.target.id, c = i === 'tx-C' ? $('hilC') : i === 'tx-D' || i === 'msj' ? document.querySelector('.cuerpo') : null; if (!c) return; c._ab = alPie(c); if (i !== 'tx-C' && ab[0] !== '#' && !raton) { c._ab = true; c.scrollTop = 1e7; } });
 const propuesta = (p, tit) => { const a = act(p.id); return `<div class="prop">${tit ? `<button class="tit" style="margin-bottom:6px" onclick="abrir(${j('@' + p.id)})">${av(p.u)}<span><strong>${esc(a.tema)}</strong><small>Ahora: ${diaN(a.fechaPub).toLowerCase()}, ${h12(a.horaPub)}</small></span></button>` : ''}${p.u === D.yo ? 'Propusiste' : esc(corto(p.u)) + ' propone'} moverla a<b>${diaN(p.fecha)}, ${h12(p.hora)}</b>${p.motivo ? `<span>${esc(p.motivo)}</span>` : ''}${D.jefe ? `<div class="fila"><button class="b" onclick="responde(${j(p.id)},'rechazar')">No</button><button class="b v" onclick="responde(${j(p.id)},'aceptar')">Aceptar</button></div>` : p.u === D.yo ? '<p>Esperando respuesta.</p>' : ''}</div>`; };
 function detalle() {
   const cierra = '<button class="x" aria-label="Cerrar" onclick="ab=modo=sel=edi=\'\';pintar(1)">×</button>';
@@ -510,7 +559,7 @@ function detalle() {
   if (o.e === 'listo') c = `<div class="caja ok">${mascota('extra')}<h3>${revisa(o) ? 'Tarea completada' : 'Terminado'}</h3><p>${o.ap ? (o.ap === D.yo ? 'La aprobaste tú' : 'La aprobó ' + esc(corto(o.ap))) : sonMios(o) ? 'Lo terminaste tú' : 'Lo terminó ' + esc(corto(o.para))}.</p>${ultimo(o)}${D.jefe || (sonMios(o) && !revisa(o)) ? `<div class="fila"><button class="b" style="color:#0F172A" onclick="cambia(${j(o.id)},'reabrir')">Reabrir</button></div>` : ''}</div>`;
   else if (o.e === 'revisar') c = `<div class="caja"><h3>${D.jefe ? '¿Le damos el visto bueno?' : 'Está en revisión'}</h3><p>${D.jefe ? esc(sonMios(o) ? 'Es tu trabajo' : corto(o.para) + ' ya terminó') + '. Ábrelo y decide.' : 'Te avisaremos aquí apenas haya respuesta.'}</p>${ultimo(o)}${viejas(o)}${D.jefe ? decidir(o) : ''}</div>`;
   else if (sonMios(o)) c = `<div class="caja">${modo === 'lnk:' + o.id ? '' : '<h3>¿En cuánto vas?</h3>'}${mio(o)}${o.ls.length && modo !== 'lnk:' + o.id ? ultimo(o) : ''}</div>`;
-  else c = `<div class="caja"><div class="tit">${arco(o)}<span><strong>${esc(corto(o.para))} ${o.p ? 'va en ' + o.p + ' %' : 'aún no empieza'}</strong><small class="${tarde(o) ? 'tarde' : ''}">${may(vence(o))}</small>${hace(o) ? `<small>, ${hace(o)}</small>` : ''}</span></div>${D.jefe ? ayudaV(o) : ''}${o.ls.length ? ultimo(o) : ''}${D.jefe ? `<div class="fila"><button class="b" onclick="cambia(${j(o.id)},'comentar',{texto:${j('@' + corto(o.para) + ' ¿en cuánto vas?')}},null,abajo)">Preguntar cómo va</button></div>` : ''}</div>`;
+  else c = `<div class="caja"><div class="tit">${arco(o)}<span><strong>${esc(corto(o.para))} ${o.p ? 'va en ' + o.p + ' %' : 'aún no empieza'}</strong><small class="${tarde(o) ? 'tarde' : ''}">${may(vence(o))}</small>${hace(o) ? `<small>, ${hace(o)}</small>` : ''}</span></div>${D.jefe ? ayudaV(o) : ''}${o.ls.length ? ultimo(o) : ''}${D.jefe ? `<div class="fila"><button class="b" onclick="enviaT(${j(o.id)},${j('@' + corto(o.para) + ' ¿en cuánto vas?')})">Preguntar cómo va</button></div>` : ''}</div>`;
   const edita = o.tarea ? (D.jefe || o.creadoPor === D.yo ? `<button class="ln" onclick="nuevo(${j(o.id)})">Editar</button>` : '') : `<button class="ln" onclick="padre({que:'pieza',id:${j(o.pieza)}})">Ver en la Parrilla</button>`;
   return `<aside class="det" aria-label="Trabajo"><header>${im(t[1], 'S', 'g')}<div><p class="et">${t[0]}</p><h2>${esc(o.titulo)}</h2><p>${[esc(cliN(o.idCliente)), sonMios(o) ? 'lo haces tú' : 'lo hace ' + esc(corto(o.para)), o.e === 'curso' ? vence(o) : ''].filter(Boolean).join(', ')}</p>${edita}</div>${cierra}</header><div class="cuerpo">${c}${o.nota ? `<div class="caja"><h3>Indicaciones</h3><p class="nota">${texto(o.nota)}</p></div>` : ''}<div class="hilo d" id="hilT">${charla(o)}</div></div><div class="pie">${edi[0] === 'T' ? '<div class="edit"><span>Editando tu mensaje</span><button onclick="edi=\'\';pintar(1)">Cancelar</button></div>' : ''}<form class="escribir" onsubmit="return comenta(event,${j(o.id)})"><input id="msj" maxlength="1500" autocomplete="off" aria-label="Escribe un mensaje" placeholder="Escribe sobre este trabajo" value="${esc(edi[0] === 'T' ? (unoM('T', edi.slice(1)) || {}).t : borra[o.id])}" oninput="if(edi[0]!=='T')borra[${j(o.id)}]=this.value"><button class="b p env" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form></div></aside>`;
 }
@@ -671,7 +720,7 @@ function late() {
 function falloV() { CH.fv = (CH.fv || 0) + 1; console.warn('Punto MAS: conexión dormida', CH.fv); if (CH.fv < 2) { revive(1); clearTimeout(revT); revT = setTimeout(late, 4000); } else { CH.fv = 0; reabre(true); } }
 setInterval(late, 2e4);
 /* llegó una notificación: si el mensaje todavía no está en pantalla, la conexión se quedó atrás */
-function llego(id) { const c = CH, x = String(id || ''); if (x[0] !== '!') return cargar(true); setTimeout(() => { if (c === CH && CH.st === 'ok' && !(CH.avi || []).some(a => a.id === x.slice(1))) revive(1); }, 900); }
+function llego(id) { const c = CH, x = String(id || ''); if (x[0] !== '!') return refresca(); setTimeout(() => { if (c === CH && CH.st === 'ok' && !(CH.avi || []).some(a => a.id === x.slice(1))) revive(1); }, 900); }
 function suscribe() {
   const yo = D.yo, junta = () => { CH.can = Object.assign({}, CH.a, CH.b); if (CH.entra && CH.can[CH.entra]) { const c = CH.entra; CH.entra = ''; return entrar(c); } if (sala && !CH.can[sala] && !esDir(sala)) { sala = ''; if (v === 'canales') return pintar(1); } if (!abreYa()) pintaChat(); };
   const mapa = l => Object.fromEntries(l.map(c => [c.id, c]));
@@ -689,6 +738,7 @@ function suena() { if (cel !== 'activo' || seVe()) padre({ que: 'suena' }); }
 /* escucha solo lo que hace falta: los canales que ya abriste y el hilo que tienes a la vista */
 function sigue() {
   if (CH.st !== 'ok' || !FB || !CH.un.length) return;
+  if (CH.can.general && CH.tu !== CH.un) { const c = CH, u = CH.tu = CH.un; u.push(FB.oye(VP, { orden: 'h', lim: 25 }, (l, cache) => { if (c === CH) oyeT(l, cache); }, e => { console.warn('Trabajos:', e.code || e); setTimeout(() => { if (c.tu === u) c.tu = null; }, 3e4); })); }
   if (v === 'canales' && sala && CH.can[sala] && !CH.uns[sala]) oyeSala(sala, 40);
   const h = hc(), k = h && h.c + ':' + h.m; if (CH.hil && CH.hil.k !== k) { CH.hil.un.forEach(f => f()); CH.hil = null; }
   if (h && !CH.hil) { const z = CH.hil = { k, l: null, p: undefined, un: [] }; z.un.push(FB.oye('canales/' + h.c + '/mensajes/' + h.m, {}, d => { if (CH.hil === z) { z.p = d; pintaChat(); } }, cae), FB.oye(ruta(h), { orden: 'h', lim: 200 }, l => { if (CH.hil === z) { z.l = l.reverse(); pintaChat(); } }, cae)); }
@@ -827,7 +877,7 @@ function enviar(e, k) {
   e.preventDefault(); const c = $('tx-' + k), t = c.value.trim(), d = donde2(k), ll = clv(d);
   if (edi && edi[0] === k) { if (!t) return false; const id = edi.slice(1), x = unoM(k, id); edi = ''; if (x && x.t !== t) FB.lote([{ o: 'upd', p: ruta(d) + '/' + id, d: [[['t'], t], [['ed'], true]] }]).catch(mal); pintar(1); if ($('tx-' + k)) $('tx-' + k).focus(); return false; }
   const fo = FOT[ll] || [], p = PEN[ll]; if (!t && !fo.length && !p) return false; const a = p ? null : hayG(k, t), x = { t }; if (fo.length) x.fo = fo; if (p) x[p.que] = p.v; else if (a && a.l.length) x.gr = a.l.map(g => g.id);
-  if (d.m && CH.hil && CH.hil.p === undefined) return false;
+  if (d.m && CH.hil && CH.hil.p === undefined) { setTimeout(() => { const z = $('tx-' + k), y = z && donde2(k); if (y && clv(y) === ll && z.value.trim() === t) enviar(e, k); }, 250); return false; } // el hilo todavía está abriendo: sale apenas esté listo
   delete BOR[ll]; delete FOT[ll]; delete PEN[ll]; delete SIN_[ll]; c.value = ''; sel = mira = dsd = ''; escribe(c, k); pinPrev(k);
   manda(d, x).catch(er => { console.warn(er); if (!BOR[ll]) { BOR[ll] = t; if (fo.length) FOT[ll] = fo; if (p) PEN[ll] = p; } mal(); if (donde2(k) && clv(donde2(k)) === ll) pintar(1); }); pintaChat(); alFinal(k); c.focus(); return false;
 }
@@ -886,19 +936,19 @@ function hiloDet() {
 }
 /* cambia solo lo que cambió, sin tocar lo que estás escribiendo */
 function pintaChat() {
-  if (!D) return; sigue(); marca(); pinNav(); if (CH.st !== 'ok') return; const hC = $('hilC'), cu = document.querySelector('.cuerpo'), pone = (e, h) => { if (e && e._h !== h) { e.innerHTML = h; e._h = h; } }, fin = e => e.scrollHeight - e.scrollTop - e.clientHeight < 60;
+  if (!D) return; sigue(); marca(); pinNav(); pintaT(); if (CH.st !== 'ok') return; const hC = $('hilC'), cu = document.querySelector('.cuerpo'), pone = (e, h) => { if (e && e._h !== h) { e.innerHTML = h; e._h = h; } }, fin = alPie;
   if (v === 'canales') {
     if (!$('lisC') || (!sala && !movil() && CH.can.general) || (sala && !$('hilC') && !$('hilP'))) return pintar(1);
     pone($('lisC'), lisV()); const h1 = document.querySelector('.sala h1'); if (h1 && sala && h1.textContent !== nomC(sala)) h1.textContent = nomC(sala); if (sala && !esDir(sala)) pone($('tabC'), tabV()); else if (sala) pone($('estC'), estV(otro(sala)) || 'Solo ustedes dos'); if (pes === 'chat') pone($('fijC'), fijV()); if (hC) { const f = fin(hC); pone(hC, burbujas('C')); if (f && !mira) hC.scrollTop = 1e7; } if ($('hilP')) pone($('hilP'), pes === 'hilos' ? hilosV() : propiosV());
   }
-  if (hc() && $('hilD')) { const f = fin(cu), g = !(CH.hil && CH.hil.vio), t = document.querySelector('.det h2'), p = CH.hil && CH.hil.p; if (t && ab[0] === '#' && p && !/^(sv|ac)-/.test(p.id)) t.textContent = p.tema ? p.t : p.u === D.yo ? 'Hilo de tu mensaje' : 'Hilo de ' + corto(p.u); if ($('raizD')) pone($('raizD'), raizV()); pone($('hilD'), burbujas('D')); if (CH.hil && CH.hil.l) { if (g && ab[0] === '#' || f && !g) cu.scrollTop = 1e7; CH.hil.vio = 1; } }
+  if (hc() && $('hilD')) { const f = fin(cu), g = !(CH.hil && CH.hil.vio), t = document.querySelector('.det h2'), p = CH.hil && CH.hil.p; if (t && ab[0] === '#' && p && !/^(sv|ac)-/.test(p.id)) t.textContent = p.tema ? p.t : p.u === D.yo ? 'Hilo de tu mensaje' : 'Hilo de ' + corto(p.u); if ($('raizD')) pone($('raizD'), raizV()); pone($('hilD'), burbujas('D')); if (CH.hil && CH.hil.l) { if (g && (ab[0] === '#' || alf)) cu.scrollTop = 1e7; if (g) alf = 0; else novedad(f); if (g) { NV.k = ''; novedad(); } CH.hil.vio = 1; } }
   if (v === 'avisos' && ocioso()) { const m = document.querySelector('.centro'); if (m) pone(m, avisosV()); }
   fotosYa();
 }
 function entrar(c) { if (!raton && document.activeElement) document.activeElement.blur(); v = 'canales'; if (sala !== c) { mira = dsd = ''; } sala = c; pes = 'chat'; vf = false; ab = modo = sel = edi = ''; faltan = sinLeer(c); if (faltan && CH.msg[c]) { const s = CH.msg[c].l; dsd = (s[Math.max(0, s.length - faltan)] || {}).id || ''; faltan = 0; } pintar(); pintaChat(); if (raton && !movil() && $('tx-C')) $('tx-C').focus(); }
 function salirC() { if (ab && !movil()) { ab = ''; return pintar(1); } sala = sel = edi = ab = ''; pintar(); }
 function masViejos() { const c = sala, h = $('hilC'), alto = h && h.scrollHeight - h.scrollTop; oyeSala(c, (CH.msg[c] ? CH.msg[c].lim : 40) + 60); if (h) setTimeout(() => { const z = $('hilC'); if (z) z.scrollTop = z.scrollHeight - alto; }, 500); }
-function irA(c, m, hi) { if (!CH.can[c]) return aviso('Ese canal ya no está.'); entrar(c); vf = false; if (hi) return abrir('#' + c + ':' + m); mira = m; const s = CH.msg[c]; if (s && !s.l.some(x => x.id === m) && s.lim < 200) oyeSala(c, 200); pintaChat(); aLaVista(); }
+function irA(c, m, hi) { if (!CH.can[c]) return aviso('Ese canal ya no está.'); entrar(c); vf = false; if (hi) { alf = 1; return abrir('#' + c + ':' + m); } mira = m; const s = CH.msg[c]; if (s && !s.l.some(x => x.id === m) && s.lim < 200) oyeSala(c, 200); pintaChat(); aLaVista(); }
 function aLaVista() { const e = [...document.querySelectorAll('#hilC .m')].find(z => z.dataset.m === mira); if (e) e.scrollIntoView({ block: 'center' }); }
 function buscar(q) {
   bq = q; const n = nor(q.trim()), b = $('bus'); $('lisC').hidden = n.length > 1; if (n.length < 2) { b.innerHTML = ''; return; }
@@ -935,7 +985,7 @@ function vaAviso(id) {
   const a = (CH.avi || []).find(x => x.id === id);
   if (!a || (!CH.can[a.c] && !CH.vio)) { const z = CH; if (z.abre === id) return; z.abre = id; v = 'canales'; ab = modo = sel = edi = ''; if (movil()) sala = ''; pintar(); if (CH.st !== 'ok') chatEntra(); setTimeout(() => { if (z === CH && z.abre === id) { z.abre = ''; aviso('Ese mensaje ya no está.'); } }, 15000); return; }
   CH.abre = ''; if (!a.v) { a.v = true; FB.lote([vistoA(a)]).catch(() => {}); } if (!CH.can[a.c]) return aviso('Ese canal ya no está.'); v = 'canales'; irA(a.c, a.m, a.hi); }
-let fuera = 0; const volvio = () => { if (D && !document.hidden) { revisaPase(); repone(); if (fuera && Date.now() - fuera > 3000) revive(); fuera = 0; pintaChat(); } }; document.addEventListener('visibilitychange', () => { if (document.hidden) fuera = Date.now(); volvio(); }); addEventListener('pageshow', e => { if (e.persisted) { fuera = 1; volvio(); } }); addEventListener('focus', volvio); try { if (parent !== window) parent.addEventListener('focus', volvio); } catch (_) {}
+let fuera = 0; const volvio = () => { if (D && !document.hidden) { revisaPase(); repone(); if (fuera && Date.now() - fuera > 3000) { revive(); refresca(); } fuera = 0; pintaChat(); } }; document.addEventListener('visibilitychange', () => { if (document.hidden) fuera = Date.now(); volvio(); }); addEventListener('pageshow', e => { if (e.persisted) { fuera = 1; volvio(); } }); addEventListener('focus', volvio); try { if (parent !== window) parent.addEventListener('focus', volvio); } catch (_) {}
 
 /* ---------- Pintar ---------- */
 function pintar(quieto) {
@@ -943,13 +993,13 @@ function pintar(quieto) {
   if (!D) { $('nav').innerHTML = $('barra').innerHTML = ''; $('app').className = 'app'; $('app').innerHTML = `<main class="centro"><div class="vacio" style="padding-top:14vh">${mascota(error ? 'extra' : 'emi')}<strong>${error ? 'No pudimos abrir Punto MAS' : 'Preparando tu día'}</strong>${esc(error) || 'Un momento.'}${error ? '<div class="fila" style="justify-content:center"><button class="b p" style="flex:none" onclick="cargar()">Intentar otra vez</button></div>' : ''}</div></main>`; return; }
   if (v === 'canales' && CH.st === 'ok' && !sala && !movil() && CH.can.general) { sala = 'general'; pes = 'chat'; faltan = sinLeer(sala); }
   if (v === 'avances' && CH.st === 'ok') v = 'canales'; sigue(); marca();
-  const cz = '.centro,.cuerpo,.lista,.hilo', pos = [...document.querySelectorAll(cz)].map(e => [e.className, e.scrollTop]), can = v === 'canales' && CH.st === 'ok';
+  const cz = '.centro,.cuerpo,.lista,.hilo', pos = [...document.querySelectorAll(cz)].map(e => [e.className, e.scrollTop]), pieA = (e => !!e && alPie(e))(document.querySelector('.cuerpo')), can = v === 'canales' && CH.st === 'ok';
   pinNav(); $('barra').hidden = !!(ab || (can && sala));
   $('app').className = 'app' + (can ? ' can ' + (sala ? 'en-sala' : 'en-lista') : '') + (ab ? ' con' : '') + (ocupado ? ' ocupado' : '');
   $('app').innerHTML = (v === 'canales' ? canalesV() : `<main class="centro">${v === 'trabajos' ? trabajos() : v === 'avances' ? avancesV() : v === 'avisos' ? avisosV() : miDia()}</main>`) + (ab ? detalle() : '');
   if (quieto) pos.forEach(p => { const e = [...document.querySelectorAll(cz)].find(z => z.className === p[0]); if (e) e.scrollTop = p[1]; }); else if ($('hilC')) $('hilC').scrollTop = 1e7;
   if (foco && $(foco) && document.activeElement !== $(foco)) { if (foco !== 'msj' && !/^tx-/.test(foco)) $(foco).value = val; $(foco).focus(); }
-  tine(); if (can && bq && $('bus')) buscar(bq); fotosYa();
+  tine(); if (can && bq && $('bus')) buscar(bq); fotosYa(); novedad(pieA); if (mide) { mide.disconnect(); document.querySelectorAll('.cuerpo,#hilC').forEach(e => mide.observe(e)); }
 }
 function pinNav() {
   const nR = D.jefe ? D.trabajos.filter(o => o.e === 'revisar').length : 0, nA = v === 'avisos' ? 0 : sinVer(), nC = nCan();
@@ -975,7 +1025,7 @@ function avanceM(e, id) { e.preventDefault(); const c = e.target.elements.p, n =
 function entrega(e, id) { e.preventDefault(); const l = $('lnk').value.trim(); if (!host(l)) { aviso('Pega el enlace completo. Debe empezar con https://'); return false; } modo = ''; cambia(id, 'entregar', { enlace: l }, null, () => aviso(`Enviado a revisión. ${y(aCargo().filter(u => u !== D.yo).map(corto)) || 'Quien está a cargo'} lo verá en su día.`)); return false; }
 function aprueba(id) { cambia(id, 'aprobar', {}, x => { x.e = 'listo'; x.ap = D.yo; }, () => aviso('Aprobado. Buen trabajo de equipo.')); }
 function pideCambios(e, id) { e.preventDefault(); const t = $('cam').value.trim(); if (!t) return false; modo = ''; cambia(id, 'cambios', { texto: t }, null, () => aviso('Cambios enviados.')); return false; }
-function comenta(e, id) { e.preventDefault(); const t = $('msj').value.trim(); if (!t || ocupado) return false; if (edi[0] === 'T') { const x = unoM('T', edi.slice(1)); edi = ''; if (x && x.t !== t) cambia(id, 'editar', { h: x.h, texto: t }, o => { const z = o.m.find(m => idT(m) === x.id); if (z) { z.t = t; z.ed = true; } }); else pintar(1); return false; } borra[id] = ''; $('msj').value = ''; const p = cambia(id, 'comentar', { texto: t }, x => { x.m = x.m.concat([{ u: D.yo, h: new Date().toISOString(), t }]); }, abajo); abajo(); if (p) p.then(() => { const o = tr(id); if (o && !o.m.some(m => m.t === t)) { borra[id] = t; pintar(1); } }); return false; }
+function comenta(e, id) { e.preventDefault(); const t = $('msj').value.trim(); if (!t) return false; if (edi[0] === 'T') { if (ocupado) return false; const x = unoM('T', edi.slice(1)); edi = ''; if (x && x.t !== t) cambia(id, 'editar', { h: x.h, texto: t }, o => { const z = o.m.find(m => idT(m) === x.id); if (z) { z.t = t; z.ed = true; } }); else pintar(1); return false; } borra[id] = ''; $('msj').value = ''; enviaT(id, t); return false; }
 function quita(id, h, de) { ventana(`<h2>¿Eliminar este mensaje?</h2><p>No se puede deshacer.</p><div class="fila"><button type="button" class="b" onclick="cerrar()">Cancelar</button><button class="b r">Eliminar</button></div>`, 'quitaYa'); nue = { id, h, de }; }
 function quitaYa(e) { e.preventDefault(); cerrar(); cambia(nue.id, 'borrar', { h: nue.h, de: nue.de }); return false; }
 
@@ -992,11 +1042,11 @@ const ponU = u => { nue.u = u; vNuevo(); };
 function guardaT(e) {
   e.preventDefault(); lee(); if (!nue.t.trim()) { $('n-t').focus(); return false; } if (!nue.f) { aviso('Elige para cuándo es.'); return false; } if (!nue.u) { aviso('Elige quién lo hace.'); return false; }
   const o = nue.id && tr(nue.id), ch = nue.chat, para = nue.u; guardando(true); pone('Guardando…'); pedido++;
-  pedir('guardarTareaEquipo', { desdeChat: contara(ch), tarea: { id: nue.id, clase: nue.k, titulo: nue.t, nota: nue.nota, para: nue.u, fecha: nue.f, hora: nue.h, idCliente: nue.c, estado: o && o.e === 'listo' ? 'HECHA' : 'PENDIENTE', avisar: nue.avisar } }).then(r => { cerrar(); aviso(r.message.replace('Tarea creada.', 'Trabajo asignado.').replace('Tarea actualizada.', 'Trabajo actualizado.')); padre({ que: 'cambio' }); if (ch && r.tarea) cuenta(ch, { t: para === D.yo ? 'Este trabajo lo hago yo.' : `@${corto(para)} te toca este trabajo.`, o: r.tarea.id }); return cargar(true); }).catch(x => { guardando(false); pone(nue.id ? 'Guardar' : 'Asignar'); aviso(x.message); });
+  pedir('guardarTareaEquipo', { desdeChat: contara(ch), tarea: { id: nue.id, clase: nue.k, titulo: nue.t, nota: nue.nota, para: nue.u, fecha: nue.f, hora: nue.h, idCliente: nue.c, estado: o && o.e === 'listo' ? 'HECHA' : 'PENDIENTE', avisar: nue.avisar } }).then(r => { cerrar(); aviso(r.message.replace('Tarea creada.', 'Trabajo asignado.').replace('Tarea actualizada.', 'Trabajo actualizado.')); cambio(); if (ch && r.tarea) cuenta(ch, { t: para === D.yo ? 'Este trabajo lo hago yo.' : `@${corto(para)} te toca este trabajo.`, o: r.tarea.id }); return cargar(true); }).catch(x => { guardando(false); pone(nue.id ? 'Guardar' : 'Asignar'); aviso(x.message); });
   return false;
 }
 function borraT() { ventana(`<h2>¿Eliminar «${esc(tr(nue.id).titulo)}»?</h2><p>Se borra el trabajo con sus mensajes. No se puede deshacer.</p><div class="fila"><button type="button" class="b" onclick="vNuevo()">No, volver</button><button class="b r">Sí, eliminar</button></div>`, 'borraTYa'); }
-function borraTYa(e) { e.preventDefault(); guardando(true); pedir('eliminarTareaEquipo', { id: nue.id }).then(() => { cerrar(); ab = ''; aviso('Trabajo eliminado.'); padre({ que: 'cambio' }); return cargar(true); }).catch(x => { guardando(false); aviso(x.message); }); return false; }
+function borraTYa(e) { e.preventDefault(); guardando(true); pedir('eliminarTareaEquipo', { id: nue.id }).then(() => { cerrar(); ab = ''; aviso('Trabajo eliminado.'); cambio(); return cargar(true); }).catch(x => { guardando(false); aviso(x.message); }); return false; }
 
 function agendar(id) { const a = id && act(id); nue = a ? { id, k: a.tipoActividad, t: a.tema, c: a.idCliente, f: a.fechaPub, h: a.horaPub, l: a.ubicacion, g: [...new Set(a.equipo.map(x => x.u))], avisar: true } : { id: '', k: 'GRABACION', t: '', c: '', f: '', h: '', l: '', g: [], avisar: true }; vAge(); if (!id && innerWidth > 860) $('n-t').focus(); }
 function vAge() {
@@ -1008,14 +1058,14 @@ function funciones(a) { return nue.g.flatMap(u => { const antes = a && a.tipoAct
 function guardaA(e) {
   e.preventDefault(); lee(); const a = nue.id ? act(nue.id) : null; if (!nue.t.trim()) { $('n-t').focus(); return false; } if (!nue.f || !nue.h) { aviso('Faltan la fecha o la hora.'); return false; } if (nue.f < iso(0)) { aviso('Elige una fecha desde hoy.'); return false; } if (!nue.c) { aviso('Elige el cliente.'); return false; } if (!nue.g.length) { aviso('Elige quiénes van.'); return false; }
   const ch = nue.chat, z = nue; guardando(true); pone(nue.avisar ? 'Guardando y avisando…' : 'Guardando…'); pedido++;
-  pedir('guardarItemCronograma', { desdeChat: contara(ch), item: Object.assign({ idProyecto: '', redSocial: 'Presencial', formato: ACT[nue.k][0], copy: '', estado: 'BORRADOR' }, a || {}, { id: nue.id, tipoActividad: nue.k, tema: nue.t.trim(), idCliente: nue.c, fechaPub: nue.f, horaPub: nue.h, ubicacion: nue.l.trim(), equipo: funciones(a), agendarCalendar: true, avisarEquipo: nue.avisar }) }).then(r => { cerrar(); aviso(r.message); padre({ que: 'cambio' }); if (ch && r.id) cuenta(ch, { t: `Agendé esto para ${dias(z.f) < 2 ? diaN(z.f).toLowerCase() : 'el ' + fLarga(z.f)}. ${z.g.filter(u => u !== D.yo).map(u => '@' + corto(u)).join(' ')}`.trim(), gr: [r.id] }); return cargar(true); }).catch(x => { guardando(false); pone(nue.id ? 'Guardar' : 'Agendar'); aviso(x.message); });
+  pedir('guardarItemCronograma', { desdeChat: contara(ch), item: Object.assign({ idProyecto: '', redSocial: 'Presencial', formato: ACT[nue.k][0], copy: '', estado: 'BORRADOR' }, a || {}, { id: nue.id, tipoActividad: nue.k, tema: nue.t.trim(), idCliente: nue.c, fechaPub: nue.f, horaPub: nue.h, ubicacion: nue.l.trim(), equipo: funciones(a), agendarCalendar: true, avisarEquipo: nue.avisar }) }).then(r => { cerrar(); aviso(r.message); cambio(); if (ch && r.id) cuenta(ch, { t: `Agendé esto para ${dias(z.f) < 2 ? diaN(z.f).toLowerCase() : 'el ' + fLarga(z.f)}. ${z.g.filter(u => u !== D.yo).map(u => '@' + corto(u)).join(' ')}`.trim(), gr: [r.id] }); return cargar(true); }).catch(x => { guardando(false); pone(nue.id ? 'Guardar' : 'Agendar'); aviso(x.message); });
   return false;
 }
 function cancelaA() { ventana(`<h2>¿Cancelar «${esc(act(nue.id).tema)}»?</h2><p>Sale de la agenda y del calendario de quienes iban. No se puede deshacer.</p><div class="fila"><button type="button" class="b" onclick="vAge()">No, volver</button><button class="b r">Sí, cancelar</button></div>`, 'cancelaYa'); }
-function cancelaYa(e) { e.preventDefault(); guardando(true); pedir('eliminarItemCronograma', { id: nue.id }).then(() => { cerrar(); ab = ''; aviso('Actividad cancelada.'); padre({ que: 'cambio' }); return cargar(true); }).catch(x => { guardando(false); aviso(x.message); }); return false; }
+function cancelaYa(e) { e.preventDefault(); guardando(true); pedir('eliminarItemCronograma', { id: nue.id }).then(() => { cerrar(); ab = ''; aviso('Actividad cancelada.'); cambio(); return cargar(true); }).catch(x => { guardando(false); aviso(x.message); }); return false; }
 function proponer(id) { const a = act(id); nue = { id }; ventana(`<h2>Proponer cambio</h2><p>${esc(a.tema)}, ${diaN(a.fechaPub).toLowerCase()}, ${h12(a.horaPub)}. No se mueve hasta que lo acepten.</p><div class="dosc"><div><h3>Nueva fecha</h3><input id="n-f" type="date" required aria-label="Nueva fecha" min="${iso(0)}" value="${esc(a.fechaPub)}"></div><div><h3>Nueva hora</h3><input id="n-h" type="time" required aria-label="Nueva hora" value="${esc(a.horaPub)}"></div></div><h3>¿Por qué?</h3><input id="n-l" maxlength="300" autocomplete="off" aria-label="Motivo" placeholder="Ej. Ese día llueve"><div class="fila"><button type="button" class="b" onclick="cerrar()">Volver</button><button class="b p">Proponer</button></div>`, 'proponeYa'); }
 function proponeYa(e) { e.preventDefault(); lee(); const a = act(nue.id); if (nue.f === a.fechaPub && nue.h === a.horaPub) { aviso('Es la misma fecha y hora.'); return false; } guardando(true); pedir('puntoPropuesta', { que: 'proponer', id: nue.id, fecha: nue.f, hora: nue.h, motivo: nue.l }).then(() => { cerrar(); aviso(`Listo. ${y(aCargo().map(corto))} lo verá en su día.`); return cargar(true); }).catch(x => { guardando(false); aviso(x.message); }); return false; }
-function responde(id, que) { if (ocupado) return; ocupado = id; pintar(1); pedir('puntoPropuesta', { que, id }).then(r => { ocupado = ''; aviso(que === 'aceptar' ? 'Fecha cambiada.' : r.message); if (que === 'aceptar') padre({ que: 'cambio' }); return cargar(true); }).catch(x => { ocupado = ''; pintar(1); aviso(x.message); }); }
+function responde(id, que) { if (ocupado) return; ocupado = id; pintar(1); pedir('puntoPropuesta', { que, id }).then(r => { ocupado = ''; aviso(que === 'aceptar' ? 'Fecha cambiada.' : r.message); if (que === 'aceptar') cambio(); return cargar(true); }).catch(x => { ocupado = ''; pintar(1); aviso(x.message); }); }
 
 /* ---------- Estado: lo elige cada quien; si no, sale de lo que tiene agendado ahora ---------- */
 const EST = { libre: ['Disponible', '#15803D'], graba: ['En grabación', '#BE123C'], reune: ['En reunión', '#6D28D9'], visita: ['En visita', '#1D4ED8'], foco: ['Concentrado', '#B45309'], pausa: ['En descanso', '#475569'] };
@@ -1055,7 +1105,7 @@ function guardaPf(e) {
   if (cel2 && !/^\+?[0-9 ]{6,16}$/.test(cel2)) { $('pf-c').focus(); aviso('Revisa tu celular: solo números.'); return false; }
   /* la foto se achica hasta que pese poco: viaja a todos los equipos */
   let f = pf.foto; if (pf.im) { let c = $('pfC'), q = .86; f = c.toDataURL('image/jpeg', q); while (f.length > 38000 && c.width > 90) { if (q > .55) q -= .1; else { const m = document.createElement('canvas'); m.width = Math.round(c.width * .8); m.height = Math.round(c.height * .8); m.getContext('2d').drawImage(c, 0, 0, m.width, m.height); c = m; } f = c.toDataURL('image/jpeg', q); } }
-  guardando(true); pone('Guardando…'); pedir('guardarMiPerfil', { nombre: n, apellido: a, foto: f, cel: cel2, cum, sob }).then(() => { const p = pers(D.yo); p.cel = cel2; p.cum = cum; p.sob = sob; p.fv = ''; p.nombre = n + ' ' + a; p.ap = a; p.foto = f; caras(); cerrar(); aviso('Tu perfil quedó guardado.'); pintar(1); padre({ que: 'cambio' }); }).catch(x => { guardando(false); pone('Guardar'); aviso(x.message); }); return false;
+  guardando(true); pone('Guardando…'); pedir('guardarMiPerfil', { nombre: n, apellido: a, foto: f, cel: cel2, cum, sob }).then(() => { const p = pers(D.yo); p.cel = cel2; p.cum = cum; p.sob = sob; p.fv = ''; p.nombre = n + ' ' + a; p.ap = a; p.foto = f; caras(); cerrar(); aviso('Tu perfil quedó guardado.'); pintar(1); cambio(); }).catch(x => { guardando(false); pone('Guardar'); aviso(x.message); }); return false;
 }
 /* al tocar la foto de alguien */
 function persona(u, ver) {
@@ -1089,9 +1139,9 @@ function guardaCargo(x, dice) { const antes = D.cargo, vent = !!$('capa').innerH
 addEventListener('message', e => {
   if (e.source !== parent || !e.data || !e.data.puntoMas) return; const m = e.data;
   if (m.que === 'llego') llego(m.id);
-  else if (m.que === 'ver') { if (ocioso()) cargar(true); else if (D) pintaChat(); }
+  else if (m.que === 'ver') { if (D) { pintaChat(); refresca(50); } else cargar(true); }
   else if (m.que === 'servicios') { serv = Array.isArray(m.lista) ? m.lista : []; if (D && v === 'avances' && ocioso()) pintar(1); else if (D && v === 'canales') pintaChat(); }
-  else if (m.que === 'abrir') { const id = String(m.id), f = () => { if (id === '*yo') return perfilV(); if (id[0] === '!') return vaAviso(id.slice(1)); cerrar(); v = id[0] === '@' ? 'dia' : 'trabajos'; ab = modo = ''; pintar(); abrir(id); }; if (D && (id[0] === '!' || id === '*yo' || tr(id))) f(); else cargar(true).then(() => { if (D) f(); }); }
+  else if (m.que === 'abrir') { const id = String(m.id), f = () => { if (id === '*yo') return perfilV(); if (id[0] === '!') return vaAviso(id.slice(1)); cerrar(); v = id[0] === '@' ? 'dia' : 'trabajos'; ab = modo = ''; pintar(); abrir(id); const o = tr(id), u = o && mens(o).pop(); if (u && u.t && u.u !== D.yo) abajo(); }; if (D && (id[0] === '!' || id === '*yo' || tr(id))) { f(); refresca(); } else cargar(true).then(() => { if (D) f(); }); }
   else if (m.que === 'cel') { cel = String(m.st); if (D && (v === 'dia' || v === 'avisos') && ocioso()) pintar(1); }
 });
 if (parent === window && !/^#prueba/.test(location.hash)) location.replace('estudio.html');
