@@ -387,7 +387,7 @@ function cargar(suave) {
   /* la llave del chat se pide a la vez que los datos: los mensajes aparecen antes */
   if (!D && !CH.st && !CH.va && !LLA) { const l = LLA = { u: String(S.user.usuario), h: Date.now(), p: pedir('puntoLlave') }; l.p.catch(() => {}); abreYaFB().catch(() => {}); }
   const n = vuelo = ++pedido, t0 = Date.now(), ab0 = ab;
-  return pedir('obtenerPuntoMas', { app: APP ? 1 : undefined, fotos: D ? Object.fromEntries(D.equipo.filter(p => esCara(p.foto) && p.fv).map(p => [p.usuario, p.fv])) : {} }).then(r => { if (n !== pedido) return; r.equipo.forEach(p => { if (p.foto === '=') p.foto = (D && (D.equipo.find(z => z.usuario === p.usuario) || {}).foto) || ''; }); r.t0 = t0; const nace = !D; D = r; if (APP) { serv = r.servicios || []; if (nace) setTimeout(() => padre({ que: 'listo' }), 0); } const nuevaCara = caras(); error = ''; if (ab && !(ab[0] === '#' ? hc() : ab[0] === '@' ? act(ab.slice(1)) : tr(ab))) ab = ''; if (CH.de && CH.de !== D.yo) chatSale(); if (suave && enChat() && !nuevaCara && (!ab0 || ab)) pintaChat(); else pintar(suave); if (!CH.st) chatEntra(); }).catch(e => { if (n !== pedido) return; if (D) { if (!suave) aviso(e.message); } else { error = e.message; pintar(); } }).finally(() => { if (vuelo === n) vuelo = 0; });
+  return pedir('obtenerPuntoMas', { app: APP ? 1 : undefined, fotos: D ? Object.fromEntries(D.equipo.filter(p => esCara(p.foto) && p.fv).map(p => [p.usuario, p.fv])) : {} }).then(r => { if (n !== pedido) return; r.equipo.forEach(p => { if (p.foto === '=') p.foto = (D && (D.equipo.find(z => z.usuario === p.usuario) || {}).foto) || ''; }); r.t0 = t0; const nace = !D, habia = D; D = r; llegaP(habia, r); if (APP) { serv = r.servicios || []; if (nace) setTimeout(() => padre({ que: 'listo' }), 0); } const nuevaCara = caras(); error = ''; if (ab && !(ab[0] === '#' ? hc() : ab[0] === '@' ? act(ab.slice(1)) : tr(ab))) ab = ''; if (CH.de && CH.de !== D.yo) chatSale(); if (suave && enChat() && !nuevaCara && (!ab0 || ab)) pintaChat(); else pintar(suave); if (!CH.st) chatEntra(); }).catch(e => { if (n !== pedido) return; if (D) { if (!suave) aviso(e.message); } else { error = e.message; pintar(); } }).finally(() => { if (vuelo === n) vuelo = 0; });
 }
 const ocioso = () => !$('capa').innerHTML && !document.querySelector('.menu:not([hidden])') && !ocupado && !modo && !(document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
 const enChat = () => !$('capa').innerHTML && !document.querySelector('.menu:not([hidden])') && !ocupado && !modo && /^(tx-|msj$)/.test((document.activeElement || {}).id || ''); // escribiendo en el chat: se actualiza sin tocar el texto
@@ -433,8 +433,7 @@ function avisos() {
     if (o.para === yo && o.creadoPor && o.creadoPor !== yo && o.creado) l.push([o.creado, o.id, 'Tienes un trabajo nuevo', `${esc(o.titulo)}, ${vence(o)}.`]);
     o.m.forEach(x => {
       if (x.u === yo) return; const q = corto(x.u), t = esc(o.titulo), mia = o.para === yo, et = nor(x.t || '').includes(eti) || /@todos\b/i.test(x.t || '');
-      if (x.k === 'entrego' && D.jefe) l.push([x.h, o.id, `${esc(q)} terminó un trabajo`, `${t}, listo para revisar.`]);
-      else if (x.k === 'hecho' && D.jefe) l.push([x.h, o.id, `${esc(q)} terminó una tarea`, `${t}.`]);
+      if (CIEN[x.k]) { if (D.jefe || (x.a || []).includes(yo)) l.push([x.h, o.id, `${esc(q)} ${x.u === o.para ? 'ya está' : 'lo marcó'} al 100 %`, `${t}${x.k === 'entrego' ? ', listo para revisar' : ', terminado'}.`]); }
       else if (x.k === 'aprobo' && (mia || D.dueno)) l.push([x.h, o.id, `${esc(q)} aprobó ${mia ? 'tu trabajo' : 'un trabajo'}`, `${t}.`]);
       else if (x.k === 'cambios' && mia) l.push([x.h, o.id, `${esc(q)} pidió cambios`, `${t}: ${esc(x.t)}`]);
       else if (x.k === 'va') { if ((x.a || []).includes(yo)) l.push([x.h, o.id, `${esc(q)} va en ${+x.p || 0} %`, `${t}.`]); }
@@ -495,11 +494,13 @@ const texto = t => esc(t).replace(/@(\p{L}+)/gu, etiq).replace(/https:\/\/[^\s<>
 const idT = x => x.h + '|' + x.u, PREG = /(en cuanto|porcentaje|como) (vas?|llevas?)(?![a-z])/;
 /* respuesta de un toque a "¿en cuánto vas?" */
 const rapida = o => `<div class="rap" role="group" aria-label="Responder en cuánto vas">${(revisa(o) ? [25, 50, 80, 100] : [25, 50, 75, 100]).map(p => `<button onclick="avance(${j(o.id)},${p},1)">${p} %</button>`).join('')}<button onclick="const i=document.querySelector('.det .exa input');if(i){i.scrollIntoView({block:'center'});i.focus()}">Otro</button></div>`;
+const CIEN = { entrego: 'Enviado a revisión', hecho: 'Terminado' };
 function charla(o) {
   const l = mens(o); if (!l.length) return '<p class="sis">Aún no hay mensajes. Escribe el primero.</p>'; let ant = '';
   return l.map(x => {
-    if (x.k && x.k !== 'cambios' && x.k !== 'ayuda' && x.k !== 'va') { ant = ''; return `<div class="sis">${x.u === D.yo ? { empezo: 'Empezaste', entrego: 'Lo enviaste a revisión', aprobo: 'Lo aprobaste', reabrio: 'Lo volviste a abrir', hecho: 'Lo terminaste', resuelto: 'Marcaste la ayuda como resuelta' }[x.k] : esc(corto(x.u)) + ' ' + (QUE[x.k] || '')}, ${cuando(x.h).toLowerCase()}</div>`; }
+    if (x.k && x.k !== 'cambios' && x.k !== 'ayuda' && x.k !== 'va' && !CIEN[x.k]) { ant = ''; return `<div class="sis">${x.u === D.yo ? { empezo: 'Empezaste', entrego: 'Lo enviaste a revisión', aprobo: 'Lo aprobaste', reabrio: 'Lo volviste a abrir', hecho: 'Lo terminaste', resuelto: 'Marcaste la ayuda como resuelta' }[x.k] : esc(corto(x.u)) + ' ' + (QUE[x.k] || '')}, ${cuando(x.h).toLowerCase()}</div>`; }
     const m = x.u === D.yo, seg = ant === x.u; ant = x.u;
+    if (CIEN[x.k]) return `<div class="m ${m ? 'yo' : ''} ${seg ? 'seg' : ''}">${m ? '' : av(x.u)}<div class="cu"><div class="glo vab">${m || seg ? '' : `<h3 style="--c:${pers(x.u).color}">${esc(completo(x.u))}</h3>`}<p>Ya está al <b>100 %</b></p>${barraP(100)}<small>${CIEN[x.k]}, ${cuando(x.h).toLowerCase()}</small></div></div></div>`;
     if (x.k === 'va') return `<div class="m ${m ? 'yo' : ''} ${seg ? 'seg' : ''}">${m ? '' : av(x.u)}<div class="cu"><div class="glo vab">${m || seg ? '' : `<h3 style="--c:${pers(x.u).color}">${esc(completo(x.u))}</h3>`}<p>${m ? 'Voy' : 'Va'} en <b>${+x.p || 0} %</b></p>${barraP(x.p)}<small>${cuando(x.h)}</small></div></div></div>`;
     return `<div class="m ${m ? 'yo' : ''} ${seg ? 'seg' : ''} ${edi === 'T' + idT(x) ? 'edi' : ''}"${x.viv ? '' : ` data-m="${esc(idT(x))}"`}>${m ? '' : av(x.u)}<div class="cu"><div class="glo txt">${m || seg ? '' : `<h3 style="--c:${pers(x.u).color}">${esc(completo(x.u))}</h3>`}${x.k ? `<p class="pide">${x.k === 'ayuda' ? (m ? 'Pediste ayuda' : 'Necesita ayuda') : 'Pidió cambios'}</p>` : ''}<p>${texto(x.t)}</p><small>${x.mia ? 'Enviando' : (x.ed ? 'Editado, ' : '') + cuando(x.h)}</small></div>${x.viv ? '' : `<div class="hov"><button title="Más opciones" aria-label="Más opciones" onclick="toca('T',${j(idT(x))})">⋯</button></div>`}</div></div>${o.q && o.q.h === x.h && o.e === 'curso' && sonMios(o) ? rapida(o) : ''}`;
   }).join('');
@@ -514,10 +515,10 @@ function vivos(o) {
   const us = new Set(); VIV = VIV.filter(x => x.mia || Date.now() - x.r < 12e4);
   return VIV.filter(x => x.o === o.id).filter(x => { if (x.mia) return true; const i = o.m.findIndex((m, n) => !us.has(n) && !m.k && m.u === x.u && m.t === x.t && new Date(m.h).getTime() >= x.h - 5000); if (i < 0) return !(x.fin && D.t0 > x.fin); us.add(i); return false; });
 }
-function lanza(o, t) { const id = FB.id(); MIOS.add(id); return { id, s: FB.lote([{ o: 'set', p: VP + '/' + id, d: { u: D.yo, h: { $h: 1 }, t, del: false, fij: false, re: {}, o: String(o) } }]).then(() => 1, e => { console.warn('En vivo:', e.code || e); }) }; }
+function lanza(o, t) { const id = FB.id(); MIOS.add(id); if (t) sonC('envia'); return { id, s: FB.lote([{ o: 'set', p: VP + '/' + id, d: { u: D.yo, h: { $h: 1 }, t, del: false, fij: false, re: {}, o: String(o) } }]).then(() => 1, e => { console.warn('En vivo:', e.code || e); }) }; }
 /* avisa a las demás pantallas que algo cambió */
 const senal = id => { if (enVivo()) lanza(id, ''); }, cambio = () => { padre({ que: 'cambio' }); senal(''); };
-function enviaT(id, t) { const x = { viv: 1, mia: 1, o: id, u: D.yo, t, h: Date.now() }; if (enVivo()) x.e = lanza(id, t); VIV.push(x); pintaT(); abajo(); saleT(); }
+function enviaT(id, t) { const x = { viv: 1, mia: 1, o: id, u: D.yo, t, h: Date.now() }; if (enVivo()) x.e = lanza(id, t); else sonC('envia'); VIV.push(x); pintaT(); abajo(); saleT(); }
 /* uno por uno y en orden: se puede seguir escribiendo mientras se guardan */
 function saleT() {
   const x = !enCola && VIV.find(z => z.mia); if (!x) return; enCola = 1; const yo = D && D.yo;
@@ -533,7 +534,7 @@ function oyeT(l, cache) {
   if (cache) return; const ini = !CH.tv, z = CH.tv = CH.tv || {}; let ver = 0;
   l.forEach(x => {
     const e = x.del ? 2 : 1; if (z[x.id] === e) return; z[x.id] = e; if (MIOS.has(x.id)) return;
-    if (x.t && !x.del) { if (Date.now() - x.h < 9e4) { VIV.push({ viv: 1, id: x.id, o: x.o, u: x.u, t: x.t, h: x.h, r: Date.now() }); setTimeout(() => { if (VIV.some(y => y.id === x.id && !y.fin)) refresca(); }, 15e3); } }
+    if (x.t && !x.del) { if (Date.now() - x.h < 9e4) { VIV.push({ viv: 1, id: x.id, o: x.o, u: x.u, t: x.t, h: x.h, r: Date.now() }); if (!ini) llegaT(x); setTimeout(() => { if (VIV.some(y => y.id === x.id && !y.fin)) refresca(); }, 15e3); } }
     else { const y = VIV.find(y => y.id === x.id); if (y) y.fin = Date.now(); if (!ini) ver = 1; }
   });
   if (ver) refresca(); pintaT();
@@ -736,6 +737,21 @@ function suscribe() {
 const siembra = () => FB.lote(BASE.map(b => ({ o: 'set', p: 'canales/' + b[0], d: { nom: b[1], ico: b[2], th: b[3], d: b[4], k: b[5], todos: true, g: [], dir: false, n: 0, h: { $h: 1 }, por: D.yo } }))).catch(e => console.warn(e));
 const viendo = a => seVe() && (a.hi ? !!hc() && llaveA(a) === '#' + hc().c + ':' + hc().m : v === 'canales' && pes === 'chat' && sala === a.c && !(movil() && ab));
 /* el tono lo pone Content Studio. Con las notificaciones activas y la ventana sin usar, avisa la notificación */
+/* dentro del chat abierto: un sonido corto al enviar y otro al recibir */
+const sonC = (s, id, t) => padre({ que: 'suena', s, id, t });
+const llegoM = (antes, l) => { const h = antes ? Math.max(0, ...antes.filter(x => x.u !== D.yo).map(x => x.h || 0)) : 0; return !!antes && l.some(x => x.u && x.u !== D.yo && !x.del && x.h > h && !antes.some(a => a.id === x.id)); };
+/* un mensaje en un trabajo: si lo tienes abierto suena corto; si no, avisa a quien le toca cuando no hay notificaciones activas */
+const tocaJ = () => D.jefe && !(D.dueno && D.cargo.ausente);
+function llegaT(x) {
+  const o = tr(x.o); if (!o || x.u === D.yo) return; if (seVe() && ab === o.id) return sonC('llega', o.id, x.t);
+  if (cel !== 'activo' && (o.para === D.yo || tocaJ() || nor(x.t).includes('@' + nor(corto(D.yo))) || /@todos\b/i.test(x.t))) { suena(); aviso(`${corto(x.u)}: ${x.t}`.slice(0, 90)); }
+}
+/* alguien reportó su avance o llegó al 100 % */
+function llegaP(a, b) {
+  if (cel === 'activo' || !a || a.yo !== b.yo) return; let q;
+  b.trabajos.forEach(o => { const z = a.trabajos.find(w => w.id === o.id); if (z) o.m.forEach(x => { if ((CIEN[x.k] || x.k === 'va') && x.u !== b.yo && Date.now() - new Date(x.h) < 6e5 && ((x.a || []).includes(b.yo) || CIEN[x.k] && tocaJ()) && !z.m.some(w => w.h === x.h && w.u === x.u)) q = [o, x]; }); });
+  if (q) { suena(); aviso(`${corto(q[1].u)} ${CIEN[q[1].k] ? 'ya está al 100' : 'va en ' + (+q[1].p || 0)} %: ${q[0].titulo}`.slice(0, 90)); }
+}
 function suena() { if (cel !== 'activo' || seVe()) padre({ que: 'suena' }); }
 /* escucha solo lo que hace falta: los canales que ya abriste y el hilo que tienes a la vista */
 function sigue() {
@@ -743,11 +759,11 @@ function sigue() {
   if (CH.can.general && CH.tu !== CH.un) { const c = CH, u = CH.tu = CH.un; u.push(FB.oye(VP, { orden: 'h', lim: 25 }, (l, cache) => { if (c === CH) oyeT(l, cache); }, e => { console.warn('Trabajos:', e.code || e); setTimeout(() => { if (c.tu === u) c.tu = null; }, 3e4); })); }
   if (v === 'canales' && sala && CH.can[sala] && !CH.uns[sala]) oyeSala(sala, 40);
   const h = hc(), k = h && h.c + ':' + h.m; if (CH.hil && CH.hil.k !== k) { CH.hil.un.forEach(f => f()); CH.hil = null; }
-  if (h && !CH.hil) { const z = CH.hil = { k, l: null, p: undefined, un: [] }; z.un.push(FB.oye('canales/' + h.c + '/mensajes/' + h.m, {}, d => { if (CH.hil === z) { z.p = d; pintaChat(); } }, cae), FB.oye(ruta(h), { orden: 'h', lim: 200 }, l => { if (CH.hil === z) { z.l = l.reverse(); pintaChat(); } }, cae)); }
+  if (h && !CH.hil) { const z = CH.hil = { k, l: null, p: undefined, un: [] }; z.un.push(FB.oye('canales/' + h.c + '/mensajes/' + h.m, {}, d => { if (CH.hil === z) { z.p = d; pintaChat(); } }, cae), FB.oye(ruta(h), { orden: 'h', lim: 200 }, (l, cache) => { if (CH.hil === z) { if (z.srv && llegoM(z.l, l) && seVe()) sonC('llega'); z.srv = z.srv || !cache; z.l = l.reverse(); pintaChat(); } }, cae)); }
 }
 function oyeSala(c, lim) {
   (CH.uns[c] || []).forEach(f => f()); const p = 'canales/' + c + '/mensajes', mia = CH; setTimeout(() => { if (mia === CH && CH.uns[c] && !CH.msg[c]) { (CH.tar = CH.tar || {})[c] = 1; pintaChat(); } }, 9000);
-  CH.uns[c] = [FB.oye(p, { orden: 'h', lim }, (l, cache) => { if (cache && !l.length && !CH.msg[c]) return; CH.msg[c] = { l: l.reverse(), lim, hay: l.length >= lim }; if (c === sala && faltan > 0) { const s = CH.msg[c].l; dsd = (s[Math.max(0, s.length - faltan)] || {}).id || ''; faltan = 0; } pintaChat(); if (c === sala && mira) aLaVista(); }, cae), FB.oye(p, { si: ['fij', '==', true] }, l => { CH.fij[c] = l.sort((a, b) => a.h - b.h); pintaChat(); }, cae),
+  CH.uns[c] = [FB.oye(p, { orden: 'h', lim }, (l, cache) => { if (cache && !l.length && !CH.msg[c]) return; const an = CH.msg[c] || {}; if (an.srv && llegoM(an.l, l) && seVe() && v === 'canales' && pes === 'chat' && sala === c && !(movil() && ab)) sonC('llega'); CH.msg[c] = { l: l.reverse(), lim, hay: l.length >= lim, srv: !cache || an.srv }; if (c === sala && faltan > 0) { const s = CH.msg[c].l; dsd = (s[Math.max(0, s.length - faltan)] || {}).id || ''; faltan = 0; } pintaChat(); if (c === sala && mira) aLaVista(); }, cae), FB.oye(p, { si: ['fij', '==', true] }, l => { CH.fij[c] = l.sort((a, b) => a.h - b.h); pintaChat(); }, cae),
     FB.oye(p.replace(/mensajes$/, 'vistos'), {}, l => { (CH.vis = CH.vis || {})[c] = Object.fromEntries(l.map(x => [x.id, x.h])); pintaChat(); }, e => console.warn('Vistos:', e.code || e))];
 }
 function marca() {
@@ -777,6 +793,7 @@ function paraQuien(d, t) {
 }
 const corta = (t, n) => { t = String(t).replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
 function manda(d, x) {
+  sonC('envia');
   const yo = D.yo, can = CH.can[d.c], id = FB.id(), h = { $h: 1 }, t = (x.t || '').slice(0, 2000), ops = [], pv = corta(t || (x.fo ? 'Envió una foto' : x.o ? 'Compartió un trabajo' : x.gr ? 'Compartió una actividad' : 'Compartió un servicio'), 80), ult = { u: yo, t: pv, h }, q = paraQuien(d, t);
   const m = { u: yo, h, t, del: false, fij: false, re: {} }; if (x.o) m.o = x.o; if (x.gr) m.gr = x.gr; if (x.sv) m.sv = x.sv; if (x.tema) m.tema = true;
   if (x.fo) m.fo = x.fo.map(f => { const i = FB.id(); CH.fot[i] = f; ops.push({ o: 'set', p: 'canales/' + d.c + '/fotos/' + i, d: { u: yo, h, d: f } }); return i; });
@@ -1020,12 +1037,14 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (
 function abreAyuda(b, id) { const z = b.closest('.det') ? '.det ' : '.centro '; modo = 'ayu:' + id; pintar(1); const i = document.querySelector(z + '.ayf input'); if (i) i.focus(); }
 function pideAyuda(e, id) { e.preventDefault(); const t = e.target.elements.t.value.trim(); if (!t || ocupado) return false; modo = ''; cambia(id, 'ayuda', { texto: t }, null, () => aviso(`Listo. Le avisamos a ${y(aCargo().filter(u => u !== D.yo).map(corto))}.`)); return false; }
 function resuelto(id) { cambia(id, 'resuelto', {}, x => { x.ay = null; }, () => aviso('Marcado como resuelto.')); }
+const cien = (x, k) => x.m.push({ k, u: D.yo, h: new Date().toISOString(), p: 100, a: [] });
+const leToca = (r, si) => { const x = ((r.trabajo || {}).m || []).filter(m => CIEN[m.k]).pop() || {}, l = [...new Set([...(x.a || []), ...aCargo()])].filter(u => u !== D.yo && D.equipo.some(p => p.usuario === u)); return l.length ? ` Le avisamos a ${y(l.map(corto))} que ya está al 100 %.` : si; };
 function avance(id, p, si) {
-  const o = tr(id); if (p < 100) { const q = o.q && sonMios(o) ? o.q.us : null; if (p !== o.p || si || q) cambia(id, 'avance', { p }, x => { x.p = p; }, q ? () => aviso(`Listo. Le avisamos a ${y(q.map(corto))} que vas en ${p} %.`) : si ? () => aviso('Avance guardado.') : null); return; }
-  if (revisa(o)) { modo = 'lnk:' + id; pintar(1); $('lnk').focus(); } else cambia(id, 'hecho', {}, x => { x.p = 100; x.e = 'listo'; }, () => aviso('¡Bien hecho! Quedó terminado.'));
+  const o = tr(id); if (p < 100) { const q = o.q && sonMios(o) ? o.q.us : null; if (p !== o.p || si || q) { if (si || q) sonC('envia'); cambia(id, 'avance', { p }, x => { x.p = p; if (q) { x.q = null; x.m.push({ k: 'va', u: D.yo, h: new Date().toISOString(), p, a: q }); } }, q ? () => aviso(`Listo. Le avisamos a ${y(q.map(corto))} que vas en ${p} %.`) : si ? () => aviso('Avance guardado.') : null); } return; }
+  if (revisa(o)) { modo = 'lnk:' + id; pintar(1); $('lnk').focus(); } else { sonC('envia'); cambia(id, 'hecho', {}, x => { x.p = 100; x.e = 'listo'; cien(x, 'hecho'); }, r => aviso('¡Bien hecho!' + leToca(r, ' Quedó terminado.'))); }
 }
 function avanceM(e, id) { e.preventDefault(); const c = e.target.elements.p, n = Math.round(+c.value); if (c.value === '' || !(n >= 0 && n <= 100)) { aviso('Escribe un número del 0 al 100.'); return false; } c.blur(); avance(id, n, 1); return false; }
-function entrega(e, id) { e.preventDefault(); const l = $('lnk').value.trim(); if (!host(l)) { aviso('Pega el enlace completo. Debe empezar con https://'); return false; } modo = ''; cambia(id, 'entregar', { enlace: l }, null, () => aviso(`Enviado a revisión. ${y(aCargo().filter(u => u !== D.yo).map(corto)) || 'Quien está a cargo'} lo verá en su día.`)); return false; }
+function entrega(e, id) { e.preventDefault(); const l = $('lnk').value.trim(); if (!host(l)) { aviso('Pega el enlace completo. Debe empezar con https://'); return false; } modo = ''; sonC('envia'); cambia(id, 'entregar', { enlace: l }, x => { x.p = 100; x.e = 'revisar'; x.ls.push({ l, u: D.yo, h: new Date().toISOString() }); cien(x, 'entrego'); }, r => aviso('Enviado a revisión.' + leToca(r, ''))); return false; }
 function aprueba(id) { cambia(id, 'aprobar', {}, x => { x.e = 'listo'; x.ap = D.yo; }, () => aviso('Aprobado. Buen trabajo de equipo.')); }
 function pideCambios(e, id) { e.preventDefault(); const t = $('cam').value.trim(); if (!t) return false; modo = ''; cambia(id, 'cambios', { texto: t }, null, () => aviso('Cambios enviados.')); return false; }
 function comenta(e, id) { e.preventDefault(); const t = $('msj').value.trim(); if (!t) return false; if (edi[0] === 'T') { if (ocupado) return false; const x = unoM('T', edi.slice(1)); edi = ''; if (x && x.t !== t) cambia(id, 'editar', { h: x.h, texto: t }, o => { const z = o.m.find(m => idT(m) === x.id); if (z) { z.t = t; z.ed = true; } }); else pintar(1); return false; } borra[id] = ''; $('msj').value = ''; enviaT(id, t); return false; }

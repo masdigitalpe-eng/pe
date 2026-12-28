@@ -10735,7 +10735,7 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
         else if (m.que === 'sesion') { if (currentSession) { logoutStudio(); toast('Tu sesión expiró. Vuelve a iniciar sesión.', true); } }
         else if (m.que === 'cel?') celPinta_();
         else if (m.que === 'cel') celAbrir();
-        else if (m.que === 'suena') celSuena_();
+        else if (m.que === 'suena') m.s ? celCorto_(String(m.s), m) : celSuena_();
         else if (m.que === 'leidos' && Array.isArray(m.ids)) celLeidos_(m.ids.map(String));
         else if (m.que === 'menu') toggleSidebar();
         else if (m.que === 'color') { if (uxVistaActual() === 'punto') pmColor_(String(m.c)); }
@@ -10799,6 +10799,19 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
             return true;
         } catch (_) { return false; }
     }
+    // Sonidos cortos para el chat que tienes abierto: uno al enviar y otro al recibir. Respetan el volumen y «Sin sonido»
+    const CEL_CORTOS = { envia: [[587.33, 0, .08, .45, 'm'], [880, .06, .14, .5, 'm']], llega: [[1046.5, 0, .14, .85, 'm'], [1396.91, .1, .3, .9, 'm']] };
+    let celCor = 0, celOidos = [];
+    async function celCorto_(k, m) {
+        if (!CEL_CORTOS[k]) return false; const oido = () => { if (k === 'llega' && m && m.id) celOidos = celOidos.concat([{ id: String(m.id), t: String(m.t || '').replace(/\s+/g, ' ').trim().slice(0, 60), h: Date.now() }]).slice(-12); return true; };
+        if (celTono() === 'nada' || k === 'llega' && Date.now() - Math.max(celCor, celUlt) < 700) return oido();
+        try {
+            celCtx = celCtx || new (window.AudioContext || window.webkitAudioContext)(); if (celCtx.state !== 'running') await Promise.race([celCtx.resume(), new Promise(r => setTimeout(r, 300))]); if (celCtx.state !== 'running') return false;
+            if (k === 'llega') celCor = Date.now(); celToca_(celCtx, CEL_CORTOS[k], CEL_VOL[celVol()][1], celCtx.currentTime + .02); return oido();
+        } catch (_) { return false; }
+    }
+    // El mismo mensaje llega después como notificación: si ya sonó en el chat abierto, no se repite
+    const celYaOido_ = p => celOidos.some(x => x.t && x.id === String(p.id) && Date.now() - x.h < 12e4 && String(p.tx || '').includes(x.t));
     const celEligeTono = v => { celTono(v); celSuena_(v); celDibuja_(); }, celEligeVol = v => { celVol(v); celSuena_(celTono()); celDibuja_(); };
     const celTonosV_ = () => { const an = /android/i.test(navigator.userAgent); return `<p class="mt-5 text-sm font-extrabold text-slate-900">Sonido</p><div class="flex flex-wrap gap-1.5 mt-2">${Object.keys(CEL_TONOS).map(k => `<button type="button" aria-pressed="${celTono() === k}" onclick="celEligeTono('${k}')" class="px-3.5 py-2 rounded-full text-xs font-bold" style="${celTono() === k ? 'background:#0F172A;color:#fff' : 'background:#F4F6FE;color:#0F172A'}">${CEL_TONOS[k][0]}</button>`).join('')}</div><p class="mt-4 text-sm font-extrabold text-slate-900">Volumen</p><div class="flex flex-wrap gap-1.5 mt-2">${Object.keys(CEL_VOL).map(k => `<button type="button" aria-pressed="${celVol() === k}" onclick="celEligeVol('${k}')" class="px-3.5 py-2 rounded-full text-xs font-bold" style="${celVol() === k ? 'background:#0F172A;color:#fff' : 'background:#F4F6FE;color:#0F172A'}">${CEL_VOL[k][0]}</button>`).join('')}</div><p class="mt-2 text-xs text-slate-600 leading-relaxed">${celIOS ? 'Suena mientras Content Studio está abierto. Con la app cerrada, el iPhone y el iPad usan siempre su propio tono.' : an ? 'Suena mientras Content Studio está abierto. Para cambiarlo con la app cerrada: Ajustes, Aplicaciones, MAS Studio, Notificaciones, Sonido.' : 'Suena mientras Content Studio está abierto, aunque uses otro programa. Si lo cierras, suena el tono de tu computadora.'}</p>`; };
     let celMsj = null, celVa = null, celDice = '', celLlega = null;
@@ -10865,6 +10878,7 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
     if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', ev => {
         const d = ev.data || {}; if (d.masTono) { const pt = ev.ports[0]; celSuena_().then(ok => pt && pt.postMessage(ok)); return; } if (d.masAbrir !== undefined) return celVe_(String(d.masAbrir)); if (!d.masPush || !currentSession) return; const di = ok => ev.ports[0] && ev.ports[0].postMessage(ok && (celIOS || document.hasFocus()));
         const punto = uxVistaActual() === 'punto', chat = String(d.masPush.id || '')[0] === '!'; if (chat) pmDecir_({ que: 'llego', id: d.masPush.id }); if (punto && chat) return di(!!celCtx && celCtx.state === 'running'); // el chat ya lo muestra y pone el tono
+        if (celYaOido_(d.masPush)) { if (punto) pmDecir_({ que: 'ver' }); return di(true); }
         celSuena_().then(di); toast(`${d.masPush.ti}: ${d.masPush.tx}`.slice(0, 160)); if (punto) pmDecir_({ que: 'ver' });
     });
     (function () { const ini = iniciarAppStudio; iniciarAppStudio = function () { ini(); celEntra_(); }; })();
