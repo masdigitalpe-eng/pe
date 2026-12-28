@@ -10697,11 +10697,16 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
         });
         pmDecir_({ que: 'servicios', lista: l });
     }
+    /* al entrar a Punto MAS el menú lateral se contrae solo; al salir vuelve como estaba */
+    let pmSolo = false, pmEra = false;
+    function pmMenu_(es) { const c = document.body.classList; if (es === pmEra) return; pmEra = es; if (es) { pmSolo = !c.contains('sidebar-collapsed'); c.add('sidebar-collapsed'); } else if (pmSolo) { pmSolo = false; c.remove('sidebar-collapsed'); } }
+    /* la franja de la hora y la batería toma el color del canal abierto */
+    function pmColor_(c) { const m = document.querySelector('meta[name="theme-color"]'), ok = /^#[0-9a-f]{6}$/i.test(c); if (m) m.content = ok ? c : '#FFFFFF'; document.documentElement.style.backgroundColor = document.body.style.backgroundColor = ok ? c : ''; }
     function pmAbrir(id) { pmPend = id; switchStudioView('punto'); }
     (function () {
         const base = switchStudioView;
         switchStudioView = function (view) {
-            const antes = uxVistaActual(); base(view); const es = uxVistaActual() === 'punto', b = document.getElementById('pm-volver'); document.body.classList.toggle('en-punto', es);
+            const antes = uxVistaActual(); base(view); const es = uxVistaActual() === 'punto', b = document.getElementById('pm-volver'); document.body.classList.toggle('en-punto', es); pmMenu_(es); if (!es) pmColor_('');
             if (es) {
                 if (!pmMarco) { pmMarco = document.createElement('iframe'); pmMarco.title = 'Punto MAS'; pmMarco.src = 'punto-mas.html'; document.getElementById('sview-punto').appendChild(pmMarco); }
                 else { pmDecir_({ que: 'ver' }); pmServicios_(); if (pmPend) { pmDecir_({ que: 'abrir', id: pmPend }); pmPend = ''; } }
@@ -10726,6 +10731,7 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
         else if (m.que === 'suena') celSuena_();
         else if (m.que === 'leidos' && Array.isArray(m.ids)) celLeidos_(m.ids.map(String));
         else if (m.que === 'menu') toggleSidebar();
+        else if (m.que === 'color') { if (uxVistaActual() === 'punto') pmColor_(String(m.c)); }
         else if (m.que === 'buscar') uxBuscarAbrir();
         else if (m.que === 'ir' && m.vista === 'calendario') ir('calendario');
         else if (m.que === 'entrega') { const x = entGet(String(m.id)); if (x) { ir('entregas'); entAbrir(x.idCliente, x.id); } }
