@@ -1,0 +1,32 @@
+{
+  "id": "./punto.html",
+  "name": "Punto MAS",
+  "short_name": "Punto MAS",
+  "description": "El chat y los trabajos del equipo de MAS Digital",
+  "lang": "es",
+  "start_url": "./punto.html",
+  "scope": "./punto.html",
+  "display": "standalone",
+  "background_color": "#FBBF24",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "icono-punto-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icono-punto-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icono-punto-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -10690,13 +10690,20 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
     // =====================================================
     let pmMarco = null, pmVolver = false, pmPend = '', pmReloj = 0;
     const pmDecir_ = m => { if (pmMarco && pmMarco.contentWindow) pmMarco.contentWindow.postMessage(Object.assign({ puntoMas: 1 }, m), location.protocol === 'file:' ? '*' : location.origin); };
-    function pmServicios_() {
+    const pmLista_ = () => {
         const l = (globalEntregas || []).filter(x => ENT_CATALOGO[x.servicio] && x.estado !== 'ENTREGADO').map(x => {
             const c = entCliente(x.idCliente); let paso = ''; try { paso = entSiguiente_(x).t; } catch (_) {}
             return { id: x.id, cliente: c ? c.empresa : 'Sin cliente', servicio: ENT_CATALOGO[x.servicio].nombre || x.servicio, p: Math.round(entAvance(x)) || 0, paso: 'Sigue: ' + paso, fecha: /^\d{4}-\d{2}-\d{2}$/.test(x.entrega || '') ? x.entrega : '' };
         });
-        pmDecir_({ que: 'servicios', lista: l });
-    }
+        return l;
+    };
+    function pmServicios_() { pmDecir_({ que: 'servicios', lista: pmLista_() }); }
+    /* Punto MAS como app aparte no abre Content Studio: aquí se le deja el resumen de servicios cuando cambia */
+    let pmUlt = '', pmEnv = 0;
+    function pmDeja_() { clearTimeout(pmEnv); pmEnv = setTimeout(() => { if (!currentSession || !window._studioCargado) return; const l = pmLista_(), t = JSON.stringify(l); if (t === pmUlt) return; pmUlt = t; fetch(URL_BACKEND, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ accion: 'puntoServicios', payload: { usuario: currentSession.user.usuario, token: currentSession.token, lista: l } }) }).then(r => r.json()).then(r => { if (!r.success) pmUlt = ''; }).catch(() => { pmUlt = ''; }); }, 5000); }
+    /* enlaces que llegan desde Punto MAS: abren la agenda, un servicio o una publicación */
+    let pmVe = /^#ver=/.test(location.hash) ? decodeURIComponent(location.hash.slice(5)) : ''; if (pmVe) history.replaceState(null, '', location.pathname + location.search);
+    function pmLlega_() { if (!pmVe || !window._studioCargado) return; const [q, ...r] = pmVe.split(':'), id = r.join(':'); if (q === 'calendario') { pmVe = ''; switchStudioView('calendario'); } else if (q === 'entrega') { const x = entGet(id); if (x) { pmVe = ''; switchStudioView('entregas'); entAbrir(x.idCliente, x.id); } } else if (q === 'pieza' && (globalCronograma || []).some(x => String(x.id) === id)) { pmVe = ''; switchStudioView('parrilla'); abrirModalActividad(id); } }
     /* al entrar a Punto MAS el menú lateral se contrae solo; al salir vuelve como estaba */
     let pmSolo = false, pmEra = false;
     function pmMenu_(es) { const c = document.body.classList; if (es === pmEra) return; pmEra = es; if (es) { pmSolo = !c.contains('sidebar-collapsed'); c.add('sidebar-collapsed'); } else if (pmSolo) { pmSolo = false; c.remove('sidebar-collapsed'); } }
@@ -10717,7 +10724,7 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
         const salir = logoutStudio;
         logoutStudio = function () { if (pmMarco) { pmMarco.remove(); pmMarco = null; } celSale_(); salir(); };
         const ent = renderEntregasStudio;
-        renderEntregasStudio = function () { const r = ent.apply(this, arguments); if (uxVistaActual() === 'punto') pmServicios_(); return r; };
+        renderEntregasStudio = function () { const r = ent.apply(this, arguments); if (uxVistaActual() === 'punto') pmServicios_(); pmDeja_(); setTimeout(pmLlega_, 60); return r; };
     })();
     window.addEventListener('message', ev => {
         if (!pmMarco || ev.source !== pmMarco.contentWindow || !ev.data || !ev.data.puntoMas) return; const m = ev.data;
@@ -10824,7 +10831,8 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
             <div class="flex flex-wrap gap-2 mt-5">${x[3] ? `<button type="button" ${celVa ? 'disabled' : ''} onclick="celActivar()" class="flex-1 px-5 py-3 rounded-full text-white font-extrabold text-sm" style="background:#2563EB">${celVa ? 'Un momento…' : x[3]}</button>` : ''}<button type="button" onclick="cerrarModal('modal-cel')" class="flex-1 px-5 py-3 rounded-full font-extrabold text-sm text-slate-900" style="background:#E3EAFD">${st === 'pedir' ? 'Ahora no' : 'Listo'}</button>${st === 'activo' ? `<button type="button" ${celVa ? 'disabled' : ''} onclick="celQuitar()" class="w-full py-2 text-sm font-bold text-slate-600">Desactivar en este equipo</button>` : ''}</div>`;
     }
     function celAbrir() { celDice = ''; const m = document.getElementById('modal-cel'); m.classList.remove('hidden'); m.classList.add('flex'); celDibuja_(); }
-    const celPide_ = extra => fetch(URL_BACKEND, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ accion: 'puntoCelular', payload: Object.assign({ usuario: celYo(), token: currentSession.token }, extra) }) }).then(r => r.json()).then(r => { if (!r.success) throw new Error(r.message === 'Acción no válida' ? 'Falta publicar la nueva versión del código de Google.' : r.message); return r; });
+    const celTipo = celIOS ? (/iphone|ipod/i.test(navigator.userAgent) ? 'iphone' : 'ipad') : '', celDonde = () => { try { return localStorage.getItem('mas_punto_app') ? 'punto' : ''; } catch (_) { return ''; } };
+    const celPide_ = extra => fetch(URL_BACKEND, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ accion: 'puntoCelular', payload: Object.assign({ usuario: celYo(), token: currentSession.token, app: celDonde(), tipo: celTipo }, extra) }) }).then(r => r.json()).then(r => { if (!r.success) throw new Error(r.message === 'Acción no válida' ? 'Falta publicar la nueva versión del código de Google.' : r.message); return r; });
     async function celFicha_() {
         await navigator.serviceWorker.register('sw.js'); const reg = await navigator.serviceWorker.ready;
         if (!celMsj) { const b = 'https://www.gstatic.com/firebasejs/12.6.0/firebase-', [A, M] = await Promise.all([import(b + 'app.js'), import(b + 'messaging.js')]); celMsj = { M, m: M.getMessaging(A.initializeApp(CEL_FB, 'notificaciones')) }; }
