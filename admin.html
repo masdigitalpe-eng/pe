@@ -2319,6 +2319,13 @@
         let globalServicios = [];
         let globalReuniones = [];
         let globalEquipo = null; // null = el código de Google todavía no envía la lista del equipo
+        // La foto y el nombre que la persona puso en su perfil de Punto MAS
+        function adYo_() {
+            const p = (globalEquipo || []).find(x => currentSession && currentSession.user && x.usuario === String(currentSession.user.usuario)), a = document.getElementById('user-avatar'); if (!p || !a) return;
+            const f = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(p.foto || '');
+            a.style.padding = f ? '0' : ''; if (f) { const i = new Image(); i.src = p.foto; i.alt = ''; i.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block'; a.replaceChildren(i); } else a.textContent = p.ap ? (p.nombre[0] + p.ap[0]).toUpperCase() : String(p.nombre).charAt(0).toUpperCase();
+            if (p.ap) document.getElementById('user-name-display').textContent = p.nombre;
+        }
         let globalCronograma = [];
         let globalBriefs = [];
         let globalMetaUp = { success: false, items: [], sheetUrl: '', ultimaSync: '', error: '' };
@@ -2895,7 +2902,7 @@
                 globalProductos = (res.catalogo && Array.isArray(res.catalogo.productos)) ? res.catalogo.productos : [];
                 globalServicios = (res.catalogo && Array.isArray(res.catalogo.servicios)) ? res.catalogo.servicios : [];
                 globalReuniones = Array.isArray(res.reuniones) ? res.reuniones : [];
-                globalEquipo = Array.isArray(res.equipo) ? res.equipo : null;
+                globalEquipo = Array.isArray(res.equipo) ? res.equipo : null; adYo_();
                 globalCronograma = Array.isArray(res.cronograma) ? res.cronograma : [];
                 globalBriefs = Array.isArray(res.briefs) ? res.briefs : [];
                 globalMetaUp = (res.metaUp && typeof res.metaUp === 'object')

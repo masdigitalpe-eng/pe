@@ -730,7 +730,7 @@
             </button>
             <!-- Footer Usuario -->
             <div class="m-3 mt-2 p-3 rounded-[20px] flex items-center justify-between shrink-0" style="background:#1E293B;">
-                <div class="flex items-center gap-2.5 min-w-0">
+                <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" role="button" tabindex="0" title="Tu perfil" onclick="pmAbrir('*yo')" onkeydown="if(event.key==='Enter')pmAbrir('*yo')">
                     <div class="mk-arco grad-mas-corp" id="st-user-avatar">U</div>
                     <div class="min-w-0">
                         <p class="text-xs font-bold text-white truncate" id="st-user-name">Usuario</p>
@@ -2562,7 +2562,7 @@
                     : { success: false, items: [], sheetUrl: '', ultimaSync: '', error: '' };
                 document.body.classList.toggle('con-mup', !!res.metaUp);
                 if (res.promo) dataPromo = res.promo;
-                globalEquipo = Array.isArray(res.equipo) && res.equipo.every(p => p.color) ? res.equipo : null;
+                globalEquipo = Array.isArray(res.equipo) && res.equipo.every(p => p.color) ? res.equipo : null; eqMiPerfil_();
                 globalTareas = Array.isArray(res.tareas) ? res.tareas : [];
                 if (eqFiltro !== 'ALL' && eqFiltro !== 'SIN' && !eqPers_(eqFiltro)) eqFiltro = 'ALL';
                 eqPintarFiltros(); renderEquipo();
@@ -2638,8 +2638,11 @@
         const eqYo_ = () => String((currentSession && currentSession.user && currentSession.user.usuario) || '');
         const eqSuper_ = () => ((currentSession && currentSession.user) || {}).rol === 'SuperAdmin';
         const eqCorto_ = p => { const t = String(p.nombre || '').trim().split(/\s+/)[0]; return t.charAt(0).toUpperCase() + t.slice(1).toLowerCase(); };
-        function eqIni_(p) { const t = (String(p.nombre || '').match(/[A-Za-zÀ-ÿ0-9]+/g) || ['?']); return (t[0][0] + (t.length > 1 ? t[t.length > 2 ? t.length - 2 : 1][0] : '')).toUpperCase(); }
-        function eqAv_(p, m) { return `<span class="eq-av ${m || ''}" title="${entEsc(p.nombre)}" style="background:${p.color}">${entEsc(eqIni_(p))}</span>`; }
+        function eqIni_(p) { const t = (String(p.nombre || '').match(/[A-Za-zÀ-ÿ0-9]+/g) || ['?']); if (p.ap) return (t[0][0] + p.ap[0]).toUpperCase(); return (t[0][0] + (t.length > 1 ? t[t.length > 2 ? t.length - 2 : 1][0] : '')).toUpperCase(); }
+        const eqCara_ = p => p && typeof p.foto === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(p.foto) ? `<img src="${p.foto}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block">` : '';
+        function eqAv_(p, m) { const f = eqCara_(p); return `<span class="eq-av ${m || ''}" title="${entEsc(p.nombre)}" style="background:${p.color}${f ? ';padding:0' : ''}">${f || entEsc(eqIni_(p))}</span>`; }
+        // La foto y el nombre que cada quien puso en su perfil
+        function eqMiPerfil_() { const p = currentSession && currentSession.user && eqLista().find(x => x.usuario === String(currentSession.user.usuario)), a = document.getElementById('st-user-avatar'); if (!p) return; const f = eqCara_(p); a.innerHTML = f || entEsc(p.ap ? eqIni_(p) : String(p.nombre).charAt(0).toUpperCase()); a.style.padding = f ? '0' : ''; if (p.ap) document.getElementById('st-user-name').textContent = p.nombre; }
         function eqAvs_(us) { const l = us.map(eqPers_).filter(Boolean); return l.length ? `<span class="eq-avs">${l.slice(0, 4).map(p => eqAv_(p)).join('')}</span>` : ''; }
         const eqDe_ = it => [...new Set((it.equipo || []).map(x => x.u))].filter(eqPers_);
         const eqDeTipo_ = (lista, tipo) => lista.filter(x => (EQ_POR_TIPO[tipo] || EQ_POR_TIPO.PUBLICACION).includes(x.f) && eqPers_(x.u));
@@ -10678,7 +10681,7 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
     </script>
 
 <style>
-    .pm-caja { position: absolute; inset: 64px 0 0 0; z-index: 20; background: #F4F6FE; } .pm-caja iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .en-punto main > header, .en-punto #ux-sync { display: none !important; } .pm-caja { position: absolute; inset: 0; z-index: 20; background: #F4F6FE; } .pm-caja iframe { width: 100%; height: 100%; border: 0; display: block; }
     @media (max-width: 767px) { .pm-caja { position: fixed; } }
 </style>
 <script>
@@ -10698,7 +10701,7 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
     (function () {
         const base = switchStudioView;
         switchStudioView = function (view) {
-            const antes = uxVistaActual(); base(view); const es = uxVistaActual() === 'punto', b = document.getElementById('pm-volver');
+            const antes = uxVistaActual(); base(view); const es = uxVistaActual() === 'punto', b = document.getElementById('pm-volver'); document.body.classList.toggle('en-punto', es);
             if (es) {
                 if (!pmMarco) { pmMarco = document.createElement('iframe'); pmMarco.title = 'Punto MAS'; pmMarco.src = 'punto-mas.html'; document.getElementById('sview-punto').appendChild(pmMarco); }
                 else { pmDecir_({ que: 'ver' }); pmServicios_(); if (pmPend) { pmDecir_({ que: 'abrir', id: pmPend }); pmPend = ''; } }
@@ -10720,6 +10723,9 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
         else if (m.que === 'sesion') { if (currentSession) { logoutStudio(); toast('Tu sesión expiró. Vuelve a iniciar sesión.', true); } }
         else if (m.que === 'cel?') celPinta_();
         else if (m.que === 'cel') celAbrir();
+        else if (m.que === 'suena') celSuena_();
+        else if (m.que === 'menu') toggleSidebar();
+        else if (m.que === 'buscar') uxBuscarAbrir();
         else if (m.que === 'ir' && m.vista === 'calendario') ir('calendario');
         else if (m.que === 'entrega') { const x = entGet(String(m.id)); if (x) { ir('entregas'); entAbrir(x.idCliente, x.id); } }
         else if (m.que === 'pieza' && (globalCronograma || []).some(x => String(x.id) === String(m.id))) { ir('parrilla'); abrirModalActividad(String(m.id)); }
@@ -10733,6 +10739,39 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
     const CEL_LLAVE = 'BN6hF4evUK78wXnCSMLqevWMHV57GJWB-LlhgZktRjTfnnH7a_4bDa6gJTmC_zQidArmwtFRMolME9d4ORG535Y';
     const celIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const celApp = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    // Tonos propios de MAS Digital, hechos en el momento: [nota, inicio, duración, fuerza, instrumento]
+    const CEL_TONOS = {
+        mas: ['MAS', [[523.25, 0, .3, .8, 'm'], [659.25, .11, .3, .85, 'm'], [783.99, .22, .34, .9, 'm'], [1318.51, .38, 1, 1, 'c']]],
+        extra: ['El extra', [[783.99, 0, .16, .9, 'm'], [783.99, .13, .16, .9, 'm'], [1174.66, .3, .5, 1, 'm'], [1567.98, .42, 1, .9, 'c']]],
+        huayno: ['Huayno', [[880, 0, .2, .9, 'a'], [1046.5, .13, .2, .9, 'a'], [880, .26, .16, .8, 'a'], [783.99, .36, .16, .8, 'a'], [659.25, .47, .24, .95, 'a'], [880, .64, .7, 1, 'a']]],
+        chispa: ['Chispa', [[1046.5, 0, .12, .8, 'a'], [1318.51, .06, .12, .85, 'a'], [1567.98, .12, .12, .9, 'a'], [2093, .18, .8, 1, 'c']]],
+        equipo: ['Equipo', [[392, 0, .5, .75, 'b'], [523.25, 0, .5, .75, 'b'], [659.25, .16, .65, .8, 'b'], [783.99, .16, .65, .8, 'b'], [1046.5, .32, .8, .7, 'c']]],
+        firme: ['Firme', [[987.77, 0, .24, 2, 'b'], [1318.51, .15, .36, 2, 'b'], [987.77, .55, .24, 2, 'b'], [1318.51, .7, .6, 2, 'b']]],
+        gota: ['Gota', [[1318.51, 0, .1, .8, 'm'], [880, .09, .3, .9, 'm']]],
+        nada: ['Sin sonido', []]
+    };
+    // Cada instrumento es una mezcla: [múltiplo de la nota, fuerza, cuánto dura, onda]
+    const CEL_INSTR = { m: [[1, 1, 1, 'triangle'], [4, .35, .3, 'sine'], [10, .1, .1, 'sine']], c: [[1, .7, 1, 'sine'], [2, .45, .8, 'sine'], [2.76, .3, .5, 'sine'], [5.4, .14, .25, 'sine']], a: [[1, .8, 1, 'triangle'], [2, .35, .6, 'sawtooth'], [3, .15, .35, 'sine']], b: [[1, .5, 1, 'sawtooth'], [1.005, .5, 1, 'sawtooth'], [2, .25, .6, 'triangle']] };
+    const CEL_VOL = { normal: ['Normal', .3], fuerte: ['Fuerte', .75], maximo: ['Muy fuerte', 1.6] };
+    // El compresor junta las notas para que suenen más fuerte sin distorsionar
+    function celToca_(cx, l, vol, en) {
+        const c = cx.createDynamicsCompressor(), m = cx.createGain(); c.threshold.value = -16; c.knee.value = 8; c.ratio.value = 14; c.attack.value = .002; c.release.value = .12; m.gain.value = vol; m.connect(c).connect(cx.destination);
+        l.forEach(([f, i, d, fz, ins]) => CEL_INSTR[ins].forEach(([mu, a, dd, onda]) => { const o = cx.createOscillator(), g = cx.createGain(), t = en + i, du = Math.max(.05, d * dd); o.type = onda; o.frequency.value = f * mu; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(fz * a, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + du); if (onda === 'sawtooth') { const fi = cx.createBiquadFilter(); fi.type = 'lowpass'; fi.frequency.value = 3800; o.connect(fi).connect(g).connect(m); } else o.connect(g).connect(m); o.start(t); o.stop(t + du + .03); }));
+    }
+    let celCtx = null, celUlt = 0;
+    const celTono = v => { try { if (v) localStorage.setItem('mas_tono', v); const t = localStorage.getItem('mas_tono'); return CEL_TONOS[t] ? t : 'mas'; } catch (_) { return v || 'mas'; } };
+    const celVol = v => { try { if (v) localStorage.setItem('mas_volumen', v); const t = localStorage.getItem('mas_volumen'); return CEL_VOL[t] ? t : 'maximo'; } catch (_) { return v || 'maximo'; } };
+    // Devuelve true si el tono sale (o si se eligió sin sonido). Antes del primer clic el navegador no deja sonar nada.
+    async function celSuena_(cual) {
+        const l = CEL_TONOS[cual || celTono()][1]; if (!l.length) return true; if (!cual && Date.now() - celUlt < 1500) return true;
+        try {
+            celCtx = celCtx || new (window.AudioContext || window.webkitAudioContext)(); if (celCtx.state !== 'running') await Promise.race([celCtx.resume(), new Promise(r => setTimeout(r, 300))]); if (celCtx.state !== 'running') return false; celUlt = Date.now();
+            celToca_(celCtx, l, CEL_VOL[celVol()][1], celCtx.currentTime + .03);
+            return true;
+        } catch (_) { return false; }
+    }
+    const celEligeTono = v => { celTono(v); celSuena_(v); celDibuja_(); }, celEligeVol = v => { celVol(v); celSuena_(celTono()); celDibuja_(); };
+    const celTonosV_ = () => { const an = /android/i.test(navigator.userAgent); return `<p class="mt-5 text-sm font-extrabold text-slate-900">Sonido</p><div class="flex flex-wrap gap-1.5 mt-2">${Object.keys(CEL_TONOS).map(k => `<button type="button" aria-pressed="${celTono() === k}" onclick="celEligeTono('${k}')" class="px-3.5 py-2 rounded-full text-xs font-bold" style="${celTono() === k ? 'background:#0F172A;color:#fff' : 'background:#F4F6FE;color:#0F172A'}">${CEL_TONOS[k][0]}</button>`).join('')}</div><p class="mt-4 text-sm font-extrabold text-slate-900">Volumen</p><div class="flex flex-wrap gap-1.5 mt-2">${Object.keys(CEL_VOL).map(k => `<button type="button" aria-pressed="${celVol() === k}" onclick="celEligeVol('${k}')" class="px-3.5 py-2 rounded-full text-xs font-bold" style="${celVol() === k ? 'background:#0F172A;color:#fff' : 'background:#F4F6FE;color:#0F172A'}">${CEL_VOL[k][0]}</button>`).join('')}</div><p class="mt-2 text-xs text-slate-600 leading-relaxed">${celIOS ? 'Suena mientras Content Studio está abierto. Con la app cerrada, el iPhone y el iPad usan siempre su propio tono.' : an ? 'Suena mientras Content Studio está abierto. Para cambiarlo con la app cerrada: Ajustes, Aplicaciones, MAS Studio, Notificaciones, Sonido.' : 'Suena mientras Content Studio está abierto, aunque uses otro programa. Si lo cierras, suena el tono de tu computadora.'}</p>`; };
     let celMsj = null, celVa = null, celDice = '', celLlega = null;
     const celYo = () => currentSession && currentSession.user ? String(currentSession.user.usuario) : '';
     const celDe = v => { try { if (v === undefined) return localStorage.getItem('mas_push') || ''; if (v) localStorage.setItem('mas_push', v); else localStorage.removeItem('mas_push'); } catch (_) {} return ''; };
@@ -10759,7 +10798,7 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
             viejo: ['Actualiza tu iPhone', 'Las notificaciones necesitan iOS 16.4 o una versión más nueva. Actualízalo en Ajustes, General, Actualización de software.', '', ''],
             no: ['Este navegador no las permite', 'Abre Content Studio en Chrome, Edge o Safari.', '', '']
         }[st];
-        document.getElementById('cel-caja').innerHTML = `<h3 class="font-extrabold text-lg text-slate-900 leading-tight">${x[0]}</h3><p class="mt-2 text-sm text-slate-600 leading-relaxed">${x[1]}</p>${x[2]}${celDice ? `<p role="status" class="mt-4 text-sm font-bold text-slate-900">${celDice}</p>` : ''}
+        document.getElementById('cel-caja').innerHTML = `<h3 class="font-extrabold text-lg text-slate-900 leading-tight">${x[0]}</h3><p class="mt-2 text-sm text-slate-600 leading-relaxed">${x[1]}</p>${x[2]}${celTonosV_()}${celDice ? `<p role="status" class="mt-4 text-sm font-bold text-slate-900">${celDice}</p>` : ''}
             <div class="flex flex-wrap gap-2 mt-5">${x[3] ? `<button type="button" ${celVa ? 'disabled' : ''} onclick="celActivar()" class="flex-1 px-5 py-3 rounded-full text-white font-extrabold text-sm" style="background:#2563EB">${celVa ? 'Un momento…' : x[3]}</button>` : ''}<button type="button" onclick="cerrarModal('modal-cel')" class="flex-1 px-5 py-3 rounded-full font-extrabold text-sm text-slate-900" style="background:#E3EAFD">${st === 'pedir' ? 'Ahora no' : 'Listo'}</button>${st === 'activo' ? `<button type="button" ${celVa ? 'disabled' : ''} onclick="celQuitar()" class="w-full py-2 text-sm font-bold text-slate-600">Desactivar en este equipo</button>` : ''}</div>`;
     }
     function celAbrir() { celDice = ''; const m = document.getElementById('modal-cel'); m.classList.remove('hidden'); m.classList.add('flex'); celDibuja_(); }
@@ -10794,9 +10833,9 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
     function celVe_(id) { if (!currentSession) { celLlega = id; return; } if (window.innerWidth < 768) UX_MODALES.forEach(m => { if (document.getElementById(m)?.classList.contains('flex')) uxCerrar(m); }); id ? pmAbrir(id) : switchStudioView('punto'); }
     if (/^#punto=/.test(location.hash)) { try { celLlega = decodeURIComponent(location.hash.slice(7)); } catch (_) { celLlega = ''; } history.replaceState(null, '', location.pathname + location.search); }
     if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', ev => {
-        const d = ev.data || {}; if (d.masAbrir !== undefined) return celVe_(String(d.masAbrir)); if (!d.masPush || !currentSession) return;
+        const d = ev.data || {}; if (d.masTono) { const pt = ev.ports[0]; celSuena_().then(ok => pt && pt.postMessage(ok)); return; } if (d.masAbrir !== undefined) return celVe_(String(d.masAbrir)); if (!d.masPush || !currentSession) return;
         const punto = uxVistaActual() === 'punto', chat = String(d.masPush.id || '')[0] === '!'; if (punto && chat) return; // el chat ya lo muestra
-        toast(`${d.masPush.ti}: ${d.masPush.tx}`.slice(0, 160)); if (punto) pmDecir_({ que: 'ver' });
+        celSuena_(); toast(`${d.masPush.ti}: ${d.masPush.tx}`.slice(0, 160)); if (punto) pmDecir_({ que: 'ver' });
     });
     (function () { const ini = iniciarAppStudio; iniciarAppStudio = function () { ini(); celEntra_(); }; })();
 </script>
