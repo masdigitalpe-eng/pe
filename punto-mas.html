@@ -234,6 +234,16 @@ body { font-size: 14px; } textarea { font: inherit; color: inherit; border: 0; b
 .cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; } .cifras div { background: #F4F6FE; border-radius: 26px 26px 14px 14px; text-align: center; padding: 11px 6px 9px; font-size: 12.5px; color: #475569; } .cifras b { display: block; font-size: 23px; font-weight: 900; color: #0F172A; line-height: 1.1; } .per2 .ficha { background: #F4F6FE; } .per2 .ficha:hover { background: #E3EAFD; } .per2 .datos a { color: #1D4ED8; font-weight: 800; } .per2 .datos b { min-width: 98px; }
 .nomb select { min-height: 48px; border-radius: 99px; background: #F4F6FE; padding: 0 14px; } .cumple { display: flex; gap: 6px; } .cumple select { flex: 1; min-width: 0; }
 
+/* comunicados */
+.comu { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; background: #2563EB; color: #fff; border-radius: 26px; padding: 17px 20px; margin-top: 12px; max-width: 640px; } .comu.urg { background: #B91C1C; } .comu > div { flex: 1 1 240px; min-width: 0; } .comu small { font-size: 12.5px; font-weight: 600; } .comu strong { display: block; font-size: 20px; font-weight: 900; letter-spacing: -.5px; line-height: 1.15; margin: 3px 0 4px; overflow-wrap: anywhere; } .comu p { white-space: pre-line; overflow-wrap: anywhere; font-size: 14.5px; line-height: 1.4; } .comu .b { background: #fff; color: #0F172A; }
+.card.cel > .ic { width: 44px; height: 49px; border-radius: 22px 22px 10px 10px; font-size: 14px; } .cel { max-width: 640px; }
+.llega { display: flex; gap: 11px; align-items: flex-start; background: #F4F6FE; border-radius: 18px; padding: 11px 13px; } .llega > span:last-child { min-width: 0; } .llega strong { display: block; font-weight: 800; font-size: 14px; overflow-wrap: anywhere; } .llega small { display: block; font-size: 13px; line-height: 1.35; color: #334155; overflow-wrap: anywhere; }
+.envi { display: grid; gap: 8px; } .envi > div { display: flex; gap: 10px; align-items: center; } .envi span { flex: 1; min-width: 0; } .envi strong { display: block; font-size: 13.5px; font-weight: 800; overflow-wrap: anywhere; } .envi small { font-size: 12px; color: #475569; }
+.plan { display: grid; gap: 6px; margin-top: 12px; max-height: 44vh; overflow-y: auto; } .plan > div { display: flex; align-items: center; gap: 8px; } .plan button:not(.ln) { width: 100%; min-width: 0; flex: 1; text-align: left; background: #F4F6FE; border-radius: 16px; padding: 9px 14px; min-height: 52px; } .plan button:not(.ln):hover { background: #E3EAFD; } .plan strong { display: block; font-size: 14px; font-weight: 800; overflow-wrap: anywhere; } .plan small { font-size: 12.5px; color: #475569; overflow-wrap: anywhere; }
+.cam { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 10px; } .cam .an { grid-column: 1 / -1; } .cof { margin: -4px 0 4px; } .vent > .fila.cop { margin-top: 4px !important; }
+@media (max-width: 860px) { .vent .cam input { font-size: 16px; } }
+.comv { text-align: center; padding: 6px 6px 2px; } .comv .masc { height: 104px; margin: 0 auto 12px; display: block; } .comv h2 { font-size: 24px; font-weight: 900; overflow-wrap: anywhere; } .comv p { white-space: pre-line; overflow-wrap: anywhere; font-size: 15px; line-height: 1.45; margin-top: 8px; } .comv small { display: block; font-size: 12.5px; color: #475569; margin-top: 12px; }
+
 /* ---------- v62: diseño nuevo ---------- */
 .til { display: grid; place-items: center; width: 38px; height: 42px; border-radius: 19px 19px 10px 10px; background: var(--k); color: var(--kt); flex-shrink: 0; } .til .bi { --g: currentColor !important; --h: currentColor !important; width: 25px; height: 25px; }
 /* equipo y canales */
@@ -443,6 +453,8 @@ function avisos() {
       else if (!x.k && (mia || D.jefe || et)) l.push([x.h, o.id, `${esc(q)} ${et ? 'te etiquetó' : 'comentó'}`, `${t}: ${esc(x.t)}`]);
     });
   });
+  coms().forEach(c => { if (c.u !== yo) l.push([c.h, '*c~' + c.id, esc(c.ti), esc(c.tx)]); });
+  if (am < new Date()) cumplen().forEach(u => l.push([am.toISOString(), '*p~' + u, u === yo ? `¡Feliz cumpleaños, ${esc(corto(u))}!` : `Hoy cumple años ${esc(corto(u))}`, u === yo ? 'Un abrazo de todo el equipo MAS.' : 'Salúdale por su día.']));
   if (D.jefe) D.propuestas.forEach(p => { const a = act(p.id); if (a && p.u !== yo) l.push([p.h, '@' + p.id, `${esc(corto(p.u))} propone otra fecha`, `${esc(a.tema)}: ${diaN(p.fecha).toLowerCase()}, ${h12(p.hora)}.`]); });
   return l.filter(x => new Date(x[0]).getTime() > corte).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 60);
 }
@@ -460,7 +472,7 @@ function miDia() {
   const ayu = D.jefe ? l.filter(o => o.ay && o.e === 'curso' && !sonMios(o)) : [], n = rev.length, dice = ayu.length ? (ayu.length === 1 ? esc(corto(ayu[0].para)) + ' necesita tu ayuda.' : ayu.length + ' trabajos necesitan tu ayuda.') : D.jefe && n ? (n === 1 ? 'Hay 1 trabajo esperando tu visto bueno.' : `Hay ${n} trabajos esperando tu visto bueno.`) : pr.length ? `Tienes ${pr.length} ${pr.length === 1 ? 'trabajo' : 'trabajos'} esta semana. ${tarde(pr[0]) ? 'Hay algo atrasado.' : 'Empecemos por ' + (dias(pr[0].fecha) < 2 ? 'el de ' + diaN(pr[0].fecha).toLowerCase() : 'el primero') + '.'}` : D.jefe ? 'No tienes nada por aprobar. Todo va en marcha.' : 'No tienes nada pendiente esta semana.';
   const acts = D.actividades.filter(a => { const d = dias(a.fechaPub); return d >= 0 && d <= 7 && (D.jefe || a.equipo.some(x => x.u === D.yo)); }).sort((a, b) => (a.fechaPub + a.horaPub).localeCompare(b.fechaPub + b.horaPub));
   const sec = (t, c, b) => `<div class="secf"><h2 class="sec">${t}</h2>${b || ''}</div>${c}`, grid = c => `<div class="grid">${c}</div>`, esp = rev.filter(sonMios);
-  let s = bCargo() + `<section class="hola"><h1>${sal}, ${esc(corto(D.yo))}</h1><p>${dice}</p>${mascota((D.jefe && n) || pr.length ? 'emi' : 'extra')}</section>` + celV();
+  let s = bCargo() + `<section class="hola"><h1>${sal}, ${esc(corto(D.yo))}</h1><p>${dice}</p>${mascota((D.jefe && n) || pr.length ? 'emi' : 'extra')}</section>` + comDia() + celV();
   if (ayu.length) s += sec('Necesitan ayuda', grid(ayu.map(o => `<article class="card">${cabT(o)}${ayudaV(o, 1)}</article>`).join('')));
   if (D.jefe && n) s += sec('Esperan tu visto bueno', grid(rev.map(o => `<article class="card">${cabT(o, av(o.para))}${ultimo(o)}${decidir(o)}</article>`).join('')));
   if (prop.length) s += sec('Proponen otra fecha', grid(prop.map(p => `<article class="card">${propuesta(p, 1)}</article>`).join('')));
@@ -469,7 +481,7 @@ function miDia() {
   if (lue) s += `<p class="nada">${lue === 1 ? 'Hay 1 trabajo tuyo' : `Hay ${lue} trabajos tuyos`} para más adelante. Míralos en Trabajos.</p>`;
   if (!D.jefe && esp.length) s += sec('Lo están revisando', grid(esp.map(o => ficha(o)).join('')));
   s += sec('Próximas actividades', acts.length ? grid(acts.map(fichaA).join('')) : '<p class="nada">No hay grabaciones, visitas ni reuniones en los próximos 7 días.</p>', `<span class="fila" style="margin:0"><button class="b" onclick="padre({que:'ir',vista:'calendario'})">Ver agenda</button>${D.jefe ? '<button class="b p" onclick="agendar()">Agendar</button>' : ''}</span>`);
-  if (D.jefe) { const eq = D.equipo.filter(p => p.usuario !== D.yo); s += sec('Cómo va el equipo', eq.length ? grid(eq.map(p => { const w = l.filter(o => o.para === p.usuario && o.e === 'curso' && dias(o.fecha) <= 14); return `<article class="card gris"><div class="tit" style="margin-bottom:9px">${av(p.usuario)}<span><strong>${esc(completo(p.usuario))}${D.cargo.encargados.includes(p.usuario) ? ' <i class="enc">A cargo</i>' : ''}</strong>${estV(p.usuario)}<small>${w.length ? (w.length === 1 ? '1 trabajo en curso' : w.length + ' trabajos en curso') : 'Libre para otro trabajo'}</small></span></div><div class="pila">${w.slice(0, 4).map(o => ficha(o, 1)).join('')}${w.length > 4 ? `<p class="nada">Y ${w.length - 4} más en Trabajos.</p>` : ''}</div></article>`; }).join('')) : '<p class="nada">Cuando apruebes a tu equipo en el Admin, aparecerá aquí.</p>', D.dueno && eq.length ? '<button class="b" onclick="aCargoV()">Quién queda a cargo</button>' : ''); }
+  if (D.jefe) { const eq = D.equipo.filter(p => p.usuario !== D.yo); s += sec('Cómo va el equipo', eq.length ? grid(eq.map(p => { const w = l.filter(o => o.para === p.usuario && o.e === 'curso' && dias(o.fecha) <= 14); return `<article class="card gris"><div class="tit" style="margin-bottom:9px">${av(p.usuario)}<span><strong>${esc(completo(p.usuario))}${D.cargo.encargados.includes(p.usuario) ? ' <i class="enc">A cargo</i>' : ''}</strong>${estV(p.usuario)}<small>${w.length ? (w.length === 1 ? '1 trabajo en curso' : w.length + ' trabajos en curso') : 'Libre para otro trabajo'}</small></span></div><div class="pila">${w.slice(0, 4).map(o => ficha(o, 1)).join('')}${w.length > 4 ? `<p class="nada">Y ${w.length - 4} más en Trabajos.</p>` : ''}</div></article>`; }).join('')) : '<p class="nada">Cuando apruebes a tu equipo en el Admin, aparecerá aquí.</p>', D.dueno && eq.length ? '<span class="fila" style="margin:0"><button class="b" onclick="aCargoV()">Quién queda a cargo</button><button class="b p" onclick="comV()">Enviar comunicado</button></span>' : ''); }
   return s;
 }
 let mas = {};
@@ -483,7 +495,7 @@ function avancesV() {
   const g = {}; serv.forEach(x => (g[x.cliente] = g[x.cliente] || []).push(x));
   return `<div class="cab"><div><h1>Avances</h1><p>Cómo va cada servicio. Se actualiza solo con Entregas y checklist</p></div></div>${serv.length ? Object.keys(g).sort((a, b) => a.localeCompare(b)).map(c => `<h2 class="sec">${esc(c)}</h2><div class="grid">${g[c].map(x => `<button class="ficha" onclick="padre({que:'entrega',id:${j(x.id)}})"><span class="arco" style="--c:${x.p >= 100 ? '#15803D' : '#7C3AED'}"><i style="height:${+x.p || 0}%"></i><b>${+x.p || 0}%</b></span><span><strong>${esc(x.servicio)}</strong><small>${esc(x.paso)}${x.fecha ? `<br><span class="${dias(x.fecha) < 0 ? 'tarde' : ''}">Entrega: ${diaN(x.fecha).toLowerCase()}</span>` : ''}</small></span></button>`).join('')}</div>`).join('') : `<div class="vacio">${mascota('par')}<strong>Todavía no hay servicios en curso</strong>Aparecen aquí cuando los abres en Entregas y checklist.</div>`}`;
 }
-const avisosV = () => { const z = visto0, l = [...avisos(), ...chatAv()].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 80); return `<div class="cab"><div><h1>Avisos</h1><p>Lo que pasó en los últimos 10 días</p></div>${cel === 'no' ? '' : `<button class="b ${cel === 'activo' ? '' : 'p'}" onclick="padre({que:'cel'})">${cel === 'activo' ? 'Notificaciones activas' : 'Activar notificaciones'}</button>`}</div>${l.length ? `<div class="pila" style="max-width:640px">${l.map(a => `<button class="ficha ${(a.length > 4 ? a[4] : a[0] > z) ? 'nuevo' : ''}" onclick="abrir(${j(a[1])})"><span class="logo"><img src="${ISO}" alt=""></span><span><strong>${a[2]}</strong><small>${a[3]}<br>${cuando(a[0])}</small></span></button>`).join('')}</div>` : `<div class="vacio">${mascota('emi')}<strong>No hay avisos nuevos</strong>Aquí verás cuando alguien termine, comente o pida cambios.</div>`}`; };
+const avisosV = () => { const z = visto0, l = [...avisos(), ...chatAv()].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 80); return `<div class="cab"><div><h1>Avisos</h1><p>Lo que pasó en los últimos 10 días</p></div>${D.dueno && D.equipo.length > 1 ? '<button class="b p" onclick="comV()">Enviar comunicado</button>' : ''}${cel === 'no' ? '' : `<button class="b ${cel === 'activo' ? '' : 'p'}" onclick="padre({que:'cel'})">${cel === 'activo' ? 'Notificaciones activas' : 'Activar notificaciones'}</button>`}</div>${l.length ? `<div class="pila" style="max-width:640px">${l.map(a => `<button class="ficha ${(a.length > 4 ? a[4] : a[0] > z) ? 'nuevo' : ''}" onclick="abrir(${j(a[1])})"><span class="logo"><img src="${ISO}" alt=""></span><span><strong>${a[2]}</strong><small>${a[3]}<br>${cuando(a[0])}</small></span></button>`).join('')}</div>` : `<div class="vacio">${mascota('emi')}<strong>No hay avisos nuevos</strong>Aquí verás cuando alguien termine, comente o pida cambios.</div>`}`; };
 let visto0 = '';
 
 /* ---------- Un trabajo o una actividad ---------- */
@@ -1027,7 +1039,7 @@ function pinNav() {
   if ($('nav')._h !== h || $('nav')._c !== $('caras')._h + completo(D.yo) || !$('nav').innerHTML) { $('nav')._c = $('caras')._h + completo(D.yo); $('nav')._h = h; const b = (f, n, i, c) => `<button ${c ? `class="${c}"` : ''} title="${n}" onclick="${f}">${i}<span>${n}</span></button>`, me = b("padre({que:'menu'})", 'Menú', `<img class="iso" src="${ISO}" alt="">` + sv('<path d="M4 7h16M4 12h16M4 17h10"/>').replace('<svg', '<svg class="li"'), 'me'), yo = b('perfilV()', 'Perfil', av(D.yo)); $('nav').innerHTML = (APP ? `<span class="marca"><img class="iso" src="${ISO}" alt="MAS Digital"></span>` : me) + h + '<i class="corta"></i>' + b('busca()', 'Buscar', sv('<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>').replace('<svg', '<svg class="li"')) + yo; $('barra').innerHTML = (APP ? '' : me) + h + yo; } padre({ que: 'n', n: nR + nA + nC });
 }
 function ir(x) { if (x === 'avisos' && D) { visto0 = visto(); try { localStorage.setItem('mas_punto_visto_' + D.yo, new Date().toISOString()); } catch (_) {} } v = x; ab = modo = sel = edi = bq = mira = ''; if (x === 'canales') { if (movil()) sala = ''; if (CH.st !== 'ok') CH.st = ''; if (!CH.st) chatEntra(); } pintar(); if (x === 'avances' || x === 'canales') padre({ que: 'servicios' }); }
-function abrir(id) { if (id[0] === '!') return vaAviso(id.slice(1)); const g = id.match(/^#grabaciones:ac-(.+)$/); if (g && act(g[1])) id = '@' + g[1]; if (id[0] === '#' ? CH.st !== 'ok' || !CH.can[id.slice(1, id.lastIndexOf(':'))] : id[0] === '@' ? !act(id.slice(1)) : !tr(id)) return aviso('Eso ya no está disponible.'); ab = id; modo = sel = edi = ''; pintar(1); const c = document.querySelector('.cuerpo'); if (c) c.scrollTop = 0; }
+function abrir(id) { if (id[0] === '!') return vaAviso(id.slice(1)); if (id[0] === '*') return comAbre(id); const g = id.match(/^#grabaciones:ac-(.+)$/); if (g && act(g[1])) id = '@' + g[1]; if (id[0] === '#' ? CH.st !== 'ok' || !CH.can[id.slice(1, id.lastIndexOf(':'))] : id[0] === '@' ? !act(id.slice(1)) : !tr(id)) return aviso('Eso ya no está disponible.'); ab = id; modo = sel = edi = ''; pintar(1); const c = document.querySelector('.cuerpo'); if (c) c.scrollTop = 0; }
 const abajo = () => setTimeout(() => { const c = document.querySelector('.cuerpo'); if (c) c.scrollTop = 1e6; }, 30);
 function aviso(t) { clearTimeout(reloj); $('av')?.remove(); const a = document.createElement('div'); a.id = 'av'; a.setAttribute('role', 'status'); a.textContent = t; document.body.append(a); reloj = setTimeout(() => a.remove(), 3600); }
 const cerrar = () => { $('capa').innerHTML = ''; }, ventana = (h, fn) => { $('capa').innerHTML = `<div class="capa" onclick="if(event.target===this)cerrar()"><form class="vent" role="dialog" onsubmit="return ${fn}(event)">${h}</form></div>`; };
@@ -1157,13 +1169,133 @@ function aCargoV() {
 const cierraF = e => { e.preventDefault(); cerrar(); return false; }, tocaCargo = u => { const l = D.cargo.encargados, n = l.includes(u) ? l.filter(x => x !== u) : [...l, u]; guardaCargo({ encargados: n, ausente: D.cargo.ausente && n.length > 0 }); };
 function guardaCargo(x, dice) { const antes = D.cargo, vent = !!$('capa').innerHTML; if (ocupado) return; ocupado = 'cargo'; pedido++; D.cargo = Object.assign({}, antes, x.ausente === false ? { hasta: '' } : {}, x); pintar(1); if (vent) aCargoV(); pedir('puntoCargo', { cargo: D.cargo }).then(r => { ocupado = ''; D.cargo = r.cargo; pintar(1); if (vent && $('capa').innerHTML) aCargoV(); if (dice) aviso(dice); }).catch(e => { ocupado = ''; D.cargo = antes; pintar(1); if (vent && $('capa').innerHTML) aCargoV(); aviso(e.message); }); }
 
+/* ---------- Comunicados: solo los envía el administrador ---------- */
+/* Plantillas: [nombre, título, mensaje, tipo, solo a esa persona]. Lo que va entre llaves se llena en la pantalla */
+const COM = {
+  aviso: {
+    reunion: ['Reunión', 'Reunión {dia} a las {hora}', 'Nos vemos en {lugar}. Tema: {tema}. Avisa en el chat si no puedes llegar.'],
+    graba: ['Grabación', 'Grabación {dia} a las {hora}', 'Grabamos con {cliente} en {lugar}. Lleven los equipos cargados y lleguen 15 minutos antes.'],
+    cambio: ['Cambio de horario', 'Cambio de horario: {actividad}', 'Ahora será {dia} a las {hora}. Tomen nota.'],
+    cancela: ['Se cancela una actividad', 'Se cancela: {actividad}', 'Les aviso la nueva fecha apenas la tengamos. Gracias por estar atentos.'],
+    entrega: ['Recordatorio de entrega', 'Recordatorio: {entrega}', 'Se entrega {dia} a las {hora}. Si necesitas ayuda, avisa hoy.'],
+    avances: ['Actualizar avances', 'Actualicen sus avances', 'Entren a Trabajos y pongan en cuánto van antes de las {hora}.'],
+    libre: ['Día libre', '{dia} no trabajamos', 'Motivo: {motivo}. Descansen. Volvemos {vuelta}.'],
+    cliente: ['Cliente nuevo', '¡Tenemos cliente nuevo!', '{cliente} ya es parte de MAS. Empezamos con {servicio}.'],
+    regla: ['Nueva forma de trabajar', 'Algo cambia desde {dia}', '{cambio}. Si tienes dudas, pregúntame.'],
+    subido: ['Material listo', 'Ya está listo: {material}', 'Lo encuentran en {lugar}. Revísenlo antes de {dia}.'],
+    pago: ['Pago realizado', '{n}, tu pago ya está hecho', 'Es por {concepto}. Revisa tu cuenta y avísame si algo falta.', '', 1]
+  },
+  felicita: {
+    cumple: ['Cumpleaños', '¡Feliz cumpleaños, {n}!', 'Que tengas un gran día. Gracias por dar siempre el extra.', 'cumple'],
+    logro: ['Buen trabajo de alguien', '¡Bien hecho, {n}!', '{logro}. Tu trabajo se nota.', 'logro'],
+    equipo: ['Gracias a todo el equipo', '¡Qué buen trabajo, equipo!', '{logro}. Gracias por dar el extra.', 'logro'],
+    meta: ['Meta cumplida', '¡Meta cumplida!', 'Lo logramos: {meta}. Esto es de todos.', 'logro'],
+    elogio: ['Un cliente nos felicitó', '{cliente} nos felicitó', '«{frase}». Gracias por cuidar cada detalle.', 'logro'],
+    llega: ['Alguien nuevo en el equipo', '{n} ya es parte de MAS', 'Desde hoy trabaja con nosotros en {area}. Démosle la bienvenida.', 'felicita'],
+    tiempo: ['Aniversario en el equipo', '¡{n} cumple {tiempo} en MAS!', 'Gracias por crecer con nosotros. Vamos por más.', 'felicita']
+  },
+  fecha: {
+    nuevo: ['Año Nuevo', '¡Feliz Año Nuevo, equipo!', 'Gracias por todo lo que hicimos juntos. Este año vamos por más.', '01-01'],
+    cm: ['Día del Community Manager', '¡Feliz Día del Community Manager!', 'Gracias a quienes cuidan cada mensaje y cada comentario.', '01-L4'],
+    mujer: ['Día de la Mujer', 'Hoy es el Día de la Mujer', 'Reconocemos el trabajo y la fuerza de las mujeres de nuestro equipo y de nuestros clientes.', '03-08'],
+    diseno: ['Día del Diseño', '¡Feliz Día del Diseño!', 'Gracias por convertir ideas en piezas que la gente recuerda.', '04-27'],
+    trabajo: ['Día del Trabajo', '¡Feliz Día del Trabajo!', 'Gracias por el esfuerzo que ponen todos los días. Hoy toca descansar.', '05-01'],
+    madre: ['Día de la Madre', '¡Feliz Día de la Madre!', 'Un abrazo a las mamás del equipo y a las de cada uno de ustedes.', '05-D2'],
+    huancayo: ['Aniversario de Huancayo', '¡Feliz aniversario, Huancayo!', 'Orgullo de trabajar desde aquí para los negocios de nuestra ciudad.', '06-01'],
+    padre: ['Día del Padre', '¡Feliz Día del Padre!', 'Un abrazo a los papás del equipo y a los de cada uno de ustedes.', '06-D3'],
+    patrias: ['Fiestas Patrias', '¡Felices Fiestas Patrias!', 'Disfruten estos días con su familia. ¡Viva el Perú!', '07-28'],
+    navidad: ['Navidad', '¡Feliz Navidad, equipo!', 'Que la pasen con las personas que más quieren. Gracias por este año.', '12-25']
+  },
+  urgente: {
+    responde: ['Necesito una respuesta', 'Necesito tu respuesta', '{asunto}. Respóndeme antes de las {hora}.'],
+    llama: ['Llámame', '{n}, llámame apenas puedas', 'Es por {asunto}.', '', 1],
+    ultimo: ['Cambio de último minuto', 'Cambio de último minuto', '{cambio}. Confirmen en el chat que lo leyeron.'],
+    pausa: ['No publicar todavía', 'No publiquen nada de {cliente}', '{motivo}. Esperen hasta que yo les avise.'],
+    falla: ['Un sistema tiene fallas', '{sistema} tiene fallas', 'Lo estamos arreglando. No lo usen hasta que les avise.'],
+    apoyo: ['Se necesita apoyo', '¿Quién puede apoyar {dia}?', 'Necesitamos ayuda con {asunto} a las {hora}. Respondan en el chat.']
+  }
+};
+const COMG = { aviso: 'Avisos', felicita: 'Felicitar', fecha: 'Fechas', urgente: 'Urgente', mias: 'Mis plantillas' };
+const COMF = { dia: ['Día', 'date'], vuelta: ['Vuelven', 'date'], hora: ['Hora', 'time'], lugar: ['Lugar', 'la oficina'], tema: ['Tema', 'contenido de enero'], cliente: ['Cliente', 'Oasis'], actividad: ['Actividad', 'grabación en la tienda'], entrega: ['¿Qué se entrega?', '4 reels de enero'], motivo: ['Motivo', 'feriado'], servicio: ['Servicio', 'marketing de contenidos'], cambio: ['¿Qué cambia?', 'Los videos se revisan en Frame'], material: ['¿Qué está listo?', 'los guiones de enero'], concepto: ['Concepto', 'diciembre'], logro: ['¿Qué hizo bien?', 'El reel quedó increíble'], meta: ['Meta', '10 clientes este mes'], frase: ['¿Qué dijo?', 'Me encantó el video'], area: ['Área', 'diseño'], tiempo: ['Tiempo', '1 año'], asunto: ['Asunto', 'la publicación de hoy'], sistema: ['Sistema', 'Content Studio'] };
+let com = null;
+const coms = () => D.comunicados || [], comDe = id => coms().find(c => c.id === id), comVi = () => { try { return JSON.parse(localStorage.getItem('mas_com_' + D.yo)) || []; } catch (_) { return []; } };
+const comLeido = id => { const l = comVi(); if (!l.includes(id)) try { localStorage.setItem('mas_com_' + D.yo, JSON.stringify([id, ...l].slice(0, 60))); } catch (_) {} };
+/* quienes cumplen años hoy; el 29 de febrero se saluda el 28 si el año no lo tiene */
+const cumplen = () => { const h = iso(0), a = +h.slice(0, 4), bis = (a % 4 === 0 && a % 100 !== 0) || a % 400 === 0; return D.equipo.filter(p => p.cum && (p.cum === h.slice(5) || (p.cum === '02-29' && h.slice(5) === '02-28' && !bis))).map(p => p.usuario); };
+function comDia() {
+  const l = comVi(), n = coms().filter(c => c.u !== D.yo && !l.includes(c.id) && Date.now() - new Date(c.h) < 7 * 864e5).slice(0, 2);
+  return n.map(c => `<article class="comu ${c.tipo === 'urgente' ? 'urg' : ''}"><div><small>${esc(corto(c.u))}, ${cuando(c.h)}</small><strong>${esc(c.ti)}</strong><p>${esc(c.tx)}</p></div><button class="b" onclick="comLeido(${j(c.id)});pintar(1)">Entendido</button></article>`).join('')
+    + cumplen().map(u => `<article class="card cel">${av(u)}<div><strong>${u === D.yo ? '¡Feliz cumpleaños, ' + esc(corto(u)) + '!' : 'Hoy cumple años ' + esc(corto(u))}</strong><p>${u === D.yo ? 'Hoy es tu día. Un abrazo de todo el equipo MAS.' : 'Salúdale por su día.'}</p></div>${u === D.yo ? '' : `<div class="fila">${D.dueno ? `<button class="b" onclick="comV('cumple',${j(u)})">Felicitar con el equipo</button>` : ''}<button class="b p" onclick="persona(${j(u)})">Ver perfil</button></div>`}</article>`).join('');
+}
+const comT = () => com.g && com.g !== 'mias' ? COM[com.g][com.k] : null, comTipo = () => com.g === 'urgente' ? 'urgente' : com.g === 'fecha' ? 'felicita' : com.g === 'mias' ? com.tipo || 'comunicado' : (comT() && comT()[3]) || 'comunicado';
+const comCampos = () => { const p = comT(); return p && !com.mano ? [...new Set([...(p[1] + p[2]).matchAll(/\{(\w+)\}/g)].map(m => m[1]))] : []; };
+/* se escribe el día completo: «mañana» confunde a quien lo lee al día siguiente */
+const comVal = k => { const x = String(com.val[k] || '').trim(); if (k === 'n') return com.q ? corto(com.q) : ''; if (!x) return ''; if (k === 'hora') return h12(x); if (k === 'dia' || k === 'vuelta') { const d = new Date(x + 'T12:00'); return 'el ' + DIAS[d.getDay()] + ' ' + d.getDate(); } return x.replace(/\.+$/, ''); };
+const comArma = i => { const p = comT(); return may(String(p[i]).replace(/\{(\w+)\}/g, (_, k) => comVal(k) || '[' + (k === 'n' ? 'nombre' : COMF[k][0].replace(/[¿?]/g, '').toLowerCase()) + ']').replace(/\bde el /g, 'del ').replace(/([ap])\.\u00a0m\.\./g, '$1.\u00a0m.')); };
+const comTexto = () => com.mano ? [com.ti, com.tx] : [comArma(1), comArma(2)];
+const comTodos = () => D.equipo.filter(p => p.usuario !== D.yo).map(p => p.usuario);
+/* próxima vez que cae una fecha: «05-D2» es el segundo domingo de mayo; «L», lunes */
+function comCae(x) { for (let a = new Date().getFullYear(); ; a++) { const [m, d] = x.split('-'); let n = +d; if (isNaN(n)) { const q = d[0] === 'D' ? 0 : 1, w = new Date(a, m - 1, 1).getDay(); n = 1 + (q - w + 7) % 7 + (d[1] - 1) * 7; } const f = a + '-' + m + '-' + String(n).padStart(2, '0'); if (dias(f) >= 0) return f; } }
+function comV(k, q) { com = { g: 'aviso', k: '', q: '', val: {}, mano: false, ti: '', tx: '', para: comTodos(), id: '' }; if (k) { com.g = 'felicita'; comPon(k, q); } else comL(); }
+/* primero se elige la plantilla */
+function comL() {
+  const g = com.g, en = coms().filter(c => c.u === D.yo).slice(0, 5), fila = (n, f, s) => `<button type="button" onclick="${f}"><span><strong>${n}</strong><small>${s}</small></span></button>`, pide = x => { const l = [...new Set([...(x[1] + x[2]).matchAll(/\{(\w+)\}/g)].map(m => m[1] === 'n' ? 'persona' : COMF[m[1]][0].replace(/[¿?]/g, '').toLowerCase()))]; return l.length ? 'Llenas: ' + y(l) : 'Lista para enviar'; };
+  let l = g === 'mias' ? '' : Object.entries(COM[g]); if (g === 'fecha') l = l.map(x => [...x, comCae(x[1][3])]).sort((a, b) => a[2].localeCompare(b[2]));
+  ventana(`<h2>Enviar comunicado</h2><p>Elige una plantilla y cambia solo los datos.</p>
+    <div class="ops" style="margin-top:12px">${Object.keys(COMG).map(k => `<button type="button" class="s" aria-pressed="${g === k}" onclick="com.g='${k}';comL()">${COMG[k]}</button>`).join('')}</div>
+    <div class="plan">${g === 'mias' ? (D.plantillas || []).map(p => `<div>${fila(esc(p.ti), `comMia(${j(p.id)})`, esc(p.tx.slice(0, 90)))}<button type="button" class="ln" onclick="comSaca(this,${j(p.id)})">Eliminar</button></div>`).join('') || '<p class="nada">Aún no guardas ninguna. Escribe un mensaje y toca «Guardar como plantilla».</p>' : l.map(x => fila(x[1][0], `comPon('${x[0]}')`, g === 'fecha' ? may(fLarga(x[2])) : pide(x[1]))).join('')}</div>
+    <div class="fila"><button type="button" class="b" onclick="cerrar()">Cancelar</button><button type="button" class="b" onclick="comMano('','')">Escribir desde cero</button></div>
+    ${en.length ? `<h3>Últimos enviados</h3><div class="envi">${en.map(c => `<div><span><strong>${esc(c.ti)}</strong><small>${cuando(c.h)}, para ${y((c.para || []).map(u => esc(corto(u))))}</small></span><button type="button" class="ln" onclick="comRepite(${j(c.id)})">Repetir</button><button type="button" class="ln" onclick="comQuita(this,${j(c.id)})">Eliminar</button></div>`).join('')}</div>` : ''}`, 'cierraNo');
+}
+const cierraNo = e => { e.preventDefault(); return false; };
+function comPon(k, q) { com.k = k; com.mano = false; com.val = {}; com.id = ''; const p = comT(); com.q = /\{n\}/.test(p[1]) ? q || (k === 'cumple' && cumplen().find(u => u !== D.yo)) || comTodos()[0] || '' : ''; com.para = p[4] && com.q ? [com.q] : comTodos(); comP(); }
+function comMano(ti, tx, g) { com.mano = true; com.ti = ti; com.tx = tx; com.id = ''; if (g) com.g = g; else if (!ti) { com.g = 'mias'; com.tipo = ''; } if (!ti) com.para = comTodos(); comP(); }
+const comMia = id => { const p = (D.plantillas || []).find(x => x.id === id); if (!p) return; com.tipo = p.tipo; com.para = comTodos(); comMano(p.ti, p.tx, 'mias'); }, comRepite = id => { const c = comDe(id); if (!c) return; com.tipo = c.tipo; const l = comTodos(); com.para = (c.para || []).filter(u => l.includes(u)); comMano(c.ti, c.tx, 'mias'); };
+const comEdita = () => { const t = comTexto(), k = comTipo(); com.mano = true; com.tipo = k; com.g = 'mias'; com.ti = t[0].slice(0, 60); com.tx = t[1]; com.id = ''; comP(); };
+const comQ = u => { com.q = u; if (comT()[4]) com.para = [u]; comP(); }, comPara = u => { com.para = com.para.includes(u) ? com.para.filter(x => x !== u) : [...com.para, u]; comP(); };
+function comP() {
+  const eq = D.equipo.filter(p => p.usuario !== D.yo), sc = document.querySelector('.vent'), y0 = sc && $('co-vt') ? sc.scrollTop : 0, ca = comCampos().filter(k => k !== 'n');
+  ventana(`<div class="cof"><button type="button" class="ln" onclick="com.g==='mias'&&!(D.plantillas||[]).length&&(com.g='aviso');comL()">Ver plantillas</button></div><h2>${com.mano ? 'Tu mensaje' : comT()[0]}</h2>
+    ${!com.mano && com.q && eq.length ? `<h3>¿Quién?</h3><select aria-label="Quién" onchange="comQ(this.value)">${eq.map(p => `<option value="${esc(p.usuario)}" ${com.q === p.usuario ? 'selected' : ''}>${esc(completo(p.usuario))}</option>`).join('')}</select>` : ''}
+    ${com.mano ? `<h3>Título</h3><input id="co-ti" maxlength="60" autocomplete="off" aria-label="Título" placeholder="Ej. Mañana empezamos a las 9" value="${esc(com.ti)}" oninput="com.ti=this.value;comVe()"><h3>Mensaje</h3><textarea id="co-tx" rows="4" maxlength="600" aria-label="Mensaje" placeholder="Escribe lo que el equipo debe saber" oninput="com.tx=this.value;comVe()">${esc(com.tx)}</textarea>`
+      : ca.length ? `<div class="cam">${ca.map(k => { const f = COMF[k], t = ['date', 'time'].includes(f[1]) ? f[1] : 'text'; return `<div class="${t === 'text' ? 'an' : ''}"><h3>${f[0]}</h3><input id="cc-${k}" type="${t}" ${t === 'date' ? `min="${iso(0)}"` : ''} ${t === 'text' ? `maxlength="${['cliente', 'actividad', 'entrega', 'material', 'sistema'].includes(k) ? 32 : 160}" placeholder="Ej. ${esc(f[1])}" autocomplete="off"` : ''} ${k === 'cliente' ? 'list="cc-cl"' : ''} aria-label="${esc(f[0])}" value="${esc(com.val[k])}" oninput="com.val.${k}=this.value;comVe()"></div>`; }).join('')}</div>${ca.includes('cliente') ? `<datalist id="cc-cl">${D.clientes.map(c => `<option value="${esc(c.nombre)}">`).join('')}</datalist>` : ''}` : ''}
+    <h3>Así llegará</h3><div class="llega"><span class="logo"><img src="${ISO}" alt=""></span><span><strong id="co-vt"></strong><small id="co-vx"></small></span></div>
+    <div class="fila cop">${com.mano ? '<button type="button" class="ln" onclick="comGuarda()">Guardar como plantilla</button>' : '<button type="button" class="ln" onclick="comEdita()">Editar el texto</button>'}</div>
+    <h3>¿Quién lo recibe?</h3><div class="ops">${eq.map(p => `<button type="button" aria-pressed="${com.para.includes(p.usuario)}" onclick="comPara(${j(p.usuario)})">${av(p.usuario)}${esc(corto(p.usuario))}</button>`).join('') || '<p class="nada">Todavía no hay nadie más en el equipo.</p>'}</div>
+    <div class="fila"><button type="button" class="b" onclick="comProbar()">Probar solo conmigo</button><button class="b p" ${com.para.length ? '' : 'disabled'}>${com.para.length ? `Enviar a ${cuantos(com.para.length, 'persona')}` : 'Elige a quién'}</button></div>`, 'comEnvia');
+  comVe(); document.querySelector('.vent').scrollTop = y0;
+}
+const comVe = () => { const [a, b] = comTexto(), x = b.replace(/\s+/g, ' ').trim(); $('co-vt').textContent = a.trim() || 'Título'; $('co-vx').textContent = x.length > 180 ? x.slice(0, 179) + '…' : x || 'Tu mensaje'; }, comId = () => [...crypto.getRandomValues(new Uint8Array(10))].map(b => b.toString(16).padStart(2, '0')).join('');
+/* no se envía nada con un dato en blanco */
+function comFalta() {
+  const c = comCampos().find(k => !comVal(k)), k = com.mano ? (!com.ti.trim() ? 'co-ti' : !com.tx.trim() ? 'co-tx' : '') : c ? 'cc-' + c : '';
+  if (k) { if ($(k)) $(k).focus(); aviso(k === 'co-ti' ? 'Falta el título.' : k === 'co-tx' ? 'Falta el mensaje.' : c === 'n' ? 'Todavía no hay nadie más en el equipo.' : 'Falta llenar: ' + COMF[c][0].replace(/[¿?]/g, '').toLowerCase() + '.'); return true; }
+  if (/\[[a-záéíóúñ ]+\]/.test(com.mano ? com.ti + com.tx : '')) { aviso('Completa lo que está entre corchetes.'); return true; }
+  if (comTexto()[0].length > 60) { aviso('El título es muy largo. Acórtalo un poco.'); return true; } return false;
+}
+const comDatos = que => { const [ti, tx] = comTexto(); return { que, id: que === 'enviar' ? com.id : comId(), tipo: comTipo(), ti, tx }; };
+function comProbar() { if (comFalta()) return; guardando(true); pedir('puntoComunicado', comDatos('probar')).then(() => aviso('Listo. Mira tu notificación.')).catch(e => aviso(e.message)).finally(() => guardando(false)); }
+function comGuarda() { if (comFalta()) return; guardando(true); pedir('puntoComunicado', comDatos('plantilla')).then(r => { D.plantillas = r.plantillas; aviso('Guardada en Mis plantillas.'); }).catch(e => aviso(e.message)).finally(() => guardando(false)); }
+function comSaca(b, id) { if (!b._ok) { b._ok = 1; b.textContent = '¿Seguro?'; return; } b.disabled = true; pedir('puntoComunicado', { que: 'quitarPlantilla', id }).then(r => { D.plantillas = r.plantillas; comL(); }).catch(e => { b.disabled = false; aviso(e.message); }); }
+function comEnvia(e) {
+  e.preventDefault(); if (comFalta() || !com.para.length) return false; const c = com, b = document.querySelector('.vent .b.p'), t = b.textContent; if (!c.id) c.id = comId(); guardando(true); pone('Enviando…');
+  pedir('puntoComunicado', Object.assign(comDatos('enviar'), { para: c.para })).then(r => { D.comunicados = r.comunicados; cerrar(); pintar(1); const s = r.sin || []; aviso(s.length ? `Enviado. ${y(s.map(corto))} ${s.length > 1 ? 'lo verán' : 'lo verá'} en Avisos: aún no ${s.length > 1 ? 'activan' : 'activa'} las notificaciones.` : r.sono ? 'Enviado a tu equipo.' : 'Quedó en Avisos, pero la notificación no sonó.'); }).catch(x => { guardando(false); pone(t); aviso(x.message); });
+  return false;
+}
+function comQuita(b, id) { if (!b._ok) { b._ok = 1; b.textContent = '¿Seguro?'; return; } b.disabled = true; pedir('puntoComunicado', { que: 'borrar', id }).then(r => { D.comunicados = r.comunicados; comL(); aviso('Eliminado de Avisos.'); }).catch(e => { b.disabled = false; aviso(e.message); }); }
+function comAbre(id) {
+  if (id.startsWith('*p~')) { const u = id.slice(3); return D.equipo.some(p => p.usuario === u) ? persona(u, 1) : aviso('Eso ya no está disponible.'); }
+  const c = comDe(id.slice(3)); if (!c) return aviso('Ese comunicado ya no está disponible.'); comLeido(c.id); pintar(1);
+  ventana(`<div class="comv">${mascota(['comunicado', 'urgente'].includes(c.tipo) ? 'emi' : 'extra')}<h2>${esc(c.ti)}</h2><p>${esc(c.tx)}</p><small>${esc(corto(c.u))}, ${cuando(c.h)}</small></div><div class="fila"><button class="b p">Entendido</button></div>`, 'cierraF');
+}
+
 /* ---------- Conversación con Content Studio ---------- */
 addEventListener('message', e => {
   if (e.source !== parent || !e.data || !e.data.puntoMas) return; const m = e.data;
   if (m.que === 'llego') llego(m.id);
   else if (m.que === 'ver') { if (D) { pintaChat(); refresca(50); } else cargar(true); }
   else if (m.que === 'servicios') { serv = Array.isArray(m.lista) ? m.lista : []; if (D && v === 'avances' && ocioso()) pintar(1); else if (D && v === 'canales') pintaChat(); }
-  else if (m.que === 'abrir') { const id = String(m.id), f = () => { if (id === '*yo') return perfilV(); if (id[0] === '!') return vaAviso(id.slice(1)); cerrar(); v = id[0] === '@' ? 'dia' : 'trabajos'; ab = modo = ''; pintar(); abrir(id); const o = tr(id), u = o && mens(o).pop(); if (u && u.t && u.u !== D.yo) abajo(); }; if (D && (id[0] === '!' || id === '*yo' || tr(id))) { f(); refresca(); } else cargar(true).then(() => { if (D) f(); }); }
+  else if (m.que === 'abrir') { const id = String(m.id), f = () => { if (id === '*yo') return perfilV(); if (id[0] === '!') return vaAviso(id.slice(1)); if (id[0] === '*') return comAbre(id); cerrar(); v = id[0] === '@' ? 'dia' : 'trabajos'; ab = modo = ''; pintar(); abrir(id); const o = tr(id), u = o && mens(o).pop(); if (u && u.t && u.u !== D.yo) abajo(); }; if (D && (id[0] === '!' || id === '*yo' || (id[0] === '*' && (id[1] === 'p' || comDe(id.slice(3)))) || tr(id))) { f(); refresca(); } else cargar(true).then(() => { if (D) f(); }); }
   else if (m.que === 'cel') { cel = String(m.st); if (D && (v === 'dia' || v === 'avisos') && ocioso()) pintar(1); }
 });
 if (parent === window && !/^#prueba/.test(location.hash)) location.replace('estudio.html');
