@@ -570,6 +570,9 @@
                     <!-- Cuentas nuevas que esperan aprobación (solo SuperAdmin) -->
                     <div id="cuentas-pendientes" class="hidden bg-white border border-[#E2E8F0] rounded-2xl p-5"></div>
 
+                    <!-- Cuentas del equipo: suspender, reactivar o eliminar (solo SuperAdmin) -->
+                    <div id="cuentas-equipo" class="hidden bg-white border border-[#E2E8F0] rounded-2xl p-5"></div>
+
                     <!-- Indicador en Tiempo Real de Etapa Actual (Countdown) -->
                     <div id="inicio-live-stage-banner" class="hidden"></div>
 
@@ -2738,6 +2741,66 @@
                 </div>`).join('')}`;
         }
 
+        // Una sola cuenta sirve para todos los sistemas: aquí se suspende, se reactiva o se elimina
+        let cuentasEquipo = [], cuentaAbierta = null, equipoVer = false;
+        const sinTilde_ = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+        const primerNombre_ = c => String(c.nombre).trim().split(/\s+/)[0];
+        function renderCuentasEquipo(lista) {
+            if (Array.isArray(lista)) cuentasEquipo = lista;
+            const box = document.getElementById('cuentas-equipo');
+            if (!box) return;
+            box.classList.toggle('hidden', !cuentasEquipo.length);
+            if (!cuentasEquipo.length) { cuentaAbierta = null; box.innerHTML = ''; return; }
+            const yo = currentSession ? String(currentSession.user.usuario) : '', a = cuentaAbierta;
+            const btn = (f, txt, cls) => `<button type="button" onclick="${f}" class="px-4 py-2 font-bold text-xs rounded-full ${cls}">${txt}</button>`;
+            const claro = 'bg-white border border-[#E2E8F0] text-[#0F172A] hover:bg-[#F4F6FE]', rojo = 'bg-white border border-[#E2E8F0] text-[#B91C1C] hover:bg-[#FEF2F2]';
+            box.innerHTML = `
+                <div class="flex items-center justify-between gap-3"><h4 class="text-[17px] font-black text-[#0F172A]" style="letter-spacing:-.015em;">Equipo (${cuentasEquipo.length})</h4>${btn('equipoVer=!equipoVer;cuentaAbierta=null;renderCuentasEquipo()', equipoVer ? 'Ocultar' : 'Ver cuentas', claro)}</div>
+                ${!equipoVer ? '' : `<p class="text-[12px] text-[#475569] mt-1">Una sola cuenta sirve para el Admin, Content Studio y Punto MAS. Lo que cambies aquí vale para todos.</p>
+                ${cuentasEquipo.map((c, i) => `
+                <div class="p-3 mt-3 rounded-[18px] bg-[#F4F6FE]">
+                    <div class="flex flex-wrap items-center gap-3">
+                        ${mkArco_(c.nombre, c.usuario)}
+                        <div class="min-w-0 flex-1">
+                            <p class="text-[13px] font-bold text-[#0F172A] break-words">${escapeHtml(c.nombre)}${c.usuario === yo ? ' (tú)' : ''}</p>
+                            <p class="text-[11px] text-[#475569] break-all">${escapeHtml(c.email)}</p>
+                            <p class="text-[11px] font-bold ${c.suspendida ? 'text-[#B91C1C]' : 'text-[#475569]'}">${c.dueno ? 'Administrador' : c.suspendida ? 'Suspendida: no puede entrar' : c.pend === 1 ? '1 pendiente' : c.pend ? c.pend + ' pendientes' : 'Sin pendientes'}</p>
+                        </div>
+                        ${c.dueno ? '' : `<div class="flex gap-2">${c.suspendida ? btn(`cuentaElige(${i},'reactivar')`, 'Reactivar', 'bg-[#0F172A] hover:bg-[#2563EB] text-white') : btn(`cuentaElige(${i},'suspender')`, 'Suspender', claro)}${btn(`cuentaElige(${i},'eliminar')`, 'Eliminar', rojo)}</div>`}
+                    </div>
+                    ${a && a.usuario === c.usuario ? cuentaPanel_(c, a.que, btn, claro) : ''}
+                </div>`).join('')}`}`;
+        }
+        function cuentaPanel_(c, que, btn, claro) {
+            const n = escapeHtml(primerNombre_(c)), yo = String(currentSession.user.usuario), campo = 'block w-full max-w-sm mt-1.5 px-4 py-2.5 rounded-full bg-white border border-[#CBD5E1] text-[13px] text-[#0F172A]';
+            const dice = { suspender: 'Se cierran sus sesiones y ya no entra a ningún sistema ni al chat. Puedes reactivarla cuando quieras.', eliminar: 'Se borran su cuenta, foto, celular y cumpleaños. Sus mensajes y trabajos terminados se conservan con su nombre. No se puede deshacer.', reactivar: 'Podrá entrar otra vez con su mismo correo y contraseña.' }[que];
+            return `<div class="mt-3 pt-1">
+                <p class="text-[13px] text-[#0F172A]"><strong>${{ suspender: '¿Suspender', eliminar: '¿Eliminar', reactivar: '¿Reactivar' }[que]} la cuenta de ${n}?</strong> ${dice}</p>
+                ${que !== 'reactivar' && c.pend ? `<label class="block text-[12px] font-bold text-[#0F172A] mt-3">¿Quién recibe sus pendientes?<select id="cuenta-pasar" style="display:block" class="${campo}">${cuentasEquipo.filter(x => x.usuario !== c.usuario && !x.suspendida).map(x => `<option value="${escapeHtml(x.usuario)}" ${que === 'eliminar' && x.usuario === yo ? 'selected' : ''}>${escapeHtml(x.nombre)}${x.usuario === yo ? ' (tú)' : ''}</option>`).join('')}<option value="" ${que === 'suspender' ? 'selected' : ''}>Nadie: se quedan a su nombre</option></select></label>` : ''}
+                ${que === 'eliminar' ? `<label class="block text-[12px] font-bold text-[#0F172A] mt-3">Escribe «${n}» para confirmar<input id="cuenta-confirma" autocomplete="off" style="display:block" class="${campo}"></label>` : ''}
+                <div class="flex gap-2 mt-3">${btn('cuentaElige(-1)', 'Volver', claro)}${btn('cuentaAplica()', { suspender: 'Suspender', eliminar: 'Eliminar cuenta', reactivar: 'Reactivar' }[que], que === 'reactivar' ? 'bg-[#0F172A] hover:bg-[#2563EB] text-white' : 'bg-[#B91C1C] hover:bg-[#991B1B] text-white')}</div>
+            </div>`;
+        }
+        function cuentaElige(i, que) { const c = cuentasEquipo[i]; cuentaAbierta = c ? { usuario: c.usuario, que } : null; renderCuentasEquipo(); }
+        function cuentaAplica() {
+            const a = cuentaAbierta, c = a && cuentasEquipo.find(x => x.usuario === a.usuario);
+            if (!c || !currentSession) return;
+            const v = id => { const e = document.getElementById(id); return e ? e.value : ''; }, confirma = v('cuenta-confirma'), pasar = v('cuenta-pasar');
+            if (a.que === 'eliminar' && sinTilde_(confirma) !== sinTilde_(primerNombre_(c))) return toast('Escribe su nombre para confirmar.', true);
+            toggleLoader(true, 'Guardando...');
+            fetch(URL_BACKEND, {
+                method: 'POST', redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ accion: 'cuentaEquipo', payload: { usuario: currentSession.user.usuario, token: currentSession.token, que: a.que, cuenta: c.usuario, pasar, confirma } })
+            }).then(r => r.json()).then(res => {
+                toggleLoader(false);
+                toast((res && res.message) || 'No se pudo guardar', !(res && res.success));
+                if (!res || !res.success) return;
+                cuentaAbierta = null; renderCuentasEquipo(res.cuentas);
+                if (a.que !== 'reactivar') showConfirm('Falta algo que solo puedes hacer tú: quitarle el acceso a Drive, al calendario, Canva, Frame, las redes de los clientes y los grupos de WhatsApp. Cambia también las contraseñas compartidas.', () => {});
+            }).catch(() => { toggleLoader(false); toast('Error de red. Intenta otra vez.', true); });
+        }
+
         function resolverCuenta(i, decision) {
             const c = cuentasPendientes[i];
             if (!c || !currentSession) return;
@@ -2762,6 +2825,7 @@
             if (currentSession && currentSession.token) fetch(URL_BACKEND, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ accion: 'cerrarSesion', payload: { usuario: currentSession.user.usuario, token: currentSession.token } }) }).catch(() => {});
             currentSession = null;
             renderCuentasPendientes([]);
+            renderCuentasEquipo([]);
             try { localStorage.removeItem('mas_admin_session'); } catch (_) {}
             document.body.classList.remove('dentro');
             document.getElementById('dashboard')?.classList.add('hidden');
@@ -2892,6 +2956,7 @@
                 }
 
                 renderCuentasPendientes(res.cuentasPendientes);
+                renderCuentasEquipo(res.cuentasEquipo);
                 globalCRM = Array.isArray(res.crm) ? res.crm : [];
                 filteredCRM = [...globalCRM];
                 subirEtapasLocales_();
