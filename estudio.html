@@ -1645,7 +1645,7 @@
                 <div><p class="st-lbl mb-1.5">¿Quién la hará?</p><div id="tar-para" class="flex flex-wrap gap-1.5"></div></div>
                 <div class="grid grid-cols-2 gap-3">
                     <label class="st-lbl">Para cuándo<input type="date" id="tar-fecha" class="ui-input"></label>
-                    <label class="st-lbl">Hora (opcional)<input type="time" id="tar-hora" class="ui-input"></label>
+                    <label class="st-lbl">Hora máxima (opcional)<input type="time" id="tar-hora" class="ui-input"></label>
                 </div>
                 <label class="st-lbl">Cliente (opcional)<select id="tar-cliente" class="ui-input"></select></label>
                 <label class="st-lbl">Detalles (opcional)<textarea id="tar-nota" maxlength="1500" class="ui-input h-24" placeholder="Enlaces, medidas, textos o lo que necesite saber"></textarea></label>
@@ -2798,7 +2798,7 @@
         }
         function tarMarcar(id) {
             const t = globalTareas.find(x => x.id === id); if (!t) return;
-            if (t.clase && t.estado !== 'HECHA') return pmAbrir(id); // se termina con su enlace, en Punto MAS
+            if (t.estado !== 'HECHA') return pmAbrir(id); // se termina en Punto MAS, contando qué se hizo o con su enlace
             eqEnviar_('guardarTareaEquipo', { tarea: { id, soloEstado: true, estado: t.estado === 'HECHA' ? 'PENDIENTE' : 'HECHA' } }, 'Guardando...', res => { tarRecibir_(res.tarea); toast(res.tarea.estado === 'HECHA' ? 'Tarea terminada' : 'Tarea pendiente otra vez'); });
         }
         function tarEliminar() {
