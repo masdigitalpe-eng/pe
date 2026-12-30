@@ -9926,7 +9926,7 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
 
         // ---------- Hoja Studio_Datos: ideas, aprobaciones, datos del contrato ----------
         const SD_LS = 'mas_studio_por_enviar';
-        const sdDatos = { IDEA: {}, PROVEEDOR: {}, APROBACION: {}, ELIMINADO: {}, ARCHIVO: {} };
+        const sdDatos = { IDEA: {}, PROVEEDOR: {}, APROBACION: {}, ELIMINADO: {}, ARCHIVO: {}, PLANRESP: {} };
         let sdCola = []; try { sdCola = JSON.parse(localStorage.getItem(SD_LS) || '[]'); if (!Array.isArray(sdCola)) sdCola = []; } catch (_) {}
         let sdEnviando = null, sdFallo = false;
         function sdGuardarCola_() { try { if (sdCola.length) localStorage.setItem(SD_LS, JSON.stringify(sdCola)); else localStorage.removeItem(SD_LS); return true; } catch (_) { return false; } }
@@ -10922,6 +10922,8 @@ main > header .cb-b { background: #F4F6FE; } @media (min-width: 768px) { main > 
 .pc-vacio { padding: 34px 20px; text-align: center; } .pc-vacio h3 { font-size: 20px; font-weight: 900; } .pc-vacio p { max-width: 46ch; margin: 6px auto 16px; font-size: 14px; line-height: 1.5; color: #475569; }
 .pc-m { width: 100%; max-height: 92vh; overflow-y: auto; padding: 24px; background: #fff; } .pc-m h3 { font-size: 20px; font-weight: 900; letter-spacing: -.02em; } .pc-m .st-lbl { font-size: 12.5px; } .pc-m .ui-input { width: 100%; min-height: 46px; font-size: 14px; font-weight: 500; } .pc-m textarea.ui-input { min-height: 96px; padding-top: 10px; }
 .pc-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .pc-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; } .pc-m .pc-5 .ui-input { text-align: center; font-weight: 800; }
+.pc-modo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .pc-modo label { cursor: pointer; } .pc-modo input { position: absolute; opacity: 0; } .pc-modo span { display: block; height: 100%; padding: 13px 16px; border-radius: 18px; background: #F4F6FE; font-size: 13px; line-height: 1.4; color: #334155; } .pc-modo b { display: block; font-size: 15px; font-weight: 800; color: #0F172A; } .pc-modo input:checked + span { background: #fff; box-shadow: inset 0 0 0 2px #0F172A; } .pc-modo input:focus-visible + span { outline: 3px solid #2563EB; outline-offset: 2px; }
+@media (max-width: 640px) { #modal-pc-correo .pc-bs .st-btn { flex: 1 1 100%; justify-content: center; text-align: center; min-height: 50px; margin-left: 0 !important; } }
 .pc-av { padding: 12px 14px; border-radius: 18px; background: #F4F6FE; font-size: 13px; line-height: 1.45; color: #334155; } .pc-av b { color: #0F172A; } .pc-av.mal { background: #FFE4E6; } .pc-av.ojo { background: #FFF3D6; } .pc-av.bien { background: #ECFDF3; } .pc-av ul { margin-top: 6px; } .pc-av li { padding: 2px 0; } .pc-libre { display: inline-block; min-height: 34px; margin: 8px 6px 0 0; padding: 5px 12px; border-radius: 99px; background: #fff; font-size: 12.5px; font-weight: 800; }
 .pc :is(button, select, input):focus-visible, [id^="modal-pc"] button:focus-visible, .cb-b:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
 @media (max-width: 900px) {
@@ -10935,7 +10937,7 @@ main > header .cb-b { background: #F4F6FE; } @media (min-width: 768px) { main > 
 <div id="modal-pc-plan" class="fixed inset-0 bg-stone-950/50 z-[300] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Plan de contenido"><div class="pc-m max-w-xl" id="pc-m-plan"></div></div>
 <div id="modal-pc-pieza" class="fixed inset-0 bg-stone-950/50 z-[300] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Pieza del plan"><div class="pc-m max-w-xl" id="pc-m-pieza"></div></div>
 <div id="modal-pc-dia" class="fixed inset-0 bg-stone-950/50 z-[290] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Agenda del día"><div class="pc-m max-w-xl" id="pc-m-dia"></div></div>
-<div id="modal-pc-correo" class="fixed inset-0 bg-stone-950/50 z-[300] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Enviar el plan por correo"><div class="pc-m max-w-xl" id="pc-m-correo"></div></div>
+<div id="modal-pc-correo" class="fixed inset-0 bg-stone-950/50 z-[300] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Enviar al cliente"><div class="pc-m max-w-xl" id="pc-m-correo"></div></div>
 
 <script>
 // =====================================================
@@ -10943,6 +10945,79 @@ main > header .cb-b { background: #F4F6FE; } @media (min-width: 768px) { main > 
 // Un plan vive en la hoja Studio_Datos (id PLANC:...). Mientras una pieza es borrador, sus datos están en el plan;
 // cuando pasa al calendario, el plan solo guarda su enlace y la pieza se lee siempre del cronograma.
 // =====================================================
+// PDF HORIZONTAL DEL PLAN. El mismo código está en estudio.html y en plan.html: si cambias uno, cambia el otro.
+const PH_F = { reel: ['Reel', 'reels', '#BE185D', '#FCE7F1'], carrusel: ['Carrusel', 'carruseles', '#6D28D9', '#F0E9FE'], post: ['Post', 'posts', '#1D4ED8', '#E5EDFF'], historia: ['Historia', 'historias', '#B93B08', '#FFEBDD'], grab: ['Grabación', 'grabaciones', '#0F766E', '#DDF4EE'], otro: ['Visita', 'visitas', '#334155', '#E8EDF5'] };
+const PH_IC = { reel: '<path d="M8 5v14l11-7z"/>', carrusel: '<path d="M3 6h12v13H3zM18.500 8v9M21.500 10v5"/>', post: '<path d="M4 4h16v16H4z"/>', historia: '<path d="M7 3h10v18H7z"/>', grab: '<path d="M3 7h12v10H3zM15 11l6-3v8l-6-3"/>', otro: '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/>' };
+const PH_DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'], PH_MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const phE = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const phM = s => s.charAt(0).toUpperCase() + s.slice(1);
+const phD = f => { const [y, m, d] = f.split('-').map(Number); return new Date(y, m - 1, d); };
+const phDia = f => PH_DIAS[(phD(f).getDay() + 6) % 7];
+const phFecha = f => `${phDia(f)} ${phD(f).getDate()} de ${PH_MESES[phD(f).getMonth()]}`;
+const phHora = h => { if (!h) return ''; const [a, b] = h.split(':').map(Number); return `${a % 12 || 12}:${String(b).padStart(2, '0')} ${a < 12 ? 'a. m.' : 'p. m.'}`; };
+const phIc = (t, s, c) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c || 'currentColor'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">${PH_IC[t]}</svg>`;
+const phLuz = c => { const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
+// Fondo y letra de cada pieza con los colores de la marca del cliente, siempre legibles
+function phPar(col, i) {
+    const l = col && col.length ? col : ['#0F172A', '#2563EB', '#FBBF24'], f = l[i % l.length], a = phLuz(f), con = c => { const b = phLuz(c); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); };
+    return [f, l.concat('#FFFFFF', '#0F172A').filter(c => c !== f).find(c => con(c) >= 4.5) || (a > .4 ? '#0F172A' : '#FFFFFF')];
+}
+// Vista simple de la idea: el texto de la pieza y la figura de su formato. No es el diseño final.
+function phPieza(z, i, col, w, h, r) {
+    const [f, c] = phPar(col, i), t = z.tx || z.te, n = t.length, fs = w * (n < 22 ? .15 : n < 45 ? .118 : n < 80 ? .092 : .072), g = { reel: '<path d="M30 18v64l54-32z"/>', carrusel: '<path d="M10 22h50v56H10zM66 28h12v44H66zM84 34h8v32h-8z"/>', post: '<circle cx="50" cy="50" r="34"/>', historia: '<path d="M30 8h40v84H30z"/>', grab: '<path d="M8 26h54v48H8zM68 44l24-14v40L68 56z"/>', otro: '<path d="M50 96s32-30 32-54a32 32 0 0 0-64 0c0 24 32 54 32 54z"/>' }[z.t];
+    return `<div style="position:relative;width:${w}px;height:${h}px;flex:none;overflow:hidden;border-radius:${r}px;background:${f};color:${c}"><svg width="${Math.round(Math.min(w * .46, h * .42))}" height="${Math.round(Math.min(w * .46, h * .42))}" viewBox="0 0 100 100" fill="${c}" style="position:absolute;right:${Math.round(w * .04)}px;bottom:${Math.round(w * .05)}px;${n > 44 ? 'opacity:.15' : ''}">${g}</svg><div style="position:relative;padding:${w * .09}px;font-size:${fs}px;font-weight:900;line-height:1.06;letter-spacing:-.02em;overflow-wrap:anywhere">${phE(t)}</div></div>`;
+}
+const phCuenta = z => Object.keys(PH_F).map(t => [t, z.filter(x => x.t === t).length]).filter(x => x[1]);
+const phCorta = (t, n) => { if (t.length <= n) return [t]; const s = []; while (t.length > n) { let k = t.lastIndexOf('\n', n); if (k < n * .5) k = t.lastIndexOf(' ', n); if (k < n * .5) k = n; s.push(t.slice(0, k).trim()); t = t.slice(k).trim(); } if (t) s.push(t); return s; };
+function phMeses(p) { const a = [...new Set(p.z.map(x => x.f.slice(0, 7)))].sort(); return a.length ? a : [p.desde.slice(0, 7)]; }
+
+function phHojas(p, logo) {
+    const W = 1123, H = 794, caja = (dentro, pie) => ({ dentro, pie }), hojas = [], resp = 'Para aprobar o pedir un cambio: WhatsApp 929 389 268';
+    phMeses(p).forEach((m, k, todos) => {
+        const [y, mm] = m.split('-').map(Number), n = new Date(y, mm, 0).getDate(), ini = (new Date(y, mm - 1, 1).getDay() + 6) % 7, sem = Math.ceil((ini + n) / 7), alto = Math.floor((504 - (sem - 1) * 8) / sem), z = p.z.filter(x => x.f.slice(0, 7) === m), max = alto > 90 ? 2 : 1; let c = '';
+        for (let i = 0; i < sem * 7; i++) {
+            const d = i - ini + 1, l = z.filter(x => Number(x.f.slice(8)) === d);
+            if (d < 1 || d > n) { c += '<div></div>'; continue; }
+            const uno = x => `<div style="display:flex;gap:5px;align-items:flex-start;margin-top:5px;font-size:11px;line-height:1.22;font-weight:700">${l.length > 1 ? phIc(x.t, 12, PH_F[x.t][2]) : ''}<span style="display:-webkit-box;-webkit-line-clamp:${l.length > 1 ? 1 : max + 1};-webkit-box-orient:vertical;overflow:hidden;max-height:${(l.length > 1 ? 1 : max + 1) * 13.5}px">${phE(x.te)}</span></div>`;
+            c += `<div style="height:${alto}px;overflow:hidden;border-radius:15px;background:${l.length ? PH_F[l[0].t][3] : '#F5F7FC'};padding:8px 10px"><div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:${l.length ? 900 : 700};color:${l.length ? '#0F172A' : '#64748B'}">${d}<span style="font-size:10.5px;font-weight:800;color:${l.length ? PH_F[l[0].t][2] : ''}">${l.length > 1 ? l.length + ' piezas' : l.length ? PH_F[l[0].t][0] : ''}</span></div>${l.slice(0, max + (l.length === max + 1 ? 1 : 0)).map(uno).join('')}${l.length > max + 1 ? `<div style="margin-top:3px;font-size:10.5px;font-weight:700;color:#475569">y ${l.length - max} más</div>` : ''}</div>`;
+        }
+        hojas.push(caja(`<div style="display:flex;justify-content:space-between;align-items:center"><img src="${logo}" style="height:28px"><span style="font-size:14px;font-weight:600;color:#475569">Plan de contenido para <b style="color:#0F172A">${phE(p.e)}</b></span></div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin:18px 0 14px"><div style="font-size:64px;font-weight:900;letter-spacing:-.045em;line-height:1">${phM(PH_MESES[mm - 1])} ${y}</div><div style="display:flex;gap:24px;padding-bottom:6px">${phCuenta(z).map(([t, q]) => `<div style="font-size:12.5px;font-weight:600;color:#475569"><b style="display:block;font-size:30px;font-weight:900;line-height:1;color:${PH_F[t][2]}">${q}</b>${q === 1 ? PH_F[t][0].toLowerCase() : PH_F[t][1]}</div>`).join('')}</div></div>
+        <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px">${PH_DIAS.map(d => `<div style="font-size:11.5px;font-weight:700;color:#475569;padding-left:4px">${d}</div>`).join('')}${c}</div>`, (p.ob && p.ob.length < 80 ? 'Objetivo: ' + p.ob.replace(/\.$/, '') + '. ' : '') + resp));
+    });
+    // Mide cada fila para que ninguna quede partida entre dos hojas
+    const mide = document.createElement('div'); mide.style.cssText = 'position:fixed;left:-12000px;top:0;width:1027px;font-family:Montserrat,Arial,sans-serif;color:#0F172A'; document.body.appendChild(mide);
+    const alto = h => { mide.innerHTML = '<div style="display:flow-root">' + h + '</div>'; return mide.firstChild.offsetHeight; };
+    const dato = (t, x) => x ? `<div style="margin-bottom:8px"><div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:2px">${t}</div><div style="font-size:12px;line-height:1.42;font-weight:500;white-space:pre-line;overflow-wrap:anywhere">${phE(x)}</div></div>` : '';
+    const largos = [], filas = p.z.map((z, i) => {
+        const co = z.co.length > 620 ? phCorta(z.co, 560)[0] + '…' : z.co; if (z.co.length > 620) largos.push([z, 'Texto completo', z.co]); if (z.gu) largos.push([z, 'Guion', z.gu]);
+        return `<div style="display:grid;grid-template-columns:74px 92px 210px minmax(0,1fr) 230px;gap:20px;align-items:start;padding:13px 0"><div><div style="font-size:46px;font-weight:900;letter-spacing:-.045em;line-height:.9">${phD(z.f).getDate()}</div><div style="margin-top:7px;font-size:12px;font-weight:700">${phDia(z.f)}</div><div style="font-size:11.5px;color:#475569;font-weight:600">${phHora(z.h)}</div></div>${phPieza(z, i, p.col, 92, 115, 12)}
+        <div><div style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:${PH_F[z.t][2]}">${phIc(z.t, 15)}${phE(PH_F[z.t][0])}</div><div style="margin:4px 0 5px;font-size:17px;font-weight:900;line-height:1.14;letter-spacing:-.02em;overflow-wrap:anywhere">${phE(z.te)}</div><div style="font-size:11.5px;font-weight:600;color:#475569;line-height:1.42">${[z.cat, z.red, z.se].filter(Boolean).map(phE).join('<br>')}</div></div>
+        <div>${dato('Texto de la publicación', co)}${dato('Objetivo', z.ob)}</div><div>${dato('Cómo se verá', z.vi)}${z.re ? dato('Referencia', z.re.length > 90 ? z.re.slice(0, 90) + '…' : z.re) : ''}${dato('Pauta', z.pa ? (/^\d/.test(z.pa) ? 'S/ ' + z.pa : z.pa) : '')}${z.gu ? dato('Guion', 'Está más adelante') : ''}</div></div>`;
+    });
+    const llena = (titulo, bloques) => { let act = [], suma = 0; const cierra = () => { if (act.length) hojas.push(caja(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div style="font-size:36px;font-weight:900;letter-spacing:-.04em;line-height:1.1">${titulo}</div><img src="${logo}" style="height:25px"></div>${act.join('')}`, resp)); act = []; suma = 0; }; bloques.forEach(b => { const a = alto(b); if (suma + a > 610) cierra(); act.push(b); suma += a; }); cierra(); };
+    llena('Pieza por pieza', filas);
+    llena('Guiones y textos completos', largos.flatMap(([z, q, t]) => phCorta(t, 1500).map((x, i) => `<div style="display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;padding:14px 0"><div><div style="font-size:12px;font-weight:800;color:${PH_F[z.t][2]}">${q}${i ? ', sigue' : ''}</div><div style="margin:3px 0;font-size:17px;font-weight:900;line-height:1.15;letter-spacing:-.02em;overflow-wrap:anywhere">${phE(z.te)}</div><div style="font-size:11.5px;font-weight:600;color:#475569">${phFecha(z.f)}</div></div><div style="font-size:12px;line-height:1.5;font-weight:500;white-space:pre-line;overflow-wrap:anywhere">${phGuion(x)}</div></div>`)));
+    mide.remove();
+    return hojas.map((h, i) => `<div style="position:relative;width:${W}px;height:${H}px;overflow:hidden;background:#fff;padding:38px 48px;box-sizing:border-box;font-family:Montserrat,Arial,sans-serif;color:#0F172A">${h.dentro}<div style="position:absolute;left:48px;right:48px;bottom:20px;display:flex;justify-content:space-between;gap:24px;font-size:11.5px;font-weight:600;color:#475569"><span>${phE(h.pie)}</span><span style="flex:none">${i + 1} de ${hojas.length}</span></div></div>`);
+}
+const phGuion = t => phE(t).replace(/^(Gancho|Escenas|Texto en pantalla|Cierre):$/gm, '<b style="font-weight:800">$1</b>');
+async function phPdf(p, logo) {
+    const caja = document.createElement('div'); caja.style.cssText = 'position:fixed;left:-12000px;top:0;width:1123px;background:#fff'; document.body.appendChild(caja);
+    try {
+        if (document.fonts && document.fonts.ready) await Promise.all([500, 600, 700, 800, 900].map(w => document.fonts.load(w + ' 14px Montserrat'))).catch(() => 0);
+        const l = phHojas(p, logo); caja.innerHTML = '<div style="width:300px;height:20px;background:#fff"></div>';
+        const pdf = await html2pdf().set({ margin: 0, jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape', compress: true }, html2canvas: { scale: 1 } }).from(caja.firstChild).toPdf().get('pdf');
+        for (let i = 0; i < l.length; i++) {
+            caja.innerHTML = l[i]; await Promise.all([...caja.querySelectorAll('img')].map(im => im.decode ? im.decode().catch(() => 0) : 0));
+            const cv = await html2pdf().set({ margin: 0, jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }, html2canvas: { scale: 2, useCORS: true, scrollY: 0, backgroundColor: '#FFFFFF' } }).from(caja.firstChild).toCanvas().get('canvas');
+            if (i) pdf.addPage('a4', 'landscape'); pdf.addImage(cv.toDataURL('image/jpeg', .92), 'JPEG', 0, 0, 297, 297 * cv.height / cv.width);
+        }
+        return pdf;
+    } finally { caja.remove(); }
+}
+const phArchivo = p => ('Plan ' + p.n + ' ' + p.e).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w ]/g, '').trim().replace(/\s+/g, '_').slice(0, 80) + '.pdf';
+
 const PC_PRE = 'PLANC:', PC_CFG = 'PLANC-CONFIG';
 const PC_FORMATO = { post: 'Post Gráfico', carrusel: 'Carrusel', reel: 'Reel / Video', historia: 'Historia (Story)', grab: 'Sesión de Grabación' };
 const PC_NOMBRE = { post: 'Posts', carrusel: 'Carruseles', reel: 'Reels', historia: 'Historias', grab: 'Grabaciones' };
@@ -10974,7 +11049,7 @@ function pcGuardar_(p) {
 function pcPiezas_(plan) {
     const cro = globalCronograma || [], sal = [], mias = new Set();
     (plan.piezas || []).forEach(p => {
-        if (!p.cro) { sal.push(Object.assign({ bor: true }, p)); return; }
+        if (!p.cro) { sal.push(Object.assign({ bor: true }, p, { gui: pcGui_(plan.id, p.k) })); return; }
         const it = cro.find(x => String(x.id) === String(p.cro)); mias.add(String(p.cro));
         if (it) sal.push(pcDeCro_(it, p));
     });
@@ -10984,7 +11059,7 @@ function pcPiezas_(plan) {
     }
     return sal.sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
 }
-function pcDeCro_(it, p) { return { k: p.k || 'c' + it.id, cro: String(it.id), pilar: p.pilar || '', fecha: String(it.fechaPub || '').split('T')[0], hora: normalizarHoraInput(it.horaPub || '18:00'), tipo: it.tipoActividad || 'PUBLICACION', formato: it.formato, red: it.redSocial, tema: it.tema, copy: it.copy, estado: it.estado || 'BORRADOR' }; }
+function pcDeCro_(it, p) { const x = {}, [co, gu] = String(it.copy || '').split(PC_CORTE); PC_EXTRA.forEach(k => { if (p[k]) x[k] = p[k]; }); return Object.assign(x, { k: p.k || 'c' + it.id, cro: String(it.id), pilar: p.pilar || '', fecha: String(it.fechaPub || '').split('T')[0], hora: normalizarHoraInput(it.horaPub || '18:00'), tipo: it.tipoActividad || 'PUBLICACION', formato: it.formato, red: it.redSocial, tema: it.tema, copy: co, gui: gu || '', estado: it.estado || 'BORRADOR' }); }
 // Después de pasar piezas al calendario, reconoce cuál es cuál
 function pcEnlazar_() {
     const usadas = new Set(pcTodos_().flatMap(p => (p.piezas || []).map(z => String(z.cro || '')))); let hubo = false;
@@ -10993,7 +11068,7 @@ function pcEnlazar_() {
         (plan.piezas || []).forEach(p => {
             if (p.cro || !p.pasa) return;
             const it = (globalCronograma || []).find(x => !usadas.has(String(x.id)) && String(x.idCliente) === String(plan.idCliente) && String(x.fechaPub).split('T')[0] === p.fecha && normalizarHoraInput(x.horaPub) === p.hora && String(x.tema).trim() === String(p.tema).trim() && x.formato === p.formato);
-            if (it) { usadas.add(String(it.id)); const pilar = p.pilar, k = p.k; Object.keys(p).forEach(z => delete p[z]); Object.assign(p, { k, cro: String(it.id), pilar }); cambio = true; }
+            if (it) { usadas.add(String(it.id)); ['fecha', 'hora', 'tipo', 'formato', 'red', 'tema', 'copy', 'pasa'].forEach(z => delete p[z]); p.cro = String(it.id); cambio = true; }
             else if (Date.now() - p.pasa > 600000) { delete p.pasa; cambio = true; }
         });
         if (cambio) { pcGuardar_(plan); hubo = true; }
@@ -11102,12 +11177,12 @@ function pcEmpresaHtml_() {
     const porDia = {}; pz.forEach(p => (porDia[p.fecha] = porDia[p.fecha] || []).push(p)); const col = pcColor_(plan.idCliente);
     const chip = p => `<button type="button" ${p.bor && !p.pasa ? 'draggable="true"' : ''} ondragstart="pcArr='${p.k}';event.dataTransfer.setData('text','${p.k}')" onclick="event.stopPropagation();pcAbrir('${plan.id}','${p.k}')" class="pc-e d2 ${p.bor ? 'bor' : ''} ${p.tema ? '' : 'falta'}" style="--c:${col};--f:${eqTinte_(col)}" title="${entEsc([p.formato, p.tema].filter(Boolean).join(' · '))}">${entEsc(pcCorto_(p))} · ${entEsc(p.tema || 'falta el tema')}</button>`;
     const celda = (d, dentro) => { const l = porDia[d] || [], en = d >= plan.desde && d <= plan.hasta, k = l.length ? pcEstado_(d).k : ''; return `<div class="pc-d ${dentro && en ? '' : 'fuera'} ${l.length ? '' : 'nada'} ${d === entHoy() ? 'hoy' : ''} ${k}" ${dentro && en ? `onclick="pcNueva('${plan.id}','${d}')" ondragover="event.preventDefault();this.classList.add('suelta')" ondragleave="this.classList.remove('suelta')" ondrop="event.preventDefault();pcMover('${plan.id}','${d}')"` : ''}>${pcCab_(d, k === 'cruce' ? 'Se cruza' : k ? 'Cargado' : '')}${l.slice(0, 5).map(chip).join('')}${l.length > 5 ? `<div class="pc-mas">${l.length - 5} más, abajo</div>` : ''}</div>`; };
-    return barra + `<div class="pc-caja"><div class="pc-cab"><div><h3>${entEsc(plan.nombre)}</h3><p>${entEsc(pcDiaTxt_(plan.desde))} al ${entEsc(pcDiaTxt_(plan.hasta))}${srv ? ' · ' + entEsc(srv) : ''}</p>${plan.objetivo ? `<p><b>Objetivo:</b> ${entEsc(plan.objetivo)}</p>` : ''}${plan.enviado ? `<p>Enviado por correo el ${entEsc(pcDiaTxt_(plan.enviado.fecha))} a ${entEsc(plan.enviado.a)}</p>` : ''}</div>
-        <div class="pc-bs"><button type="button" class="st-btn" onclick="pcEditar('${plan.id}')">Editar plan</button><button type="button" class="st-btn" onclick="pcPdf('${plan.id}')">PDF</button><button type="button" class="st-btn" onclick="pcCorreo('${plan.id}')">Enviar por correo</button><button type="button" class="st-btn lleno" onclick="pcNueva('${plan.id}')">Agregar pieza</button></div></div>
+    return barra + `<div class="pc-caja"><div class="pc-cab"><div><h3>${entEsc(plan.nombre)}</h3><p>${entEsc(pcDiaTxt_(plan.desde))} al ${entEsc(pcDiaTxt_(plan.hasta))}${srv ? ' · ' + entEsc(srv) : ''}</p>${plan.objetivo ? `<p><b>Objetivo:</b> ${entEsc(plan.objetivo)}</p>` : ''}<p style="margin-top:8px">${pcEstChip_(plan)}${plan.enviado ? ` &nbsp;Se envió el ${entEsc(pcDiaTxt_(plan.enviado.fecha))}${plan.enviado.a ? ' a ' + entEsc(plan.enviado.a) : ''}` : ''}</p></div>
+        <div class="pc-bs"><button type="button" class="st-btn" onclick="pcEditar('${plan.id}')">Editar plan</button><button type="button" class="st-btn" onclick="pcHoja('${plan.id}')">Hoja de Google</button><button type="button" class="st-btn" onclick="pcPdf('${plan.id}')">PDF</button><button type="button" class="st-btn" onclick="pcNueva('${plan.id}')">Agregar pieza</button><button type="button" class="st-btn lleno" onclick="pcCorreo('${plan.id}')">Enviar al cliente</button></div></div>
         ${tipos.length ? `<div class="pc-cuo">${tipos.map(t => { const n = pz.filter(p => pcTipo_(p) === t).length, m = (plan.cuotas || {})[t] || 0; return `<span class="${m && n >= m ? 'ok' : ''}">${PC_NOMBRE[t]} <b>${n}${m ? ' de ' + m : ''}</b></span>`; }).join('')}</div>` : ''}
         ${nF || bor.length ? `<div class="pc-bs" style="margin-top:14px">${nF ? `<button type="button" class="st-btn" onclick="pcRepartir('${plan.id}')">Repartir ${nF === 1 ? 'la pieza que falta' : 'las ' + nF + ' que faltan'}</button>` : ''}${listos ? `<button type="button" class="st-btn" onclick="pcPasar('${plan.id}')">Pasar ${listos} al calendario</button>` : ''}${sinTema ? `<span class="pc-est" style="padding:10px 14px;background:#FFF3D6;color:#92400E">${sinTema} sin tema</span>` : ''}</div>` : ''}</div>
-        ${pcMesesDe_(plan).map((m, i, a) => (a.length > 1 ? `<p class="pc-t" style="margin-top:18px">${entEsc(pcMayus_(pcMesTxt_(m)))}</p>` : '') + pcCuadro_(m, celda)).join('')}
-        ${pz.length ? `<div class="pc-caja"><p class="pc-t" style="margin-bottom:10px">Todas las piezas</p>${pz.map(p => `<div class="pc-f"><time><b>${entEsc(pcDiaTxt_(p.fecha))}</b>${entEsc(formatearHoraBonita(p.hora))}</time><div><h4>${entEsc(p.tema || 'Falta el tema')}</h4><p>${entEsc([p.formato, p.red, p.pilar].filter(Boolean).join(' · '))} <span class="pc-est">${p.pasa ? 'Guardando' : p.bor ? 'En el plan' : UX_ESTADOS[p.estado] || p.estado}</span></p></div><div class="pc-bs"><button type="button" class="st-btn" onclick="pcAbrir('${plan.id}','${p.k}')">${p.tema ? 'Editar' : 'Poner tema'}</button></div></div>`).join('')}</div>` : ''}`;
+        ${pcCajaCliente_(plan)}${pcMesesDe_(plan).map((m, i, a) => (a.length > 1 ? `<p class="pc-t" style="margin-top:18px">${entEsc(pcMayus_(pcMesTxt_(m)))}</p>` : '') + pcCuadro_(m, celda)).join('')}
+        ${pz.length ? `<div class="pc-caja"><p class="pc-t" style="margin-bottom:10px">Todas las piezas</p>${pz.map(p => `<div class="pc-f"><time><b>${entEsc(pcDiaTxt_(p.fecha))}</b>${entEsc(formatearHoraBonita(p.hora))}</time><div><h4>${entEsc(p.tema || 'Falta el tema')}</h4><p>${entEsc([p.formato, p.red, p.cat || p.pilar, p.sede, pcSede_(p) && 'Pauta ' + pcSede_(p)].filter(Boolean).join(' · '))} <span class="pc-est">${p.pasa ? 'Guardando' : p.bor ? 'En el plan' : UX_ESTADOS[p.estado] || p.estado}</span>${p.gui ? ' <span class="pc-est">Con guion</span>' : ''}${pcRespPieza_(plan, p)}</p></div><div class="pc-bs"><button type="button" class="st-btn" onclick="pcAbrir('${plan.id}','${p.k}')">${p.tema ? 'Editar' : 'Poner tema'}</button></div></div>`).join('')}</div>` : ''}`;
 }
 const pcCorto_ = p => ({ post: 'Post', carrusel: 'Carrusel', reel: 'Reel', historia: 'Historia', grab: 'Grabación' })[pcTipo_(p)] || (p.tipo === 'VISITA' ? 'Visita' : 'Reunión');
 function pcMesesDe_(p) { const a = []; for (let m = p.desde.slice(0, 7); m <= p.hasta.slice(0, 7) && a.length < 4; m = dateToYMD(new Date(+m.slice(0, 4), +m.slice(5), 1)).slice(0, 7)) a.push(m); return a; }
@@ -11128,7 +11203,7 @@ function pcTodasHtml_() {
         ${Object.keys(n).length ? `<div class="pc-chips" style="margin-top:14px">${Object.keys(n).sort((a, b) => nom[a].localeCompare(nom[b])).map(k => `<button type="button" class="pc-chip" style="--c:${col(k)}" aria-pressed="${!pcSel.ocultas.has(k)}" onclick="pcOcultar('${entEsc(k)}')"><i></i>${entEsc(nom[k])} ${n[k]}</button>`).join('')}</div>` : ''}
         ${pcCuadro_(pcSel.mes, celda, semana)}
         <p style="margin-top:10px;font-size:12.5px;line-height:1.5;color:#475569">Relleno: ya está en el calendario. Con borde: todavía está en el plan. Las horas son aproximadas: post 1, carrusel 1.5, reel 2, historia 15 minutos, más las grabaciones, visitas y reuniones.</p>
-        ${cls.length ? `<div class="pc-caja"><p class="pc-t" style="margin-bottom:10px">Planes de ${entEsc(pcMesTxt_(pcSel.mes))}</p>${cls.map(c => { const ps = pcDelMes_().filter(p => String(p.idCliente) === String(c.id)); return (ps.length ? ps : [null]).map(p => { const z = p ? pcPiezas_(p) : [], m = p ? Object.values(p.cuotas || {}).reduce((a, b) => a + b, 0) : 0, st = z.filter(x => !x.tema).length; return `<div class="pc-f" style="grid-template-columns:minmax(0,1fr) auto"><div><h4>${entEsc(c.empresa)}</h4><p>${p ? entEsc(p.nombre) + ' · ' + (m ? z.filter(x => (p.cuotas || {})[pcTipo_(x)]).length + ' de ' + m : z.length) + ' piezas' + (st ? ' · ' + st + ' sin tema' : '') + (p.enviado ? ' · enviado al cliente' : '') : 'Tiene un servicio mensual y todavía no hay plan'}</p></div><button type="button" class="st-btn" onclick="pcIr('${entEsc(c.id)}','${p ? p.id : ''}')">${p ? 'Abrir' : 'Hacer su plan'}</button></div>`; }).join(''); }).join('')}</div>` : ''}`;
+        ${cls.length ? `<div class="pc-caja"><p class="pc-t" style="margin-bottom:10px">Planes de ${entEsc(pcMesTxt_(pcSel.mes))}</p>${cls.map(c => { const ps = pcDelMes_().filter(p => String(p.idCliente) === String(c.id)); return (ps.length ? ps : [null]).map(p => { const z = p ? pcPiezas_(p) : [], m = p ? Object.values(p.cuotas || {}).reduce((a, b) => a + b, 0) : 0, st = z.filter(x => !x.tema).length; return `<div class="pc-f" style="grid-template-columns:minmax(0,1fr) auto"><div><h4>${entEsc(c.empresa)}</h4><p>${p ? entEsc(p.nombre) + ' · ' + (m ? z.filter(x => (p.cuotas || {})[pcTipo_(x)]).length + ' de ' + m : z.length) + ' piezas' + (st ? ' · ' + st + ' sin tema' : '') + (pcEst_(p) === 'BORRADOR' ? '' : ' · ' + PC_EST[pcEst_(p)][0].toLowerCase()) : 'Tiene un servicio mensual y todavía no hay plan'}</p></div><button type="button" class="st-btn" onclick="pcIr('${entEsc(c.id)}','${p ? p.id : ''}')">${p ? 'Abrir' : 'Hacer su plan'}</button></div>`; }).join(''); }).join('')}</div>` : ''}`;
 }
 const pcGrupo_ = e => e.src === 'META_UP' ? 'MUP' : e.src === 'MEET' ? 'REU' : e.src === 'TAREA' ? '' : e.cli || '';
 function pcOcultar(k) { pcSel.ocultas.has(k) ? pcSel.ocultas.delete(k) : pcSel.ocultas.add(k); renderPlanes(); }
@@ -11205,12 +11280,21 @@ function pcPiezaPinta_() {
         <label class="st-lbl">Dónde<select class="ui-input" id="pcz-red">${op(PC_REDES, d.red)}</select></label>
         ${ideas.length ? `<label class="st-lbl">Usar una idea guardada<select class="ui-input" onchange="pcIdea(this.value)"><option value="">Elegir...</option>${ideas.map(i => `<option value="${entEsc(i.id)}">${entEsc(i.titulo)}</option>`).join('')}</select></label>` : ''}
         <label class="st-lbl">Tema<input class="ui-input" id="pcz-tema" maxlength="160" value="${entEsc(d.tema)}" placeholder="Ej. Cómo preparamos el pollo a la leña"></label>
-        <label class="st-lbl">Texto o guion<textarea class="ui-input" id="pcz-copy" maxlength="4000" placeholder="El cliente también lo verá si le envías el plan">${entEsc(d.copy)}</textarea></label></div>
+        <label class="st-lbl">Texto de la publicación<textarea class="ui-input" id="pcz-copy" maxlength="4000" placeholder="Lo que se escribe debajo del post">${entEsc(d.copy)}</textarea></label>
+        <label class="st-lbl">Guion, si es video<textarea class="ui-input" id="pcz-gui" maxlength="5000" placeholder="Gancho, escenas, texto en pantalla y cierre">${entEsc(d.gui || '')}</textarea></label>
+        <details ${d.obj || d.txt || d.vis || d.ref || d.sede || d.pauta || d.nota || d.cat ? 'open' : ''}><summary style="cursor:pointer;min-height:40px;padding:8px 0;font-size:13.5px;font-weight:800">Más detalles</summary><div class="space-y-3.5" style="padding-top:6px">
+            <div class="pc-2"><label class="st-lbl">Tipo de contenido<input class="ui-input" id="pcz-cat" maxlength="60" list="pcz-cats" value="${entEsc(d.cat || '')}" placeholder="Ej. Promoción"></label><label class="st-lbl">Pauta en S/<input class="ui-input" id="pcz-pauta" maxlength="40" value="${entEsc(d.pauta || '')}" placeholder="Ej. 40"></label></div><datalist id="pcz-cats">${PC_CATS.map(x => `<option value="${x}">`).join('')}</datalist>
+            <label class="st-lbl">Objetivo de la pieza<input class="ui-input" id="pcz-obj" maxlength="300" value="${entEsc(d.obj || '')}" placeholder="Ej. Que escriban para reservar"></label>
+            <label class="st-lbl">Texto dentro de la pieza<input class="ui-input" id="pcz-txt" maxlength="400" value="${entEsc(d.txt || '')}" placeholder="La frase del diseño"></label>
+            <label class="st-lbl">Cómo se verá<textarea class="ui-input" id="pcz-vis" maxlength="800" style="min-height:70px">${entEsc(d.vis || '')}</textarea></label>
+            <div class="pc-2"><label class="st-lbl">Enlace de referencia<input class="ui-input" id="pcz-ref" maxlength="600" value="${entEsc(d.ref || '')}" placeholder="https://"></label><label class="st-lbl">Sede<input class="ui-input" id="pcz-sede" maxlength="80" value="${entEsc(d.sede || '')}"></label></div>
+            <label class="st-lbl">Notas internas. El cliente no las ve<textarea class="ui-input" id="pcz-nota" maxlength="600" style="min-height:70px">${entEsc(d.nota || '')}</textarea></label></div></details>
+        ${d.k && pcRespPieza_(p, d) ? `<div class="pc-av"><b>El cliente respondió</b>${pcRespPieza_(p, d)}</div>` : ''}</div>
         <div class="pc-bs" style="justify-content:flex-end;margin-top:18px">${d.k ? '<button type="button" class="st-btn" style="margin-right:auto;border-color:#BE123C;color:#BE123C" onclick="pcQuitar()">Quitar</button>' : ''}<button type="button" class="st-btn" onclick="cerrarModal('modal-pc-pieza')">Cancelar</button><button type="button" class="st-btn lleno" onclick="pcGuardarPieza()">Guardar pieza</button></div>`;
     pcPiezaFecha();
 }
-function pcIdea(id) { const i = (globalIdeas || []).find(x => x.id === id); if (!i) return; document.getElementById('pcz-tema').value = i.titulo; document.getElementById('pcz-copy').value = [i.hook ? 'Gancho: ' + i.hook : '', i.guion].filter(Boolean).join('\n\n'); const f = document.getElementById('pcz-formato'); if ([...f.options].some(o => o.value === i.formato)) f.value = i.formato; pcPiezaFecha(); }
-function pcLeePieza_() { const v = i => document.getElementById('pcz-' + i).value, f = v('formato'); return Object.assign({}, pcEd, { formato: f, tipo: f === PC_FORMATO.grab ? 'GRABACION' : /^Visita/.test(f) ? 'VISITA' : 'PUBLICACION', pilar: v('pilar'), fecha: v('fecha'), hora: v('hora') || '18:00', red: v('red'), tema: v('tema').trim(), copy: v('copy').trim() }); }
+function pcIdea(id) { const i = (globalIdeas || []).find(x => x.id === id); if (!i) return; document.getElementById('pcz-tema').value = i.titulo; document.getElementById('pcz-gui').value = [i.hook ? 'Gancho:\n' + i.hook : '', i.guion ? 'Escenas:\n' + i.guion : ''].filter(Boolean).join('\n\n'); if (i.ref && /^https?:/i.test(i.ref)) document.getElementById('pcz-ref').value = i.ref; const f = document.getElementById('pcz-formato'); if ([...f.options].some(o => o.value === i.formato)) f.value = i.formato; pcPiezaFecha(); }
+function pcLeePieza_() { const v = i => document.getElementById('pcz-' + i).value, f = v('formato'); return Object.assign({}, pcEd, { formato: f, tipo: f === PC_FORMATO.grab ? 'GRABACION' : /^Visita/.test(f) ? 'VISITA' : 'PUBLICACION', pilar: v('pilar'), fecha: v('fecha'), hora: v('hora') || '18:00', red: v('red'), tema: v('tema').trim(), copy: v('copy').trim(), gui: v('gui').trim() }, Object.fromEntries(['cat', 'pauta', 'obj', 'txt', 'vis', 'ref', 'sede', 'nota'].map(k => [k, v(k).trim()]))); }
 // Avisa en el momento si ese día ya está ocupado con otras empresas
 function pcPiezaFecha() {
     const z = pcLeePieza_(), box = document.getElementById('pcz-aviso'); if (!z.fecha) { box.innerHTML = ''; return; }
@@ -11221,8 +11305,9 @@ function pcPiezaFecha() {
 function pcGuardarPieza() {
     const z = pcLeePieza_(), p = pcPlan_(z.plan); if (!p) return; if (!z.fecha || z.fecha < p.desde || z.fecha > p.hasta) return toast('La fecha debe estar dentro del plan', true);
     const c = JSON.parse(JSON.stringify(p)), o = { k: z.k || 'p' + Date.now().toString(36), fecha: z.fecha, hora: z.hora, tipo: z.tipo, formato: z.formato, red: z.red, pilar: z.pilar, tema: z.tema, copy: z.copy }, i = c.piezas.findIndex(x => x.k === z.k);
+    PC_EXTRA.concat('hj').forEach(q => { if (z[q]) o[q] = z[q]; }); if (o.ref && !/^https?:\/\/\S+$/i.test(o.ref)) return toast('El enlace de referencia debe empezar con https://', true);
     if (i < 0) c.piezas.push(o); else if (c.piezas[i].cro || c.piezas[i].pasa) return toast('Esta pieza ya pasó al calendario', true); else c.piezas[i] = o;
-    if (!pcGuardar_(c)) return; cerrarModal('modal-pc-pieza'); renderPlanes(); toast('Pieza guardada en el plan');
+    if (!pcGuiPon_(c, { [o.k]: z.gui }) || !pcGuardar_(c)) return; cerrarModal('modal-pc-pieza'); renderPlanes(); toast('Pieza guardada en el plan');
 }
 function pcQuitar() { const p = pcPlan_(pcEd.plan), k = pcEd.k; if (!p) return; showConfirm('¿Quitar esta pieza del plan?', () => { p.piezas = p.piezas.filter(x => x.k !== k || x.cro); pcGuardar_(p); cerrarModal('modal-pc-pieza'); renderPlanes(); }); }
 function pcMover(id, d) { const p = pcPlan_(id), z = p && p.piezas.find(x => x.k === pcArr); pcArr = ''; if (!z || z.cro || z.pasa || z.fecha === d) return renderPlanes(); z.fecha = d; pcGuardar_(p); renderPlanes(); const e = pcEstado_(d); if (e.k) toast(e.k === 'cruce' ? 'Ojo: ese día algo se cruza' : 'Ojo: ese día está cargado', true); }
@@ -11249,9 +11334,9 @@ function pcRepartir(id) {
 function pcPasar(id) {
     const p = pcPlan_(id); if (!p) return; const l = p.piezas.filter(x => !x.cro && !x.pasa && x.tema); if (!l.length) return toast('Primero pon el tema de cada pieza', true);
     const cr = l.filter(x => pcEstado_(x.fecha).k === 'cruce').length, exp = (p.servicio || '').startsWith('E|') ? entGet(p.servicio.slice(2)) : null;
-    showConfirm(`¿Pasar ${l.length} ${l.length === 1 ? 'pieza' : 'piezas'} al calendario? El equipo las verá en Calendario y Parrilla.${cr ? ` Ojo: ${cr} ${cr === 1 ? 'cae' : 'caen'} en días con cruces.` : ''}`, () => {
+    showConfirm(`¿Pasar ${l.length} ${l.length === 1 ? 'pieza' : 'piezas'} al calendario? El equipo las verá en Calendario y Parrilla.${pcEst_(p) === 'APROBADO' ? '' : ' Ojo: el cliente todavía no aprueba el plan.'}${cr ? ` Ojo: ${cr} ${cr === 1 ? 'cae' : 'caen'} en días con cruces.` : ''}`, () => {
         const t = Date.now(); l.forEach(x => { x.pasa = t; }); pcGuardar_(p); renderPlanes(); toggleLoader(true, 'Pasando al calendario...');
-        const items = l.map(x => ({ idCliente: p.idCliente, idProyecto: exp ? exp.idProyecto || '' : '', fechaPub: x.fecha, horaPub: x.hora, tipoActividad: x.tipo, redSocial: x.red, formato: x.formato, tema: x.tema, copy: x.copy, estado: 'BORRADOR', agendarCalendar: false }));
+        const items = l.map(x => ({ idCliente: p.idCliente, idProyecto: exp ? exp.idProyecto || '' : '', fechaPub: x.fecha, horaPub: x.hora, tipoActividad: x.tipo, redSocial: x.red, formato: x.formato, tema: x.tema, copy: (x.copy || '') + (pcGui_(id, x.k) ? PC_CORTE + pcGui_(id, x.k) : ''), estado: 'BORRADOR', agendarCalendar: false }));
         entPost('guardarLoteCronograma', { items }).then(res => {
             toggleLoader(false);
             if (res && res.success) { toast(`${l.length} ${l.length === 1 ? 'pieza pasó' : 'piezas pasaron'} al calendario`); cargarDatosStudio(); }
@@ -11260,34 +11345,164 @@ function pcPasar(id) {
     });
 }
 
-// ---------- Enviar al cliente ----------
-function pcPdf(id) {
-    const p = pcPlan_(id); if (!p) return; const l = pcPiezas_(p).filter(x => x.tema); if (!l.length) return toast('Primero pon el tema de las piezas', true);
-    const m = document.getElementById('par-mes'), o = document.getElementById('par-modo'), a = m.value, b = o.value; m.value = p.desde.slice(0, 7); o.value = 'MENSUAL';
-    exportarCronogramaStudioPDF(l.map(x => ({ fechaPub: x.fecha, horaPub: x.hora, redSocial: entEsc(x.red), formato: entEsc(x.formato), tema: entEsc(x.tema), copy: entEsc(x.copy), estado: x.bor ? 'EN PLAN' : x.estado })), (entCliente(p.idCliente) || {}).empresa);
-    m.value = a; o.value = b;
+// ---------- Enviar al cliente, sus respuestas y la hoja de Google ----------
+const PC_CATS = ['Efeméride', 'Educativo', 'Promoción', 'Testimonio', 'Producto o servicio', 'Detrás de cámaras', 'Entretenimiento', 'Interacción', 'Asistencial'];
+const PC_EXTRA = ['n', 'cat', 'obj', 'txt', 'vis', 'ref', 'sede', 'pauta', 'nota'], PC_CORTE = '\n\nGUION\n';
+const PC_HOJA_F = { post: 'Post', carrusel: 'Carrusel', reel: 'Reel', historia: 'Historia', grab: 'Grabación' };
+const pcR_ = id => sdDatos.PLANRESP[id] || {};
+// Los guiones van en su propia fila para que un mes con muchos videos no llene el plan
+const pcGuiId_ = id => 'PLANG:' + String(id).slice(PC_PRE.length);
+const pcGui_ = (id, k) => (sdDatos.PROVEEDOR[pcGuiId_(id)] || {})[k] || '';
+function pcGuiPon_(p, cambios) {
+    const g = Object.assign({}, sdDatos.PROVEEDOR[pcGuiId_(p.id)] || {}), vivas = new Set((p.piezas || []).map(x => x.k)); Object.assign(g, cambios); Object.keys(g).forEach(k => { if (!g[k] || !vivas.has(k)) delete g[k]; });
+    if (JSON.stringify(g) === JSON.stringify(sdDatos.PROVEEDOR[pcGuiId_(p.id)] || {})) return true;
+    if (JSON.stringify(g).length > 43000) { toast('Los guiones de este plan son muy largos. Acorta algunos.', true); return false; }
+    sdGuardar('PROVEEDOR', pcGuiId_(p.id), g, p.idCliente); return true;
 }
+const pcSede_ = x => x.pauta ? (/^\d/.test(x.pauta) ? 'S/ ' + x.pauta : x.pauta) : '';
+// Lo que verá el cliente. Las notas internas y el estado de trabajo no van.
+function pcSnap_(p) {
+    const c = entCliente(p.idCliente) || {}, bk = (globalBrandKits || []).find(b => String(b.idCliente) === String(p.idCliente)) || {};
+    const col = String(bk.colores || '').split(',').map(s => s.trim()).filter(s => /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(s)).map(s => s.length === 4 ? '#' + [...s.slice(1)].map(x => x + x).join('') : s).slice(0, 4);
+    const s = (v, n) => String(v || '').replace(/\r/g, '').trim().slice(0, n);
+    return { n: s(p.nombre, 80), e: s(c.empresa || 'Cliente', 120), men: p.tipo === 'MENSUAL', desde: p.desde, hasta: p.hasta, ob: s(p.objetivo, 200), col, z: pcPiezas_(p).filter(x => x.tema).map(x => ({ k: x.k, n: x.n || 0, f: x.fecha, h: x.hora, t: PH_F[pcTipo_(x)] ? pcTipo_(x) : 'otro', fo: s(x.formato, 60), red: s(x.red, 60), te: s(x.tema, 160), cat: s(x.cat, 60), ob: s(x.obj, 300), tx: s(x.txt, 400), co: s(x.copy, 4000), gu: s(x.gui, 5000), vi: s(x.vis, 800), re: s(x.ref, 600), se: s(x.sede, 80), pa: s(x.pauta, 40) })) };
+}
+const pcFirma_ = snap => { const t = JSON.stringify(Object.assign({}, snap, { z: snap.z.map(x => Object.assign({}, x, { n: 0 })) })); let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return String(h); };
+const PC_EST = { BORRADOR: ['Borrador', '#E2E8F0', '#334155'], ENVIADO: ['Enviado, falta que responda', '#DBE6FF', '#1E40AF'], CAMBIOS: ['Pide cambios', '#FEF3C7', '#854D0E'], APROBADO: ['Aprobado', '#DCFCE7', '#166534'] };
+const pcEst_ = p => { const r = pcR_(p.id); return r.v ? r.est || 'ENVIADO' : 'BORRADOR'; };
+const pcEstChip_ = p => { const e = PC_EST[pcEst_(p)]; return `<span class="pc-est" style="background:${e[1]};color:${e[2]};font-size:12.5px;padding:4px 12px">${e[0]}</span>`; };
+const pcCuando_ = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '') + ', ' + d.toLocaleTimeString('es-PE', { hour: 'numeric', minute: '2-digit' }).replace(/\.?$/, '.'); };
+const pcUrl_ = u => /^https?:\/\//i.test(u || '') ? `<a href="${entEsc(u)}" target="_blank" rel="noopener noreferrer" style="color:#1D4ED8;font-weight:700;text-decoration:underline;overflow-wrap:anywhere">${entEsc(u.replace(/^https?:\/\/(www\.)?/i, '').slice(0, 60))}</a>` : '';
+function pcRespPieza_(p, z) {
+    const r = (pcR_(p.id).p || {})[z.k]; if (!r) return '';
+    const e = r.e === 'OK' ? ['Aprobada', '#DCFCE7', '#166534'] : r.e === 'CAMBIO' ? ['Pide un cambio', '#FEF3C7', '#854D0E'] : null;
+    return (e ? ` <span class="pc-est" style="background:${e[1]};color:${e[2]}">${e[0]}</span>` : '') + (r.t || r.l ? `<br><span style="display:inline-block;margin-top:6px;padding:8px 12px;border-radius:12px;background:${r.e === 'CAMBIO' ? '#FEF3C7' : '#fff'};color:#0F172A;white-space:pre-line">${entEsc(r.t || '')}${r.t && r.l ? '<br>' : ''}${pcUrl_(r.l)}</span>` : '');
+}
+function pcCajaCliente_(p) {
+    const r = pcR_(p.id); if (!r.v) return '';
+    const snap = pcSnap_(p), falta = p.firma && p.firma !== pcFirma_(snap), ps = Object.values(r.p || {}), ok = ps.filter(x => x.e === 'OK').length, cam = ps.filter(x => x.e === 'CAMBIO').length, apr = (r.apr || []).slice(-1)[0];
+    return `<div class="pc-caja"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><p class="pc-t">Respuesta del cliente</p>${r.est === 'APROBADO' || falta ? '' : `<button type="button" class="st-btn" onclick="pcAprobo('${p.id}')">Ya lo aprobó</button>`}</div><p style="margin-top:4px;font-size:13.5px;line-height:1.55;color:#475569">${r.est === 'APROBADO' && apr ? `Aprobó todo el ${entEsc(pcCuando_(apr.f))}${apr.por ? ' Lo anotó ' + entEsc(apr.por) + '.' : ''}` : `${ok} de ${snap.z.length} aprobadas${cam ? `, ${cam} con cambios` : ''}.`} ${r.modo === 'PDF' && !r.visto ? (r.est === 'APROBADO' ? '' : 'Lo recibe solo en PDF: su respuesta llega por WhatsApp.') : r.visto ? (r.est === 'APROBADO' ? '' : `Abrió el enlace el ${entEsc(pcCuando_(r.visto))}`) : 'Todavía no abre el enlace.'}${r.lim && r.est !== 'APROBADO' ? ` Le pediste responder hasta el ${entEsc(pcDiaTxt_(r.lim, true))}.` : ''}</p>
+        ${falta ? '<div class="pc-av ojo" style="margin-top:12px"><b>Cambiaste el plan después de enviarlo.</b> El cliente sigue viendo la versión anterior hasta que lo envíes otra vez.</div>' : ''}
+        ${(r.sug || []).length ? `<p style="margin:14px 0 6px;font-size:13.5px;font-weight:800">Sus sugerencias</p>${r.sug.map(s => `<div class="pc-av" style="margin-top:6px;white-space:pre-line">${entEsc(s.t || '')}${s.t && s.l ? '<br>' : ''}${pcUrl_(s.l)}</div>`).join('')}` : ''}</div>`;
+}
+
+// ---------- PDF ----------
+async function pcPdf(id) {
+    const p = pcPlan_(id); if (!p) return; const s = pcSnap_(p); if (!s.z.length) return toast('Primero pon el tema de las piezas', true);
+    if (typeof html2pdf === 'undefined') return toast('El PDF todavía está cargando. Intenta en unos segundos.', true);
+    toggleLoader(true, 'Preparando el PDF...');
+    try { (await phPdf(s, LOGO_OFICIAL_COLOR)).save(phArchivo(s)); toast('PDF descargado'); } catch (e) { console.warn(e); toast('No se pudo crear el PDF', true); } finally { toggleLoader(false); }
+}
+
+// ---------- Enviar ----------
+function pcLimite_(s) { const a = entSumarDias(s.z.map(x => x.f).sort()[0], -3), b = entSumarDias(entHoy(), 2); return a > b ? a : b; }
 function pcCorreo(id) {
-    const p = pcPlan_(id); if (!p) return; const c = entCliente(p.idCliente) || {}, z = pcPiezas_(p), l = z.filter(x => x.cro), b = z.length - l.length;
-    if (!l.length) return toast('Primero pasa las piezas al calendario. Solo eso recibe el cliente.', true);
-    document.getElementById('pc-m-correo').innerHTML = `<h3>Enviar el plan por correo</h3><p style="font-size:13px;color:#475569;margin:2px 0 14px">${entEsc(c.empresa)} · ${entEsc(p.nombre)}</p><div class="space-y-3.5">
-        <label class="st-lbl">Correo del cliente<input type="email" class="ui-input" id="pcc-a" value="${entEsc(c.email || '')}" placeholder="correo@ejemplo.com"></label>
-        <label class="flex items-center gap-2.5" style="font-size:13.5px;font-weight:600"><input type="checkbox" id="pcc-copy" class="st-check" checked>Incluir el texto o guion de cada pieza</label>
-        ${b ? `<div class="pc-av ojo"><b>${b} ${b === 1 ? 'pieza no se envía' : 'piezas no se envían'}</b> porque todavía no ${b === 1 ? 'está' : 'están'} en el calendario.</div>` : ''}
-        <div class="pc-av"><b>Recibirá ${l.length} ${l.length === 1 ? 'pieza' : 'piezas'}</b>${pcLink_(p, l) ? ' y un botón para aprobarlas' : '. Responderá por WhatsApp'}.<ul style="max-height:210px;overflow-y:auto">${l.map(x => `<li><b>${entEsc(pcDiaTxt_(x.fecha))}</b> · ${entEsc(x.formato)} · ${entEsc(x.tema)}</li>`).join('')}</ul></div></div>
-        <div class="pc-bs" style="justify-content:flex-end;margin-top:18px"><button type="button" class="st-btn" onclick="cerrarModal('modal-pc-correo')">Cancelar</button><button type="button" class="st-btn lleno" id="pcc-env" onclick="pcEnviar('${p.id}')">Enviar correo</button></div>`;
+    const p = pcPlan_(id); if (!p) return; const c = entCliente(p.idCliente) || {}, s = pcSnap_(p), r = pcR_(id), sin = pcPiezas_(p).filter(x => !x.tema).length;
+    if (!s.z.length) return toast('Primero pon el tema de las piezas', true);
+    const ya = r.lim && r.lim >= entHoy() ? r.lim : pcLimite_(s), reels = s.z.filter(x => x.t === 'reel' && !x.gu).length;
+    document.getElementById('pc-m-correo').innerHTML = `<h3>Enviar al cliente</h3><p style="font-size:13px;color:#475569;margin:2px 0 14px">${entEsc(c.empresa)} · ${entEsc(p.nombre)}</p><div class="space-y-3.5">
+        <div class="pc-modo" role="radiogroup" aria-label="Cómo lo recibe">${[['WEB', 'Página y PDF', 'Aprueba o pide cambios desde un enlace.'], ['PDF', 'Solo el PDF', 'Para quien prefiere no usar la página.']].map(([k, n, d]) => `<label><input type="radio" name="pcc-modo" value="${k}" ${(r.modo || 'WEB') === k ? 'checked' : ''} onchange="pcModo_()"><span><b>${n}</b>${d}</span></label>`).join('')}</div>
+        ${sin || reels ? `<div class="pc-av ojo">${sin ? `<b>${sin} sin tema:</b> no ${sin === 1 ? 'se envía' : 'se envían'}. ` : ''}${reels ? `<b>${reels} ${reels === 1 ? 'reel' : 'reels'} sin guion.</b> Puedes enviar el plan ahora y los guiones después.` : ''}</div>` : ''}
+        <label class="st-lbl">Que responda hasta el<input type="date" class="ui-input" id="pcc-lim" value="${ya}" min="${entHoy()}"></label>
+        <label class="st-lbl">Correo del cliente<input type="email" class="ui-input" id="pcc-a" value="${entEsc(r.a || c.email || '')}" placeholder="correo@ejemplo.com"></label>
+        <label id="pcc-pdf-l" class="flex items-center gap-2.5" style="font-size:13.5px;font-weight:600"><input type="checkbox" id="pcc-pdf" class="st-check" checked>Adjuntar el PDF al correo</label></div>
+        <div class="pc-bs" style="margin-top:18px"><button type="button" class="st-btn lleno pcc-b" onclick="pcEnviar('${id}','correo')">Enviar correo</button><button type="button" class="st-btn pcc-b" onclick="pcEnviar('${id}','wsp')">Enviar por WhatsApp</button><button type="button" class="st-btn pcc-b" id="pcc-copia" onclick="pcEnviar('${id}','copia')">Copiar enlace</button>${r.link ? `<a class="st-btn" style="display:inline-flex;align-items:center" href="${entEsc(r.link)}.p" target="_blank" rel="noopener">Ver lo que ve el cliente</a>` : ''}<button type="button" class="st-btn" style="margin-left:auto" onclick="cerrarModal('modal-pc-correo')">Cerrar</button></div><div id="pcc-link"></div>`;
+    pcModo_(); pcAbreM_('modal-pc-correo');
+}
+const pcSolo_ = () => (document.querySelector('input[name="pcc-modo"]:checked') || {}).value === 'PDF';
+function pcModo_() { const s = pcSolo_(); document.getElementById('pcc-pdf-l').style.display = s ? 'none' : ''; document.getElementById('pcc-copia').textContent = s ? 'Descargar PDF' : 'Copiar enlace'; document.getElementById('pcc-link').innerHTML = s ? '<div class="pc-av" style="margin-top:14px"><b>En WhatsApp el PDF se adjunta a mano.</b> Lo descargamos y abrimos el chat con el mensaje listo. Cuando te diga que está bien, toca «Ya lo aprobó» en el plan.</div>' : ''; }
+// Quien recibe solo el PDF responde por WhatsApp: el equipo anota aquí su aprobación
+function pcAprobo(id) {
+    const p = pcPlan_(id); if (!p) return;
+    showConfirm('¿El cliente aprobó el plan? Se marcarán como aprobadas todas las piezas de ' + p.nombre + '. Hazlo solo si ya te lo confirmó.', async () => {
+        toggleLoader(true, 'Guardando...');
+        try { const res = await entPost('planAprobo', { id }); if (stNoExiste_(res)) throw new Error('Falta publicar la versión nueva del Apps Script.'); if (!res || !res.success) throw new Error((res && res.message) || 'No se pudo guardar'); sdDatos.PLANRESP[id] = res.datos; renderPlanes(); toast('Plan aprobado'); }
+        catch (e) { toast(e instanceof TypeError ? 'Se cortó la conexión. Intenta otra vez.' : e.message, true); } finally { toggleLoader(false); }
+    });
+}
+function pcMensaje_(p, r) {
+    const c = entCliente(p.idCliente) || {}, n = String(c.responsable || '').trim().split(/\s+/)[0], que = p.tipo === 'MENSUAL' ? 'plan de ' + PH_MESES[Number(p.desde.slice(5, 7)) - 1] : 'plan de la campaña ' + p.nombre;
+    if (r.modo === 'PDF') return `¡Hola${n ? ' ' + n : ''}! ${EM.hola} ${r.v > 1 ? `Ya corregimos tu *${que}*.` : `Ya está listo tu *${que}*.`} Te lo envío en PDF.\n\nSi todo está bien, respóndeme *Aprobado*. Si quieres cambiar algo, dime qué día y qué cambiamos.\n\n${r.lim ? `¿Nos respondes hasta el *${pcDiaTxt_(r.lim, true)}*?\n\n` : ''}${r.a && r.aV === r.v && r.aF === entHoy() ? 'También te lo enviamos por correo. Si no lo ves, revisa *Spam*.\n\n' : ''}*Equipo MAS Digital*\n_Siempre dar el extra._`;
+    return `¡Hola${n ? ' ' + n : ''}! ${EM.hola} ${r.v > 1 ? `Ya corregimos tu *${que}*.` : `Ya está listo tu *${que}*.`}\n\nÁbrelo aquí y toca *Empezar a revisar*. Verás una publicación a la vez y nos dices si está bien o qué cambiar:\n${r.link}\n\n${r.lim ? `¿Nos respondes hasta el *${pcDiaTxt_(r.lim, true)}*?\n\n` : ''}${r.a && r.aV === r.v && r.aF === entHoy() ? 'También te lo enviamos por correo. Si no lo ves, revisa *Spam*.\n\n' : ''}*Equipo MAS Digital*\n_Siempre dar el extra._`;
+}
+async function pcEnviar(id, como) {
+    const p = pcPlan_(id), bs = [...document.querySelectorAll('.pcc-b')], a = document.getElementById('pcc-a').value.trim(), lim = document.getElementById('pcc-lim').value; if (!p || bs.some(b => b.disabled)) return;
+    if (como === 'correo' && !/^\S+@\S+\.\S+$/.test(a)) return toast('Revisa el correo del cliente', true);
+    const c = entCliente(p.idCliente) || {}; if (como === 'wsp' && !formatWspPhone(c.celular)) return toast('Este cliente no tiene celular registrado. Copia el enlace.', true);
+    const solo = pcSolo_(), v = como === 'wsp' ? window.open('', '_blank') : null, s = pcSnap_(p), b = bs[como === 'correo' ? 0 : como === 'wsp' ? 1 : 2], txt = b.textContent; if (v) try { v.document.body.textContent = 'Abriendo WhatsApp...'; } catch (_) {}
+    bs.forEach(x => { x.disabled = true; }); b.textContent = 'Preparando...';
+    try {
+        await sdEnviar(); if (sdCola.length) throw new Error('Todavía no se guardan tus cambios. Revisa tu conexión e intenta otra vez.');
+        let correo = null, doc = null; if (solo) doc = await phPdf(s, LOGO_OFICIAL_COLOR);
+        if (como === 'correo') { let pdf = ''; if (solo || document.getElementById('pcc-pdf').checked) { pdf = (doc || await phPdf(s, LOGO_OFICIAL_COLOR)).output('datauristring').split('base64,')[1] || ''; if (pdf.length > 13500000) throw new Error(solo ? 'El PDF pesa demasiado para el correo. Envíalo por WhatsApp.' : 'El PDF pesa demasiado. Desmarca «Adjuntar el PDF».'); } correo = { a, pdf }; b.textContent = 'Enviando...'; }
+        const res = await entPost('planPublicar', { id, idCliente: p.idCliente, plan: s, lim, correo, modo: solo ? 'PDF' : 'WEB' });
+        if (stNoExiste_(res)) throw new Error('Falta publicar la versión nueva del Apps Script.');
+        if (res && res.datos) { sdDatos.PLANRESP[id] = res.datos; const q = pcPlan_(id); if (q) { q.firma = pcFirma_(s); q.enviado = { fecha: entHoy(), a: como === 'correo' && res.success ? a : (q.enviado || {}).a || '' }; pcGuardar_(q); } renderPlanes(); }
+        if (!res || !res.success) throw new Error((res && res.message) || 'No se pudo enviar');
+        const r = res.datos; if (solo && como !== 'correo') { doc.save(phArchivo(s)); toast(como === 'wsp' ? 'PDF descargado. Adjúntalo en el chat.' : 'PDF descargado'); }
+        if (como === 'correo') { cerrarModal('modal-pc-correo'); toast('Plan enviado a ' + a + '. Avísale que revise también Spam.'); }
+        else if (como === 'wsp') { const u = buildWhatsAppUrl(c.celular, pcMensaje_(p, r)); if (v) { v.location.href = u; cerrarModal('modal-pc-correo'); } else document.getElementById('pcc-link').innerHTML = `<div class="pc-av bien" style="margin-top:14px"><a href="${entEsc(u)}" target="_blank" rel="noopener" style="font-weight:800;text-decoration:underline">Abrir WhatsApp con el mensaje listo</a></div>`; }
+        else if (!solo) copiarTextoSeguro(r.link, 'Enlace copiado. Compártelo solo con este cliente.');
+    } catch (e) { if (v) v.close(); toast(e instanceof TypeError ? 'Se cortó la conexión. Intenta otra vez.' : e.message, true); }
+    finally { bs.forEach(x => { x.disabled = false; }); b.textContent = txt; if (document.getElementById('pcc-copia') && !document.querySelector('#pcc-link a')) pcModo_(); }
+}
+
+// ---------- Hoja de Google ----------
+let pcHj = null;
+function pcHoja(id) {
+    const p = pcPlan_(id); if (!p) return; const h = pcR_(id).hoja; pcHj = null;
+    document.getElementById('pc-m-correo').innerHTML = `<h3>Hoja de Google</h3><p style="font-size:13px;color:#475569;margin:2px 0 14px">${entEsc((entCliente(p.idCliente) || {}).empresa)} · ${entEsc(p.nombre)}</p>
+        <div id="pch"><div class="pc-av">${h ? '<b>Llena la hoja y luego tráela aquí.</b> Primero verás qué cambia; nada se guarda hasta que lo confirmes. Lo que ya pasó al calendario se edita en Content Studio.' : '<b>Creamos una hoja lista para llenar</b>, con las fechas de este plan, listas para elegir, una pestaña para los guiones y las fechas especiales del mes. Queda en la carpeta del cliente y se abre con el correo de tu cuenta.'}</div></div>
+        <div class="pc-bs" style="margin-top:18px">${h ? `<button type="button" class="st-btn lleno pch-b" onclick="pcHojaLee('${id}')">Traer de la hoja</button><button type="button" class="st-btn pch-b" onclick="pcHojaCrea('${id}')">Abrir hoja</button>` : `<button type="button" class="st-btn lleno pch-b" onclick="pcHojaCrea('${id}')">Crear hoja</button>`}<button type="button" class="st-btn" style="margin-left:auto" onclick="cerrarModal('modal-pc-correo')">Cerrar</button></div>`;
     pcAbreM_('modal-pc-correo');
 }
-// El enlace de aprobación es de un mes: si la campaña cruza dos, el cliente responde por WhatsApp
-function pcLink_(p, l) { const m = [...new Set(l.map(x => x.fecha.slice(0, 7)))]; return m.length === 1 ? urlAprobacion_(p.idCliente, 'MENSUAL', m[0]) : ''; }
-function pcEnviar(id) {
-    const p = pcPlan_(id), a = document.getElementById('pcc-a').value.trim(), copy = document.getElementById('pcc-copy').checked, btn = document.getElementById('pcc-env'); if (!p || btn.disabled) return;
-    if (!/^\S+@\S+\.\S+$/.test(a)) return toast('Revisa el correo del cliente', true);
-    const l = pcPiezas_(p).filter(x => x.cro); btn.disabled = true; btn.textContent = 'Enviando...';
-    entPost('enviarCronogramaCorreo', { datos: { emailDestino: a, empresa: (entCliente(p.idCliente) || {}).empresa, tituloModo: p.tipo === 'MENSUAL' ? 'Plan de contenido' : 'Campaña ' + p.nombre, periodo: p.tipo === 'MENSUAL' ? pcMayus_(pcMesTxt_(p.desde.slice(0, 7))) : formatearFechaBonita(p.desde) + ' al ' + formatearFechaBonita(p.hasta), linkAprobacion: pcLink_(p, l), items: l.map(x => ({ fechaPub: x.fecha, fechaBonita: pcMayus_(pcDiaTxt_(x.fecha, true)), horaPub: formatearHoraBonita(x.hora), redSocial: x.red, formato: x.formato, tema: x.tema, copy: copy ? x.copy : '' })) } }).then(res => {
-        if (!res || !res.success) throw new Error((res && res.message) || 'No se pudo enviar');
-        const q = pcPlan_(id); if (q) { q.enviado = { fecha: entHoy(), a }; pcGuardar_(q); } cerrarModal('modal-pc-correo'); renderPlanes(); toast('Plan enviado a ' + a + '. Avísale que revise también Spam.');
-    }).catch(e => { btn.disabled = false; btn.textContent = 'Enviar correo'; toast(e instanceof TypeError ? 'Se cortó la conexión. Revisa si llegó antes de reenviar.' : e.message, true); });
+async function pcHojaCrea(id) {
+    const p = pcPlan_(id), bs = [...document.querySelectorAll('.pch-b')]; if (!p || bs.some(b => b.disabled)) return; bs.forEach(b => { b.disabled = true; });
+    const v = window.open('', '_blank'); if (v) try { v.document.body.textContent = 'Abriendo la hoja...'; } catch (_) {}
+    const nueva = !pcR_(id).hoja, box = document.getElementById('pch'); if (nueva) box.innerHTML = '<div class="pc-av">Creando la hoja. Toma unos segundos...</div>';
+    try {
+        let piezas = [], c = null; // las piezas que ya existen salen escritas en la hoja
+        if (nueva) { c = JSON.parse(JSON.stringify(p)); piezas = pcPiezas_(c).filter(x => x.bor && !x.pasa).slice(0, 80); }
+        const res = await entPost('planHoja', { id, idCliente: p.idCliente, nombre: p.nombre, desde: p.desde, hasta: p.hasta, piezas: piezas.map(x => Object.assign({}, x, { formato: PC_HOJA_F[pcTipo_(x)] || 'Visita', gui: x.gui || '' })) });
+        if (stNoExiste_(res)) throw new Error('Falta publicar la versión nueva del Apps Script.'); if (!res || !res.success) throw new Error((res && res.message) || 'No se pudo abrir la hoja');
+        sdDatos.PLANRESP[id] = res.datos;
+        if (nueva) { const q = pcPlan_(id); piezas.forEach((x, i) => { const z = q.piezas.find(y => y.k === x.k); if (z) { z.n = i + 1; z.hj = 1; } }); pcGuardar_(q); }
+        if (res.aviso) toast(res.aviso, true); if (v) v.location.href = res.datos.hoja.url;
+        pcHoja(id); if (!v) document.getElementById('pch').insertAdjacentHTML('beforeend', `<div class="pc-av bien" style="margin-top:10px">${pcUrl_(res.datos.hoja.url)}</div>`);
+    } catch (e) { if (v) v.close(); pcHoja(id); toast(e instanceof TypeError ? 'Se cortó la conexión. Revisa si la hoja se creó.' : e.message, true); }
+}
+// Convierte cada fila en una pieza y dice qué hay de nuevo, qué cambió y qué falta corregir
+function pcHojaCompara_(p, filas) {
+    const F = { post: ['Post', 'post'], carrusel: ['Carrusel', 'carrusel'], reel: ['Reel', 'reel'], historia: ['Historia', 'historia'], grabacion: ['Grabación', 'grab'], visita: ['Visita', ''] }, nor = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(), r = { nuevas: [], cambian: [], calendario: 0, mal: [], gui: {}, quitar: [] }, vistos = new Set();
+    filas.forEach(f => {
+        vistos.add(f.n); const err = [], fo = F[nor(f.formato)], prev = (p.piezas || []).find(x => x.n === f.n);
+        if (!f.tema) err.push('falta el tema'); if (!fo) err.push(f.formato ? 'el formato «' + f.formato + '» no existe' : 'falta el formato'); if (!f.fecha) err.push('falta la fecha'); else if (f.fecha < p.desde || f.fecha > p.hasta) err.push('la fecha está fuera del plan'); if (f.horaMal) err.push('no se entiende la hora'); if (f.refMal) err.push('el enlace de referencia no es válido');
+        if (err.length) { r.mal.push([f.fila, f.tema, err]); return; }
+        const t = fo[1], z = { n: f.n, hj: 1, fecha: f.fecha, hora: f.hora || PC_HORA[t] || '10:00', tipo: t === 'grab' ? 'GRABACION' : t ? 'PUBLICACION' : 'VISITA', formato: t ? PC_FORMATO[t] : 'Visita Comercial / Técnica', red: f.red || (t === 'grab' || !t ? 'Presencial / Campo' : PC_REDES[0]), pilar: (prev || {}).pilar || '', tema: f.tema, copy: f.copy }; ['cat', 'obj', 'txt', 'vis', 'ref', 'sede', 'pauta', 'nota'].forEach(k => { if (f[k]) z[k] = f[k]; });
+        if (prev && (prev.cro || prev.pasa)) { r.calendario++; return; }
+        z.k = prev ? prev.k : 'h' + Date.now().toString(36) + f.n; const limpia = o => JSON.stringify(Object.keys(o).filter(k => o[k] !== '' && o[k] != null).sort().map(k => [k, o[k]]));
+        if (!prev) r.nuevas.push(z); else if (limpia(prev) !== limpia(z) || pcGui_(p.id, z.k) !== f.gui) r.cambian.push(z); r.gui[z.k] = f.gui || '';
+    });
+    r.quitar = (p.piezas || []).filter(x => x.hj && x.n && !vistos.has(x.n) && !x.cro && !x.pasa); return r;
+}
+async function pcHojaLee(id) {
+    const p = pcPlan_(id), box = document.getElementById('pch'), bs = [...document.querySelectorAll('.pch-b')]; if (!p || bs.some(b => b.disabled)) return; bs.forEach(b => { b.disabled = true; }); box.innerHTML = '<div class="pc-av">Leyendo la hoja...</div>';
+    try {
+        const res = await entPost('planLeerHoja', { id }); if (!res || !res.success) throw new Error((res && res.message) || 'No se pudo leer la hoja');
+        const r = pcHj = pcHojaCompara_(p, res.filas); pcHj.id = id; const n = r.nuevas.length + r.cambian.length + r.quitar.length, u = (q, a, b) => `${q} ${q === 1 ? a : b}`;
+        const dias = [...new Set(r.nuevas.concat(r.cambian).map(z => z.fecha))].filter(d => pcEstado_(d).k === 'cruce');
+        box.innerHTML = `${!res.filas.length ? '<div class="pc-av ojo"><b>La hoja está vacía.</b> Llénala y vuelve a intentarlo.</div>' : `<div class="pc-av ${n ? 'bien' : ''}"><b>${n ? [r.nuevas.length ? u(r.nuevas.length, 'pieza nueva', 'piezas nuevas') : '', r.cambian.length ? u(r.cambian.length, 'cambia', 'cambian') : '', r.quitar.length ? u(r.quitar.length, 'se quita', 'se quitan') : ''].filter(Boolean).join(', ') : r.mal.length ? 'Ninguna fila está lista todavía' : 'Todo está igual que en la hoja'}.</b>${r.quitar.length ? ' Se quitan porque ya no están en la hoja: ' + r.quitar.map(z => entEsc(z.tema || 'sin tema')).join(', ') + '.' : ''}${r.calendario ? ` ${u(r.calendario, 'ya está', 'ya están')} en el calendario y no se toca${r.calendario === 1 ? '' : 'n'}.` : ''}${n ? `<ul style="max-height:190px;overflow-y:auto">${r.nuevas.concat(r.cambian).sort((a, b) => a.fecha.localeCompare(b.fecha)).map(z => `<li><b>${entEsc(pcDiaTxt_(z.fecha))}</b> · ${entEsc(pcCorto_(z))} · ${entEsc(z.tema)}</li>`).join('')}</ul>` : ''}</div>`}
+            ${r.mal.length ? `<div class="pc-av mal" style="margin-top:10px"><b>${u(r.mal.length, 'fila necesita', 'filas necesitan')} corrección</b> y no ${r.mal.length === 1 ? 'se trae' : 'se traen'}:<ul>${r.mal.map(m => `<li>Fila ${m[0]}${m[1] ? ', «' + entEsc(m[1]) + '»' : ''}: ${entEsc(m[2].join(', '))}</li>`).join('')}</ul></div>` : ''}
+            ${(res.sueltos || []).length ? `<div class="pc-av ojo" style="margin-top:10px">Hay guiones con un N.º que no está en la hoja Plan: ${res.sueltos.join(', ')}.</div>` : ''}${dias.length ? `<div class="pc-av ojo" style="margin-top:10px">Ojo, ya hay cruces de horario el ${dias.map(d => entEsc(pcDiaTxt_(d))).join(', ')}.</div>` : ''}
+            ${n ? `<button type="button" class="st-btn lleno" style="margin-top:12px" onclick="pcHojaTrae()">Guardar en el plan</button>` : ''}`;
+        bs.forEach(b => { b.disabled = false; b.classList.remove('lleno'); }); bs[0].textContent = 'Volver a leer';
+    } catch (e) { bs.forEach(b => { b.disabled = false; }); box.innerHTML = `<div class="pc-av mal"><b>${entEsc(e instanceof TypeError ? 'Se cortó la conexión.' : e.message)}</b></div>`; }
+}
+function pcHojaTrae() {
+    const r = pcHj, p = r && pcPlan_(r.id); if (!p) return; const c = JSON.parse(JSON.stringify(p)), fuera = new Set(r.quitar.map(x => x.k));
+    c.piezas = c.piezas.filter(x => !fuera.has(x.k) || x.cro || x.pasa).map(x => x.cro || x.pasa ? x : r.cambian.find(z => z.k === x.k) || x).concat(r.nuevas);
+    if (JSON.stringify(c).length > 43000) return toast('El plan es muy largo. Acorta algunos textos de la hoja.', true);
+    if (!pcGuiPon_(c, r.gui) || !pcGuardar_(c)) return; pcHj = null; cerrarModal('modal-pc-correo'); renderPlanes(); toast('Plan actualizado desde la hoja');
 }
 ['modal-pc-dia', 'modal-pc-plan', 'modal-pc-pieza', 'modal-pc-correo'].forEach(id => UX_MODALES.splice(1, 0, id));
 document.getElementById('modal-pc-dia').addEventListener('mousedown', e => { if (e.target.id === 'modal-pc-dia') cerrarModal('modal-pc-dia'); });
