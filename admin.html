@@ -364,7 +364,7 @@
             /* Agenda confidencial: solo aparece si el servidor la envió */
         body:not(.con-mup) .solo-mup { display: none !important; }
 /* Inventario */
-.inv-cab { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; } .inv-cab input { flex: 1 1 240px; max-width: 460px; }
+.inv-cab-b { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; } .inv-cab { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; } .inv-cab input { flex: 1 1 240px; max-width: 460px; }
 .inv-b { min-height: 44px; padding: 0 20px; border-radius: 99px; background: #E3EAFD; color: #0F172A; font-weight: 800; font-size: 13.5px; white-space: nowrap; } .inv-b:hover { background: #CBD9FB; } .inv-b.p { background: #2563EB; color: #fff; } .inv-b.p:hover { background: #1D4ED8; } .inv-b.r { color: #B91C1C; margin-right: auto; }
 .inv-fil { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 8px; } .inv-fil button { min-height: 40px; padding: 0 16px; border-radius: 99px; background: #fff; font-weight: 700; font-size: 13px; color: #0F172A; } .inv-fil button:hover { background: #E3EAFD; } .inv-fil [aria-pressed=true] { background: #0F172A !important; color: #fff; }
 .inv-h { font-weight: 800; font-size: 16px; color: #0F172A; margin: 20px 0 9px; } .inv-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
@@ -374,6 +374,30 @@
 .inv-tiene { background: #F4F6FE; border-radius: 18px; padding: 13px 15px; margin-bottom: 16px; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; } .inv-tiene p { flex: 1 1 150px; font-size: 13px; color: #475569; } .inv-tiene b { display: block; color: #0F172A; font-size: 15px; font-weight: 800; } .inv-tiene select { flex: 1 1 130px; width: auto; background: #fff; } .inv-tiene .inv-b { background: #fff; }
 .inv-modal h4 { font-weight: 800; font-size: 14px; color: #0F172A; margin: 18px 0 6px; } .inv-modal li { font-size: 13px; color: #475569; padding: 4px 0; } .inv-modal li b { color: #0F172A; } .inv-pie { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 20px; }
 @media (max-width: 560px) { .inv-dos { grid-template-columns: 1fr; } .inv-modal { padding: 18px; } .inv-cab .inv-b { flex: 1 1 100%; } }
+.iv-gente { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 14px; }
+.iv-p { display: flex; align-items: center; gap: 13px; min-height: 84px; padding: 14px 18px; border-radius: 24px; background: #fff; text-align: left; color: #475569; font-size: 13px; line-height: 1.35; } .iv-p:hover { background: #E3EAFD; } .iv-p strong { display: block; font-size: 16px; font-weight: 900; color: #0F172A; letter-spacing: -.01em; } .iv-p[aria-pressed=true] { background: #0F172A; color: #CBD5E1; } .iv-p[aria-pressed=true] strong { color: #fff; }
+.iv-av { display: inline-grid; place-items: center; flex: none; width: var(--t, 24px); height: var(--t, 24px); border-radius: 50% 50% 28% 28%; background: var(--c, #0F172A); color: #fff; font-size: calc(var(--t, 24px) * .38); font-weight: 800; overflow: hidden; } .iv-av img { width: 100%; height: 100%; object-fit: cover; }
+.iv-c { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 4px 14px; align-content: start; padding: 17px; border-radius: 24px; background: #fff; text-align: left; font-size: 13px; line-height: 1.4; color: #475569; } .iv-c:hover { background: #E3EAFD; } .iv-c strong { display: block; font-size: 15.5px; font-weight: 800; line-height: 1.25; color: #0F172A; }
+.iv-ic { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 16px; background: #EEF2FE; color: #0F172A; } .iv-ic svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.iv-qs { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; } .iv-q { display: flex; align-items: center; gap: 9px; min-width: 0; font-size: 12px; } .iv-q > span:last-child { min-width: 0; } .iv-q b { display: block; font-size: 13.5px; font-weight: 800; color: #0F172A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.iv-e { display: inline-block; margin-top: 4px; padding: 3px 11px; border-radius: 99px; background: #FFF3D6; color: #92400E; font-size: 12px; font-weight: 700; } .iv-e.m { background: #FFE4E6; color: #BE123C; } .iv-e.b { background: #ECFDF3; color: #166534; }
+.inv-grid.iv { grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); }
+.iv-ini { padding: 28px; border-radius: 28px; background: #fff; } .iv-ini h3, .iv-top h3 { font-size: 24px; font-weight: 900; letter-spacing: -.02em; line-height: 1.15; color: #0F172A; } .iv-ini p, .iv-top p { max-width: 62ch; margin-top: 5px; font-size: 14px; line-height: 1.5; color: #475569; } .iv-ini .inv-b { margin-top: 16px; }
+.iv-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 16px; } .iv-top > div:last-child { display: flex; flex-wrap: wrap; gap: 8px; } .iv-top .inv-b, .iv-ini .inv-b { flex: none; }
+.iv-m { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; width: 100%; padding: 18px 20px; border-radius: 24px; background: #fff; text-align: left; font-size: 13.5px; color: #475569; } .iv-m + .iv-m { margin-top: 10px; } .iv-m:hover { background: #E3EAFD; } .iv-m strong { flex: 1 1 220px; font-size: 17px; font-weight: 900; color: #0F172A; } .iv-m strong small { display: block; font-size: 13px; font-weight: 500; color: #475569; }
+.iv-conf { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-bottom: 14px; padding: 16px 20px; border-radius: 24px; background: #fff; font-size: 12.5px; font-weight: 700; color: #475569; } .iv-conf label { display: block; } .iv-conf .ui-input { display: block; width: 190px; margin-top: 5px; } .iv-seg { display: flex; margin-top: 5px; padding: 4px; border-radius: 99px; background: #F4F6FE; } .iv-seg button { min-height: 38px; padding: 0 20px; border-radius: 99px; font-size: 13px; font-weight: 800; color: #475569; } .iv-seg [aria-pressed=true] { background: #0F172A; color: #fff; }
+.iv-r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px; align-items: center; padding: 15px 18px; border-radius: 22px; background: #fff; } .iv-r + .iv-r { margin-top: 8px; } .iv-r strong { display: block; font-size: 15px; font-weight: 800; color: #0F172A; } .iv-r p { font-size: 13px; color: #475569; }
+.iv-sn { display: flex; gap: 6px; } .iv-sn button { min-height: 44px; padding: 0 20px; border-radius: 99px; background: #F4F6FE; font-size: 13.5px; font-weight: 800; color: #0F172A; } .iv-sn button:hover { background: #E3EAFD; } .iv-sn .s[aria-pressed=true] { background: #166534; color: #fff; } .iv-sn .n[aria-pressed=true] { background: #BE123C; color: #fff; }
+.iv-det { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 10px; } .iv-det label { font-size: 12px; font-weight: 700; color: #475569; } .iv-det .ui-input { margin-top: 4px; }
+.iv-pie { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding: 14px 20px; border-radius: 24px; background: #0F172A; color: #fff; font-size: 15px; font-weight: 800; } .iv-pie span { flex: 1 1 180px; } .iv-pie .inv-b:not(.p) { background: #1E293B; color: #fff; }
+.iv-camb { margin-bottom: 14px; padding: 18px 20px; border-radius: 24px; background: #fff; } .iv-camb h4, .iv-doc h4 { font-size: 16px; font-weight: 900; color: #0F172A; } .iv-camb li { margin-top: 7px; font-size: 14px; line-height: 1.45; color: #475569; } .iv-camb li b { color: #0F172A; }
+.iv-tab { width: 100%; border-collapse: collapse; font-size: 13px; color: #334155; } .iv-tab th { padding: 0 10px 8px 0; text-align: left; font-size: 12px; font-weight: 700; color: #475569; } .iv-tab td { padding: 9px 10px 9px 0; border-top: 1px solid #E2E8F0; vertical-align: top; } .iv-tab b { color: #0F172A; } .iv-tab .mal { color: #BE123C; font-weight: 800; }
+.iv-hoja { padding: 20px; border-radius: 24px; background: #fff; overflow-x: auto; } .iv-hoja .iv-tab { min-width: 640px; }
+.iv-doc { width: 700px; font-family: 'Montserrat', Arial, sans-serif; color: #0F172A; background: #fff; } .iv-doc h2 { margin: 26px 0 4px; font-size: 32px; font-weight: 900; line-height: 1.1; letter-spacing: -.03em; } .iv-doc > p { font-size: 13px; color: #475569; } .iv-doc h4 { margin: 22px 0 8px; } .iv-doc .iv-tab { font-size: 11.5px; } .iv-doc .iv-tab th { font-size: 11px; } .iv-doc ul { font-size: 12.5px; } .iv-doc li { margin-top: 4px; }
+.iv-cif { display: flex; gap: 10px; margin-top: 18px; } .iv-cif div { flex: 1; padding: 14px 16px; border-radius: 18px; background: #F4F6FE; font-size: 12px; color: #475569; } .iv-cif b { display: block; font-size: 26px; font-weight: 900; line-height: 1.1; color: #0F172A; }
+.iv-fir { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px 26px; margin-top: 78px; } .iv-fir div { padding-top: 7px; border-top: 1.5px solid #0F172A; font-size: 12px; text-align: center; color: #475569; } .iv-fir b { display: block; color: #0F172A; }
+:is(.iv-p, .iv-c, .iv-m, .iv-sn button, .iv-seg button):focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
+@media (max-width: 700px) { .iv-gente { grid-template-columns: 1fr 1fr; } .iv-p { min-height: 70px; padding: 11px 12px; gap: 9px; font-size: 12px; } .iv-p strong { font-size: 14px; } .iv-det { grid-template-columns: 1fr; } .iv-r { grid-template-columns: 1fr; } .iv-sn button { flex: 1; } .inv-cab-b { width: 100%; margin: 0; } .inv-cab .inv-cab-b .inv-b { flex: 1 1 40%; padding: 0 12px; } .inv-cab .inv-cab-b .p { flex-basis: 100%; } .iv-conf .ui-input { width: 100%; } .iv-conf > * { width: 100%; } .iv-seg button { flex: 1; } }
 </style>
 </head>
 <body class="antialiased h-screen flex items-center justify-center relative auth-bg-pattern">
@@ -1627,9 +1651,13 @@
 
                 <!-- INVENTARIO DE EQUIPOS -->
                 <div id="view-inventario" class="hidden max-w-7xl mx-auto">
-                    <div class="inv-cab"><input type="search" id="inv-busca" class="ui-input" placeholder="Buscar por nombre, marca, serie o persona" aria-label="Buscar equipo" oninput="renderInventario()"><button type="button" class="inv-b p" onclick="invAbrir()">Agregar equipo</button></div>
-                    <div id="inv-filtros" class="inv-fil"></div>
-                    <div id="inv-lista"></div>
+                    <div id="inv-equipos">
+                        <div class="inv-cab"><input type="search" id="inv-busca" class="ui-input" placeholder="Buscar por nombre, marca, serie o persona" aria-label="Buscar equipo" oninput="renderInventario()"><span class="inv-cab-b"><button type="button" class="inv-b" onclick="invVer('meses')">Inventarios del mes</button><button type="button" class="inv-b" data-manda onclick="invAbrir()">Agregar equipo</button><button type="button" class="inv-b p" data-manda onclick="cntAbrir()">Hacer inventario</button></span></div>
+                        <div id="inv-gente" class="iv-gente"></div>
+                        <div id="inv-filtros" class="inv-fil"></div>
+                        <div id="inv-lista"></div>
+                    </div>
+                    <div id="inv-meses" class="hidden"></div>
                 </div>
 
                 <!-- VISTA 5: SISTEMAS & SAAS (CATÁLOGO WEB CMS) -->
@@ -1822,7 +1850,8 @@
                 <label>Marca y modelo<input id="inv-marca" class="ui-input" maxlength="80" placeholder="Ej. Samsung A55"></label>
                 <label>Número de serie o IMEI<input id="inv-sn" class="ui-input" maxlength="60" autocomplete="off" placeholder="Está en la etiqueta o en ajustes"></label>
                 <label>¿En qué estado está?<select id="inv-est" class="ui-input"></select></label>
-                <label>¿De quién es?<select id="inv-de" class="ui-input" onchange="invPrestado()"><option value="AGENCIA">De la agencia</option><option value="PRESTADO">Prestado</option></select></label>
+                <label>¿De quién es?<select id="inv-de" class="ui-input" onchange="invPrestado()"><option value="AGENCIA">De la agencia</option><option value="EQUIPO">De alguien del equipo</option><option value="PRESTADO">Prestado de afuera</option></select></label>
+                <label data-prop>¿De qué persona?<select id="inv-prop" class="ui-input"></select></label>
                 <label data-pre>¿Quién lo prestó?<input id="inv-dueno" class="ui-input" maxlength="80" placeholder="Nombre"></label>
                 <label data-pre>¿Cuándo se devuelve? (opcional)<input type="date" id="inv-vence" class="ui-input"></label>
                 <label class="an">Notas (opcional)<input id="inv-nota" class="ui-input" maxlength="400" placeholder="Ej. Viene con cargador y funda"></label>
@@ -2438,41 +2467,138 @@
         let globalInventario = null, invFiltro = 'todos', invId = ''; // null = el código de Google todavía no envía el inventario
         const INV_CAT = ['Celulares', 'Cámaras', 'Luces', 'Trípodes y soportes', 'Audio', 'Baterías y memorias', 'Computadoras', 'Otros'];
         const INV_EST = { BIEN: ['Funciona bien', '#15803D'], FALLA: ['Tiene una falla', '#B45309'], REPARACION: ['En reparación', '#B45309'], PERDIDO: ['Perdido', '#B91C1C'], BAJA: ['Ya no se usa', '#475569'] };
-        const INV_FIL = { todos: ['Todos', x => x.est !== 'BAJA'], oficina: ['En la oficina', x => !x.u && !['PERDIDO', 'BAJA', 'REPARACION'].includes(x.est)], fuera: ['Alguien lo tiene', x => !!x.u], prestado: ['Prestados', x => x.de === 'PRESTADO' && x.est !== 'BAJA'], falla: ['Con problemas', x => ['FALLA', 'REPARACION', 'PERDIDO'].includes(x.est)], baja: ['Ya no se usan', x => x.est === 'BAJA'] };
+        const INV_FIL = { todos: ['Todos', x => x.est !== 'BAJA'], oficina: ['En su sitio', x => !x.u && !['PERDIDO', 'BAJA', 'REPARACION'].includes(x.est)], fuera: ['Lo tiene otra persona', x => !!x.u && !(x.de === 'EQUIPO' && x.u === x.prop)], prestado: ['De afuera', x => x.de === 'PRESTADO' && x.est !== 'BAJA'], falla: ['Con problemas', x => ['FALLA', 'REPARACION', 'PERDIDO'].includes(x.est)], baja: ['Ya no se usan', x => x.est === 'BAJA'] };
         const invQuien = u => { const p = (globalEquipo || []).find(x => x.usuario === u); return p ? p.nombre : 'Alguien que ya no está'; };
         const invDia = h => { const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(h) ? h + 'T12:00' : h); return isNaN(d) ? '' : d.toLocaleDateString('es-PE', { day: 'numeric', month: 'short', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }); };
         const invManda = () => !!(currentSession && currentSession.user && currentSession.user.rol === 'SuperAdmin');
+        let invConteos = null, invDe = '', cnt = null, invPidio = false; // null = todavía no llegan los inventarios guardados
+        const INV_IC = { 'Celulares': 'M8 3h8a1.500 1.500 0 0 1 1.500 1.500v15a1.500 1.500 0 0 1-1.500 1.500H8a1.500 1.500 0 0 1-1.500-1.500v-15A1.500 1.500 0 0 1 8 3zM11 18h2', 'Cámaras': 'M4 8h3l1.500-2.500h7L17 8h3v11H4zM12 10a3.200 3.200 0 1 0 0 6.400 3.200 3.200 0 0 0 0-6.400z', 'Luces': 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900V15.500h7v-1.600A6 6 0 0 0 12 3z', 'Trípodes y soportes': 'M9 3h6v5H9zM12 8v13M12 11l-6 10M12 11l6 10', 'Audio': 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21', 'Baterías y memorias': 'M4 8h14v8H4zM21 11v2M7.500 11v2M11 11v2', 'Computadoras': 'M5 5h14v10H5zM2.500 19h19', 'Otros': 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8' };
+        const invIc_ = c => `<span class="iv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${INV_IC[c] || INV_IC.Otros}"/></svg></span>`;
+        const invCorto_ = u => { const p = (globalEquipo || []).find(x => x.usuario === u); return p ? (p.ap ? p.nombre : String(p.nombre).trim().split(/\s+/)[0]) : 'Ya no está'; };
+        function invAv_(u, t) {
+            const p = (globalEquipo || []).find(x => x.usuario === u), st = `--t:${t || 26}px;--c:${p && /^#[0-9A-Fa-f]{6}$/.test(p.color) ? p.color : '#475569'}`;
+            if (!u) return `<span class="iv-av" style="--t:${t || 26}px" aria-hidden="true">M+</span>`;
+            return `<span class="iv-av" style="${st}" aria-hidden="true">${p && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(p.foto || '') ? `<img src="${p.foto}" alt="">` : escapeHtml(p ? mkInicial_(p.nombre + ' ' + (p.ap || '')) : '?')}</span>`;
+        }
+        // Quién lo tiene de verdad: si nadie lo pidió, lo de la agencia está en la oficina y lo de una persona lo tiene ella
+        const invTiene_ = x => x.u || (x.de === 'EQUIPO' ? x.prop : '');
+        const invDuenoTxt_ = x => x.de === 'EQUIPO' ? invCorto_(x.prop) : x.de === 'PRESTADO' ? x.dueno : 'La agencia';
+        const invClave_ = x => x.de === 'EQUIPO' ? 'u:' + x.prop : x.de === 'PRESTADO' ? 'afuera' : 'agencia';
+        const invMes_ = m => { const [y, n] = String(m).split('-').map(Number); return new Date(y, n - 1, 1).toLocaleDateString('es-PE', { month: 'long', year: 'numeric' }); };
+        function invVer(v) { document.getElementById('inv-equipos').classList.toggle('hidden', v !== 'equipos'); document.getElementById('inv-meses').classList.toggle('hidden', v === 'equipos'); if (v === 'equipos') renderInventario(); else if (v === 'meses') invMesesPinta_(); document.getElementById('main-content').scrollTop = 0; }
+        function invTrae_() {
+            if (invPidio || !globalInventario || !currentSession) return; invPidio = true;
+            fetch(URL_BACKEND, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ accion: 'inventario', payload: { usuario: currentSession.user.usuario, token: currentSession.token, que: 'ver', conteos: true } }) }).then(r => r.json()).then(res => { if (res && res.success && Array.isArray(res.conteos)) { invConteos = res.conteos; globalInventario = res.inventario; renderInventario(); if (!document.getElementById('inv-meses').classList.contains('hidden') && !cnt) invMesesPinta_(); } else invPidio = false; }).catch(() => { invPidio = false; });
+        }
+        function invFiltraDe(k) { invDe = invDe === k ? '' : k; renderInventario(); }
         function renderInventario() {
             const caja = document.getElementById('inv-lista'); if (!caja) return;
+            document.querySelectorAll('#inv-equipos [data-manda]').forEach(b => { b.style.display = invManda() ? '' : 'none'; });
             if (!globalInventario) { caja.innerHTML = '<p class="inv-nada">El inventario estará listo cuando se actualice el código de Google.</p>'; return; }
-            const q = document.getElementById('inv-busca').value.trim().toLowerCase(), l = globalInventario.filter(INV_FIL[invFiltro][1]).filter(x => !q || [x.n, x.marca, x.sn, x.cat, x.dueno, x.u ? invQuien(x.u) : ''].join(' ').toLowerCase().includes(q));
-            document.getElementById('inv-filtros').innerHTML = Object.keys(INV_FIL).map(k => { const n = globalInventario.filter(INV_FIL[k][1]).length; return n || k === 'todos' || k === invFiltro ? `<button type="button" aria-pressed="${invFiltro === k}" onclick="invFiltro='${k}';renderInventario()">${INV_FIL[k][0]} <b>${n}</b></button>` : ''; }).join('');
-            const g = {}; l.forEach(x => (g[x.cat] = g[x.cat] || []).push(x));
-            caja.innerHTML = Object.keys(g).map(k => `<h3 class="inv-h">${escapeHtml(k)}</h3><div class="inv-grid">${g[k].map(x => `<button type="button" class="inv-c" onclick="invAbrir('${escapeHtml(x.id)}')"><strong>${escapeHtml(x.n)}</strong><span>${escapeHtml([x.marca, x.sn ? 'Serie ' + x.sn : 'Sin número de serie'].filter(Boolean).join(', '))}</span><span class="inv-d" style="--c:${x.u ? '#2563EB' : INV_EST[x.est][1]}">${x.u ? 'Lo tiene ' + escapeHtml(invQuien(x.u)) + (x.desde ? ' desde el ' + invDia(x.desde) : '') : x.est === 'BIEN' ? 'En la oficina' : INV_EST[x.est][0]}</span>${x.u && x.est !== 'BIEN' ? `<span class="inv-d" style="--c:${INV_EST[x.est][1]}">${INV_EST[x.est][0]}</span>` : ''}${x.de === 'PRESTADO' ? `<em>Prestado de ${escapeHtml(x.dueno)}${x.vence ? ', se devuelve el ' + invDia(x.vence) : ''}</em>` : ''}</button>`).join('')}</div>`).join('') || `<p class="inv-nada">${globalInventario.length ? 'No hay equipos con ese filtro.' : 'Todavía no hay equipos. Empieza por los celulares y las cámaras.'}</p>`;
+            const vivos = globalInventario.filter(x => x.est !== 'BAJA'), gente = {};
+            vivos.forEach(x => { const k = invClave_(x); (gente[k] = gente[k] || { n: 0, t: 0 }).n++; const t = invTiene_(x); if (t && x.est !== 'PERDIDO') { const q = 'u:' + t; (gente[q] = gente[q] || { n: 0, t: 0 }).t++; } });
+            const orden = Object.keys(gente).sort((a, b) => (a === 'agencia' ? -1 : b === 'agencia' ? 1 : a === 'afuera' ? 1 : b === 'afuera' ? -1 : a.localeCompare(b)));
+            document.getElementById('inv-gente').innerHTML = orden.map(k => { const u = k.slice(0, 2) === 'u:' ? k.slice(2) : '', z = gente[k]; return `<button type="button" class="iv-p" aria-pressed="${invDe === k}" onclick="invFiltraDe(${escapeHtml(JSON.stringify(k))})">${k === 'afuera' ? '<span class="iv-av" style="--t:46px;--c:#6D28D9" aria-hidden="true">?</span>' : invAv_(u, 46)}<span><strong>${u ? escapeHtml(invCorto_(u)) : k === 'afuera' ? 'De afuera' : 'La agencia'}</strong>${u ? `${z.n === 1 ? '1 es suyo' : z.n + ' son suyos'}, tiene ${z.t}` : z.n === 1 ? '1 equipo' : z.n + ' equipos'}</span></button>`; }).join('');
+            const q = document.getElementById('inv-busca').value.trim().toLowerCase(), l = globalInventario.filter(INV_FIL[invFiltro][1]).filter(x => !invDe || invClave_(x) === invDe || 'u:' + invTiene_(x) === invDe).filter(x => !q || [x.n, x.marca, x.sn, x.cat, x.dueno, x.prop ? invQuien(x.prop) : '', x.u ? invQuien(x.u) : ''].join(' ').toLowerCase().includes(q));
+            document.getElementById('inv-filtros').innerHTML = !globalInventario.length ? '' : Object.keys(INV_FIL).map(k => { const n = globalInventario.filter(INV_FIL[k][1]).length; return n || k === 'todos' || k === invFiltro ? `<button type="button" aria-pressed="${invFiltro === k}" onclick="invFiltro='${k}';renderInventario()">${INV_FIL[k][0]} <b>${n}</b></button>` : ''; }).join('');
+            caja.innerHTML = (l.length ? `<div class="inv-grid iv">${l.map(x => { const t = invTiene_(x); return `<button type="button" class="iv-c" onclick="invAbrir('${escapeHtml(x.id)}')">${invIc_(x.cat)}<span><strong>${escapeHtml(x.n)}</strong>${escapeHtml([x.marca, x.sn ? 'Serie ' + x.sn : 'Falta el número de serie'].filter(Boolean).join(' · '))}${x.est !== 'BIEN' ? `<br><span class="iv-e ${x.est === 'PERDIDO' ? 'm' : ''}">${INV_EST[x.est][0]}</span>` : ''}</span><span class="iv-qs"><span class="iv-q">${x.de === 'PRESTADO' ? '<span class="iv-av" style="--t:30px;--c:#6D28D9" aria-hidden="true">?</span>' : invAv_(x.de === 'EQUIPO' ? x.prop : '', 30)}<span>Es de<b>${escapeHtml(invDuenoTxt_(x))}</b></span></span><span class="iv-q">${x.est === 'PERDIDO' || x.est === 'BAJA' ? '' : invAv_(t, 30) + `<span>${t ? 'Lo tiene' : 'Está en'}<b>${t ? escapeHtml(invCorto_(t)) : 'La oficina'}</b></span>`}</span></span>${x.u && x.desde && x.u !== x.prop ? `<span style="grid-column:1/-1">Desde el ${invDia(x.desde)}</span>` : ''}${x.de === 'PRESTADO' && x.vence ? `<span style="grid-column:1/-1">Se devuelve el ${invDia(x.vence)}</span>` : ''}</button>`; }).join('')}</div>` : '') || (globalInventario.length ? '<p class="inv-nada">No hay equipos con ese filtro.</p>' : `<div class="iv-ini"><h3>Empecemos por lo que tienen hoy</h3><p>Agrega cada cosa con su número de serie, de quién es y quién la tiene: celulares, cámaras, luces, trípodes. Cuando esté todo, haz el inventario inicial.</p>${invManda() ? '<button type="button" class="inv-b p" onclick="invAbrir()">Agregar el primero</button>' : ''}</div>`);
         }
-        const invPrestado = () => { const p = document.getElementById('inv-de').value === 'PRESTADO'; document.querySelectorAll('#modal-inv [data-pre]').forEach(e => { e.style.display = p ? '' : 'none'; }); };
+
+        // ---------- Inventario inicial y final de cada mes ----------
+        const CNT_K = 'mas_conteo_borrador', cntTit_ = c => `Inventario ${c.tipo === 'FINAL' ? 'final' : 'inicial'} de ${invMes_(c.mes)}`;
+        const cntHoyMes_ = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+        const cntNom_ = (c, u) => (c.nombres || {})[u] || invQuien(u);
+        const cntDueno_ = (c, z) => z.de === 'EQUIPO' ? cntNom_(c, z.p) : z.de === 'PRESTADO' ? z.d + ' (de afuera)' : 'La agencia';
+        const cntDonde_ = (c, z) => !z.hay ? 'No apareció' : z.u ? cntNom_(c, z.u) : z.de === 'EQUIPO' ? cntNom_(c, z.p) : 'La oficina';
+        // El inventario anterior a este, para saber qué cambió. Un final se compara con el inicial de su mes si existe.
+        function cntAntes_(c) { const l = (invConteos || []).filter(x => x.id !== c.id); return (c.tipo === 'FINAL' && l.find(x => x.mes === c.mes && x.tipo === 'INICIAL')) || l.filter(x => x.mes < c.mes || (x.mes === c.mes && c.tipo === 'FINAL')).sort((a, b) => (b.mes + (b.tipo === 'FINAL' ? 1 : 0)).localeCompare(a.mes + (a.tipo === 'FINAL' ? 1 : 0)))[0] || null; }
+        function cntCambios_(c) {
+            const a = cntAntes_(c), l = []; if (!a) return null; const e = escapeHtml;
+            c.items.forEach(z => { const y = a.items.find(q => q.i === z.i); if (!y) { l.push(`<b>${e(z.n)}</b>: es nuevo en la lista`); return; }
+                if (y.hay && !z.hay) l.push(`<b>${e(z.n)}</b>: no apareció. Antes lo tenía ${e(cntDonde_(a, y))}`); else if (!y.hay && z.hay) l.push(`<b>${e(z.n)}</b>: apareció`);
+                else if (z.hay && y.est !== z.est) l.push(`<b>${e(z.n)}</b>: antes, «${e((INV_EST[y.est] || INV_EST.BIEN)[0].toLowerCase())}». Ahora, «${e(INV_EST[z.est][0].toLowerCase())}»`);
+                if (y.hay && z.hay && cntDonde_(a, y) !== cntDonde_(c, z)) l.push(`<b>${e(z.n)}</b>: pasó de ${e(cntDonde_(a, y))} a ${e(cntDonde_(c, z))}`);
+                if (cntDueno_(a, y) !== cntDueno_(c, z)) l.push(`<b>${e(z.n)}</b>: era de ${e(cntDueno_(a, y))}, ahora es de ${e(cntDueno_(c, z))}`); });
+            a.items.forEach(y => { if (!c.items.some(z => z.i === y.i)) l.push(`<b>${e(y.n)}</b>: ya no está en la lista`); });
+            return { a, l };
+        }
+        const cntN_ = c => ({ t: c.items.length, no: c.items.filter(z => !z.hay).length, mal: c.items.filter(z => z.hay && z.est !== 'BIEN').length });
+        function invMesesPinta_() {
+            cnt = null; const m = document.getElementById('inv-meses'), l = invConteos || [];
+            m.innerHTML = `<div class="iv-top"><div><h3>Inventarios del mes</h3><p>Una foto de lo que había ese día: qué está, de quién es, quién lo tiene y cómo funciona.</p></div><div><button type="button" class="inv-b" onclick="invVer('equipos')">Volver a equipos</button>${invManda() ? '<button type="button" class="inv-b p" onclick="cntAbrir()">Hacer inventario</button>' : ''}</div></div>${invConteos === null ? '<p class="inv-nada">Cargando los inventarios...</p>' : l.map(c => { const n = cntN_(c), k = cntCambios_(c); return `<button type="button" class="iv-m" onclick="cntVer('${escapeHtml(c.id)}')"><strong>${escapeHtml(cntTit_(c))}<small>Hecho el ${invDia(c.h)} por ${escapeHtml(cntNom_(c, c.por))}</small></strong><span>${n.t} ${n.t === 1 ? 'equipo' : 'equipos'}</span>${n.no ? `<span class="iv-e m">${n.no} no ${n.no === 1 ? 'apareció' : 'aparecieron'}</span>` : '<span class="iv-e b">Todo está</span>'}${n.mal ? `<span class="iv-e">${n.mal} con fallas</span>` : ''}${k ? `<span>${k.l.length ? k.l.length + (k.l.length === 1 ? ' cambio' : ' cambios') : 'Sin cambios'}</span>` : ''}</button>`; }).join('') || '<div class="iv-ini"><h3>Aún no hay inventarios</h3><p>Haz el inicial ahora y el final el último día del mes. La app te mostrará qué cambió entre los dos.</p></div>'}`;
+        }
+        const cntTabla_ = c => `<table class="iv-tab"><thead><tr><th>Equipo</th><th>Serie</th><th>Es de</th><th>Lo tiene</th><th>Cómo está</th></tr></thead><tbody>${c.items.map(z => `<tr><td><b>${escapeHtml(z.n)}</b>${z.ma ? '<br>' + escapeHtml(z.ma) : ''}</td><td style="word-break:break-word">${escapeHtml(z.s || 'Falta')}</td><td>${escapeHtml(cntDueno_(c, z))}</td><td class="${z.hay ? '' : 'mal'}">${escapeHtml(cntDonde_(c, z))}</td><td>${z.hay ? escapeHtml(INV_EST[z.est][0]) : ''}${z.no ? (z.hay ? '. ' : '') + escapeHtml(z.no) : ''}</td></tr>`).join('')}</tbody></table>`;
+        function cntVer(id) {
+            const c = (invConteos || []).find(x => x.id === id); if (!c) return; const k = cntCambios_(c); invVer('detalle');
+            document.getElementById('inv-meses').innerHTML = `<div class="iv-top"><div><h3>${escapeHtml(cntTit_(c))}</h3><p>Hecho el ${invDia(c.h)} por ${escapeHtml(cntNom_(c, c.por))}</p></div><div>${invManda() ? `<button type="button" class="inv-b r" style="margin:0" onclick="cntBorrar('${escapeHtml(id)}')">Eliminar</button>` : ''}<button type="button" class="inv-b" onclick="invVer('meses')">Volver</button><button type="button" class="inv-b p" onclick="cntPdf('${escapeHtml(id)}')">Descargar PDF</button></div></div>
+                ${k ? `<div class="iv-camb"><h4>${k.l.length ? 'Qué cambió' : 'Nada cambió'} desde el ${escapeHtml(cntTit_(k.a).toLowerCase())}</h4>${k.l.length ? `<ul>${k.l.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}</div>` : ''}<div class="iv-hoja">${cntTabla_(c)}</div>`;
+        }
+        const cntBorrar = id => showConfirm('¿Eliminar este inventario? Los equipos no se borran, solo esta lista guardada. No se puede deshacer.', () => invPide({ que: 'borrarConteo', id }, () => invVer('meses')));
+        function cntAbrir() {
+            if (!globalInventario || invConteos === null) { invTrae_(); return toast('Cargando el inventario. Intenta en unos segundos.', true); }
+            if (!globalInventario.some(x => x.est !== 'BAJA')) return toast('Primero agrega los equipos', true);
+            let b = null; try { b = JSON.parse(localStorage.getItem(CNT_K) || 'null'); } catch (_) {}
+            cnt = b && b.m && b.mes ? b : { tipo: invConteos.length ? 'FINAL' : 'INICIAL', mes: cntHoyMes_(), m: {} };
+            Object.keys(cnt.m).forEach(id => { if (!globalInventario.some(x => x.id === id)) delete cnt.m[id]; });
+            invVer('contar'); cntPinta_(); if (b && Object.keys(cnt.m).length) toast('Seguimos donde te quedaste');
+        }
+        const cntGuarda_ = () => { try { localStorage.setItem(CNT_K, JSON.stringify(cnt)); } catch (_) {} };
+        const cntLista_ = () => globalInventario.filter(x => x.est !== 'BAJA');
+        function cntPinta_() {
+            const l = cntLista_(), g = {}; l.forEach(x => (g[x.cat] = g[x.cat] || []).push(x));
+            document.getElementById('inv-meses').innerHTML = `<div class="iv-top"><div><h3>Hacer inventario</h3><p>Ten cada cosa a la vista y márcala. Si paras a la mitad, en este equipo se guarda lo que llevas.</p></div><div><button type="button" class="inv-b" onclick="invVer('equipos')">Salir</button></div></div>
+                <div class="iv-conf"><div>¿Cuál es?<div class="iv-seg"><button type="button" aria-pressed="${cnt.tipo === 'INICIAL'}" onclick="cntCambia('tipo','INICIAL')">Inicial</button><button type="button" aria-pressed="${cnt.tipo === 'FINAL'}" onclick="cntCambia('tipo','FINAL')">Final</button></div></div><label>Mes<input type="month" class="ui-input" value="${escapeHtml(cnt.mes)}" onchange="cntCambia('mes',this.value)"></label></div>
+                ${Object.keys(g).map(k => `<h3 class="inv-h">${escapeHtml(k)}</h3>${g[k].map(x => `<div class="iv-r" id="cr-${escapeHtml(x.id)}">${cntFila_(x)}</div>`).join('')}`).join('')}<div class="iv-pie" id="cnt-pie"></div>`; cntPie_();
+        }
+        function cntFila_(x) {
+            const z = cnt.m[x.id], id = escapeHtml(x.id), op = (globalEquipo || []).filter(p => !(x.de === 'EQUIPO' && p.usuario === x.prop));
+            return `<div><strong>${escapeHtml(x.n)}</strong><p>${escapeHtml([x.marca, x.sn ? 'Serie ' + x.sn : 'Falta el número de serie', 'Es de ' + (x.de === 'AGENCIA' ? 'la agencia' : invDuenoTxt_(x))].filter(Boolean).join(' · '))}</p></div><div class="iv-sn"><button type="button" class="s" aria-pressed="${!!z && z.hay}" onclick="cntMarca('${id}',true)">Está</button><button type="button" class="n" aria-pressed="${!!z && !z.hay}" onclick="cntMarca('${id}',false)">No está</button></div>
+                ${!z ? '' : `<div class="iv-det">${z.hay ? `<label>¿Cómo está?<select class="ui-input" onchange="cntPon('${id}','est',this.value)">${['BIEN', 'FALLA', 'REPARACION'].map(k => `<option value="${k}" ${z.est === k ? 'selected' : ''}>${INV_EST[k][0]}</option>`).join('')}</select></label><label>¿Quién lo tiene?<select class="ui-input" onchange="cntPon('${id}','u',this.value)"><option value="">${x.de === 'EQUIPO' ? escapeHtml(invQuien(x.prop)) + ' (es suyo)' : 'Está en la oficina'}</option>${op.map(p => `<option value="${escapeHtml(p.usuario)}" ${z.u === p.usuario ? 'selected' : ''}>${escapeHtml(p.nombre)}</option>`).join('')}</select></label>` : '<p style="grid-column:1/3;align-self:center">Quedará como perdido hasta que aparezca.</p>'}<label>Nota (opcional)<input class="ui-input" maxlength="200" value="${escapeHtml(z.nota)}" placeholder="${z.hay ? 'Ej. Falta el cargador' : 'Ej. Dónde se vio por última vez'}" onchange="cntPon('${id}','nota',this.value)"></label></div>`}`;
+        }
+        function cntPie_() { const t = cntLista_().length, n = cntLista_().filter(x => cnt.m[x.id]).length; document.getElementById('cnt-pie').innerHTML = `<span>${n} de ${t} revisados</span>${n ? '<button type="button" class="inv-b" onclick="cntLimpia()">Empezar de nuevo</button>' : ''}<button type="button" class="inv-b p" onclick="cntEnvia()">Guardar inventario</button>`; }
+        function cntMarca(id, hay) { const x = globalInventario.find(z => z.id === id), v = cnt.m[id]; if (!x) return; const u = v ? v.u : x.u === x.prop ? '' : x.u || ''; cnt.m[id] = { hay, est: v ? v.est : ['FALLA', 'REPARACION'].includes(x.est) ? x.est : 'BIEN', u, nota: v ? v.nota : '' }; cntGuarda_(); document.getElementById('cr-' + id).innerHTML = cntFila_(x); cntPie_(); }
+        function cntPon(id, k, v) { if (cnt.m[id]) { cnt.m[id][k] = v.trim ? v.trim() : v; cntGuarda_(); } }
+        function cntCambia(k, v) { if (!v) return; cnt[k] = v; cntGuarda_(); cntPinta_(); }
+        const cntLimpia = () => showConfirm('¿Empezar de nuevo? Se borra lo que marcaste en este inventario.', () => { cnt.m = {}; cntGuarda_(); cntPinta_(); });
+        function cntEnvia() {
+            const l = cntLista_(), f = l.find(x => !cnt.m[x.id]); if (f) { document.getElementById('cr-' + f.id).scrollIntoView({ block: 'center', behavior: 'smooth' }); return toast(`Falta revisar «${f.n}»`, true); }
+            const c = cnt, id = 'CNT-' + c.mes + '-' + c.tipo, va = () => invPide({ que: 'conteo', conteo: { tipo: c.tipo, mes: c.mes, items: l.map(x => Object.assign({ id: x.id }, c.m[x.id])) } }, () => { try { localStorage.removeItem(CNT_K); } catch (_) {} cnt = null; cntVer(id); });
+            if ((invConteos || []).some(x => x.id === id)) showConfirm(`Ya existe el ${cntTit_(c).toLowerCase()}. ¿Reemplazarlo con este?`, va); else va();
+        }
+        async function cntPdf(id) {
+            const c = (invConteos || []).find(x => x.id === id); if (!c) return; const n = cntN_(c), k = cntCambios_(c), logo = document.querySelector('img[data-logo="color"]'), d = document.createElement('div'); d.className = 'iv-doc';
+            const firman = [...new Set([c.por, ...c.items.flatMap(z => [z.p, z.u])].filter(Boolean))];
+            d.innerHTML = `<img src="${logo ? logo.src : ''}" alt="" style="height:30px;width:auto"><h2>${escapeHtml(cntTit_(c))}</h2><p>Hecho el ${new Date(c.h).toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' })} por ${escapeHtml(cntNom_(c, c.por))}</p>
+                <div class="iv-cif"><div><b>${n.t}</b>${n.t === 1 ? 'equipo revisado' : 'equipos revisados'}</div><div><b>${n.no}</b>${n.no === 1 ? 'no apareció' : 'no aparecieron'}</div><div><b>${n.mal}</b>con fallas o en reparación</div></div>
+                <h4>Lista de equipos</h4>${cntTabla_(c)}${k && k.l.length ? `<h4>Qué cambió desde el ${escapeHtml(cntTit_(k.a).toLowerCase())}</h4><ul>${k.l.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
+                <div class="iv-fir">${firman.map(u => `<div><b>${escapeHtml(cntNom_(c, u))}</b>Firma y fecha</div>`).join('')}</div>`;
+            toggleLoader(true, 'Preparando el PDF...');
+            try { await html2pdf().set({ margin: [12, 12, 12, 12], filename: `Inventario_${c.tipo.toLowerCase()}_${c.mes}_MAS_Digital.pdf`, image: { type: 'jpeg', quality: .97 }, html2canvas: { scale: 2, logging: false, scrollY: 0 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }, pagebreak: { mode: ['css', 'legacy'], avoid: ['tr', 'li', 'h4', '.iv-fir', '.iv-cif'] } }).from(d).save(); toast('PDF descargado'); } catch (_) { toast('No se pudo crear el PDF', true); }
+            toggleLoader(false);
+        }
+        const invPrestado = () => { const p = document.getElementById('inv-de').value; document.querySelectorAll('#modal-inv [data-pre]').forEach(e => { e.style.display = p === 'PRESTADO' ? '' : 'none'; }); document.querySelectorAll('#modal-inv [data-prop]').forEach(e => { e.style.display = p === 'EQUIPO' ? '' : 'none'; }); };
         function invAbrir(id) {
             if (!globalInventario) return toast('Falta actualizar el código de Google.', true);
             const x = id ? globalInventario.find(z => z.id === id) : null, v = (k, t) => { document.getElementById('inv-' + k).value = t || ''; }; if (id && !x) return; invId = id || '';
             document.getElementById('inv-cat').innerHTML = INV_CAT.map(k => `<option>${k}</option>`).join(''); document.getElementById('inv-est').innerHTML = Object.keys(INV_EST).map(k => `<option value="${k}">${INV_EST[k][0]}</option>`).join('');
-            document.getElementById('inv-tit').innerText = x ? x.n : 'Agregar equipo'; v('n', x && x.n); v('cat', x ? x.cat : 'Celulares'); v('marca', x && x.marca); v('sn', x && x.sn); v('est', x ? x.est : 'BIEN'); v('de', x ? x.de : 'AGENCIA'); v('dueno', x && x.dueno); v('vence', x && x.vence); v('nota', x && x.nota); invPrestado();
+            document.getElementById('inv-tit').innerText = x ? x.n : 'Agregar equipo'; v('n', x && x.n); v('cat', x ? x.cat : 'Celulares'); v('marca', x && x.marca); v('sn', x && x.sn); v('est', x ? x.est : 'BIEN'); v('de', x ? x.de : 'AGENCIA'); document.getElementById('inv-prop').innerHTML = '<option value="">Elegir...</option>' + (globalEquipo || []).map(p => `<option value="${escapeHtml(p.usuario)}">${escapeHtml(p.nombre)}</option>`).join('') + (x && x.prop && !(globalEquipo || []).some(p => p.usuario === x.prop) ? `<option value="${escapeHtml(x.prop)}">Alguien que ya no está</option>` : ''); v('prop', x && x.prop); v('dueno', x && x.dueno); v('vence', x && x.vence); v('nota', x && x.nota); invPrestado();
             const mia = x && x.u === String(currentSession.user.usuario), libre = x && !x.u && !['REPARACION', 'PERDIDO', 'BAJA'].includes(x.est);
-            document.getElementById('inv-tiene').innerHTML = !x ? '' : `<div class="inv-tiene"><p><b>${x.u ? 'Lo tiene ' + escapeHtml(invQuien(x.u)) : libre ? 'Está en la oficina' : INV_EST[x.est][0]}</b>${x.u && x.desde ? `Desde el ${invDia(x.desde)}` : ''}</p>${x.u ? (invManda() || mia ? '<button type="button" class="inv-b" onclick="invMover(\'devolver\')">Ya lo devolvió</button>' : '') : libre ? `<select id="inv-para" class="ui-input" aria-label="Quién se lo lleva">${(globalEquipo || []).filter(p => invManda() || p.usuario === String(currentSession.user.usuario)).map(p => `<option value="${escapeHtml(p.usuario)}">${escapeHtml(p.nombre)}</option>`).join('')}</select><button type="button" class="inv-b" onclick="invMover('llevar')">Se lo lleva</button>` : ''}</div>`;
+            document.getElementById('inv-tiene').innerHTML = !x ? '' : `<div class="inv-tiene"><p><b>${x.u ? 'Lo tiene ' + escapeHtml(invQuien(x.u)) : libre ? (x.de === 'EQUIPO' ? 'Lo tiene ' + escapeHtml(invQuien(x.prop)) : 'Está en la oficina') : INV_EST[x.est][0]}</b>${x.u && x.desde ? `Desde el ${invDia(x.desde)}` : ''}</p>${x.u ? (invManda() || mia ? '<button type="button" class="inv-b" onclick="invMover(\'devolver\')">Ya lo devolvió</button>' : '') : libre ? `<select id="inv-para" class="ui-input" aria-label="Quién se lo lleva">${(globalEquipo || []).filter(p => invManda() || p.usuario === String(currentSession.user.usuario)).map(p => `<option value="${escapeHtml(p.usuario)}">${escapeHtml(p.nombre)}</option>`).join('')}</select><button type="button" class="inv-b" onclick="invMover('llevar')">Se lo lleva</button>` : ''}</div>`;
             const m = x ? (x.m || []).slice().reverse().slice(0, 12) : [];
-            document.getElementById('inv-mov').innerHTML = m.length ? `<h4>Movimientos</h4><ul>${m.map(z => `<li><b>${invDia(z.h)}</b> ${escapeHtml(invQuien(z.u))} ${z.k === 'lleva' ? 'se lo llevó' + (z.act ? ' a ' + escapeHtml(z.act) : '') : 'lo devolvió' + (z.falla ? ' con una falla: ' + escapeHtml(z.falla) : '')}</li>`).join('')}</ul>` : '';
+            document.getElementById('inv-mov').innerHTML = m.length ? `<h4>Movimientos</h4><ul>${m.map(z => `<li><b>${invDia(z.h)}</b> ${escapeHtml(invQuien(z.u))} ${z.inv ? (z.k === 'lleva' ? 'lo tiene, según el inventario' : 'ya no lo tiene, según el inventario') : z.k === 'lleva' ? 'se lo llevó' + (z.act ? ' a ' + escapeHtml(z.act) : '') : 'lo devolvió' + (z.falla ? ' con una falla: ' + escapeHtml(z.falla) : '')}</li>`).join('')}</ul>` : '';
             document.getElementById('inv-campos').disabled = !invManda(); document.getElementById('inv-ok').style.display = invManda() ? '' : 'none'; document.getElementById('inv-del').style.display = x && invManda() ? '' : 'none';
             const d = document.getElementById('modal-inv'); d.classList.remove('hidden'); d.classList.add('flex'); if (!x && window.innerWidth >= 768) document.getElementById('inv-n').focus();
         }
         function invPide(datos, listo) {
             toggleLoader(true, 'Guardando...');
-            fetch(URL_BACKEND, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ accion: 'inventario', payload: Object.assign({ usuario: currentSession.user.usuario, token: currentSession.token }, datos) }) }).then(r => r.json()).then(res => {
+            fetch(URL_BACKEND, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ accion: 'inventario', payload: Object.assign({ usuario: currentSession.user.usuario, token: currentSession.token, conteos: true }, datos) }) }).then(r => r.json()).then(res => {
                 toggleLoader(false); if (!res || !res.success) return toast((res && res.message) || 'No se pudo guardar', true);
-                globalInventario = res.inventario; renderInventario(); toast(res.message); listo();
+                globalInventario = res.inventario; if (Array.isArray(res.conteos)) invConteos = res.conteos; renderInventario(); toast(res.message); listo();
             }).catch(() => { toggleLoader(false); toast('No hay conexión. Intenta otra vez.', true); });
         }
         function invGuardar() {
-            const v = k => document.getElementById('inv-' + k).value.trim(), e = { id: invId }; ['n', 'cat', 'marca', 'sn', 'est', 'de', 'dueno', 'vence', 'nota'].forEach(k => { e[k] = v(k); });
-            if (!e.n) return toast('Escribe qué equipo es', true); if (e.de === 'PRESTADO' && !e.dueno) return toast('Escribe quién lo prestó', true);
+            const v = k => document.getElementById('inv-' + k).value.trim(), e = { id: invId }; ['n', 'cat', 'marca', 'sn', 'est', 'de', 'prop', 'dueno', 'vence', 'nota'].forEach(k => { e[k] = v(k); });
+            if (!e.n) return toast('Escribe qué equipo es', true); if (e.de === 'PRESTADO' && !e.dueno) return toast('Escribe quién lo prestó', true); if (e.de === 'EQUIPO' && !e.prop) return toast('Elige de qué persona es', true);
             invPide({ que: 'guardar', equipo: e }, () => cerrarModal('modal-inv'));
         }
         const invMover = que => invPide({ que, ids: [invId], para: que === 'llevar' ? document.getElementById('inv-para').value : undefined }, () => invAbrir(invId));
@@ -3015,7 +3141,7 @@
             else if (view === 'politicas') renderizarLogosPoliticas();
             else if (view === 'contratos') inicializarVistaContratos();
             else if (view === 'reuniones') inicializarVistaReuniones();
-            else if (view === 'inventario') renderInventario();
+            else if (view === 'inventario') { invVer('equipos'); invTrae_(); }
         }
 
         function cargarDataGlobal() {

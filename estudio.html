@@ -650,13 +650,14 @@
 
             <!-- Cabecera Sidebar con Logo Oficial M+ Sunset -->
             <div class="pt-5 pb-2 pl-5 pr-3 flex items-start justify-between shrink-0">
-                <div class="min-w-0"><img data-logo="blanco" alt="MAS Digital" class="h-[22px] w-auto"><p class="text-[12.5px] font-bold mt-2" style="color:#FDBA74;">Content Studio</p></div>
-                <button onclick="toggleSidebar()" title="Ocultar menú lateral" aria-label="Ocultar menú lateral" class="mk-lado p-2">
+                <div class="min-w-0"><img data-logo="blanco" alt="MAS Digital" class="h-[19px] w-auto"><p class="text-[12.5px] font-bold mt-2" style="color:#FDBA74;">Content Studio</p></div>
+                <div class="flex items-center shrink-0"><button type="button" onclick="cargarDatosStudio()" title="Actualizar" aria-label="Actualizar" class="mk-lado p-2 cb-act"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg></button><button onclick="toggleSidebar()" title="Ocultar menú lateral" aria-label="Ocultar menú lateral" class="mk-lado p-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
-                </button>
+                </button></div>
             </div>
 
             <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+                <button type="button" onclick="uxBuscarAbrir()" title="Buscar (Ctrl + K)" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all"><svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/></svg>Buscar</button>
                 <button onclick="switchStudioView('punto')" id="snav-punto" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all">
                     <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-9a5.500 5.500 0 0 1 10.200-2.800M4 20h12v-6M8 20v-5h4v5M19 3v6M16 6h6"/></svg>
                     Punto MAS<span id="pm-badge" class="ux-badge ml-auto" style="display:none"></span>
@@ -674,6 +675,7 @@
                     <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                     Calendario
                 </button>
+                <button onclick="switchStudioView('plan')" id="snav-plan" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all"><svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v4M16 3v4M4 9h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM12 12v6M9 15h6"/></svg>Plan de contenido</button>
                 <button onclick="switchStudioView('parrilla')" id="snav-parrilla" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[13px] snav-idle flex items-center gap-2.5 transition-all">
                     <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path></svg>
                     Parrilla y Kanban
@@ -745,47 +747,23 @@
         <main class="flex-1 flex flex-col h-screen overflow-hidden min-w-0 relative">
             <div id="sview-punto" class="pm-caja hidden"></div>
             <!-- Topbar Creativo con Botón Toggle Sidebar + Filtro Global de Cliente -->
-            <header class="h-16 bg-white flex items-center justify-between px-4 md:px-6 shrink-0 z-30 gap-3">
-                <div class="flex items-center gap-3 min-w-0">
-                    <button onclick="toggleSidebar()" title="Mostrar / ocultar menú lateral" class="p-2 rounded-xl bg-[#FAF6F3] hover:bg-orange-50 text-stone-700 border border-[#EFE9E5] transition-colors shrink-0">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                    </button>
-                    <div class="min-w-0">
-                        <h2 id="studio-header-title" class="font-display font-extrabold text-sm md:text-base text-stone-900 truncate leading-tight">Resumen Studio</h2>
-                        <p id="studio-header-sub" class="text-[11px] text-[#64748B] hidden sm:block truncate">Lo importante de hoy</p>
-                    </div>
+            <header class="bg-white flex items-center px-3 shrink-0 z-30">
+                <div class="cb w-full">
+                    <button type="button" onclick="toggleSidebar()" title="Mostrar menú" aria-label="Mostrar menú" class="cb-b"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+                    <h2 id="studio-header-title" class="cb-tit flex-1 min-w-0 truncate font-extrabold text-[15px] text-[#0F172A]">Resumen</h2>
+                    <div class="cb-tit"><button type="button" id="pm-volver" onclick="switchStudioView('punto')" class="hidden h-9 px-3.5 rounded-full text-[12px] font-bold text-white items-center" style="background:#0F172A;">‹ Punto MAS</button></div>
+                    <button type="button" onclick="cargarDatosStudio()" title="Actualizar" aria-label="Actualizar" class="cb-b cb-act"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg></button>
                 </div>
-
-                <!-- Selector Rápido Global de Cliente + Acciones -->
-                <div class="flex items-center gap-2 shrink-0">
-                    <!-- El filtro global de clientes ya no se muestra: cada apartado tiene su propio filtro -->
-                    <div class="hidden" aria-hidden="true">
+                <div class="hidden" aria-hidden="true">
                         <span class="w-2 h-2 rounded-full grad-sunset shrink-0"></span>
                         <select id="global-cliente-focus" onchange="aplicarEnfoqueClienteGlobal()" class="bg-transparent text-xs font-bold text-stone-800 outline-none max-w-[175px] cursor-pointer">
                             <option value="ALL">Todos los clientes</option>
                         </select>
                     </div>
-                    <button type="button" onclick="uxBuscarAbrir()" title="Buscar (Ctrl + K)" aria-label="Buscar cliente, pieza o sección" class="h-9 px-3 bg-white hover:border-rose-300 border border-[#E2E8F0] rounded-full text-[12px] font-semibold text-[#64748B] transition-colors flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-                        <span class="hidden lg:inline">Buscar cliente o pieza</span><kbd class="hidden lg:inline text-[10px] font-bold text-[#64748B] bg-[#F4F6FE] rounded-md px-1.5 py-0.5">Ctrl K</kbd>
-                    </button>
-                    <button type="button" id="pm-volver" onclick="switchStudioView('punto')" class="hidden h-9 px-3.5 rounded-full text-[12px] font-bold text-white items-center" style="background:#0F172A;">‹ Punto MAS</button>
-                    <button onclick="abrirModalExcel()" title="Importar cronograma desde Excel" class="px-3 py-2 bg-white hover:border-rose-300 text-[#0F172A] border border-[#E2E8F0] rounded-xl text-xs font-bold transition-colors hidden sm:flex items-center gap-1.5">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
-                        <span class="hidden sm:inline">Excel</span>
-                    </button>
-                    <button onclick="abrirModalActividad()" class="px-3.5 py-2 grad-sunset hover:opacity-95 text-white rounded-xl text-xs font-bold transition-opacity flex items-center gap-1.5 shadow-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4"><path d="M12 4v16m8-8H4"></path></svg>
-                        <span>Programar</span>
-                    </button>
-                    <button onclick="cargarDatosStudio()" title="Sincronizar" class="p-2 bg-white hover:bg-stone-50 border border-[#EFE9E5] rounded-xl text-stone-500 hover:text-stone-900 transition-colors">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-                    </button>
-                </div>
             </header>
 
             <div id="ux-sync" class="hidden" role="status" aria-label="Sincronizando"></div>
-            <div class="flex-1 overflow-y-auto p-4 md:p-7">
+            <div id="st-cuerpo" class="flex-1 overflow-y-auto p-4 md:p-7">
 
                 <!-- ==================== VISTA 1: RESUMEN STUDIO ==================== -->
                 <div id="sview-resumen" class="max-w-7xl mx-auto space-y-5">
@@ -943,6 +921,8 @@
                     </div>
                 </div>
 
+                <div id="sview-plan" class="hidden max-w-7xl mx-auto"></div>
+
                 <!-- ==================== VISTA 4: PARRILLA & KANBAN ==================== -->
                 <div id="sview-parrilla" class="hidden max-w-7xl mx-auto">
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
@@ -955,7 +935,8 @@
                             <button onclick="abrirModalExcel()" class="px-3 py-2 bg-white hover:bg-stone-50 border border-[#EFE9E5] text-stone-700 rounded-xl text-xs font-bold">Subir Excel</button>
                             <button onclick="apAbrir((document.getElementById('par-cliente').value||'ALL')==='ALL'?'':document.getElementById('par-cliente').value)" class="px-3 py-2 bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-600 rounded-xl text-xs font-bold">Aprobar por WhatsApp</button>
                             <button onclick="enviarCronogramaPorCorreo()" class="px-3 py-2 bg-white hover:bg-orange-50 text-orange-700 border border-orange-200 rounded-xl text-xs font-bold">Enviar Correo</button>
-                            <button onclick="exportarCronogramaStudioPDF()" class="px-3.5 py-2 grad-sunset text-white rounded-xl text-xs font-bold shadow-xs">Exportar PDF</button>
+                            <button onclick="exportarCronogramaStudioPDF()" class="px-3 py-2 bg-white hover:bg-stone-50 border border-[#EFE9E5] text-stone-700 rounded-xl text-xs font-bold">Exportar PDF</button>
+                            <button onclick="abrirModalActividad()" class="px-3.5 py-2 grad-sunset text-white rounded-xl text-xs font-bold">+ Programar</button>
                         </div>
                     </div>
 
@@ -2453,7 +2434,7 @@
         }
 
         function switchStudioView(view) {
-            const views = ['punto', 'equipo', 'resumen', 'horarios', 'calendario', 'parrilla', 'grabaciones', 'clientes', 'creativo', 'brandkit', 'documentos', 'reporte', 'entregas', 'contratos'];
+            const views = ['punto', 'equipo', 'resumen', 'horarios', 'calendario', 'plan', 'parrilla', 'grabaciones', 'clientes', 'creativo', 'brandkit', 'documentos', 'reporte', 'entregas', 'contratos'];
             const titles = {
                 punto: 'Punto MAS',
                 entregas: 'Entregas & Checklist por Servicio',
@@ -2486,6 +2467,7 @@
 
             if (view === 'horarios') renderHorariosSemanales();
             else if (view === 'calendario') renderCalendarioVisual();
+            else if (view === 'plan') renderPlanes();
             else if (view === 'parrilla') renderParrillaYKanban();
             else if (view === 'grabaciones') renderGrabaciones();
             else if (view === 'equipo') renderEquipo();
@@ -2524,7 +2506,7 @@
 
         function cargarDatosStudio() {
             if (!currentSession || !currentSession.user) return;
-            const suave = window._refrescoSuave || window._studioCargado && ['resumen', 'horarios', 'calendario', 'parrilla', 'grabaciones', 'clientes', 'equipo', 'punto'].includes(uxVistaActual());
+            const suave = window._refrescoSuave || window._studioCargado && ['resumen', 'horarios', 'calendario', 'plan', 'parrilla', 'grabaciones', 'clientes', 'equipo', 'punto'].includes(uxVistaActual());
             window._refrescoSuave = false;
             toggleLoader(!suave, 'Cargando Content Studio...'); uxSync(suave);
             fetch(URL_BACKEND, {
@@ -2692,7 +2674,7 @@
         function pintarLleva_() {
             const pub = document.getElementById('act-tipo').value === 'PUBLICACION', caja = document.getElementById('act-lleva'); document.getElementById('act-campo').classList.toggle('hidden', pub); if (pub) return;
             const l = globalInventario.filter(x => !['PERDIDO', 'BAJA'].includes(x.est) || actLleva.includes(x.id)), quien = u => { const p = eqLista().find(z => z.usuario === u); return p ? eqCorto_(p) : 'otra persona'; }, id = document.getElementById('act-id').value, fecha = document.getElementById('act-fecha').value;
-            caja.innerHTML = l.map(x => { const otra = globalCronograma.find(a => String(a.id) !== id && a.fechaPub === fecha && (a.lleva || []).includes(x.id)), nota = otra ? 'También va a ' + (otra.tema || 'otra actividad') : x.u ? 'Lo tiene ' + quien(x.u) : x.est === 'FALLA' ? 'Tiene una falla' : x.est === 'REPARACION' ? 'En reparación' : ''; return `<button type="button" class="eq-p solo" style="--c:#0F172A;white-space:normal;text-align:left" aria-pressed="${actLleva.includes(x.id)}" data-id="${entEsc(x.id)}" onclick="marcarLleva_(this.dataset.id)"><span>${entEsc(x.n)}${nota ? `<span style="display:block;font-size:10.5px;font-weight:600;opacity:.85">${entEsc(nota)}</span>` : ''}</span></button>`; }).join('') || '<p class="text-[12.5px] text-[#475569]">Aún no hay equipos. Agrégalos en el Admin, en Inventario.</p>';
+            caja.innerHTML = l.map(x => { const otra = globalCronograma.find(a => String(a.id) !== id && a.fechaPub === fecha && (a.lleva || []).includes(x.id)), nota = otra ? 'También va a ' + (otra.tema || 'otra actividad') : x.u ? 'Lo tiene ' + quien(x.u) : x.est === 'FALLA' ? 'Tiene una falla' : x.est === 'REPARACION' ? 'En reparación' : x.de === 'EQUIPO' && x.prop ? 'Es de ' + quien(x.prop) : ''; return `<button type="button" class="eq-p solo" style="--c:#0F172A;white-space:normal;text-align:left" aria-pressed="${actLleva.includes(x.id)}" data-id="${entEsc(x.id)}" onclick="marcarLleva_(this.dataset.id)"><span>${entEsc(x.n)}${nota ? `<span style="display:block;font-size:10.5px;font-weight:600;opacity:.85">${entEsc(nota)}</span>` : ''}</span></button>`; }).join('') || '<p class="text-[12.5px] text-[#475569]">Aún no hay equipos. Agrégalos en el Admin, en Inventario.</p>';
         }
         function marcarLleva_(id) { const i = actLleva.indexOf(id), c = document.getElementById('act-lleva'), t = c.scrollTop; if (i < 0) actLleva.push(id); else actLleva.splice(i, 1); pintarLleva_(); c.scrollTop = t; }
         function eqPintarAct() {
@@ -9423,11 +9405,11 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
         const UX_VISTAS = {
             punto: ['Punto MAS', 'El día del equipo'],
             resumen: ['Resumen', 'Lo importante de hoy'], horarios: ['Horarios semanales', 'Tu semana hora por hora'], calendario: ['Calendario', 'Publicaciones y rodajes del mes'],
-            parrilla: ['Parrilla y Kanban', 'Todas las piezas y su estado'], grabaciones: ['Grabaciones y visitas', 'Rodajes y visitas por confirmar'], equipo: ['Equipo y tareas', 'Quién hace qué'], entregas: ['Entregas y checklist', 'Qué entregar a cada cliente y cuándo'],
+            plan: ['Plan de contenido', 'Por mes o campaña, por empresa y todas juntas'], parrilla: ['Parrilla y Kanban', 'Todas las piezas y su estado'], grabaciones: ['Grabaciones y visitas', 'Rodajes y visitas por confirmar'], equipo: ['Equipo y tareas', 'Quién hace qué'], entregas: ['Entregas y checklist', 'Qué entregar a cada cliente y cuándo'],
             contratos: ['Contratos', 'Generar, enviar y controlar firmas'], clientes: ['Clientes', 'Cuentas con servicio activo'], creativo: ['Ideas y guiones', 'Banco creativo'], documentos: ['Cuestionarios y briefs', 'Enviar formularios y ver respuestas']
         };
         const uxCargadas = { ok: false };
-        function uxSync(on) { document.getElementById('ux-sync')?.classList.toggle('hidden', !on); }
+        function uxSync(on) { document.getElementById('ux-sync')?.classList.toggle('hidden', !on); document.querySelectorAll('.cb-act').forEach(b => b.classList.toggle('girando', !!on)); }
         function uxVistaActual() { return Object.keys(UX_VISTAS).find(v => { const el = document.getElementById('sview-' + v); return el && !el.classList.contains('hidden'); }) || 'resumen'; }
 
         // Recuerda la última sección abierta y muestra su título
@@ -9543,6 +9525,7 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
             const q = uxNorm(document.getElementById('ux-buscar-txt').value.trim()).split(/\s+/).filter(Boolean);
             const todos = [
                 { g: 'Crear', t: 'Nueva publicación', s: 'Programar una pieza', f: () => abrirModalActividad(null, 'PUBLICACION') },
+                { g: 'Crear', t: 'Nuevo plan de contenido', s: 'Por mes o por campaña', f: () => { switchStudioView('plan'); pcEditar(); } },
                 { g: 'Crear', t: 'Agendar rodaje', s: 'Día de grabación', f: () => abrirModalActividad(null, 'GRABACION') },
                 { g: 'Crear', t: 'Nueva tarea', s: 'Asignarla a alguien del equipo', f: () => tarAbrir() },
                 { g: 'Crear', t: 'Agendar visita', s: 'Visita presencial', f: () => abrirModalActividad(null, 'VISITA') },
@@ -10033,7 +10016,7 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
         document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'hidden') { Object.keys(entSaveTimers).forEach(id => { clearTimeout(entSaveTimers[id]); delete entSaveTimers[id]; const e = entGet(id); if (e) entSubir_(e); }); return; }
             const libre = currentSession && window._studioCargado && Date.now() - stCarga.hora > 180000 && !stEscribiendo_() && !stSinEnviar_()
-                && !UX_MODALES.some(id => document.getElementById(id)?.classList.contains('flex')) && ['resumen', 'calendario', 'parrilla', 'entregas', 'clientes'].includes(uxVistaActual()) && document.getElementById('ent-ws')?.classList.contains('hidden') !== false;
+                && !UX_MODALES.some(id => document.getElementById(id)?.classList.contains('flex')) && ['resumen', 'calendario', 'plan', 'parrilla', 'entregas', 'clientes'].includes(uxVistaActual()) && document.getElementById('ent-ws')?.classList.contains('hidden') !== false;
             if (libre) { window._refrescoSuave = true; cargarDatosStudio(); }
         });
         window.addEventListener('online', () => { if (currentSession && stSinEnviar_()) stReintentar(); });
@@ -10899,6 +10882,415 @@ mes: `¡Hola${saludo ? ' ' + saludo : ''}! ${EM.hola} Vamos a preparar el conten
         celSuena_().then(di); toast(`${d.masPush.ti}: ${d.masPush.tx}`.slice(0, 160)); if (punto) pmDecir_({ que: 'ver' });
     });
     (function () { const ini = iniciarAppStudio; iniciarAppStudio = function () { ini(); celEntra_(); }; })();
+</script>
+<style>
+/* Cabecera: solo queda cuando el menú está escondido (celular o menú contraído) */
+@media (min-width: 768px) {
+    main > header { display: none !important; }
+    body.sidebar-collapsed:not(.ent-foco):not(.en-punto) main > header { display: flex !important; position: absolute; top: 14px; left: 10px; width: 42px; height: auto; padding: 0; background: transparent; }
+    body.sidebar-collapsed:not(.ent-foco):not(.en-punto) main > header .cb-tit { display: none; }
+    body.sidebar-collapsed:not(.ent-foco):not(.en-punto) main > header .cb { flex-direction: column; }
+    body.sidebar-collapsed:not(.ent-foco):not(.en-punto) #st-cuerpo { padding-left: 64px; }
+}
+@media (max-width: 767px) { main > header { height: 52px !important; } }
+.cb { display: flex; align-items: center; gap: 8px; } .cb-b { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: #fff; color: #0F172A; } .cb-b:hover { background: #E8EDFC; }
+main > header .cb-b { background: #F4F6FE; } @media (min-width: 768px) { main > header .cb-b { background: #fff; } }
+.girando svg { animation: cbGira .9s linear infinite; } @keyframes cbGira { to { transform: rotate(360deg); } } @media (prefers-reduced-motion: reduce) { .girando svg { animation: none; } }
+
+/* Plan de contenido */
+.pc { color: #0F172A; } .pc-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; }
+.pc-mes { display: flex; align-items: center; gap: 6px; } .pc-mes h2 { min-width: 168px; text-align: center; font-size: 19px; font-weight: 900; letter-spacing: -.02em; } .pc-mes h2::first-letter { text-transform: uppercase; }
+.pc-tabs { display: flex; padding: 4px; border-radius: 99px; background: #fff; } .pc-tabs button { min-height: 38px; padding: 6px 18px; border-radius: 99px; font-size: 13px; font-weight: 800; color: #475569; } .pc-tabs [aria-pressed=true] { background: #0F172A; color: #fff; }
+.pc-caja { margin-top: 14px; padding: 18px 20px; border-radius: 26px; background: #fff; }
+.pc-planes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+.pc-plan { min-height: 44px; padding: 8px 18px; border-radius: 99px; background: #fff; font-size: 13px; font-weight: 800; } .pc-plan small { margin-left: 6px; font-size: 12px; font-weight: 600; color: #64748B; } .pc-plan[aria-pressed=true] { background: #0F172A; color: #fff; } .pc-plan[aria-pressed=true] small { color: #CBD5E1; }
+.pc-cab { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; } .pc-cab h3 { font-size: 22px; font-weight: 900; line-height: 1.15; letter-spacing: -.02em; } .pc-cab p { margin-top: 3px; font-size: 13.5px; line-height: 1.45; color: #475569; max-width: 68ch; }
+.pc-bs { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; } .pc .st-btn, [id^="modal-pc"] .st-btn { min-height: 42px; padding: 8px 18px; font-size: 13px; }
+.pc-cuo { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; } .pc-cuo span { padding: 8px 14px; border-radius: 14px; background: #F4F6FE; font-size: 13px; font-weight: 600; color: #475569; } .pc-cuo b { font-weight: 900; color: #0F172A; } .pc-cuo .ok { background: #ECFDF3; color: #166534; } .pc-cuo .ok b { color: #166534; }
+.pc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 14px; } .pc-grid.sem { grid-template-columns: repeat(7, minmax(0, 1fr)) 92px; }
+.pc-dn { padding: 2px 8px; font-size: 12px; font-weight: 700; color: #64748B; }
+.pc-d { display: block; min-width: 0; min-height: 104px; padding: 8px; border-radius: 16px; background: #fff; text-align: left; cursor: pointer; } .pc-d:hover { background: #F8FAFF; } .pc-d.fuera { background: transparent; opacity: .55; } .pc-d.hoy > .pc-n b { display: inline-grid; place-items: center; min-width: 24px; height: 24px; border-radius: 99px; background: #0F172A; color: #fff; } .pc-d.cruce { background: #FFE4E6; } .pc-d.lleno { background: #FFF3D6; } .pc-d.suelta { outline: 2px dashed #2563EB; outline-offset: -2px; }
+.pc-n { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 5px; font-size: 12.5px; } .pc-n b { font-weight: 900; } .pc-n em { font-style: normal; font-size: 11px; font-weight: 800; } .cruce .pc-n em { color: #BE123C; } .lleno .pc-n em { color: #92400E; }
+.pc-e { display: block; width: 100%; margin-top: 4px; padding: 4px 7px; border-radius: 9px; background: var(--f, #E8EDFC); color: #0F172A; font-size: 11.5px; font-weight: 700; line-height: 1.3; text-align: left; overflow: hidden; } .pc-e.d2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } .pc-e b { display: block; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pc-e small { display: block; font-size: 11px; font-weight: 600; color: #334155; } .pc-e.bor { background: #fff; box-shadow: inset 0 0 0 1.5px var(--c, #94A3B8); } .pc-e.falta { color: #B45309; } .pc-e i { display: inline-block; width: 8px; height: 9px; margin-right: 5px; border-radius: 4px 4px 2px 2px; background: var(--c, #64748B); }
+.pc-mas { margin-top: 4px; font-size: 11.5px; font-weight: 800; color: #475569; }
+.pc-w { display: flex; flex-direction: column; justify-content: center; padding: 8px; border-radius: 16px; background: #E8EDFC; font-size: 11.5px; font-weight: 600; line-height: 1.3; color: #475569; } .pc-w b { font-size: 17px; font-weight: 900; color: #0F172A; } .pc-w.alto { background: #FFF3D6; } .pc-w.pasa { background: #FFE4E6; } .pc-w.pasa b { color: #BE123C; }
+.pc-chips { display: flex; flex-wrap: wrap; gap: 6px; } .pc-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 14px; border-radius: 99px; background: #fff; font-size: 12.5px; font-weight: 700; } .pc-chip i { width: 14px; height: 16px; border-radius: 7px 7px 3px 3px; background: var(--c); } .pc-chip[aria-pressed=false] { color: #64748B; text-decoration: line-through; } .pc-chip[aria-pressed=false] i { background: #CBD5E1; }
+.pc-res { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; } .pc-res > div { padding: 14px 18px; border-radius: 22px; background: #fff; font-size: 13px; line-height: 1.4; color: #475569; } .pc-res b { display: block; font-size: 24px; font-weight: 900; line-height: 1.1; letter-spacing: -.02em; color: #0F172A; } .pc-res .mal { background: #FFE4E6; } .pc-res .mal b { color: #BE123C; } .pc-res .pc-cap { width: 62px; min-height: 34px; padding: 2px 8px; border: 1.5px solid #D8DFEF; border-radius: 10px; font-size: 14px; font-weight: 800; color: #0F172A; }
+.pc-f { display: grid; grid-template-columns: 118px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 12px 14px; border-radius: 18px; background: #F4F6FE; } .pc-f + .pc-f { margin-top: 6px; } .pc-f h4 { font-size: 14px; font-weight: 800; line-height: 1.3; } .pc-f p, .pc-f time { font-size: 12.5px; line-height: 1.4; color: #475569; } .pc-f time b { display: block; font-size: 14px; color: #0F172A; } .pc-f .pc-bs { flex-wrap: nowrap; } .pc-f .st-btn { min-height: 38px; }
+.pc-est { display: inline-block; padding: 2px 9px; border-radius: 99px; background: #E2E8F0; font-size: 11.5px; font-weight: 700; color: #334155; }
+.pc-t { font-size: 16px; font-weight: 900; letter-spacing: -.01em; }
+.pc-vacio { padding: 34px 20px; text-align: center; } .pc-vacio h3 { font-size: 20px; font-weight: 900; } .pc-vacio p { max-width: 46ch; margin: 6px auto 16px; font-size: 14px; line-height: 1.5; color: #475569; }
+.pc-m { width: 100%; max-height: 92vh; overflow-y: auto; padding: 24px; background: #fff; } .pc-m h3 { font-size: 20px; font-weight: 900; letter-spacing: -.02em; } .pc-m .st-lbl { font-size: 12.5px; } .pc-m .ui-input { width: 100%; min-height: 46px; font-size: 14px; font-weight: 500; } .pc-m textarea.ui-input { min-height: 96px; padding-top: 10px; }
+.pc-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .pc-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; } .pc-m .pc-5 .ui-input { text-align: center; font-weight: 800; }
+.pc-av { padding: 12px 14px; border-radius: 18px; background: #F4F6FE; font-size: 13px; line-height: 1.45; color: #334155; } .pc-av b { color: #0F172A; } .pc-av.mal { background: #FFE4E6; } .pc-av.ojo { background: #FFF3D6; } .pc-av.bien { background: #ECFDF3; } .pc-av ul { margin-top: 6px; } .pc-av li { padding: 2px 0; } .pc-libre { display: inline-block; min-height: 34px; margin: 8px 6px 0 0; padding: 5px 12px; border-radius: 99px; background: #fff; font-size: 12.5px; font-weight: 800; }
+.pc :is(button, select, input):focus-visible, [id^="modal-pc"] button:focus-visible, .cb-b:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
+@media (max-width: 900px) {
+    .pc-grid, .pc-grid.sem { grid-template-columns: minmax(0, 1fr); } .pc-dn, .pc-d.fuera, .pc-d.nada { display: none; } .pc-d { min-height: 0; padding: 12px 14px; } .pc-e { padding: 7px 10px; font-size: 13px; white-space: normal; } .pc-w { flex-direction: row; justify-content: flex-start; align-items: baseline; gap: 8px; }
+    .pc-res { grid-template-columns: minmax(0, 1fr); } .pc-f { grid-template-columns: minmax(0, 1fr); } .pc-f .pc-bs { flex-wrap: wrap; } .pc-mes h2 { min-width: 140px; font-size: 17px; } .pc-caja { padding: 16px; }
+}
+@media (min-width: 901px) { .pc-solo-cel { display: none; } }
+@media (max-width: 520px) { .pc-5 { grid-template-columns: repeat(3, 1fr); } .pc-m { padding: 18px; } }
+</style>
+
+<div id="modal-pc-plan" class="fixed inset-0 bg-stone-950/50 z-[300] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Plan de contenido"><div class="pc-m max-w-xl" id="pc-m-plan"></div></div>
+<div id="modal-pc-pieza" class="fixed inset-0 bg-stone-950/50 z-[300] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Pieza del plan"><div class="pc-m max-w-xl" id="pc-m-pieza"></div></div>
+<div id="modal-pc-dia" class="fixed inset-0 bg-stone-950/50 z-[290] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Agenda del día"><div class="pc-m max-w-xl" id="pc-m-dia"></div></div>
+<div id="modal-pc-correo" class="fixed inset-0 bg-stone-950/50 z-[300] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Enviar el plan por correo"><div class="pc-m max-w-xl" id="pc-m-correo"></div></div>
+
+<script>
+// =====================================================
+// PLAN DE CONTENIDO: por mes o por campaña, por empresa y todas juntas
+// Un plan vive en la hoja Studio_Datos (id PLANC:...). Mientras una pieza es borrador, sus datos están en el plan;
+// cuando pasa al calendario, el plan solo guarda su enlace y la pieza se lee siempre del cronograma.
+// =====================================================
+const PC_PRE = 'PLANC:', PC_CFG = 'PLANC-CONFIG';
+const PC_FORMATO = { post: 'Post Gráfico', carrusel: 'Carrusel', reel: 'Reel / Video', historia: 'Historia (Story)', grab: 'Sesión de Grabación' };
+const PC_NOMBRE = { post: 'Posts', carrusel: 'Carruseles', reel: 'Reels', historia: 'Historias', grab: 'Grabaciones' };
+const PC_HORAS = { post: 1, carrusel: 1.5, reel: 2, historia: .25 }; // tiempo aproximado para hacer cada pieza
+const PC_HORA = { post: '18:00', carrusel: '19:00', reel: '19:00', historia: '12:00', grab: '10:00' };
+const PC_PILARES = ['Educar', 'Mostrar', 'Dar confianza', 'Vender'];
+const PC_COLORES = ['#2563EB', '#DB2777', '#C2410C', '#7C3AED', '#0F766E', '#A16207', '#4338CA', '#15803D', '#B91C1C', '#0E7490', '#9333EA', '#475569'];
+const PC_REDES = ['Instagram / Facebook', 'Instagram', 'Facebook', 'TikTok', 'Instagram / TikTok', 'Google Maps', 'Presencial / Campo'];
+const pcSel = { vista: 'empresa', mes: '', cli: '', plan: '', ocultas: new Set() };
+let pcEd = null, pcArr = '';
+
+const pcTodos_ = () => Object.entries(sdDatos.PROVEEDOR).filter(([k, p]) => k.indexOf(PC_PRE) === 0 && p && !p.eliminado && p.idCliente).map(([, p]) => p);
+const pcPlan_ = id => { const p = sdDatos.PROVEEDOR[id]; return p && !p.eliminado ? p : null; };
+const pcCap_ = () => Number((sdDatos.PROVEEDOR[PC_CFG] || {}).horas) || 45;
+const pcFin_ = mes => { const [y, m] = mes.split('-').map(Number); return dateToYMD(new Date(y, m, 0)); };
+const pcMesTxt_ = mes => { const [y, m] = mes.split('-').map(Number); return new Date(y, m - 1, 1).toLocaleDateString('es-PE', { month: 'long', year: 'numeric' }); };
+const pcDiaTxt_ = (ymd, largo) => { const d = entYmdToDate(ymd); return d ? d.toLocaleDateString('es-PE', largo ? { weekday: 'long', day: 'numeric', month: 'long' } : { weekday: 'short', day: 'numeric', month: 'short' }).replace(/[.,]/g, '') : 'Sin fecha'; };
+const pcMayus_ = s => s.charAt(0).toUpperCase() + s.slice(1);
+const pcNum_ = n => String(Math.round(n * 10) / 10);
+const pcTipo_ = p => entTipoPieza_({ tipoActividad: p.tipo || p.tipoActividad, formato: p.formato });
+const pcEsPub_ = p => (p.tipo || p.tipoActividad || 'PUBLICACION') === 'PUBLICACION';
+function pcColor_(cliId) { const l = (globalCRM || []).map(c => String(c.id)).sort(), i = l.indexOf(String(cliId)); return i < 0 ? '#475569' : PC_COLORES[i % PC_COLORES.length]; }
+function pcGuardar_(p) {
+    p.actualizado = new Date().toISOString();
+    if (JSON.stringify(p).length > 43000) { toast('El plan es muy largo. Pasa piezas al calendario o acorta sus textos.', true); return false; }
+    sdGuardar('PROVEEDOR', p.id, p, p.idCliente); return true;
+}
+// Une los borradores con las piezas que ya están en el cronograma
+function pcPiezas_(plan) {
+    const cro = globalCronograma || [], sal = [], mias = new Set();
+    (plan.piezas || []).forEach(p => {
+        if (!p.cro) { sal.push(Object.assign({ bor: true }, p)); return; }
+        const it = cro.find(x => String(x.id) === String(p.cro)); mias.add(String(p.cro));
+        if (it) sal.push(pcDeCro_(it, p));
+    });
+    if (plan.tipo === 'MENSUAL') { // lo que ya estaba programado ese mes y no es de una campaña
+        const otras = new Set(pcTodos_().filter(x => x.id !== plan.id).flatMap(x => (x.piezas || []).map(z => String(z.cro || ''))));
+        cro.forEach(it => { if (String(it.idCliente) === String(plan.idCliente) && it.fechaPub >= plan.desde && it.fechaPub <= plan.hasta && !mias.has(String(it.id)) && !otras.has(String(it.id))) sal.push(pcDeCro_(it, {})); });
+    }
+    return sal.sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+}
+function pcDeCro_(it, p) { return { k: p.k || 'c' + it.id, cro: String(it.id), pilar: p.pilar || '', fecha: String(it.fechaPub || '').split('T')[0], hora: normalizarHoraInput(it.horaPub || '18:00'), tipo: it.tipoActividad || 'PUBLICACION', formato: it.formato, red: it.redSocial, tema: it.tema, copy: it.copy, estado: it.estado || 'BORRADOR' }; }
+// Después de pasar piezas al calendario, reconoce cuál es cuál
+function pcEnlazar_() {
+    const usadas = new Set(pcTodos_().flatMap(p => (p.piezas || []).map(z => String(z.cro || '')))); let hubo = false;
+    pcTodos_().forEach(plan => {
+        let cambio = false;
+        (plan.piezas || []).forEach(p => {
+            if (p.cro || !p.pasa) return;
+            const it = (globalCronograma || []).find(x => !usadas.has(String(x.id)) && String(x.idCliente) === String(plan.idCliente) && String(x.fechaPub).split('T')[0] === p.fecha && normalizarHoraInput(x.horaPub) === p.hora && String(x.tema).trim() === String(p.tema).trim() && x.formato === p.formato);
+            if (it) { usadas.add(String(it.id)); const pilar = p.pilar, k = p.k; Object.keys(p).forEach(z => delete p[z]); Object.assign(p, { k, cro: String(it.id), pilar }); cambio = true; }
+            else if (Date.now() - p.pasa > 600000) { delete p.pasa; cambio = true; }
+        });
+        if (cambio) { pcGuardar_(plan); hubo = true; }
+    });
+    return hubo;
+}
+(function () { const base = sdRecibir_; sdRecibir_ = function (res) { const r = base(res); if (res && res.success) pcEnlazar_(); if (uxVistaActual() === 'plan') renderPlanes(); return r; }; })();
+
+// ---------- Servicios contratados y cantidades ----------
+function pcCuotasPlan_(svcKey, plan) {
+    const svc = ENT_CATALOGO[svcKey], t = {}; if (!svc || !svc.planes[plan]) return t;
+    let l = entItems(svcKey, plan, 'entregables').map(it => it.cuotas || catCuotas_(it.txt)).flat();
+    if (!l.length) l = (svc.planes[plan].features || []).map(catCuotas_).flat();
+    l.forEach(q => { t[q.t] = (t[q.t] || 0) + q.n; }); return t;
+}
+const pcExps_ = cli => (globalEntregas || []).filter(e => String(e.idCliente) === String(cli) && ENT_CATALOGO[e.servicio] && e.estado !== 'ENTREGADO');
+const pcExpTxt_ = e => ENT_CATALOGO[e.servicio].nombre + ' · ' + ((ENT_CATALOGO[e.servicio].planes[e.plan] || {}).nombre || e.plan);
+function pcServicioTxt_(v) {
+    if (!v) return ''; const [q, a, b] = v.split('|');
+    if (q === 'E') { const e = entGet(a); return e && ENT_CATALOGO[e.servicio] ? pcExpTxt_(e) : ''; }
+    const s = ENT_CATALOGO[a]; return s ? s.nombre + ' · ' + ((s.planes[b] || {}).nombre || b) : '';
+}
+function pcCuotasDe_(v) {
+    if (!v) return {}; const [q, a, b] = v.split('|');
+    if (q === 'E') { const e = entGet(a), t = {}; if (e) entCuotas_(e).forEach(x => { t[x.t] = x.meta; }); return t; }
+    return pcCuotasPlan_(a, b);
+}
+
+// ---------- Agenda de todas las empresas ----------
+let pcCache = {};
+function pcEventos_(ymd) {
+    if (pcCache[ymd]) return pcCache[ymd];
+    const f = eqFiltro; let base = []; eqFiltro = 'ALL'; try { base = obtenerEventosUnificadosDia_(ymd, 'ALL'); } finally { eqFiltro = f; }
+    const l = base.map(ev => {
+        const r = ev.raw || {}, mas = ev.source === 'MAS';
+        return { uid: ev.uid, src: ev.source, cro: mas ? String(ev.rawId) : '', cli: mas || ev.source === 'TAREA' ? String(r.idCliente || '') : '', empresa: ev.cliente, tema: ev.titulo, ini: ev.startMin, fin: ev.endMin, todo: !!ev.todoDia, pub: ev.categoria === 'studio', et: ev.categoria === 'studio' ? (r.formato || 'Publicación') : ev.etiqueta, t: mas ? entTipoPieza_(r) : '', personas: ev.personas };
+    });
+    pcTodos_().forEach(plan => (plan.piezas || []).forEach(p => {
+        if (p.cro || p.fecha !== ymd) return; const c = entCliente(plan.idCliente), t = pcTipo_(p), a = horaAMinutos_(p.hora), pub = pcEsPub_(p);
+        l.push({ uid: plan.id + '~' + p.k, src: 'PLAN', plan: plan.id, k: p.k, cli: String(plan.idCliente), empresa: c ? c.empresa : 'Cliente', tema: p.tema || 'Falta el tema', falta: !p.tema, ini: a, fin: a + (pub ? 30 : 90), pub, et: p.formato, t, bor: true, personas: [] });
+    }));
+    return pcCache[ymd] = l.sort((a, b) => a.ini - b.ini);
+}
+// Solo se cruza lo que ocupa a una persona a esa hora. Dos publicaciones a la misma hora se pueden programar.
+function pcCruces_(l) {
+    const o = l.filter(e => !e.pub && !e.todo && e.src !== 'TAREA'), sal = [];
+    o.forEach((a, i) => o.slice(i + 1).forEach(b => {
+        if (a.src === 'META_UP' && b.src === 'META_UP') return;
+        if (a.personas.length && b.personas.length && !a.personas.some(u => b.personas.includes(u))) return;
+        if (Math.min(a.fin, b.fin) - Math.max(a.ini, b.ini) > 1) sal.push([a, b]);
+    }));
+    return sal;
+}
+const pcHoras_ = l => l.reduce((s, e) => s + (e.src === 'META_UP' || e.src === 'TAREA' ? 0 : e.pub ? (PC_HORAS[e.t] || 1) : (e.fin - e.ini) / 60), 0);
+function pcEstado_(ymd, l) {
+    l = l || pcEventos_(ymd); const c = pcCruces_(l), campo = l.filter(e => !e.pub && !e.todo && e.src !== 'TAREA').reduce((s, e) => s + (e.fin - e.ini) / 60, 0), pubs = l.filter(e => e.pub).length;
+    return { cruces: c, campo, pubs, k: c.length ? 'cruce' : campo >= 6 || pubs >= 6 ? 'lleno' : '' };
+}
+const pcLunes_ = ymd => dateToYMD(obtenerLunesSemana(entYmdToDate(ymd)));
+function pcSemana_(lunes) { let h = 0; for (let i = 0; i < 7; i++) h += pcHoras_(pcEventos_(entSumarDias(lunes, i))); return h; }
+// Días con menos trabajo cerca de una fecha, sin contar domingos ni días pasados
+function pcLibres_(ymd, n) {
+    const l = []; for (let i = -4; i <= 6; i++) { const d = entSumarDias(ymd, i); if (!i || d < entHoy() || entYmdToDate(d).getDay() === 0) continue; const e = pcEstado_(d); if (!e.k) l.push([pcHoras_(pcEventos_(d)) + Math.abs(i) * .1, d]); }
+    return l.sort((a, b) => a[0] - b[0]).slice(0, n || 3).map(x => x[1]).sort();
+}
+const pcHoraTxt_ = m => formatearHoraBonita(minutosAHora_(m));
+
+// ---------- Pantalla ----------
+function pcVer(v) { pcSel.vista = v; renderPlanes(); }
+function pcMes(n) { if (!n) pcSel.mes = entHoy().slice(0, 7); else { const [y, m] = pcSel.mes.split('-').map(Number); pcSel.mes = dateToYMD(new Date(y, m - 1 + n, 1)).slice(0, 7); } pcSel.plan = ''; renderPlanes(); }
+function pcCliente(id) { pcSel.cli = id; pcSel.plan = ''; renderPlanes(); }
+function pcIr(cli, plan) { pcSel.vista = 'empresa'; pcSel.cli = String(cli); pcSel.plan = plan || ''; const p = pcPlan_(plan); if (p && (p.desde.slice(0, 7) > pcSel.mes || p.hasta.slice(0, 7) < pcSel.mes)) pcSel.mes = p.desde.slice(0, 7); cerrarModal('modal-pc-dia'); renderPlanes(); document.getElementById('st-cuerpo').scrollTop = 0; }
+const pcDelMes_ = () => { const a = pcSel.mes + '-01', b = pcFin_(pcSel.mes); return pcTodos_().filter(p => p.desde <= b && p.hasta >= a); };
+function renderPlanes() {
+    const v = document.getElementById('sview-plan'); if (!v) return; pcCache = {};
+    if (!pcSel.mes) pcSel.mes = entHoy().slice(0, 7);
+    if (!entCliente(pcSel.cli)) { const c = (globalCRM || []).find(x => pcDelMes_().some(p => String(p.idCliente) === String(x.id))) || (globalCRM || []).find(x => pcExps_(x.id).length) || (globalCRM || [])[0]; pcSel.cli = c ? String(c.id) : ''; }
+    const fl = d => `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+    v.innerHTML = `<div class="pc">
+        <div class="pc-barra">
+            <div class="pc-mes"><button type="button" class="cb-b" onclick="pcMes(-1)" aria-label="Mes anterior">${fl('M15 5l-7 7 7 7')}</button><h2>${entEsc(pcMesTxt_(pcSel.mes))}</h2><button type="button" class="cb-b" onclick="pcMes(1)" aria-label="Mes siguiente">${fl('M9 5l7 7-7 7')}</button>${pcSel.mes !== entHoy().slice(0, 7) ? '<button type="button" class="pc-plan" onclick="pcMes(0)">Hoy</button>' : ''}</div>
+            <div class="pc-tabs"><button type="button" aria-pressed="${pcSel.vista === 'empresa'}" onclick="pcVer('empresa')">Por empresa</button><button type="button" aria-pressed="${pcSel.vista === 'todas'}" onclick="pcVer('todas')">Todas las empresas</button></div>
+            <button type="button" class="st-btn lleno" onclick="pcEditar()">Nuevo plan</button>
+        </div>${!(globalCRM || []).length ? '<div class="pc-caja pc-vacio"><h3>Aún no hay clientes</h3><p>Regístralos en el Panel Admin y aquí podrás hacer su plan.</p></div>' : pcSel.vista === 'todas' ? pcTodasHtml_() : pcEmpresaHtml_()}</div>`;
+}
+const PC_DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+function pcCuadro_(mes, celda, semana) {
+    const [y, m] = mes.split('-').map(Number), ini = pcLunes_(mes + '-01'), fin = pcFin_(mes); let h = PC_DIAS.map(d => `<div class="pc-dn">${d}</div>`).join('') + (semana ? '<div class="pc-dn">Horas</div>' : '');
+    for (let s = ini; s <= fin; s = entSumarDias(s, 7)) { let f = ''; for (let i = 0; i < 7; i++) { const d = entSumarDias(s, i); f += celda(d, d.slice(0, 7) === mes); } h += (semana ? '' : '') + f + (semana ? semana(s) : ''); }
+    return `<div class="pc-grid ${semana ? 'sem' : ''}">${h}</div>`;
+}
+const pcCab_ = (d, em) => `<div class="pc-n"><b>${Number(d.slice(8))}<span class="pc-solo-cel"> · ${pcDiaTxt_(d).split(' ')[0]}</span></b>${em ? `<em>${em}</em>` : ''}</div>`;
+
+// ---------- Por empresa ----------
+function pcEmpresaHtml_() {
+    const cli = entCliente(pcSel.cli), planes = pcDelMes_().filter(p => String(p.idCliente) === pcSel.cli).sort((a, b) => (a.tipo === 'MENSUAL' ? 0 : 1) - (b.tipo === 'MENSUAL' ? 0 : 1));
+    let plan = planes.find(p => p.id === pcSel.plan) || planes[0]; pcSel.plan = plan ? plan.id : '';
+    const barra = `<div class="pc-planes"><select class="ui-input text-[13.5px] font-bold" style="width:240px;min-height:44px" aria-label="Empresa" onchange="pcCliente(this.value)">${globalCRM.map(c => `<option value="${entEsc(c.id)}" ${String(c.id) === pcSel.cli ? 'selected' : ''}>${entEsc(c.empresa)}</option>`).join('')}</select>
+        ${planes.map(p => `<button type="button" class="pc-plan" aria-pressed="${p === plan}" onclick="pcSel.plan='${p.id}';renderPlanes()">${entEsc(p.nombre)}<small>${p.tipo === 'MENSUAL' ? 'Mensual' : 'Campaña'}</small></button>`).join('')}</div>`;
+    if (!plan) {
+        const e = pcExps_(pcSel.cli)[0], n = (globalCronograma || []).filter(x => String(x.idCliente) === pcSel.cli && String(x.fechaPub).startsWith(pcSel.mes)).length;
+        return barra + `<div class="pc-caja pc-vacio"><h3>${entEsc(cli.empresa)} no tiene plan en ${entEsc(pcMesTxt_(pcSel.mes))}</h3><p>${e ? 'Contrató ' + entEsc(pcExpTxt_(e)) + '. Las cantidades se llenan solas.' : 'No tiene un servicio en curso. Igual puedes armar el plan y poner las cantidades a mano.'}${n ? ` Ya tiene ${n} ${n === 1 ? 'pieza programada' : 'piezas programadas'} este mes: ${n === 1 ? 'aparecerá' : 'aparecerán'} en el plan mensual.` : ''}</p><button type="button" class="st-btn lleno" onclick="pcEditar('', 'MENSUAL')">Plan del mes</button> <button type="button" class="st-btn" onclick="pcEditar('', 'CAMPANA')">Plan de campaña</button></div>`;
+    }
+    const pz = pcPiezas_(plan), bor = pz.filter(p => p.bor), sinTema = bor.filter(p => !p.tema).length, falta = pcFaltan_(plan, pz), nF = Object.values(falta).reduce((a, b) => a + b, 0), srv = pcServicioTxt_(plan.servicio), listos = bor.filter(p => p.tema && !p.pasa).length;
+    const tipos = Object.keys(PC_FORMATO).filter(t => (plan.cuotas || {})[t] || pz.some(p => pcTipo_(p) === t));
+    const porDia = {}; pz.forEach(p => (porDia[p.fecha] = porDia[p.fecha] || []).push(p)); const col = pcColor_(plan.idCliente);
+    const chip = p => `<button type="button" ${p.bor && !p.pasa ? 'draggable="true"' : ''} ondragstart="pcArr='${p.k}';event.dataTransfer.setData('text','${p.k}')" onclick="event.stopPropagation();pcAbrir('${plan.id}','${p.k}')" class="pc-e d2 ${p.bor ? 'bor' : ''} ${p.tema ? '' : 'falta'}" style="--c:${col};--f:${eqTinte_(col)}" title="${entEsc([p.formato, p.tema].filter(Boolean).join(' · '))}">${entEsc(pcCorto_(p))} · ${entEsc(p.tema || 'falta el tema')}</button>`;
+    const celda = (d, dentro) => { const l = porDia[d] || [], en = d >= plan.desde && d <= plan.hasta, k = l.length ? pcEstado_(d).k : ''; return `<div class="pc-d ${dentro && en ? '' : 'fuera'} ${l.length ? '' : 'nada'} ${d === entHoy() ? 'hoy' : ''} ${k}" ${dentro && en ? `onclick="pcNueva('${plan.id}','${d}')" ondragover="event.preventDefault();this.classList.add('suelta')" ondragleave="this.classList.remove('suelta')" ondrop="event.preventDefault();pcMover('${plan.id}','${d}')"` : ''}>${pcCab_(d, k === 'cruce' ? 'Se cruza' : k ? 'Cargado' : '')}${l.slice(0, 5).map(chip).join('')}${l.length > 5 ? `<div class="pc-mas">${l.length - 5} más, abajo</div>` : ''}</div>`; };
+    return barra + `<div class="pc-caja"><div class="pc-cab"><div><h3>${entEsc(plan.nombre)}</h3><p>${entEsc(pcDiaTxt_(plan.desde))} al ${entEsc(pcDiaTxt_(plan.hasta))}${srv ? ' · ' + entEsc(srv) : ''}</p>${plan.objetivo ? `<p><b>Objetivo:</b> ${entEsc(plan.objetivo)}</p>` : ''}${plan.enviado ? `<p>Enviado por correo el ${entEsc(pcDiaTxt_(plan.enviado.fecha))} a ${entEsc(plan.enviado.a)}</p>` : ''}</div>
+        <div class="pc-bs"><button type="button" class="st-btn" onclick="pcEditar('${plan.id}')">Editar plan</button><button type="button" class="st-btn" onclick="pcPdf('${plan.id}')">PDF</button><button type="button" class="st-btn" onclick="pcCorreo('${plan.id}')">Enviar por correo</button><button type="button" class="st-btn lleno" onclick="pcNueva('${plan.id}')">Agregar pieza</button></div></div>
+        ${tipos.length ? `<div class="pc-cuo">${tipos.map(t => { const n = pz.filter(p => pcTipo_(p) === t).length, m = (plan.cuotas || {})[t] || 0; return `<span class="${m && n >= m ? 'ok' : ''}">${PC_NOMBRE[t]} <b>${n}${m ? ' de ' + m : ''}</b></span>`; }).join('')}</div>` : ''}
+        ${nF || bor.length ? `<div class="pc-bs" style="margin-top:14px">${nF ? `<button type="button" class="st-btn" onclick="pcRepartir('${plan.id}')">Repartir ${nF === 1 ? 'la pieza que falta' : 'las ' + nF + ' que faltan'}</button>` : ''}${listos ? `<button type="button" class="st-btn" onclick="pcPasar('${plan.id}')">Pasar ${listos} al calendario</button>` : ''}${sinTema ? `<span class="pc-est" style="padding:10px 14px;background:#FFF3D6;color:#92400E">${sinTema} sin tema</span>` : ''}</div>` : ''}</div>
+        ${pcMesesDe_(plan).map((m, i, a) => (a.length > 1 ? `<p class="pc-t" style="margin-top:18px">${entEsc(pcMayus_(pcMesTxt_(m)))}</p>` : '') + pcCuadro_(m, celda)).join('')}
+        ${pz.length ? `<div class="pc-caja"><p class="pc-t" style="margin-bottom:10px">Todas las piezas</p>${pz.map(p => `<div class="pc-f"><time><b>${entEsc(pcDiaTxt_(p.fecha))}</b>${entEsc(formatearHoraBonita(p.hora))}</time><div><h4>${entEsc(p.tema || 'Falta el tema')}</h4><p>${entEsc([p.formato, p.red, p.pilar].filter(Boolean).join(' · '))} <span class="pc-est">${p.pasa ? 'Guardando' : p.bor ? 'En el plan' : UX_ESTADOS[p.estado] || p.estado}</span></p></div><div class="pc-bs"><button type="button" class="st-btn" onclick="pcAbrir('${plan.id}','${p.k}')">${p.tema ? 'Editar' : 'Poner tema'}</button></div></div>`).join('')}</div>` : ''}`;
+}
+const pcCorto_ = p => ({ post: 'Post', carrusel: 'Carrusel', reel: 'Reel', historia: 'Historia', grab: 'Grabación' })[pcTipo_(p)] || (p.tipo === 'VISITA' ? 'Visita' : 'Reunión');
+function pcMesesDe_(p) { const a = []; for (let m = p.desde.slice(0, 7); m <= p.hasta.slice(0, 7) && a.length < 4; m = dateToYMD(new Date(+m.slice(0, 4), +m.slice(5), 1)).slice(0, 7)) a.push(m); return a; }
+function pcFaltan_(plan, pz) { const f = {}; Object.keys(plan.cuotas || {}).forEach(t => { const n = (plan.cuotas[t] || 0) - pz.filter(p => pcTipo_(p) === t).length; if (n > 0) f[t] = n; }); return f; }
+
+// ---------- Todas las empresas ----------
+function pcTodasHtml_() {
+    const ini = pcSel.mes + '-01', fin = pcFin_(pcSel.mes), n = {}, nom = {};
+    for (let d = ini; d <= fin; d = entSumarDias(d, 1)) pcEventos_(d).forEach(e => { const k = pcGrupo_(e); if (k) { n[k] = (n[k] || 0) + 1; nom[k] = k === 'MUP' ? 'Meta UP' : k === 'REU' ? 'Reuniones' : (entCliente(k) || {}).empresa || 'Cliente'; } });
+    const ve = e => { const k = pcGrupo_(e); return k && !pcSel.ocultas.has(k); }; const col = k => k === 'MUP' ? '#4F46E5' : k === 'REU' ? '#0F172A' : pcColor_(k);
+    let dias = 0; const sem = []; for (let d = ini; d <= fin; d = entSumarDias(d, 1)) if (pcEstado_(d).k === 'cruce') dias++;
+    for (let s = pcLunes_(ini); s <= fin; s = entSumarDias(s, 7)) sem.push([s, pcSemana_(s)]); const top = sem.slice().sort((a, b) => b[1] - a[1])[0], cap = pcCap_();
+    const celda = (d, dentro) => { if (!dentro) return `<div class="pc-d fuera"></div>`; const l = pcEventos_(d).filter(ve), e = pcEstado_(d);
+        return `<div role="button" tabindex="0" class="pc-d ${l.length ? '' : 'nada'} ${d === entHoy() ? 'hoy' : ''} ${e.k}" onclick="pcDia('${d}')" onkeydown="if(event.key==='Enter')pcDia('${d}')">${pcCab_(d, e.k === 'cruce' ? 'Se cruza' : e.k ? 'Cargado' : '')}${l.slice(0, l.length > 4 ? 3 : 4).map(x => { const c = col(pcGrupo_(x)); return `<span class="pc-e ${x.bor ? 'bor' : ''}" style="--c:${c};--f:${eqTinte_(c)}" title="${entEsc(x.empresa + ' · ' + x.et + ' · ' + x.tema)}"><b>${entEsc(x.empresa)}</b><small>${entEsc(x.pub ? pcCorto_({ formato: x.et }) : x.et)} · ${pcHoraTxt_(x.ini)}</small></span>`; }).join('')}${l.length > 4 ? `<div class="pc-mas">Ver ${l.length - 3} más</div>` : ''}</div>`; };
+    const semana = s => { const h = pcSemana_(s); return `<div class="pc-w ${h > cap ? 'pasa' : h > cap * .8 ? 'alto' : ''}"><b>${pcNum_(h)} h</b><span><span class="pc-solo-cel">esa semana, </span>de ${cap}${h > cap ? '. No alcanza' : ''}</span></div>`; };
+    const cls = globalCRM.filter(c => pcDelMes_().some(p => String(p.idCliente) === String(c.id)) || pcExps_(c.id).some(e => ENT_CATALOGO[e.servicio].cobro === 'mensual'));
+    return `<div class="pc-res"><div class="${dias ? 'mal' : ''}"><b>${dias}</b>${dias === 1 ? 'día con cruces' : 'días con cruces'} de grabaciones, visitas o reuniones</div><div class="${top[1] > cap ? 'mal' : ''}"><b>${pcNum_(top[1])} h</b>en la semana más cargada, desde el ${entEsc(pcDiaTxt_(top[0]))}</div><div><label>Horas que pueden trabajar por semana entre todos<br><input type="number" min="5" max="300" class="pc-cap" value="${cap}" onchange="pcCapacidad(this.value)" style="margin-top:6px"></label></div></div>
+        ${Object.keys(n).length ? `<div class="pc-chips" style="margin-top:14px">${Object.keys(n).sort((a, b) => nom[a].localeCompare(nom[b])).map(k => `<button type="button" class="pc-chip" style="--c:${col(k)}" aria-pressed="${!pcSel.ocultas.has(k)}" onclick="pcOcultar('${entEsc(k)}')"><i></i>${entEsc(nom[k])} ${n[k]}</button>`).join('')}</div>` : ''}
+        ${pcCuadro_(pcSel.mes, celda, semana)}
+        <p style="margin-top:10px;font-size:12.5px;line-height:1.5;color:#475569">Relleno: ya está en el calendario. Con borde: todavía está en el plan. Las horas son aproximadas: post 1, carrusel 1.5, reel 2, historia 15 minutos, más las grabaciones, visitas y reuniones.</p>
+        ${cls.length ? `<div class="pc-caja"><p class="pc-t" style="margin-bottom:10px">Planes de ${entEsc(pcMesTxt_(pcSel.mes))}</p>${cls.map(c => { const ps = pcDelMes_().filter(p => String(p.idCliente) === String(c.id)); return (ps.length ? ps : [null]).map(p => { const z = p ? pcPiezas_(p) : [], m = p ? Object.values(p.cuotas || {}).reduce((a, b) => a + b, 0) : 0, st = z.filter(x => !x.tema).length; return `<div class="pc-f" style="grid-template-columns:minmax(0,1fr) auto"><div><h4>${entEsc(c.empresa)}</h4><p>${p ? entEsc(p.nombre) + ' · ' + (m ? z.filter(x => (p.cuotas || {})[pcTipo_(x)]).length + ' de ' + m : z.length) + ' piezas' + (st ? ' · ' + st + ' sin tema' : '') + (p.enviado ? ' · enviado al cliente' : '') : 'Tiene un servicio mensual y todavía no hay plan'}</p></div><button type="button" class="st-btn" onclick="pcIr('${entEsc(c.id)}','${p ? p.id : ''}')">${p ? 'Abrir' : 'Hacer su plan'}</button></div>`; }).join(''); }).join('')}</div>` : ''}`;
+}
+const pcGrupo_ = e => e.src === 'META_UP' ? 'MUP' : e.src === 'MEET' ? 'REU' : e.src === 'TAREA' ? '' : e.cli || '';
+function pcOcultar(k) { pcSel.ocultas.has(k) ? pcSel.ocultas.delete(k) : pcSel.ocultas.add(k); renderPlanes(); }
+function pcCapacidad(v) { const n = Math.max(5, Math.min(300, Math.round(Number(v)) || 45)); sdGuardar('PROVEEDOR', PC_CFG, { horas: n }); renderPlanes(); }
+function pcAbreM_(id) { const m = document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); }
+const pcCruceTxt_ = ([a, b]) => `${entEsc(a.empresa)} (${entEsc(a.et)}, ${pcHoraTxt_(a.ini)}) con ${entEsc(b.empresa)} (${entEsc(b.et)}, ${pcHoraTxt_(b.ini)})`;
+function pcDia(d) {
+    const l = pcEventos_(d), e = pcEstado_(d), s = pcSemana_(pcLunes_(d)), cap = pcCap_(), lib = e.k ? pcLibres_(d) : [];
+    document.getElementById('pc-m-dia').innerHTML = `<h3>${entEsc(pcMayus_(pcDiaTxt_(d, true)))}</h3>
+        <div class="pc-av ${e.k === 'cruce' ? 'mal' : e.k || s > cap ? 'ojo' : 'bien'}" style="margin:12px 0">${e.k === 'cruce' ? `<b>Hay algo que se cruza</b><ul>${e.cruces.map(x => `<li>${pcCruceTxt_(x)}</li>`).join('')}</ul>Cambia la hora o asigna a personas distintas.` : e.k ? '<b>Es un día cargado.</b> Pasen algo a otro día si pueden.' : s > cap ? '<b>El día está bien, pero la semana no alcanza.</b>' : l.length ? '<b>Se puede hacer.</b> No hay cruces.' : '<b>Día libre.</b>'} La semana va en ${pcNum_(s)} de ${cap} horas.${lib.length ? `<br><b>Días más libres:</b> ${lib.map(x => entEsc(pcDiaTxt_(x))).join(', ')}` : ''}</div>
+        ${l.map(x => `<div class="pc-f"><time><b>${x.todo ? 'Todo el día' : pcHoraTxt_(x.ini)}</b>${x.pub || x.todo ? '' : 'hasta ' + pcHoraTxt_(x.fin)}</time><div><h4>${entEsc(x.empresa)}</h4><p>${entEsc(x.et)} · ${entEsc(x.tema)}</p></div>${x.bor ? `<button type="button" class="st-btn" onclick="cerrarModal('modal-pc-dia');pcAbrir('${x.plan}','${x.k}')">Mover</button>` : x.cro ? `<button type="button" class="st-btn" onclick="cerrarModal('modal-pc-dia');abrirModalActividad('${entEsc(x.cro)}')">Mover</button>` : '<span></span>'}</div>`).join('')}
+        <div class="pc-bs" style="justify-content:flex-end;margin-top:16px"><button type="button" class="st-btn" onclick="cerrarModal('modal-pc-dia')">Cerrar</button></div>`;
+    pcAbreM_('modal-pc-dia');
+}
+
+// ---------- Crear y editar el plan ----------
+function pcEditar(id, tipo) {
+    const p = pcPlan_(id), mes = pcSel.mes || entHoy().slice(0, 7);
+    pcEd = p ? JSON.parse(JSON.stringify(p)) : { id: '', idCliente: pcSel.cli, tipo: tipo || 'MENSUAL', nombre: '', desde: mes + '-01', hasta: pcFin_(mes), servicio: '', objetivo: '', cuotas: {}, piezas: [] };
+    if (!p) { const e = pcExps_(pcEd.idCliente); pcEd.servicio = e.length ? 'E|' + (e.find(x => ENT_CATALOGO[x.servicio].cobro === 'mensual') || e[0]).id : ''; pcEd.cuotas = pcCuotasDe_(pcEd.servicio); }
+    pcEditarPinta_(); pcAbreM_('modal-pc-plan');
+}
+function pcLeePlan_() { const v = i => document.getElementById('pcp-' + i); if (!v('nombre')) return; ['nombre', 'objetivo'].forEach(k => { pcEd[k] = v(k).value.trim(); }); if (v('desde')) { pcEd.desde = v('desde').value; pcEd.hasta = v('hasta').value; } pcEd.cuotas = {}; Object.keys(PC_FORMATO).forEach(t => { const n = Math.max(0, Math.min(60, parseInt(v('q-' + t).value, 10) || 0)); if (n) pcEd.cuotas[t] = n; }); }
+function pcCambia(k, v) {
+    pcLeePlan_(); pcEd[k] = v;
+    if (k === 'idCliente') { const e = pcExps_(v); pcEd.servicio = e.length ? 'E|' + e[0].id : ''; pcEd.cuotas = pcCuotasDe_(pcEd.servicio); }
+    if (k === 'servicio') pcEd.cuotas = pcCuotasDe_(v);
+    if (k === 'tipo' && v === 'MENSUAL') { const m = (pcEd.desde || entHoy()).slice(0, 7); pcEd.desde = m + '-01'; pcEd.hasta = pcFin_(m); }
+    if (k === 'mes' && v) { pcEd.desde = v + '-01'; pcEd.hasta = pcFin_(v); } delete pcEd.mes; pcEditarPinta_();
+}
+function pcEditarPinta_() {
+    const d = pcEd, op = (v, t) => `<option value="${entEsc(v)}" ${v === d.servicio ? 'selected' : ''}>${entEsc(t)}</option>`, ex = pcExps_(d.idCliente);
+    const cat = catSvcKeys_().filter(k => !ENT_CATALOGO[k].saas).map(k => `<optgroup label="${entEsc(ENT_CATALOGO[k].nombre)}">${catPlanKeys_(ENT_CATALOGO[k]).map(p => op('C|' + k + '|' + p, ENT_CATALOGO[k].planes[p].nombre)).join('')}</optgroup>`).join('');
+    document.getElementById('pc-m-plan').innerHTML = `<h3>${d.id ? 'Editar plan' : 'Nuevo plan de contenido'}</h3><div class="space-y-3.5" style="margin-top:14px">
+        ${d.id ? '' : `<div class="pc-tabs" style="background:#F4F6FE;width:max-content"><button type="button" aria-pressed="${d.tipo === 'MENSUAL'}" onclick="pcCambia('tipo','MENSUAL')">Mensual</button><button type="button" aria-pressed="${d.tipo !== 'MENSUAL'}" onclick="pcCambia('tipo','CAMPANA')">Por campaña</button></div>`}
+        <label class="st-lbl">Empresa<select class="ui-input" ${d.id ? 'disabled' : ''} onchange="pcCambia('idCliente',this.value)">${globalCRM.map(c => `<option value="${entEsc(c.id)}" ${String(c.id) === String(d.idCliente) ? 'selected' : ''}>${entEsc(c.empresa)}</option>`).join('')}</select></label>
+        <label class="st-lbl">Servicio y plan<select class="ui-input" onchange="pcCambia('servicio',this.value)"><option value="">Sin servicio, pongo las cantidades a mano</option>${ex.length ? `<optgroup label="Lo que contrató">${ex.map(e => op('E|' + e.id, pcExpTxt_(e))).join('')}</optgroup>` : ''}${cat}</select></label>
+        <label class="st-lbl">Nombre del plan<input class="ui-input" id="pcp-nombre" maxlength="80" value="${entEsc(d.nombre)}" placeholder="${d.tipo === 'MENSUAL' ? 'Se llamará «' + entEsc(pcMayus_(pcMesTxt_(d.desde.slice(0, 7)))) + '»' : 'Ej. San Valentín'}"></label>
+        ${d.tipo === 'MENSUAL' ? `<label class="st-lbl">Mes<input type="month" class="ui-input" value="${d.desde.slice(0, 7)}" ${d.id ? 'disabled' : ''} onchange="pcCambia('mes',this.value)"></label>` : `<div class="pc-2"><label class="st-lbl">Desde<input type="date" class="ui-input" id="pcp-desde" value="${d.desde}"></label><label class="st-lbl">Hasta<input type="date" class="ui-input" id="pcp-hasta" value="${d.hasta}"></label></div>`}
+        <label class="st-lbl">Objetivo<input class="ui-input" id="pcp-objetivo" maxlength="200" value="${entEsc(d.objetivo)}" placeholder="Ej. Que reserven mesa por WhatsApp"></label>
+        <div><p class="st-lbl" style="margin-bottom:4px">Cuántas piezas lleva</p><div class="pc-5">${Object.keys(PC_FORMATO).map(t => `<label class="st-lbl">${PC_NOMBRE[t]}<input type="number" min="0" max="60" class="ui-input" id="pcp-q-${t}" value="${d.cuotas[t] || 0}"></label>`).join('')}</div></div></div>
+        <div class="pc-bs" style="justify-content:flex-end;margin-top:18px">${d.id ? `<button type="button" class="st-btn" style="margin-right:auto;border-color:#BE123C;color:#BE123C" onclick="pcBorrarPlan('${d.id}')">Eliminar plan</button>` : ''}<button type="button" class="st-btn" onclick="cerrarModal('modal-pc-plan')">Cancelar</button><button type="button" class="st-btn lleno" onclick="pcGuardarPlan()">Guardar plan</button></div>`;
+}
+function pcGuardarPlan() {
+    pcLeePlan_(); const d = pcEd; if (!d.idCliente) return toast('Elige una empresa', true);
+    if (!d.nombre) { if (d.tipo === 'MENSUAL') d.nombre = pcMayus_(pcMesTxt_(d.desde.slice(0, 7))); else return toast('Ponle un nombre a la campaña', true); }
+    if (!d.desde || !d.hasta || d.hasta < d.desde) return toast('Revisa las fechas: el final debe ser después del inicio', true);
+    if (entSumarDias(d.desde, 100) < d.hasta) return toast('Una campaña puede durar hasta 100 días', true);
+    if (!d.id) {
+        if (d.tipo === 'MENSUAL' && pcTodos_().some(p => p.tipo === 'MENSUAL' && String(p.idCliente) === String(d.idCliente) && p.desde === d.desde)) return toast('Esa empresa ya tiene un plan de ese mes', true);
+        d.id = PC_PRE + Date.now(); d.por = stYo_();
+    }
+    if (!pcGuardar_(d)) return; cerrarModal('modal-pc-plan'); pcIr(d.idCliente, d.id); toast('Plan guardado');
+}
+function pcBorrarPlan(id) {
+    const p = pcPlan_(id); if (!p) return; const n = (p.piezas || []).filter(x => !x.cro).length;
+    showConfirm(`¿Eliminar el plan «${p.nombre}»?${n ? ` Se borran sus ${n} piezas que aún no pasaron al calendario.` : ''} Lo que ya está en el calendario se queda.`, () => { sdGuardar('PROVEEDOR', id, { id, eliminado: true, por: stYo_(), fecha: entHoy() }, p.idCliente); cerrarModal('modal-pc-plan'); pcSel.plan = ''; renderPlanes(); });
+}
+
+// ---------- Piezas ----------
+function pcAbrir(id, k) { const p = pcPlan_(id), z = p && pcPiezas_(p).find(x => x.k === k); if (!z) return; if (z.cro) return abrirModalActividad(z.cro); if (z.pasa) return toast('Esta pieza se está guardando en el calendario'); pcEd = Object.assign({ plan: id }, z); pcPiezaPinta_(); pcAbreM_('modal-pc-pieza'); }
+function pcNueva(id, fecha) {
+    const p = pcPlan_(id); if (!p) return; const pz = pcPiezas_(p), t = Object.keys(pcFaltan_(p, pz))[0] || 'post';
+    pcEd = { plan: id, k: '', fecha: fecha || (entHoy() > p.desde && entHoy() <= p.hasta ? entHoy() : p.desde), hora: PC_HORA[t], formato: PC_FORMATO[t], red: PC_REDES[0], tema: '', copy: '', pilar: PC_PILARES[pz.length % 4], tipo: t === 'grab' ? 'GRABACION' : 'PUBLICACION' };
+    pcPiezaPinta_(); pcAbreM_('modal-pc-pieza'); if (window.innerWidth > 767) document.getElementById('pcz-tema').focus();
+}
+function pcPiezaPinta_() {
+    const d = pcEd, p = pcPlan_(d.plan), op = (l, v) => l.map(x => `<option ${x === v ? 'selected' : ''}>${entEsc(x)}</option>`).join('');
+    const ideas = d.k && d.tema ? [] : (globalIdeas || []).filter(i => String(i.idCliente) === String(p.idCliente)).slice(0, 30);
+    document.getElementById('pc-m-pieza').innerHTML = `<h3>${d.k ? 'Editar pieza' : 'Agregar pieza'}</h3><p style="font-size:13px;color:#475569;margin:2px 0 14px">${entEsc((entCliente(p.idCliente) || {}).empresa)} · ${entEsc(p.nombre)}</p><div class="space-y-3.5">
+        <div class="pc-2"><label class="st-lbl">Qué es<select class="ui-input" id="pcz-formato" onchange="pcPiezaFecha()">${op([...Object.values(PC_FORMATO), 'Visita Comercial / Técnica'], d.formato)}</select></label><label class="st-lbl">Para qué<select class="ui-input" id="pcz-pilar">${op(PC_PILARES, d.pilar)}</select></label></div>
+        <div class="pc-2"><label class="st-lbl">Fecha<input type="date" class="ui-input" id="pcz-fecha" value="${d.fecha}" min="${p.desde}" max="${p.hasta}" onchange="pcPiezaFecha()"></label><label class="st-lbl">Hora<input type="time" class="ui-input" id="pcz-hora" value="${d.hora}" onchange="pcPiezaFecha()"></label></div>
+        <div id="pcz-aviso"></div>
+        <label class="st-lbl">Dónde<select class="ui-input" id="pcz-red">${op(PC_REDES, d.red)}</select></label>
+        ${ideas.length ? `<label class="st-lbl">Usar una idea guardada<select class="ui-input" onchange="pcIdea(this.value)"><option value="">Elegir...</option>${ideas.map(i => `<option value="${entEsc(i.id)}">${entEsc(i.titulo)}</option>`).join('')}</select></label>` : ''}
+        <label class="st-lbl">Tema<input class="ui-input" id="pcz-tema" maxlength="160" value="${entEsc(d.tema)}" placeholder="Ej. Cómo preparamos el pollo a la leña"></label>
+        <label class="st-lbl">Texto o guion<textarea class="ui-input" id="pcz-copy" maxlength="4000" placeholder="El cliente también lo verá si le envías el plan">${entEsc(d.copy)}</textarea></label></div>
+        <div class="pc-bs" style="justify-content:flex-end;margin-top:18px">${d.k ? '<button type="button" class="st-btn" style="margin-right:auto;border-color:#BE123C;color:#BE123C" onclick="pcQuitar()">Quitar</button>' : ''}<button type="button" class="st-btn" onclick="cerrarModal('modal-pc-pieza')">Cancelar</button><button type="button" class="st-btn lleno" onclick="pcGuardarPieza()">Guardar pieza</button></div>`;
+    pcPiezaFecha();
+}
+function pcIdea(id) { const i = (globalIdeas || []).find(x => x.id === id); if (!i) return; document.getElementById('pcz-tema').value = i.titulo; document.getElementById('pcz-copy').value = [i.hook ? 'Gancho: ' + i.hook : '', i.guion].filter(Boolean).join('\n\n'); const f = document.getElementById('pcz-formato'); if ([...f.options].some(o => o.value === i.formato)) f.value = i.formato; pcPiezaFecha(); }
+function pcLeePieza_() { const v = i => document.getElementById('pcz-' + i).value, f = v('formato'); return Object.assign({}, pcEd, { formato: f, tipo: f === PC_FORMATO.grab ? 'GRABACION' : /^Visita/.test(f) ? 'VISITA' : 'PUBLICACION', pilar: v('pilar'), fecha: v('fecha'), hora: v('hora') || '18:00', red: v('red'), tema: v('tema').trim(), copy: v('copy').trim() }); }
+// Avisa en el momento si ese día ya está ocupado con otras empresas
+function pcPiezaFecha() {
+    const z = pcLeePieza_(), box = document.getElementById('pcz-aviso'); if (!z.fecha) { box.innerHTML = ''; return; }
+    const otros = pcEventos_(z.fecha).filter(e => e.uid !== z.plan + '~' + z.k), pub = pcEsPub_(z), a = horaAMinutos_(z.hora), yo = { uid: 'yo', src: 'PLAN', empresa: 'Esta pieza', et: z.formato, ini: a, fin: a + (pub ? 30 : 90), pub, t: pcTipo_(z), personas: [] };
+    const todo = otros.concat(yo), e = pcEstado_(z.fecha, todo), mio = e.cruces.filter(x => x.includes(yo)), lun = pcLunes_(z.fecha), h = pcSemana_(lun) - pcHoras_(pcEventos_(z.fecha)) + pcHoras_(todo), cap = pcCap_(), mal = mio.length, ojo = e.k || h > cap, lib = mal || ojo ? pcLibres_(z.fecha) : [], pl = pcPlan_(z.plan);
+    box.innerHTML = `<div class="pc-av ${mal ? 'mal' : ojo ? 'ojo' : 'bien'}">${mal ? `<b>Se cruza a esa hora</b><ul>${mio.map(x => { const o = x[0] === yo ? x[1] : x[0]; return `<li>${entEsc(o.empresa)}: ${entEsc(o.et)}, de ${pcHoraTxt_(o.ini)} a ${pcHoraTxt_(o.fin)}</li>`; }).join('')}</ul>` : e.k === 'cruce' ? '<b>Ese día ya hay otro cruce.</b>' : e.k ? '<b>Ese día está cargado.</b>' : h > cap ? '<b>Esa semana no alcanzan las horas.</b>' : '<b>Se puede hacer ese día.</b>'} ${otros.length ? `Hay ${otros.length} ${otros.length === 1 ? 'actividad más' : 'actividades más'}: ${[...new Set(otros.map(o => o.empresa))].slice(0, 4).map(entEsc).join(', ')}.` : 'No hay nada más.'} Semana: ${pcNum_(h)} de ${cap} horas.${lib.length ? '<br>' + lib.filter(d => d >= pl.desde && d <= pl.hasta).map(d => `<button type="button" class="pc-libre" onclick="document.getElementById('pcz-fecha').value='${d}';pcPiezaFecha()">${entEsc(pcDiaTxt_(d))}</button>`).join('') : ''}</div>`;
+}
+function pcGuardarPieza() {
+    const z = pcLeePieza_(), p = pcPlan_(z.plan); if (!p) return; if (!z.fecha || z.fecha < p.desde || z.fecha > p.hasta) return toast('La fecha debe estar dentro del plan', true);
+    const c = JSON.parse(JSON.stringify(p)), o = { k: z.k || 'p' + Date.now().toString(36), fecha: z.fecha, hora: z.hora, tipo: z.tipo, formato: z.formato, red: z.red, pilar: z.pilar, tema: z.tema, copy: z.copy }, i = c.piezas.findIndex(x => x.k === z.k);
+    if (i < 0) c.piezas.push(o); else if (c.piezas[i].cro || c.piezas[i].pasa) return toast('Esta pieza ya pasó al calendario', true); else c.piezas[i] = o;
+    if (!pcGuardar_(c)) return; cerrarModal('modal-pc-pieza'); renderPlanes(); toast('Pieza guardada en el plan');
+}
+function pcQuitar() { const p = pcPlan_(pcEd.plan), k = pcEd.k; if (!p) return; showConfirm('¿Quitar esta pieza del plan?', () => { p.piezas = p.piezas.filter(x => x.k !== k || x.cro); pcGuardar_(p); cerrarModal('modal-pc-pieza'); renderPlanes(); }); }
+function pcMover(id, d) { const p = pcPlan_(id), z = p && p.piezas.find(x => x.k === pcArr); pcArr = ''; if (!z || z.cro || z.pasa || z.fecha === d) return renderPlanes(); z.fecha = d; pcGuardar_(p); renderPlanes(); const e = pcEstado_(d); if (e.k) toast(e.k === 'cruce' ? 'Ojo: ese día algo se cruza' : 'Ojo: ese día está cargado', true); }
+// Reparte lo que falta en los días más libres, contando a todas las empresas
+function pcRepartir(id) {
+    const p = pcPlan_(id); if (!p) return; const f = pcFaltan_(p, pcPiezas_(p)), cola = []; let q = Object.assign({}, f);
+    while (Object.values(q).some(n => n > 0)) ['reel', 'post', 'historia', 'carrusel', 'grab'].forEach(t => { if (q[t] > 0) { cola.push(t); q[t]--; } });
+    if (cola.length > 60) return toast('Son demasiadas piezas para repartir de una vez', true);
+    const ini = p.desde > entHoy() ? p.desde : entSumarDias(entHoy(), 1), dias = []; for (let d = ini; d <= p.hasta; d = entSumarDias(d, 1)) if (entYmdToDate(d).getDay()) dias.push(d);
+    if (!dias.length) return toast('Ya no quedan días en este plan. Cambia sus fechas.', true);
+    cola.sort((a, b) => (b === 'grab') - (a === 'grab')); // primero se graba
+    const nPub = cola.filter(t => t !== 'grab').length; let j = 0, g = 0; const nG = cola.length - nPub;
+    cola.forEach((t, i) => {
+        const ideal = t === 'grab' ? Math.floor(g++ * dias.length / Math.max(1, nG)) : Math.floor((j++ + .5) * dias.length / nPub); let mejor = null;
+        for (let x = Math.max(0, ideal - 2); x <= Math.min(dias.length - 1, ideal + 2); x++) {
+            const l = pcEventos_(dias[x]), a = horaAMinutos_(PC_HORA[t]), prop = l.filter(e => e.cli === String(p.idCliente) && (t === 'grab' ? !e.pub : e.pub)).length;
+            const choca = t === 'grab' && l.some(e => !e.pub && !e.todo && e.src !== 'TAREA' && Math.min(e.fin, a + 90) - Math.max(e.ini, a) > 1);
+            const costo = pcHoras_(l) + prop * 6 + Math.abs(x - ideal) * .4 + (choca ? 50 : 0); if (!mejor || costo < mejor[0]) mejor = [costo, dias[x]];
+        }
+        p.piezas.push({ k: 'p' + Date.now().toString(36) + i, fecha: mejor[1], hora: PC_HORA[t], tipo: t === 'grab' ? 'GRABACION' : 'PUBLICACION', formato: PC_FORMATO[t], red: t === 'grab' ? 'Presencial / Campo' : PC_REDES[0], pilar: PC_PILARES[i % 4], tema: t === 'grab' ? 'Grabación del mes' : '', copy: '' }); pcCache = {};
+    });
+    if (pcGuardar_(p)) toast(`${cola.length} piezas repartidas en los días más libres. Ahora ponles tema.`); renderPlanes();
+}
+function pcPasar(id) {
+    const p = pcPlan_(id); if (!p) return; const l = p.piezas.filter(x => !x.cro && !x.pasa && x.tema); if (!l.length) return toast('Primero pon el tema de cada pieza', true);
+    const cr = l.filter(x => pcEstado_(x.fecha).k === 'cruce').length, exp = (p.servicio || '').startsWith('E|') ? entGet(p.servicio.slice(2)) : null;
+    showConfirm(`¿Pasar ${l.length} ${l.length === 1 ? 'pieza' : 'piezas'} al calendario? El equipo las verá en Calendario y Parrilla.${cr ? ` Ojo: ${cr} ${cr === 1 ? 'cae' : 'caen'} en días con cruces.` : ''}`, () => {
+        const t = Date.now(); l.forEach(x => { x.pasa = t; }); pcGuardar_(p); renderPlanes(); toggleLoader(true, 'Pasando al calendario...');
+        const items = l.map(x => ({ idCliente: p.idCliente, idProyecto: exp ? exp.idProyecto || '' : '', fechaPub: x.fecha, horaPub: x.hora, tipoActividad: x.tipo, redSocial: x.red, formato: x.formato, tema: x.tema, copy: x.copy, estado: 'BORRADOR', agendarCalendar: false }));
+        entPost('guardarLoteCronograma', { items }).then(res => {
+            toggleLoader(false);
+            if (res && res.success) { toast(`${l.length} ${l.length === 1 ? 'pieza pasó' : 'piezas pasaron'} al calendario`); cargarDatosStudio(); }
+            else { const q = pcPlan_(id); if (q) { q.piezas.forEach(x => { if (x.pasa === t) delete x.pasa; }); pcGuardar_(q); } renderPlanes(); toast((res && res.message) || 'No se pudo pasar al calendario', true); }
+        }).catch(() => { toggleLoader(false); toast('Se cortó la conexión. Revisando si se guardó...', true); cargarDatosStudio(); });
+    });
+}
+
+// ---------- Enviar al cliente ----------
+function pcPdf(id) {
+    const p = pcPlan_(id); if (!p) return; const l = pcPiezas_(p).filter(x => x.tema); if (!l.length) return toast('Primero pon el tema de las piezas', true);
+    const m = document.getElementById('par-mes'), o = document.getElementById('par-modo'), a = m.value, b = o.value; m.value = p.desde.slice(0, 7); o.value = 'MENSUAL';
+    exportarCronogramaStudioPDF(l.map(x => ({ fechaPub: x.fecha, horaPub: x.hora, redSocial: entEsc(x.red), formato: entEsc(x.formato), tema: entEsc(x.tema), copy: entEsc(x.copy), estado: x.bor ? 'EN PLAN' : x.estado })), (entCliente(p.idCliente) || {}).empresa);
+    m.value = a; o.value = b;
+}
+function pcCorreo(id) {
+    const p = pcPlan_(id); if (!p) return; const c = entCliente(p.idCliente) || {}, z = pcPiezas_(p), l = z.filter(x => x.cro), b = z.length - l.length;
+    if (!l.length) return toast('Primero pasa las piezas al calendario. Solo eso recibe el cliente.', true);
+    document.getElementById('pc-m-correo').innerHTML = `<h3>Enviar el plan por correo</h3><p style="font-size:13px;color:#475569;margin:2px 0 14px">${entEsc(c.empresa)} · ${entEsc(p.nombre)}</p><div class="space-y-3.5">
+        <label class="st-lbl">Correo del cliente<input type="email" class="ui-input" id="pcc-a" value="${entEsc(c.email || '')}" placeholder="correo@ejemplo.com"></label>
+        <label class="flex items-center gap-2.5" style="font-size:13.5px;font-weight:600"><input type="checkbox" id="pcc-copy" class="st-check" checked>Incluir el texto o guion de cada pieza</label>
+        ${b ? `<div class="pc-av ojo"><b>${b} ${b === 1 ? 'pieza no se envía' : 'piezas no se envían'}</b> porque todavía no ${b === 1 ? 'está' : 'están'} en el calendario.</div>` : ''}
+        <div class="pc-av"><b>Recibirá ${l.length} ${l.length === 1 ? 'pieza' : 'piezas'}</b>${pcLink_(p, l) ? ' y un botón para aprobarlas' : '. Responderá por WhatsApp'}.<ul style="max-height:210px;overflow-y:auto">${l.map(x => `<li><b>${entEsc(pcDiaTxt_(x.fecha))}</b> · ${entEsc(x.formato)} · ${entEsc(x.tema)}</li>`).join('')}</ul></div></div>
+        <div class="pc-bs" style="justify-content:flex-end;margin-top:18px"><button type="button" class="st-btn" onclick="cerrarModal('modal-pc-correo')">Cancelar</button><button type="button" class="st-btn lleno" id="pcc-env" onclick="pcEnviar('${p.id}')">Enviar correo</button></div>`;
+    pcAbreM_('modal-pc-correo');
+}
+// El enlace de aprobación es de un mes: si la campaña cruza dos, el cliente responde por WhatsApp
+function pcLink_(p, l) { const m = [...new Set(l.map(x => x.fecha.slice(0, 7)))]; return m.length === 1 ? urlAprobacion_(p.idCliente, 'MENSUAL', m[0]) : ''; }
+function pcEnviar(id) {
+    const p = pcPlan_(id), a = document.getElementById('pcc-a').value.trim(), copy = document.getElementById('pcc-copy').checked, btn = document.getElementById('pcc-env'); if (!p || btn.disabled) return;
+    if (!/^\S+@\S+\.\S+$/.test(a)) return toast('Revisa el correo del cliente', true);
+    const l = pcPiezas_(p).filter(x => x.cro); btn.disabled = true; btn.textContent = 'Enviando...';
+    entPost('enviarCronogramaCorreo', { datos: { emailDestino: a, empresa: (entCliente(p.idCliente) || {}).empresa, tituloModo: p.tipo === 'MENSUAL' ? 'Plan de contenido' : 'Campaña ' + p.nombre, periodo: p.tipo === 'MENSUAL' ? pcMayus_(pcMesTxt_(p.desde.slice(0, 7))) : formatearFechaBonita(p.desde) + ' al ' + formatearFechaBonita(p.hasta), linkAprobacion: pcLink_(p, l), items: l.map(x => ({ fechaPub: x.fecha, fechaBonita: pcMayus_(pcDiaTxt_(x.fecha, true)), horaPub: formatearHoraBonita(x.hora), redSocial: x.red, formato: x.formato, tema: x.tema, copy: copy ? x.copy : '' })) } }).then(res => {
+        if (!res || !res.success) throw new Error((res && res.message) || 'No se pudo enviar');
+        const q = pcPlan_(id); if (q) { q.enviado = { fecha: entHoy(), a }; pcGuardar_(q); } cerrarModal('modal-pc-correo'); renderPlanes(); toast('Plan enviado a ' + a + '. Avísale que revise también Spam.');
+    }).catch(e => { btn.disabled = false; btn.textContent = 'Enviar correo'; toast(e instanceof TypeError ? 'Se cortó la conexión. Revisa si llegó antes de reenviar.' : e.message, true); });
+}
+['modal-pc-dia', 'modal-pc-plan', 'modal-pc-pieza', 'modal-pc-correo'].forEach(id => UX_MODALES.splice(1, 0, id));
+document.getElementById('modal-pc-dia').addEventListener('mousedown', e => { if (e.target.id === 'modal-pc-dia') cerrarModal('modal-pc-dia'); });
 </script>
 </body>
 </html>
