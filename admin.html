@@ -363,6 +363,17 @@
         @media (max-width: 640px) { .mk-arcos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .mk-kpi { min-height: 132px; padding: 34px 6px 14px; } .mk-kpi b { font-size: 28px; } .mk-kpi b.soles { font-size: min(20px, 16cqw); line-height: 28px; } }
             /* Agenda confidencial: solo aparece si el servidor la envió */
         body:not(.con-mup) .solo-mup { display: none !important; }
+/* Inventario */
+.inv-cab { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; } .inv-cab input { flex: 1 1 240px; max-width: 460px; }
+.inv-b { min-height: 44px; padding: 0 20px; border-radius: 99px; background: #E3EAFD; color: #0F172A; font-weight: 800; font-size: 13.5px; white-space: nowrap; } .inv-b:hover { background: #CBD9FB; } .inv-b.p { background: #2563EB; color: #fff; } .inv-b.p:hover { background: #1D4ED8; } .inv-b.r { color: #B91C1C; margin-right: auto; }
+.inv-fil { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 8px; } .inv-fil button { min-height: 40px; padding: 0 16px; border-radius: 99px; background: #fff; font-weight: 700; font-size: 13px; color: #0F172A; } .inv-fil button:hover { background: #E3EAFD; } .inv-fil [aria-pressed=true] { background: #0F172A !important; color: #fff; }
+.inv-h { font-weight: 800; font-size: 16px; color: #0F172A; margin: 20px 0 9px; } .inv-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.inv-c { background: #fff; border-radius: 20px; padding: 15px 17px; text-align: left; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; font-size: 13px; color: #475569; } .inv-c:hover { background: #E3EAFD; } .inv-c strong { font-size: 15.5px; font-weight: 800; color: #0F172A; line-height: 1.25; } .inv-c em { font-style: normal; color: #6D28D9; font-weight: 600; } .inv-d { color: var(--c); font-weight: 700; }
+.inv-nada { color: #475569; font-size: 14px; padding: 18px 0; } .inv-c:focus-visible, .inv-b:focus-visible, .inv-fil button:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
+.inv-modal { background: #fff; border-radius: 26px; padding: 24px; width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; } .inv-modal h3 { font-weight: 900; font-size: 20px; color: #0F172A; margin-bottom: 14px; } .inv-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; } .inv-dos .an { grid-column: 1 / -1; } .inv-dos label { font-size: 12.5px; font-weight: 700; color: #475569; display: flex; flex-direction: column; gap: 5px; justify-content: flex-end; }
+.inv-tiene { background: #F4F6FE; border-radius: 18px; padding: 13px 15px; margin-bottom: 16px; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; } .inv-tiene p { flex: 1 1 150px; font-size: 13px; color: #475569; } .inv-tiene b { display: block; color: #0F172A; font-size: 15px; font-weight: 800; } .inv-tiene select { flex: 1 1 130px; width: auto; background: #fff; } .inv-tiene .inv-b { background: #fff; }
+.inv-modal h4 { font-weight: 800; font-size: 14px; color: #0F172A; margin: 18px 0 6px; } .inv-modal li { font-size: 13px; color: #475569; padding: 4px 0; } .inv-modal li b { color: #0F172A; } .inv-pie { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 20px; }
+@media (max-width: 560px) { .inv-dos { grid-template-columns: 1fr; } .inv-modal { padding: 18px; } .inv-cab .inv-b { flex: 1 1 100%; } }
 </style>
 </head>
 <body class="antialiased h-screen flex items-center justify-center relative auth-bg-pattern">
@@ -500,6 +511,7 @@
                 <button onclick="switchView('contratos')" id="nav-contratos" class="w-full text-left px-3 py-2.5 rounded-xl font-medium text-[13px] snav-idle flex items-center gap-3 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m-7 5h8a2 2 0 002-2V7.414a1 1 0 00-.293-.707l-3.414-3.414A1 1 0 0014.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg> Contratos</button>
                 <button onclick="switchView('politicas')" id="nav-politicas" class="w-full text-left px-3 py-2.5 rounded-xl font-medium text-[13px] snav-idle flex items-center gap-3 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg> Políticas</button>
                 <button onclick="switchView('finanzas')" id="nav-finanzas" class="w-full text-left px-3 py-2.5 rounded-xl font-medium text-[13px] snav-idle flex items-center gap-3 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> Flujo de caja</button>
+                <button onclick="switchView('inventario')" id="nav-inventario" class="w-full text-left px-3 py-2.5 rounded-xl font-medium text-[13px] snav-idle flex items-center gap-3 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z M4 7.5l8 4.5 8-4.5 M12 12v9"></path></svg> Inventario</button>
 
                 <div id="menu-superadmin">
                     <p class="mk-grupo">Página web</p>
@@ -1613,6 +1625,13 @@
                     </div>
                 </div>
 
+                <!-- INVENTARIO DE EQUIPOS -->
+                <div id="view-inventario" class="hidden max-w-7xl mx-auto">
+                    <div class="inv-cab"><input type="search" id="inv-busca" class="ui-input" placeholder="Buscar por nombre, marca, serie o persona" aria-label="Buscar equipo" oninput="renderInventario()"><button type="button" class="inv-b p" onclick="invAbrir()">Agregar equipo</button></div>
+                    <div id="inv-filtros" class="inv-fil"></div>
+                    <div id="inv-lista"></div>
+                </div>
+
                 <!-- VISTA 5: SISTEMAS & SAAS (CATÁLOGO WEB CMS) -->
                 <div id="view-productos" class="hidden max-w-7xl mx-auto">
                     <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-6 gap-4">
@@ -1792,6 +1811,27 @@
     </div>
 
     <!-- MODAL CRM / FICHA CLIENTE -->
+    <div id="modal-inv" class="fixed inset-0 bg-slate-900/55 backdrop-blur-[2px] z-[300] hidden items-center justify-center p-4">
+        <form class="inv-modal modal-enter" onsubmit="invGuardar();return false">
+            <h3 id="inv-tit">Agregar equipo</h3>
+            <div id="inv-tiene"></div>
+            <fieldset id="inv-campos">
+            <div class="inv-dos">
+                <label class="an">¿Qué es?<input id="inv-n" class="ui-input" maxlength="80" placeholder="Ej. Celular corporativo 1"></label>
+                <label>Tipo<select id="inv-cat" class="ui-input"></select></label>
+                <label>Marca y modelo<input id="inv-marca" class="ui-input" maxlength="80" placeholder="Ej. Samsung A55"></label>
+                <label>Número de serie o IMEI<input id="inv-sn" class="ui-input" maxlength="60" autocomplete="off" placeholder="Está en la etiqueta o en ajustes"></label>
+                <label>¿En qué estado está?<select id="inv-est" class="ui-input"></select></label>
+                <label>¿De quién es?<select id="inv-de" class="ui-input" onchange="invPrestado()"><option value="AGENCIA">De la agencia</option><option value="PRESTADO">Prestado</option></select></label>
+                <label data-pre>¿Quién lo prestó?<input id="inv-dueno" class="ui-input" maxlength="80" placeholder="Nombre"></label>
+                <label data-pre>¿Cuándo se devuelve? (opcional)<input type="date" id="inv-vence" class="ui-input"></label>
+                <label class="an">Notas (opcional)<input id="inv-nota" class="ui-input" maxlength="400" placeholder="Ej. Viene con cargador y funda"></label>
+            </div>
+            </fieldset>
+            <div id="inv-mov"></div>
+            <div class="inv-pie"><button type="button" id="inv-del" class="inv-b r" onclick="invEliminar()">Eliminar</button><button type="button" class="inv-b" onclick="cerrarModal('modal-inv')">Cerrar</button><button id="inv-ok" class="inv-b p">Guardar</button></div>
+        </form>
+    </div>
     <div id="modal-crm" class="fixed inset-0 bg-slate-900/55 backdrop-blur-[2px] z-[300] hidden items-center justify-center p-4">
         <div class="bg-white p-6 md:p-7 rounded-2xl w-full max-w-lg shadow-2xl modal-enter border border-slate-200 relative max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-5 pb-4 border-b border-slate-100">
@@ -2392,6 +2432,52 @@
             }
         }
 
+        // =====================================================
+        // INVENTARIO: qué hay, en qué estado está y quién lo tiene
+        // =====================================================
+        let globalInventario = null, invFiltro = 'todos', invId = ''; // null = el código de Google todavía no envía el inventario
+        const INV_CAT = ['Celulares', 'Cámaras', 'Luces', 'Trípodes y soportes', 'Audio', 'Baterías y memorias', 'Computadoras', 'Otros'];
+        const INV_EST = { BIEN: ['Funciona bien', '#15803D'], FALLA: ['Tiene una falla', '#B45309'], REPARACION: ['En reparación', '#B45309'], PERDIDO: ['Perdido', '#B91C1C'], BAJA: ['Ya no se usa', '#475569'] };
+        const INV_FIL = { todos: ['Todos', x => x.est !== 'BAJA'], oficina: ['En la oficina', x => !x.u && !['PERDIDO', 'BAJA', 'REPARACION'].includes(x.est)], fuera: ['Alguien lo tiene', x => !!x.u], prestado: ['Prestados', x => x.de === 'PRESTADO' && x.est !== 'BAJA'], falla: ['Con problemas', x => ['FALLA', 'REPARACION', 'PERDIDO'].includes(x.est)], baja: ['Ya no se usan', x => x.est === 'BAJA'] };
+        const invQuien = u => { const p = (globalEquipo || []).find(x => x.usuario === u); return p ? p.nombre : 'Alguien que ya no está'; };
+        const invDia = h => { const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(h) ? h + 'T12:00' : h); return isNaN(d) ? '' : d.toLocaleDateString('es-PE', { day: 'numeric', month: 'short', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }); };
+        const invManda = () => !!(currentSession && currentSession.user && currentSession.user.rol === 'SuperAdmin');
+        function renderInventario() {
+            const caja = document.getElementById('inv-lista'); if (!caja) return;
+            if (!globalInventario) { caja.innerHTML = '<p class="inv-nada">El inventario estará listo cuando se actualice el código de Google.</p>'; return; }
+            const q = document.getElementById('inv-busca').value.trim().toLowerCase(), l = globalInventario.filter(INV_FIL[invFiltro][1]).filter(x => !q || [x.n, x.marca, x.sn, x.cat, x.dueno, x.u ? invQuien(x.u) : ''].join(' ').toLowerCase().includes(q));
+            document.getElementById('inv-filtros').innerHTML = Object.keys(INV_FIL).map(k => { const n = globalInventario.filter(INV_FIL[k][1]).length; return n || k === 'todos' || k === invFiltro ? `<button type="button" aria-pressed="${invFiltro === k}" onclick="invFiltro='${k}';renderInventario()">${INV_FIL[k][0]} <b>${n}</b></button>` : ''; }).join('');
+            const g = {}; l.forEach(x => (g[x.cat] = g[x.cat] || []).push(x));
+            caja.innerHTML = Object.keys(g).map(k => `<h3 class="inv-h">${escapeHtml(k)}</h3><div class="inv-grid">${g[k].map(x => `<button type="button" class="inv-c" onclick="invAbrir('${escapeHtml(x.id)}')"><strong>${escapeHtml(x.n)}</strong><span>${escapeHtml([x.marca, x.sn ? 'Serie ' + x.sn : 'Sin número de serie'].filter(Boolean).join(', '))}</span><span class="inv-d" style="--c:${x.u ? '#2563EB' : INV_EST[x.est][1]}">${x.u ? 'Lo tiene ' + escapeHtml(invQuien(x.u)) + (x.desde ? ' desde el ' + invDia(x.desde) : '') : x.est === 'BIEN' ? 'En la oficina' : INV_EST[x.est][0]}</span>${x.u && x.est !== 'BIEN' ? `<span class="inv-d" style="--c:${INV_EST[x.est][1]}">${INV_EST[x.est][0]}</span>` : ''}${x.de === 'PRESTADO' ? `<em>Prestado de ${escapeHtml(x.dueno)}${x.vence ? ', se devuelve el ' + invDia(x.vence) : ''}</em>` : ''}</button>`).join('')}</div>`).join('') || `<p class="inv-nada">${globalInventario.length ? 'No hay equipos con ese filtro.' : 'Todavía no hay equipos. Empieza por los celulares y las cámaras.'}</p>`;
+        }
+        const invPrestado = () => { const p = document.getElementById('inv-de').value === 'PRESTADO'; document.querySelectorAll('#modal-inv [data-pre]').forEach(e => { e.style.display = p ? '' : 'none'; }); };
+        function invAbrir(id) {
+            if (!globalInventario) return toast('Falta actualizar el código de Google.', true);
+            const x = id ? globalInventario.find(z => z.id === id) : null, v = (k, t) => { document.getElementById('inv-' + k).value = t || ''; }; if (id && !x) return; invId = id || '';
+            document.getElementById('inv-cat').innerHTML = INV_CAT.map(k => `<option>${k}</option>`).join(''); document.getElementById('inv-est').innerHTML = Object.keys(INV_EST).map(k => `<option value="${k}">${INV_EST[k][0]}</option>`).join('');
+            document.getElementById('inv-tit').innerText = x ? x.n : 'Agregar equipo'; v('n', x && x.n); v('cat', x ? x.cat : 'Celulares'); v('marca', x && x.marca); v('sn', x && x.sn); v('est', x ? x.est : 'BIEN'); v('de', x ? x.de : 'AGENCIA'); v('dueno', x && x.dueno); v('vence', x && x.vence); v('nota', x && x.nota); invPrestado();
+            const mia = x && x.u === String(currentSession.user.usuario), libre = x && !x.u && !['REPARACION', 'PERDIDO', 'BAJA'].includes(x.est);
+            document.getElementById('inv-tiene').innerHTML = !x ? '' : `<div class="inv-tiene"><p><b>${x.u ? 'Lo tiene ' + escapeHtml(invQuien(x.u)) : libre ? 'Está en la oficina' : INV_EST[x.est][0]}</b>${x.u && x.desde ? `Desde el ${invDia(x.desde)}` : ''}</p>${x.u ? (invManda() || mia ? '<button type="button" class="inv-b" onclick="invMover(\'devolver\')">Ya lo devolvió</button>' : '') : libre ? `<select id="inv-para" class="ui-input" aria-label="Quién se lo lleva">${(globalEquipo || []).filter(p => invManda() || p.usuario === String(currentSession.user.usuario)).map(p => `<option value="${escapeHtml(p.usuario)}">${escapeHtml(p.nombre)}</option>`).join('')}</select><button type="button" class="inv-b" onclick="invMover('llevar')">Se lo lleva</button>` : ''}</div>`;
+            const m = x ? (x.m || []).slice().reverse().slice(0, 12) : [];
+            document.getElementById('inv-mov').innerHTML = m.length ? `<h4>Movimientos</h4><ul>${m.map(z => `<li><b>${invDia(z.h)}</b> ${escapeHtml(invQuien(z.u))} ${z.k === 'lleva' ? 'se lo llevó' + (z.act ? ' a ' + escapeHtml(z.act) : '') : 'lo devolvió' + (z.falla ? ' con una falla: ' + escapeHtml(z.falla) : '')}</li>`).join('')}</ul>` : '';
+            document.getElementById('inv-campos').disabled = !invManda(); document.getElementById('inv-ok').style.display = invManda() ? '' : 'none'; document.getElementById('inv-del').style.display = x && invManda() ? '' : 'none';
+            const d = document.getElementById('modal-inv'); d.classList.remove('hidden'); d.classList.add('flex'); if (!x && window.innerWidth >= 768) document.getElementById('inv-n').focus();
+        }
+        function invPide(datos, listo) {
+            toggleLoader(true, 'Guardando...');
+            fetch(URL_BACKEND, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ accion: 'inventario', payload: Object.assign({ usuario: currentSession.user.usuario, token: currentSession.token }, datos) }) }).then(r => r.json()).then(res => {
+                toggleLoader(false); if (!res || !res.success) return toast((res && res.message) || 'No se pudo guardar', true);
+                globalInventario = res.inventario; renderInventario(); toast(res.message); listo();
+            }).catch(() => { toggleLoader(false); toast('No hay conexión. Intenta otra vez.', true); });
+        }
+        function invGuardar() {
+            const v = k => document.getElementById('inv-' + k).value.trim(), e = { id: invId }; ['n', 'cat', 'marca', 'sn', 'est', 'de', 'dueno', 'vence', 'nota'].forEach(k => { e[k] = v(k); });
+            if (!e.n) return toast('Escribe qué equipo es', true); if (e.de === 'PRESTADO' && !e.dueno) return toast('Escribe quién lo prestó', true);
+            invPide({ que: 'guardar', equipo: e }, () => cerrarModal('modal-inv'));
+        }
+        const invMover = que => invPide({ que, ids: [invId], para: que === 'llevar' ? document.getElementById('inv-para').value : undefined }, () => invAbrir(invId));
+        const invEliminar = () => showConfirm('¿Eliminar este equipo del inventario? Se borra con sus movimientos y no se puede deshacer. Si solo dejó de usarse, elige el estado «Ya no se usa».', () => invPide({ que: 'eliminar', id: invId }, () => cerrarModal('modal-inv')));
+
         function cerrarModal(id) {
             const m = document.getElementById(id);
             if (!m) return;
@@ -2877,7 +2963,7 @@
         function switchView(view) {
             const views = [
                 'inicio', 'horarios', 'calendario', 'crm', 'leads', 'suscripciones', 'contenido',
-                'reuniones', 'cotizador', 'contratos', 'politicas', 'finanzas',
+                'reuniones', 'cotizador', 'contratos', 'politicas', 'finanzas', 'inventario',
                 'productos', 'servicios', 'promo'
             ];
             const titles = {
@@ -2893,6 +2979,7 @@
                 contratos: 'Contratos',
                 politicas: 'Políticas comerciales',
                 finanzas: 'Flujo de caja',
+                inventario: 'Inventario',
                 productos: 'Sistemas',
                 servicios: 'Servicios de contenido',
                 promo: 'Ofertas'
@@ -2928,6 +3015,7 @@
             else if (view === 'politicas') renderizarLogosPoliticas();
             else if (view === 'contratos') inicializarVistaContratos();
             else if (view === 'reuniones') inicializarVistaReuniones();
+            else if (view === 'inventario') renderInventario();
         }
 
         function cargarDataGlobal() {
@@ -2968,6 +3056,7 @@
                 globalServicios = (res.catalogo && Array.isArray(res.catalogo.servicios)) ? res.catalogo.servicios : [];
                 globalReuniones = Array.isArray(res.reuniones) ? res.reuniones : [];
                 globalEquipo = Array.isArray(res.equipo) ? res.equipo : null; adYo_();
+                globalInventario = Array.isArray(res.inventario) ? res.inventario : null; renderInventario();
                 globalCronograma = Array.isArray(res.cronograma) ? res.cronograma : [];
                 globalBriefs = Array.isArray(res.briefs) ? res.briefs : [];
                 globalMetaUp = (res.metaUp && typeof res.metaUp === 'object')
@@ -3051,8 +3140,8 @@
                     const cli = globalCRM.find(c => String(c.id) === String(it.idCliente));
                     const ini = normalizarHoraInput(it.horaPub || '10:00');
                     const tipo = it.tipoActividad || 'PUBLICACION';
-                    const durMin = (tipo === 'VISITA' || tipo === 'GRABACION') ? 90 : (tipo === 'REUNION_CREATIVA' ? 60 : 30);
-                    const startMin = minutosDesdeHora(ini);
+                    const startMin = minutosDesdeHora(ini), hastaMin = it.horaFin ? minutosDesdeHora(it.horaFin) - startMin : 0;
+                    const durMin = hastaMin > 0 ? hastaMin : (tipo === 'VISITA' || tipo === 'GRABACION') ? 90 : (tipo === 'REUNION_CREATIVA' ? 60 : 30);
                     const endMin = startMin + durMin;
 
                     let categoria = 'studio';
